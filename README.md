@@ -1,51 +1,24 @@
-<p align="center">
-  <b>简体中文</b> · <a href="README.en.md">English</a>
-</p>
+# DeepOne
+
+**完整的端侧 AI Agent，你对 AI 的一切需求，尽在 DeepOne**
+
+DeepOne 是一个完全运行在 Android 设备上的 AI Agent 应用，基于 [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) 开发。所有推理、对话、数据处理都在本地完成，无需联网，保护你的隐私。
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-zh-dark.webp">
-    <img src="docs/assets/hero-zh-light.webp" alt="DSH Go：把 DeepSeek Harness 装进口袋" width="100%">
-  </picture>
+  <a href="LICENSE"><img alt="License AGPL-3.0" src="https://img.shields.io/badge/License-AGPL--3.0-blue?style=flat-square"></a>
+  <a href="https://github.com/ccch1mneyyy/dsh-go"><img alt="Based on dsh-Go v1.6.1" src="https://img.shields.io/badge/Based%20on-dsh--Go%20v1.6.1-green?style=flat-square"></a>
 </p>
 
-<p align="center">
-  DeepSeek Harness 的手机应用：Android 版已发布；iOS 版仍在开发和真机测试，需在 Mac 上自行签名编译（<a href="app/ios/README.md">iOS 工程</a> · <a href="docs/architecture.md">架构</a>）。
-</p>
+## 特性
 
-<p align="center">
-  <a href="https://github.com/ccch1mneyyy/dsh-go/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>
-  <a href="LICENSE"><img alt="许可证 AGPL-3.0" src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-AGPL--3.0-4B67B4?style=flat-square&labelColor=2B3245"></a>
-  <a href="https://forum.dshtui.com"><img alt="论坛" src="https://img.shields.io/badge/%E8%AE%BA%E5%9D%9B-forum.dshtui.com-4B67B4?style=flat-square&labelColor=2B3245"></a>
-  <a href="https://qm.qq.com/q/OEy2RqZnqY"><img alt="QQ 群 1132118290" src="https://img.shields.io/badge/QQ%20%E7%BE%A4-1132118290-4B67B4?style=flat-square&logo=tencentqq&logoColor=white&labelColor=2B3245"></a>
-</p>
+- **完全离线**：所有 AI 能力在设备端运行，不依赖云端服务
+- **隐私优先**：对话记录、个人数据不会上传到任何服务器
+- **一站式体验**：Agent 能力、模型推理、会话管理集成在一个应用
+- **开源透明**：AGPL-3.0 协议，代码完全公开
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/319451"><img src="https://trendshift.io/api/badge/trendshift/repositories/319451/daily" alt="DSH Go：Trendshift 全语言日榜第一（2026-10-30）" width="250" height="55"></a><br>
-  <sub>Trendshift 全语言日榜 #1 · 2026-10-30</sub>
-</p>
+## 开发状态
 
-<br>
-
-<h3 align="center">Deepy 和鲸娘，陪你干活</h3>
-
-<p align="center">干活时敲代码，做完来个空翻，等你确认会举手。打开「App 外显示」，它们还会跟你到桌面。</p>
-
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pet-deepy-typing-zh-dark.gif"><img src="docs/assets/pet-deepy-typing-zh-light.gif" width="168" alt="Deepy 敲代码"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pet-deepy-happy-zh-dark.gif"><img src="docs/assets/pet-deepy-happy-zh-light.gif" width="168" alt="Deepy 完成"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pet-deepy-notification-zh-dark.gif"><img src="docs/assets/pet-deepy-notification-zh-light.gif" width="168" alt="Deepy 等你确认"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pet-deepy-sleeping-zh-dark.gif"><img src="docs/assets/pet-deepy-sleeping-zh-light.gif" width="168" alt="Deepy 睡觉"></picture>
-</p>
-
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pet-girl-typing-zh-dark.gif"><img src="docs/assets/pet-girl-typing-zh-light.gif" width="168" alt="鲸娘 敲代码"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pet-girl-happy-zh-dark.gif"><img src="docs/assets/pet-girl-happy-zh-light.gif" width="168" alt="鲸娘 完成"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pet-girl-notification-zh-dark.gif"><img src="docs/assets/pet-girl-notification-zh-light.gif" width="168" alt="鲸娘 等你确认"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pet-girl-sleeping-zh-dark.gif"><img src="docs/assets/pet-girl-sleeping-zh-light.gif" width="168" alt="鲸娘 睡觉"></picture>
-  <br><sub>互动动画：<a href="https://github.com/wp3171216237">淡定吃糖</a></sub>
-</p>
-
-<br>
-
-<a id="download"></a>
-<h3 align="center">下载 DSH Go</h3>
-
-<p align="center">从 GitHub Releases 或官网下载页获取最新版 APK，常见手机选 arm64 包。</p>
+🚧 **Alpha 阶段**：当前正在进行品牌替换与功能定制，尚未发布稳定版本。
 
 <p align="center">
   <a href="https://github.com/ccch1mneyyy/dsh-go/releases/latest"><img alt="从 GitHub Releases 下载" src="https://img.shields.io/badge/GitHub%20Releases-%E4%B8%8B%E8%BD%BD%20APK-4B67B4?style=for-the-badge&logo=github&logoColor=white&labelColor=2B3245"></a>&emsp;<a href="https://go.dshtui.com/download"><img alt="从官网下载页下载" src="https://img.shields.io/badge/go.dshtui.com-%E5%AE%98%E7%BD%91%E4%B8%8B%E8%BD%BD-4B67B4?style=for-the-badge&labelColor=2B3245"></a>
@@ -328,34 +301,35 @@ DSH_BETA_TOKEN_FILE= bash tooling/build-apk.sh --dry-run -f all
   <sub>QQ 群号 <code>1132118290</code>，电脑上可<a href="https://qm.qq.com/q/OEy2RqZnqY">直接点此加群</a>。微信群二维码每周更新，过期请加 QQ 群。</sub>
 </p>
 
-## 友情链接
+## 与 DSH Go 的关系
 
-- **[DSH-TUI](https://dshtui.com/)**：同一作者的作品，面向 DeepSeek Harness 的交互式终端界面。手机上用 DSH Go，电脑上就用它——像素鲸鱼、实时状态、时间回溯，装上即开工（[GitHub](https://github.com/ccch1mneyyy/dsh-TUI)）。
+**DeepOne 是 [DSH Go](https://github.com/ccch1mneyyy/dsh-Go) 的独立分支（fork）**，基于 v1.6.1 版本开发。
 
-## 授权范围与再发布
+### 为什么独立维护？
 
-代码以 [AGPL-3.0](LICENSE) 开源，欢迎 fork 学习、自用和二次开发。请尊重原作者和项目来源：
+1. **上游不接受外部 PR**：DSH Go 官方声明暂不接受任何外部 Pull Request，因此我们无法向上游贡献代码。
+2. **不同的产品方向**：DeepOne 针对特定硬件（DeepPad）和使用场景进行深度定制，与 DSH Go 的通用移动端定位不同。
+3. **独立演进**：我们会持续跟踪 DSH Go 的技术更新，但不会向上游提交任何改动。
 
-- **改造前请提前联系作者**：如需基于本项目进行改造、二次开发或衍生产品发布，请先通过 [Issues](https://github.com/ccch1mneyyy/dsh-go/issues) 或[社区](#community)联系原作者 ccch1mneyyy，说明用途与计划。
-- **fork 请标注主仓库与作者**：基于本仓库改造并发布时，请在仓库说明、应用「关于」页和发布页面清楚标注主仓库 <https://github.com/ccch1mneyyy/dsh-go> 与原作者 [ccch1mneyyy](https://github.com/ccch1mneyyy)，并按适用许可证保留版权、许可及修改声明。
-- **禁止未授权商业化套皮**：不得未经授权将本项目的品牌标识、Deepy、鲸娘等受保护素材用于套皮售卖、收费分发或其他商业产品；不得违反适用许可证，删除应保留的版权与许可声明、闭源分发衍生代码，或冒充原作者、官方版本。
-- **名称与素材另有限制**：DSH Go 的名称、标识，以及 Deepy、鲸娘形象不在 AGPL 授权范围内，以修改版身份发布时请换成自己的名称和素材，见 [ASSETS.md](ASSETS.md)。
+### 我们的改动
 
-**许可说明**：AGPL-3.0 允许符合其条款的修改、再发布和商业使用；上述提前联系及署名位置是作者的协作请求，不是对代码许可证追加的限制。品牌与素材须遵守各自的授权条件；本说明不改变 `sdk/`、`examples/` 及第三方内容的许可。
+- 去除 DeepSeek 品牌（启动页、logo、应用名、小鲸鱼悬浮窗）
+- 内置 BuyToken API 配置（无需用户手动填写）
+- 简化语音输入实现（调用系统输入法，不内置语音引擎）
+- 其他针对 DeepPad 硬件的优化
 
-## 许可证与致谢
+### 致谢
 
-本项目采用 [AGPL-3.0](LICENSE)；`sdk/` 和 `examples/` 保持 **MIT**。第三方代码和素材以各自声明为准。
+感谢 [ccch1mneyyy](https://github.com/ccch1mneyyy) 和 DSH Go 团队的开源贡献。DeepOne 的技术基础完全来自 DSH Go，我们遵守 AGPL-3.0 协议，并清楚标注来源。
 
-- [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)：DSH Go 运行和连接的就是它。
-- [DSH-TUI](https://github.com/ccch1mneyyy/dsh-TUI)：吉祥物 Deepy 小鲸鱼和鲸娘来自这里。
+**重要**：DeepOne 与 DSH Go 官方无关联，不代表 DSH Go 官方立场。如需使用 DSH Go 官方版本，请访问 [DSH Go 仓库](https://github.com/ccch1mneyyy/dsh-Go)。
 
-Phase 相关代码经作者授权按 MIT 许可使用。DeepSeek Harness、PiPilot、DS Bot、DSH Remote 及其他第三方组件、素材保留各自的许可证和署名。具体来源和条款见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+## 许可证
 
-DSH Go 的名称、标识、Deepy 小鲸鱼和鲸娘等形象不在 AGPL 授权范围内，使用条款见 [ASSETS.md](ASSETS.md)。
+本项目继承 DSH Go 的 [AGPL-3.0](LICENSE) 许可证。部分第三方组件和素材以各自声明为准，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-<sub>远程连接协议与 [ds-harness-remote](https://github.com/liguobao/ds-harness-remote)（MIT）兼容；来源与条款见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。</sub>
+**品牌与素材**：DSH Go 的名称、标识、Deepy 小鲸鱼和鲸娘形象不在 AGPL 授权范围内。DeepOne 在替换品牌过程中会移除这些受保护素材，使用自己的品牌标识。
 
-<br>
+---
 
-<p align="center"><sub>DSH Go 是社区开发的非官方客户端，与 DeepSeek 没有关联，也不代表 DeepSeek。DeepSeek 名称与标识归其所有者所有。</sub></p>
+<p align="center"><sub>DeepOne 基于 <a href="https://github.com/ccch1mneyyy/dsh-Go">DSH Go v1.6.1</a> 开发，与 DSH Go 官方和 DeepSeek 官方均无关联。</sub></p>
