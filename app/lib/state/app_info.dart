@@ -16,11 +16,11 @@ abstract final class AppInfo {
 
   /// The app's name as the phone shows it: launcher, Recents, notifications, system
   /// settings, the licence page. Matches `android:label` in AndroidManifest.xml.
-  static const name = 'DSH Go';
+  static const name = 'DeepOne';
 
   /// The in-app wordmark: the drawer's lockup, the welcome page and the brand mark's
   /// spoken label.
-  static const wordmark = 'DSH';
+  static const wordmark = 'DeepOne';
 
   /// Required wording: the app is built on DSH but is not an official DeepSeek product.
   /// Shown on the About and licence pages.
@@ -30,7 +30,8 @@ abstract final class AppInfo {
   static String get slogan => appL10n.appSlogan;
 
   /// The original DSH Go author and their personal profiles, not project pages.
-  static const author = 'ccch1mneyyy';
+  /// DeepOne is a fork; we credit the upstream author here.
+  static const author = 'ccch1mneyyy (DSH Go upstream)';
   static const authorBilibiliName = 'ccchimneyyy';
   static const authorBilibiliUrl = 'https://b23.tv/9WBns6Y';
   static const authorXHandle = '@cccch1mneyyyy';

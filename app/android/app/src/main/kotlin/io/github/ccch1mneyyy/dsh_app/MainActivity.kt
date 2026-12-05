@@ -119,6 +119,8 @@ class MainActivity : FlutterActivity() {
         // Coming back counts as activity: the first frames may not be scheduled yet.
         framesActive = true
         applyRefreshRate()
+        // 首次启动：请求把图标固定到桌面 (once per install; see icons/FirstLaunchPin.kt).
+        io.github.ccch1mneyyy.dsh_app.icons.FirstLaunchPin.maybeRequest(this)
     }
 
     /**

@@ -2,8 +2,8 @@
 <!-- Native UI text (notifications, overlays, foreground service, toasts), read through
      i18n/AppStrings.kt so it follows the app language. English here, Chinese in values-zh/. -->
 <resources>
-    <string name="self_update_confirm_title">Install this DSH Go update?</string>
-    <string name="self_update_confirm">Channel: %1$s (UID %2$d)\nVersion: %3$s (%4$d)\nSHA-256: %5$s\n\nAllow only this verified DSH Go update. The app will close and running tasks may be interrupted. Existing app data is kept. System signature and security policies still apply; the system can still refuse installation.</string>
+    <string name="self_update_confirm_title">Install this DeepOne update?</string>
+    <string name="self_update_confirm">Channel: %1$s (UID %2$d)\nVersion: %3$s (%4$d)\nSHA-256: %5$s\n\nAllow only this verified DeepOne update. The app will close and running tasks may be interrupted. Existing app data is kept. System signature and security policies still apply; the system can still refuse installation.</string>
     <string name="self_update_allow_once">Install this update</string>
     <string name="self_update_wait_title">End this installation wait?</string>
     <string name="self_update_wait_confirm">The previous request may still be running in the system installer. Clearing this local record does not cancel it. First check that no installation is in progress. Nothing is installed or retried by clearing this record.</string>
@@ -84,7 +84,7 @@
     <string name="overlay_unlocked">Limits lifted</string>
     <string name="overlay_unlocked_description">Limits lifted. Tap to review.</string>
     <string name="overlay_time_remaining">%1$s remaining</string>
-    <string name="overlay_window_title">DSH Phone control</string>
+    <string name="overlay_window_title">DeepOne Phone control</string>
     <plurals name="overlay_seconds">
         <item quantity="one">%1$d second</item>
         <item quantity="other">%1$d seconds</item>
@@ -273,7 +273,7 @@
     <string name="phone_role_tab">tab</string>
     <string name="phone_role_image">image</string>
     <string name="phone_role_text">text</string>
-    <string name="phone_availability_disconnected">DSH’s accessibility service isn’t connected. Turn on “DSH Phone control” in Settings → Accessibility.</string>
+    <string name="phone_availability_disconnected">DSH’s accessibility service isn’t connected. Turn on “DeepOne Phone control” in Settings → Accessibility.</string>
     <string name="phone_availability_screen_off">The screen is off. Turn it on and unlock to let DSH control the phone.</string>
     <string name="phone_availability_locked">The phone is locked. Unlock to continue.</string>
     <!-- safe -->
