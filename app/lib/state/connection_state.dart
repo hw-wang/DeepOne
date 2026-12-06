@@ -14,6 +14,7 @@ import '../runtime/runtime_bridge.dart';
 import '../runtime/container_paths.dart';
 import 'workspaces_state.dart';
 import '../runtime/runtime_state.dart';
+import '../tavern/tavern_channels.dart';
 import '../usage/usage_stats.dart';
 import 'hosts_state.dart';
 import 'permission_default_repair.dart';
@@ -143,6 +144,8 @@ class LocalConnectionController extends AsyncNotifier<HostConnection?> {
     state = AsyncData(connection);
     await ready;
     if (!r.mounted) return null;
+    await _pushModelEndpoint(client);
+    await _pushWebSearchEndpoint(client);
     // Custom providers' keys kept on the phone go back in where the engine
     // lost them; never awaited (the catalog refreshes when they land).
     unawaited(
@@ -163,6 +166,41 @@ class LocalConnectionController extends AsyncNotifier<HostConnection?> {
       await client.setProviderKey(key);
     } catch (_) {
       // Rejected when the launch environment already provides the key; harmless.
+    }
+  }
+
+  /// Point the built-in model route at the relay this build was compiled for.
+  ///
+  /// Registration hands the phone a new-api token, but DSH's built-in
+  /// `deepseek-official` route calls https://api.deepseek.com unless told
+  /// otherwise; that endpoint rejects a relay token, and the chat UI shows
+  /// 「API Key 无效或已过期」. The compile-time default is a dead hostname, so
+  /// only an explicit --dart-define counts as "this build uses a relay".
+  Future<void> _pushModelEndpoint(DshClient client) async {
+    if (tavernDeepSeekBaseUrl == tavernDefaultDeepSeekBaseUrl) return;
+    try {
+      await client.setSetting('llm-deepseek', const ['baseURL'], tavernDeepSeekBaseUrl);
+    } catch (_) {
+      // A read-only engine or a home patch owns this route; the model call
+      // then keeps failing with whatever that endpoint reports.
+    }
+  }
+
+  /// Point the web-search API provider at this build's relay.
+  ///
+  /// `web-deepseek-api` defaults its base URL to `https://api.deepseek.com/v1/tools`,
+  /// which rejects a relay token (HTTP 401). The relay serves the same shape
+  /// under `<relay>/tools` (Search has `/search`, Fetch has `/fetch`), so a
+  /// relay build has to move it there. Like the model route, only an explicit
+  /// --dart-define counts as "this build uses a relay".
+  Future<void> _pushWebSearchEndpoint(DshClient client) async {
+    if (tavernDeepSeekBaseUrl == tavernDefaultDeepSeekBaseUrl) return;
+    final toolsUrl = '${tavernDeepSeekBaseUrl.replaceAll(RegExp(r'/+$'), '')}/tools';
+    try {
+      await client.setSetting('web-deepseek-api', const ['baseURL'], toolsUrl);
+    } catch (_) {
+      // A read-only engine or a home patch owns this route; the search keeps
+      // failing with whatever endpoint reports the error.
     }
   }
 }
