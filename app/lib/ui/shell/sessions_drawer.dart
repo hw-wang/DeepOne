@@ -35,7 +35,6 @@ import '../common/smooth_size.dart';
 import '../common/read_list_status.dart';
 import '../common/status_dot.dart';
 import '../onboarding/local_install.dart';
-import '../modes/mode_switch.dart';
 import '../remote/host_status.dart';
 import '../remote/host_switcher.dart' show showHostSheet;
 import '../remote/network_details_sheet.dart' show showRemoteNetworkDetails;
@@ -44,7 +43,6 @@ import '../safe_mode/safe_mode_banner.dart';
 import '../share/share_entry.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
-import '../web/mode_home.dart';
 import '../workspace/text_prompt.dart';
 import '../workspace/workspace_switcher.dart';
 import '../workspace/workspaces_page.dart';
@@ -172,17 +170,10 @@ class SessionsDrawer extends ConsumerWidget {
                           child: FittedBox(fit: BoxFit.scaleDown, child: BrandLockup(height: 19)),
                         ),
                       ),
-                      // 模式 and 网页模式, quietly: the one solid element stays 新对话.
-                      const ModeKey(),
-                      const SizedBox(width: 8),
-                      const WebModeKey(tier: GlassTier.pill),
-                      const SizedBox(width: 8),
                       // When even the lockup's room is not enough, 新对话
-                      // keeps its glyph and lets its words go.
-                      NewChatButton(
-                        onTap: newChat,
-                        compact: NewChatButton.widthOf(context) > box.maxWidth - (36 + 8 + 36 + 8),
-                      ),
+                      // keeps its glyph and lets its words go. 88: the room
+                      // the lockup keeps before it gives way.
+                      NewChatButton(onTap: newChat, compact: NewChatButton.widthOf(context) > box.maxWidth - 88),
                     ],
                   ),
                 ),

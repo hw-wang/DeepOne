@@ -13,6 +13,7 @@ import 'package:share_plus/share_plus.dart';
 import '../l10n/l10n.dart';
 import 'artifacts.dart';
 import 'connection_state.dart';
+import 'disclaimer.dart';
 
 class SessionLogExporter {
   SessionLogExporter({
@@ -44,10 +45,13 @@ class SessionLogExporter {
     final conn = connection;
     if (conn == null) throw const DshTransportException('offline');
     final bytes = await conn.client.exportSessionLog(sessionId);
+    // The Host's log is append-only; the downloaded copy carries the same
+    // notices the chat shows.
+    final withNotices = addDisclaimersToSessionZip(bytes);
     final name = sessionLogZipName(sessionId);
     await _share(
       ShareParams(
-        files: [XFile.fromData(bytes, mimeType: mime, name: name)],
+        files: [XFile.fromData(withNotices, mimeType: mime, name: name)],
         fileNameOverrides: [name],
       ),
     );
@@ -58,6 +62,7 @@ class SessionLogExporter {
     final conn = connection;
     if (conn == null) throw const DshTransportException('offline');
     final bytes = await conn.client.exportSessionLog(sessionId);
+    final withNotices = addDisclaimersToSessionZip(bytes);
     final root = await _cacheRoot();
     final exports = await Directory('${root.path}/exports').create(recursive: true);
     // The page can be closed and reopened while the native worker still reads
@@ -66,7 +71,7 @@ class SessionLogExporter {
     try {
       final name = sessionLogZipName(sessionId);
       final file = File('${operation.path}/$name');
-      await file.writeAsBytes(bytes, flush: true);
+      await file.writeAsBytes(withNotices, flush: true);
       return await channel.saveToDownloads(file.path, name: name, mime: mime);
     } finally {
       // FilesPlugin replies after copying (or reporting failure). Cleanup must

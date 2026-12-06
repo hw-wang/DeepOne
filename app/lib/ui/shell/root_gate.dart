@@ -400,7 +400,8 @@ class _RootGateState extends ConsumerState<RootGate> {
       }
     });
     // Each start of the on-device engine writes the bundled skills (dsh-go-ui,
-    // dsh-go-plugin) into its skills folder, while they are still the app's.
+    // dsh-go-plugin) into its skills folder, while they are still the app's,
+    // and drops a skill the app no longer ships.
     ref.listen(uiSkillAutoInstallProvider, (_, _) {});
     // The rootfs came or went: files read straight from it look again.
     ref.listen(localRuntimeProvider.select((s) => s.status.installedVersion), (prev, next) {

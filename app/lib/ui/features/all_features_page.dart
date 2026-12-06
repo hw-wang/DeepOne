@@ -59,18 +59,25 @@ class AllFeaturesPage extends ConsumerWidget {
         ? null
         : ref.watch(sessionsProvider).value?.where((s) => s.sessionId == sessionId).firstOrNull?.projections.title;
 
-    void openWeb(FeatureItem item) => ref.read(dshWebOpenerProvider)(context, ref, item.webFor(sessionId)!);
     void open(FeatureItem item) {
       if (item.native case final page?) {
         Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page(sessionId)));
       } else if (item.action case final action?) {
         unawaited(Future.sync(() => action(context, ref, sessionId)));
-      } else {
-        openWeb(item);
       }
     }
 
-    final List<FeatureSection> all = sections ?? ref.watch(featureSectionsProvider);
+    // DeepOne has no web client: only what the app itself opens.
+    final List<FeatureSection> all = [
+      for (final section in sections ?? ref.watch(featureSectionsProvider))
+        if (section.items.any((item) => item.hasNative))
+          FeatureSection.localized(
+            section.titleIn,
+            [for (final item in section.items) if (item.hasNative) item],
+            note: section.note,
+            id: section.id,
+          ),
+    ];
     final page = AppPage.list(
       title: l10n.catalogAllFeatures,
       subtitle: Text(l10n.catalogAllFeaturesSubtitle),
@@ -85,7 +92,6 @@ class AllFeaturesPage extends ConsumerWidget {
                   item: item,
                   enabled: !item.needsSession || sessionId != null,
                   onOpen: () => open(item),
-                  onOpenWeb: item.hasNative && item.web != null ? () => openWeb(item) : null,
                 ),
             ],
           ),

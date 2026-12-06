@@ -363,7 +363,7 @@
   "phoneSafeRestoreSettings": "• Restore settings to that version (save current settings as a backup)",
   "phoneSafeRestoreNote": "No plugins are uninstalled and no internet is needed. Re-enable disabled plugins anytime.",
   "phoneSafeLeaveTitle": "Return to normal mode?",
-  "phoneSafeLeaveBody": "Starts with your original config and plugins. Web settings changed in Safe mode won’t be kept.",
+  "phoneSafeLeaveBody": "Starts with your original config and plugins. Settings changed in Safe mode won’t be kept.",
   "phoneSafeLeave": "Return to normal mode",
   "phoneSafeMovePatch": "Move patch aside",
   "phoneSafeMoveFiles": "Move files aside",

@@ -91,9 +91,8 @@ void rejectsMutation(void Function() mutate) {
 void main() {
   final tests = <String, void Function()>{};
   final probe = CompanionProbe.fromJson(report())!;
-  tests['light and full use the exact same envelope'] = () {
+  tests['light request envelope'] = () {
     final light = companionAdaptRequest(probe, note: '眼睛不眨');
-    equal(companionAdaptFullRequest(probe, note: '眼睛不眨'), '/companion-adapt\n\n$light', 'same request');
     final input = jsonDecode(light) as Map;
     equal(input['schema'], 'dsh-go/companion-adapt-request', 'schema');
     equal(input['target'], 'app-local-adapter-v1', 'target');

@@ -1,0 +1,29 @@
+Context Mode (context-mode) 2.2.1
+==================================
+
+Upstream : https://github.com/mksglu/context-mode
+Package  : context-mode@2.2.1 (npm)
+Author   : Mert Koseoglu
+License  : Elastic License 2.0 (see LICENSE in this directory)
+
+Vendored files
+--------------
+server.mjs    sha256 f5ae6e9ea401817aa3ae83e99a6150c4d474c24085e52f3c99f12720347efff8
+              (matches the upstream SHA256SUMS entry for server.mjs)
+package.json  upstream package metadata, unchanged
+LICENSE       upstream license text, unchanged
+context-mode  dsh-app launcher, written by this repository (not upstream)
+
+Why vendored
+------------
+dsh-app ships the locally built Context Mode MCP server so the phone runtime
+does not need network access, a global npm install, or a Claude Code plugin
+cache. Only the files above are needed at runtime; hooks, CLI, skills and
+installers are not shipped.
+
+License note
+------------
+Context Mode is source-available under the Elastic License 2.0, not an OSI
+license. Redistributing it inside an APK is a distribution question for the
+product owner; this directory records the version and checksum so the
+decision and the shipped artifact stay traceable.

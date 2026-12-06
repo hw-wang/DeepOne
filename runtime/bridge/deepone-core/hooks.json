@@ -1,0 +1,32 @@
+{
+  "_comment": "DeepOne hook bridge config, read by @deepseek-ai/dsh-hooks-claude-code via configPath (read once at process start). Events below are the hook points the bridge supports. PreToolUse runs the Context Mode read guard (port of omni-dxj's auto-index-large-files.mjs); PostToolUse runs the secret/risky-code scan (port of omni-dxj's auto-security-check.mjs). Both commands rely on the mount config's pluginRoot pointing at the deployed deepone-core directory.",
+  "SessionStart": [],
+  "UserPromptSubmit": [],
+  "PreToolUse": [
+    {
+      "matcher": "read|Read",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node \"${CLAUDE_PLUGIN_ROOT}/pre-tool-use-index.mjs\"",
+          "timeout": 5
+        }
+      ]
+    }
+  ],
+  "PostToolUse": [
+    {
+      "matcher": "write|Write|edit|Edit|multiedit|MultiEdit|apply_patch|ApplyPatch",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node \"${CLAUDE_PLUGIN_ROOT}/post-tool-use-security.mjs\"",
+          "timeout": 10
+        }
+      ]
+    }
+  ],
+  "Stop": [],
+  "SubagentStart": [],
+  "SubagentStop": []
+}

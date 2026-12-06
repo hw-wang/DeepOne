@@ -6,20 +6,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
+import '../../config/endpoints.dart';
 import '../../state/settings_state.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'onboarding_scaffold.dart';
-
-/// Phone registration service, reached only through the public HTTPS gateway.
-///
-/// The service itself listens on 127.0.0.1:3001; a TLS gateway (Cloudflare
-/// Tunnel or a reverse proxy) is the only public entry. Override at build time:
-///   --dart-define=DEEPONE_AUTH_BASE_URL=https://auth.example.com
-const _authBaseUrl = String.fromEnvironment(
-  'DEEPONE_AUTH_BASE_URL',
-  defaultValue: 'https://auth.dshtui.com',
-);
 
 /// How long before the code can be requested again.
 const _resendSeconds = 60;
@@ -104,7 +95,7 @@ class _ConnectPageState extends ConsumerState<ConnectPage> {
     try {
       final resp = await http
           .post(
-            Uri.parse('$_authBaseUrl/api/register'),
+            Uri.parse('${authBaseUrl}/api/register'),
             headers: const {'Content-Type': 'application/json'},
             body: jsonEncode({'phone': _phoneText, 'code': _codeText}),
           )

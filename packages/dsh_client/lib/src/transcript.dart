@@ -87,6 +87,21 @@ final class AssistantChatItem extends ChatItem {
   final TokenUsage? usage;
   final String? model;
 
+  AssistantChatItem copyWith({String? text}) => AssistantChatItem(
+    id: id,
+    text: text ?? this.text,
+    reasoning: reasoning,
+    seq: seq,
+    time: time,
+    streaming: streaming,
+    interrupted: interrupted,
+    isFinalAnswer: isFinalAnswer,
+    screenLine: screenLine,
+    usage: usage,
+    model: model,
+    rowKey: rowKey,
+  );
+
   @override
   String get key => rowKey ?? id;
 }
@@ -163,10 +178,15 @@ final class NoticeChatItem extends ChatItem {
 }
 
 class ChatTranscript {
-  ChatTranscript({this.showSyntheticUserMessages = false});
+  ChatTranscript({this.showSyntheticUserMessages = false, this.finalAnswerTransform});
 
   /// Show injected context (`runtime-context`, `skill-catalog`, ...) too.
   final bool showSyntheticUserMessages;
+
+  /// Applied to a turn's last answer when `turn/end` lands: (answer, prompt).
+  /// The app uses it for fixed disclaimers; the fold keeps the policy out.
+  /// A rebuild replays the same events, so the transform must be idempotent.
+  final String Function(String answer, String prompt)? finalAnswerTransform;
 
   final SplayTreeMap<int, SessionLogEvent> _log = SplayTreeMap();
   final Map<String, _Draft> _drafts = {};
@@ -449,7 +469,7 @@ class ChatTranscript {
   List<ChatItem> _build() {
     var fold = _durableFold;
     if (fold == null) {
-      fold = _DurableFold(showSyntheticUserMessages);
+      fold = _DurableFold(showSyntheticUserMessages, finalAnswerTransform);
       for (final event in _log.values) {
         fold.apply(event);
       }
@@ -482,9 +502,15 @@ class ChatTranscript {
 // Folded prefix of the log, extended by strictly appended events. Tools stay global:
 // late results and approvals can still update a row from an ended turn.
 class _DurableFold {
-  _DurableFold(this.showSyntheticUserMessages);
+  _DurableFold(this.showSyntheticUserMessages, this.finalAnswerTransform);
 
   final bool showSyntheticUserMessages;
+  final String Function(String answer, String prompt)? finalAnswerTransform;
+
+  /// The human prompt this turn answers, and the last text-bearing answer of
+  /// the turn; both reset when the turn ends.
+  String _prompt = '';
+  AssistantChatItem? _lastAnswer;
   final items = <Object>[];
   final tools = <String, _ToolBuilder>{};
   final phoneCallsBySeq = <int, _ToolBuilder>{};
@@ -529,6 +555,10 @@ class _DurableFold {
     switch (event) {
       case UserMessageEvent(:final message):
         if (!event.isHumanPrompt && !showSyntheticUserMessages) break;
+        if (event.isHumanPrompt) {
+          _prompt = message.text;
+          _lastAnswer = null;
+        }
         items.add(
           UserChatItem(
             seq: event.seq,
@@ -547,21 +577,21 @@ class _DurableFold {
         final saidAt = screenLine ? asEpochMs(event.data['saidAtUtc']) : null;
         if (text.trim().isNotEmpty || reasoning.trim().isNotEmpty || event.interrupted) {
           final rowKey = 'm${event.turn}.${event.step}';
-          items.add(
-            AssistantChatItem(
-              id: 'a${event.seq}',
-              rowKey: messageKeys.add(rowKey) ? rowKey : null,
-              seq: event.seq,
-              time: saidAt ?? event.time,
-              text: text,
-              reasoning: reasoning,
-              interrupted: event.interrupted,
-              isFinalAnswer: message.isFinalAnswer,
-              screenLine: screenLine,
-              usage: event.usage,
-              model: message.source.model,
-            ),
+          final item = AssistantChatItem(
+            id: 'a${event.seq}',
+            rowKey: messageKeys.add(rowKey) ? rowKey : null,
+            seq: event.seq,
+            time: saidAt ?? event.time,
+            text: text,
+            reasoning: reasoning,
+            interrupted: event.interrupted,
+            isFinalAnswer: message.isFinalAnswer,
+            screenLine: screenLine,
+            usage: event.usage,
+            model: message.source.model,
           );
+          items.add(item);
+          if (text.trim().isNotEmpty && !screenLine) _lastAnswer = item;
         }
         for (final call in message.toolCalls) {
           tool(call.id, call.name, call.arguments, event.seq, start: true);
@@ -602,6 +632,20 @@ class _DurableFold {
           builder.turnEnded = true;
         }
         unresolved.clear();
+        // The turn's last answer is final now: let the app add its fixed notices
+        // (disclaimers) before rows are derived. A rebuild replays the original
+        // text, so the transform must be idempotent.
+        final answer = _lastAnswer;
+        final transform = finalAnswerTransform;
+        if (transform != null && answer != null) {
+          final index = items.lastIndexOf(answer);
+          if (index >= 0) {
+            final text = transform(answer.text, _prompt);
+            if (text != answer.text) items[index] = answer.copyWith(text: text);
+          }
+        }
+        _lastAnswer = null;
+        _prompt = '';
         final notice = ChatTranscript._turnNotice(event.seq, reason);
         if (notice != null) items.add(notice);
       case LlmRetryEvent():

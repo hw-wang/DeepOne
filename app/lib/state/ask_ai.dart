@@ -1,18 +1,13 @@
 // 「问 AI」: a question about the app, put in a new conversation's composer
 // (not sent) so the agent answers it from the bundled user guide
-// (docs/guide, the dsh-go-guide skill). The UI side — closing the pages and
-// handing the request to the chat — is ui/common/ask_ai.dart; the design is
-// docs/design/risk-notices-and-ask-ai.md §4.
+// (docs/guide, shipped as plain pages in assets/guide/). The UI side — closing
+// the pages and handing the request to the chat — is ui/common/ask_ai.dart; the
+// design is docs/design/risk-notices-and-ask-ai.md §4.
 //
-// How the guide reaches the agent depends on the host:
-//
-//   this phone's engine   `/dsh-go-guide <question>`: the skill is installed
-//                         at every engine start (ui_config/ui_skill.dart), and
-//                         a `/name` word makes the Host load it
-//   a remote host that    the question, plus the matching guide page from the
-//   takes files (SSH)     app's assets as a Markdown attachment
-//   one that doesn't      the question alone, and a line above the composer
-//   (DSH Remote)          saying the answer may be off
+// The guide reaches the agent as an attachment: the matching page from the
+// app's assets rides along with the question. A host that takes no files gets
+// the question alone, and a line above the composer saying the answer may be
+// off.
 
 import 'dart:convert';
 import 'dart:typed_data';
@@ -21,7 +16,6 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/l10n.dart';
-import '../ui_config/ui_skill.dart' show guideSkillName;
 import 'attachments.dart';
 import 'compose_inbox.dart';
 import 'ui_mode_state.dart';
@@ -80,36 +74,31 @@ enum AskAiTopic {
 
 /// How the guide gets to the host's agent.
 enum GuideRoute {
-  /// The host has the skill: a `/dsh-go-guide` word loads it.
-  skill,
-
-  /// No skill, but files go through: the page rides along as an attachment.
+  /// The host takes files: the page rides along as an attachment.
   attachment,
 
-  /// Neither: the question alone.
+  /// It doesn't: the question alone.
   none,
 }
 
-/// [GuideRoute] for the active host: this phone's engine installs the skill
-/// itself; elsewhere it depends on whether the host takes files.
-GuideRoute guideRouteFor({required bool local, required bool filesAllowed}) => local
-    ? GuideRoute.skill
-    : filesAllowed
-    ? GuideRoute.attachment
-    : GuideRoute.none;
+/// [GuideRoute] for the active host: this phone's engine always takes the
+/// page; elsewhere it depends on whether the host takes files.
+GuideRoute guideRouteFor({required bool local, required bool filesAllowed}) =>
+    local || filesAllowed ? GuideRoute.attachment : GuideRoute.none;
 
 /// Reads a bundled asset as text (tests swap in a map).
 typedef GuidePageReader = Future<String> Function(String asset);
 
 final guidePageReaderProvider = Provider<GuidePageReader>((ref) => rootBundle.loadString);
 
-/// The asset of a guide [page] (`04-phone-control`): flat in the skill's
-/// asset folder, prefixed with the language (tool/guide_sync.py).
-String guidePageAsset(String page, {required bool english}) =>
-    'assets/skills/$guideSkillName/${english ? 'en' : 'zh'}-$page.md';
+/// The asset of a guide [page] (`04-phone-control`): flat in assets/guide/,
+/// prefixed with the language (tool/guide_sync.py), and with `harmony-` on
+/// HarmonyOS where its page says something different.
+String guidePageAsset(String page, {required bool english, bool harmony = false}) =>
+    'assets/guide/${harmony ? 'harmony-' : ''}${english ? 'en' : 'zh'}-$page.md';
 
-/// The attachment's name: `dsh-go-guide-phone-control.md`.
-String guideAttachmentName(String page) => '$guideSkillName-${page.replaceFirst(RegExp(r'^\d+-'), '')}.md';
+/// The attachment's name: `guide-phone-control.md`.
+String guideAttachmentName(String page) => 'guide-${page.replaceFirst(RegExp(r'^\d+-'), '')}.md';
 
 /// The guide page a question of the person's own (typed into settings
 /// search) rides with: the settings page.
@@ -122,7 +111,8 @@ Future<ComposeRequest> askAiRequest(
   required GuideRoute route,
   required GuidePageReader read,
   bool? english,
-}) => askAiQuestionRequest(topic.question, topic.guidePage, route: route, read: read, english: english);
+  bool harmony = false,
+}) => askAiQuestionRequest(topic.question, topic.guidePage, route: route, read: read, english: english, harmony: harmony);
 
 /// [askAiRequest] for any [question], with [guidePage] the page that rides
 /// along where the host takes files.
@@ -132,19 +122,24 @@ Future<ComposeRequest> askAiQuestionRequest(
   required GuideRoute route,
   required GuidePageReader read,
   bool? english,
+  bool harmony = false,
 }) async {
   final fallback = ComposeRequest(text: appL10n.askAiAboutApp(question), note: appL10n.askAiNoGuide);
   switch (route) {
-    case GuideRoute.skill:
-      return ComposeRequest(text: '/$guideSkillName $question');
     case GuideRoute.none:
       return fallback;
     case GuideRoute.attachment:
-      final String page;
+      String page;
       try {
-        page = await read(guidePageAsset(guidePage, english: english ?? AppLocale.isEnglish));
+        page = await read(guidePageAsset(guidePage, english: english ?? AppLocale.isEnglish, harmony: harmony));
       } catch (_) {
-        return fallback;
+        // HarmonyOS says nothing different about this page: use the shared one.
+        if (!harmony) return fallback;
+        try {
+          page = await read(guidePageAsset(guidePage, english: english ?? AppLocale.isEnglish));
+        } catch (_) {
+          return fallback;
+        }
       }
       final file = DraftAttachment.sniff(guideAttachmentName(guidePage), Uint8List.fromList(utf8.encode(page)));
       return ComposeRequest(text: appL10n.askAiWithGuide(question), attachments: [file]);

@@ -162,6 +162,8 @@ class SettingsSearchIndex {
     }
     for (final section in features) {
       for (final item in section.items) {
+        // DeepOne has no web client: only features the app itself opens.
+        if (!item.hasNative) continue;
         // Cards that open a settings page are found as that page.
         if (SettingsIndex.linkIds.contains(item.id)) continue;
         _features.add((

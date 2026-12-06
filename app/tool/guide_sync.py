@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Check the user guide against the app, then build the dsh-go-guide skill.
+"""Check the user guide against the app, then build its bundled pages.
 
-    python3 app/tool/guide_sync.py           # check, then write app/assets/skills/dsh-go-guide/
+    python3 app/tool/guide_sync.py           # check, then write app/assets/guide/
     python3 app/tool/guide_sync.py --check   # check only, write nothing; exit 1 on any problem
 
-The guide lives in docs/guide/ (SKILL.md, README.md, zh/*.md, en/*.md) and ships
-as the dsh-go-guide skill: the app installs it into the on-device engine
-(lib/ui_config/ui_skill.dart), flat in app/assets/skills/dsh-go-guide/ with
-manifest.json mapping each file back to its place. Rules for the pages:
+The guide lives in docs/guide/ (zh/*.md, en/*.md) and ships as plain pages in
+app/assets/guide/, flat and prefixed with the language. The app attaches the
+matching page to 「问 AI」 questions (lib/state/ask_ai.dart). HarmonyOS pages
+under docs/guide/harmony/ ship beside the page they replace as harmony-*.
+Rules for the pages:
 
 - zh/ and en/ hold the same pages. README.md says `> dsh-go <version>`, the
   version name in app/pubspec.yaml (without `+N`).
@@ -257,15 +258,13 @@ def check(repo: Path, guide: Path) -> list[str]:
 
 
 def assets(guide: Path) -> dict[str, bytes]:
-    files = guide_files(guide)
-    manifest = {target.replace('/', '-'): target for target in files}
-    out = {flat: files[target].read_bytes() for flat, target in manifest.items()}
-    record: dict[str, object] = {'name': SKILL, 'files': manifest}
-    harmony = harmony_files(guide)
-    if harmony:
-        record[HARMONY] = {f'{HARMONY}-' + target.replace('/', '-'): target for target in harmony}
-        out.update({f'{HARMONY}-' + target.replace('/', '-'): page.read_bytes() for target, page in harmony.items()})
-    out['manifest.json'] = (json.dumps(record, ensure_ascii=False, indent=2) + '\n').encode()
+    out: dict[str, bytes] = {}
+    for locale in LOCALES:
+        for page in sorted(source_files(guide / locale, '*.md')):
+            out[f'{locale}-{page.name}'] = page.read_bytes()
+    for target, page in harmony_files(guide).items():
+        if target.split('/')[0] in LOCALES:
+            out[f'{HARMONY}-{target.replace("/", "-")}'] = page.read_bytes()
     return out
 
 
@@ -290,7 +289,7 @@ def run(repo: Path, write: bool) -> list[str]:
     errors = check(repo, guide)
     if errors:
         return errors
-    return sync(repo / 'app/assets/skills' / SKILL, assets(guide), write)
+    return sync(repo / 'app/assets/guide', assets(guide), write)
 
 
 def main() -> int:

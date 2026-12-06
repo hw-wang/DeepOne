@@ -49,15 +49,11 @@ class UiModeController extends Notifier<UiModeState> {
   }
 
   Future<void> _load() async {
-    var mode = UiMode.native;
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      mode = UiMode.values.asNameMap()[prefs.getString(key)] ?? UiMode.native;
-    } catch (_) {
-      // No preferences backend (tests) or an unreadable store: native.
-    }
+    // DeepOne has no web client: the native interface is the only one, even
+    // if an older install left `ui.mode` at web.
+    const mode = UiMode.native;
     // A switch made while reading back wins over the stored value.
-    if (!state.loaded) state = UiModeState(mode: mode, loaded: true);
+    if (!state.loaded) state = const UiModeState(mode: mode, loaded: true);
   }
 
   /// Switches and remembers it for the next launch.

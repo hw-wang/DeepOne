@@ -29,6 +29,16 @@ NPMJS = "https://registry.npmjs.org/"
 DSH_WEB_PATCH = "/etc/dsh-app/dsh-web.patch.yml"
 # Where runtime/bridge/dsh-go-bridge lands in the rootfs (loaded by absolute path from the overlay).
 DSH_GO_BRIDGE = "/opt/dsh-go/dsh-go-bridge"
+# Where runtime/bridge/meow-memory lands in the rootfs (auto memory, same overlay row scheme).
+MEOW_MEMORY = "/opt/dsh-go/meow-memory"
+# Context Mode MCP server (vendored 2.2.1, provenance in its NOTICE.txt).
+CONTEXT_MODE = "/opt/dsh-app/context-mode"
+# Our Context Mode read guard (omni-dxj hook enhancement, ported to a DSH plugin).
+OMNI_CONTEXT = "/opt/dsh-app/omni-context"
+OMNI_CONTEXT_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bridge", "omni-context")
+# deepone-core: product plugins and the hook bridge config (session-start, skill-on-demand,
+# hooks.json), loaded by absolute path from /opt/dsh-app/deepone-core; zero dependencies.
+DEEPONE_CORE = "/opt/dsh-app/deepone-core"
 # runtime/boot/boot-cache.mjs: path cache for `dsh web` while it boots, preloaded by the dsh shim.
 BOOT_CACHE = "/opt/dsh-go/boot-cache.mjs"
 BOOT_CACHE_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "boot", "boot-cache.mjs")
@@ -37,7 +47,7 @@ PNPM_BINS = {"pnpm": "pnpm.mjs", "pnpx": "pnpx.mjs", "pn": "pnpm.mjs", "pnx": "p
 # Only these app-owned paths may change during an engine upgrade. Python (including
 # pip packages), dpkg, /usr and the rest of /usr/local remain the user's system.
 ENGINE_PATHS = [
-    "opt/dsh", "opt/node", "opt/dsh-go", "etc/dsh-app",
+    "opt/dsh", "opt/node", "opt/dsh-go", "opt/dsh-app", "etc/dsh-app",
     "etc/profile.d/dsh-app.sh", "usr/local/lib/node_modules/pnpm",
 ] + ["usr/local/bin/" + name for name in ("dsh", "node", "npm", "npx", "corepack", *PNPM_BINS)]
 
@@ -992,7 +1002,8 @@ def bridge_shared_rows():
                         "name: %s/lib/companion/full-context.js" % DSH_GO_BRIDGE)
 
 
-def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridge=False):
+def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridge=False, with_memory=False,
+                    with_context=False):
     """Files dsh-app adds to the rootfs. Kept here so the recipe lives in one place."""
     E = {}
 
@@ -1062,7 +1073,7 @@ def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridg
         # what `npm i -g pnpm` creates under npm's global prefix (/usr/local)
         for name, target in PNPM_BINS.items():
             s("usr/local/bin/" + name, "../lib/node_modules/pnpm/bin/" + target)
-    if with_pnpm or with_bridge:
+    if with_pnpm or with_bridge or with_memory or with_context:
         patch = ("# dsh-app: overlay for `dsh web`, passed with --patch by the app's launch command and\n"
                  "# replaced on every runtime upgrade (edits here do not survive one).\n")
         if with_pnpm:
@@ -1078,6 +1089,22 @@ def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridg
                       "    fallbackRegistries:\n"
                       "      - %s\n"
                       "      - %s\n" % (NPMMIRROR, NPMJS))
+        if with_memory:
+            patch += ("#\n"
+                      "# meow-memory: cross-session auto memory, loaded by path like the bridge (built artifact\n"
+                      "# in runtime/bridge/meow-memory; provenance in its VENDOR.md). Storage:\n"
+                      "#   homeDir: dsh-storage -> <DSH_HOME>/storages/meow-memory (logs, window index,\n"
+                      "#   prompts overlay). The memory DB itself is <workspace>/<projectDir>/memory.db by\n"
+                      "#   design and cannot be moved out of the workspace.\n"
+                      "# Only one memory plugin per profile: its memory_* tool names collide otherwise.\n"
+                      "- insert:\n"
+                      "    - id: meow-memory\n"
+                      "      name: %s/lib/index.js\n"
+                      "      config:\n"
+                      "        enabled: true\n"
+                      "        promptLang: zh\n"
+                      "        homeDir: dsh-storage\n"
+                      "        projectDir: .dsh-meow\n" % MEOW_MEMORY)
         if with_bridge:
             patch += ("#\n"
                       "# dsh-go-bridge: plugin inventory for the app (GET /dsh-go/v1/inventory), loaded by path.\n"
@@ -1087,7 +1114,47 @@ def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridg
                       "    - id: dsh-go-bridge\n"
                       "      name: %s/lib/index.js\n" % DSH_GO_BRIDGE)
             patch += bridge_shared_rows()
+        if with_context:
+            patch += ("#\n"
+                      "# context-mode (omni-context): local MCP server that indexes large tool output into\n"
+                      "# FTS5 and lets the model search it back, plus our read guard. The server is the\n"
+                      "# vendored 2.2.1 bundle in runtime/context-mode (provenance: NOTICE.txt). Only those\n"
+                      "# files ship; the upstream CLI, hooks and installer stay out of the image.\n"
+                      "# The launcher resolves server.mjs beside itself, so the same command works under\n"
+                      "# PRoot and under Direct (the spawn adapter maps executables, not argv).\n"
+                      "# Storage: CONTEXT_MODE_DATA_DIR keeps context.db under DSH_HOME, which survives\n"
+                      "# engine upgrades; the default ~/.context-mode would sit outside that set.\n"
+                      "# cwd is the session workspace, so ctx_execute's containment root is the workspace.\n"
+                      "# The server exposes its own nine ctx_* tools; DSH has no per-server tool filter, so\n"
+                      "# the guard and the server instructions steer the model to ctx_execute / ctx_batch /\n"
+                      "# ctx_index / ctx_search (about 2.1K tokens of the nine).\n"
+                      "- insert:\n"
+                      "    - id: dsh-app-context-mode\n"
+                      "      name: '@deepseek-ai/dsh-mcp-client'\n"
+                      "      config:\n"
+                      "        serverName: context\n"
+                      "        transport: stdio\n"
+                      "        command: %s/context-mode\n"
+                      "        cwd: /root/workspace\n"
+                      "        env:\n"
+                      "          CONTEXT_MODE_DATA_DIR: /root/.dsh/storages/context-mode\n"
+                      "        toolCallTimeoutMs: 600000\n"
+                      "        failOnStartupError: false\n"
+                      "    - id: dsh-app-omni-context-read-guard\n"
+                      "      name: %s/read-guard.mjs\n" % (CONTEXT_MODE, OMNI_CONTEXT))
         f(DSH_WEB_PATCH.lstrip("/"), patch)
+    if with_memory:
+        # meow-memory imports its host peers bare (@deepseek-ai/schemastery, /dsh-llm). A plugin
+        # loaded by absolute path has no ancestor node_modules, so point one at the host tree;
+        # Node resolves through the symlink to the same realpath, so there is no second copy.
+        s("opt/dsh-go/meow-memory/node_modules", "/opt/dsh/node_modules")
+    if with_context:
+        # Our own sources, loaded by absolute path; zero dependencies, so no node_modules row.
+        for name in sorted(os.listdir(OMNI_CONTEXT_SRC)):
+            if name.endswith(".mjs"):
+                with open(os.path.join(OMNI_CONTEXT_SRC, name), "rb") as src:
+                    E["opt/dsh-app/omni-context/" + name] = Entry("file", 0o644, data=src.read(),
+                                                                  origin="overlay")
     d("root/.dsh", 0o700)
     d("root/.l2s", 0o700)          # PROOT_L2S_DIR: hard-link backing files (kept with /root on upgrade)
     d("root/workspace", 0o755)
@@ -1188,7 +1255,8 @@ def write_archive(entries, out, args, *, layered=False):
         "uncompressedBytes": file_bytes,
         "counts": counts,
         "origins": {o: sum(1 for e in entries.values() if e.origin == o)
-                    for o in ("ubuntu", "deb", "python", "node", "dsh", "pnpm", "bridge", "overlay", "implicit")},
+                    for o in ("ubuntu", "deb", "python", "node", "dsh", "pnpm", "bridge", "memory", "context",
+                              "deepone-core", "overlay", "implicit")},
     }
 
 
@@ -1262,7 +1330,8 @@ def entry_statistics(entries):
                    for kind in ("dir", "file", "symlink")},
         "uncompressedBytes": sum(e.size() for e in entries.values() if e.kind == "file"),
         "origins": {origin: sum(e.origin == origin for e in entries.values())
-                    for origin in ("ubuntu", "deb", "python", "node", "dsh", "pnpm", "bridge", "overlay", "implicit")},
+                    for origin in ("ubuntu", "deb", "python", "node", "dsh", "pnpm", "bridge", "memory", "context",
+                                   "deepone-core", "overlay", "implicit")},
     }
 
 
@@ -1593,10 +1662,17 @@ def cmd_assemble(args):
                  "pnpm", pnpm_drop_reason)
     if args.bridge:
         add_tree(args.bridge, DSH_GO_BRIDGE.lstrip("/"), "bridge", lambda rel, abi, prune: None)
+    if args.memory:
+        add_tree(args.memory, MEOW_MEMORY.lstrip("/"), "memory", lambda rel, abi, prune: None)
+    if args.context_mode:
+        add_tree(args.context_mode, CONTEXT_MODE.lstrip("/"), "context", lambda rel, abi, prune: None)
+    if args.deepone_core:
+        add_tree(args.deepone_core, DEEPONE_CORE.lstrip("/"), "deepone-core", lambda rel, abi, prune: None)
 
     # 4. dsh-app overlay (wins over everything above)
     for p, e in overlay_entries(runtime_info, with_python=bool(args.python), with_pnpm=bool(args.pnpm_prefix),
-                                with_bridge=bool(args.bridge)).items():
+                                with_bridge=bool(args.bridge), with_memory=bool(args.memory),
+                                with_context=bool(args.context_mode)).items():
         entries[p] = e
 
     # 5. ELF audit + arch/libc pruning; Termux-style fixes for node-pty helpers
@@ -1954,6 +2030,9 @@ def main():
     p.add_argument("--deb", action="append", help="extra .deb to unpack and register (no maintainer scripts)")
     p.add_argument("--python", help="python-build-standalone install_only tarball -> /opt/python")
     p.add_argument("--bridge", help="dsh-go-bridge package dir -> " + DSH_GO_BRIDGE + " (+ overlay row)")
+    p.add_argument("--memory", help="meow-memory prebuilt package dir -> " + MEOW_MEMORY + " (+ overlay row)")
+    p.add_argument("--context-mode", help="Context Mode payload dir -> " + CONTEXT_MODE + " (+ MCP row and read guard)")
+    p.add_argument("--deepone-core", help="deepone-core plugin dir -> " + DEEPONE_CORE)
     p.set_defaults(fn=cmd_assemble)
 
     p = sub.add_parser("manifest")

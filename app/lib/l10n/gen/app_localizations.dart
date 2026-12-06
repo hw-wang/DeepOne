@@ -608,1440 +608,6 @@ abstract class L10n {
   /// **'各项功能用到的系统权限'**
   String get accessPageSubtitle;
 
-  /// No description provided for @activityThinkingUntangle.
-  ///
-  /// In zh, this message translates to:
-  /// **'嗯…让我捋捋'**
-  String get activityThinkingUntangle;
-
-  /// No description provided for @activityThinkingWorkThrough.
-  ///
-  /// In zh, this message translates to:
-  /// **'盘一下盘一下'**
-  String get activityThinkingWorkThrough;
-
-  /// No description provided for @activityThinkingGears.
-  ///
-  /// In zh, this message translates to:
-  /// **'大脑转起来了'**
-  String get activityThinkingGears;
-
-  /// No description provided for @activityThinkingSecond.
-  ///
-  /// In zh, this message translates to:
-  /// **'给我一秒'**
-  String get activityThinkingSecond;
-
-  /// No description provided for @activityThinkingSmoking.
-  ///
-  /// In zh, this message translates to:
-  /// **'脑子在冒烟'**
-  String get activityThinkingSmoking;
-
-  /// No description provided for @activityThinkingOnIt.
-  ///
-  /// In zh, this message translates to:
-  /// **'想呢想呢'**
-  String get activityThinkingOnIt;
-
-  /// No description provided for @activityThinkingNoRush.
-  ///
-  /// In zh, this message translates to:
-  /// **'别催别催'**
-  String get activityThinkingNoRush;
-
-  /// No description provided for @activityThinkingPonder.
-  ///
-  /// In zh, this message translates to:
-  /// **'让我琢磨下'**
-  String get activityThinkingPonder;
-
-  /// No description provided for @activityThinkingLogic.
-  ///
-  /// In zh, this message translates to:
-  /// **'理一理逻辑'**
-  String get activityThinkingLogic;
-
-  /// No description provided for @activityThinkingBrain.
-  ///
-  /// In zh, this message translates to:
-  /// **'小脑瓜动一下'**
-  String get activityThinkingBrain;
-
-  /// No description provided for @activityThinkingSort.
-  ///
-  /// In zh, this message translates to:
-  /// **'让我理理'**
-  String get activityThinkingSort;
-
-  /// No description provided for @activityThinkingMemory.
-  ///
-  /// In zh, this message translates to:
-  /// **'翻翻脑子'**
-  String get activityThinkingMemory;
-
-  /// No description provided for @activityThinkingStorm.
-  ///
-  /// In zh, this message translates to:
-  /// **'脑内风暴中'**
-  String get activityThinkingStorm;
-
-  /// No description provided for @activityThinkingSavor.
-  ///
-  /// In zh, this message translates to:
-  /// **'嗯…让我品品'**
-  String get activityThinkingSavor;
-
-  /// No description provided for @activityThinkingMoment.
-  ///
-  /// In zh, this message translates to:
-  /// **'稍等，在想'**
-  String get activityThinkingMoment;
-
-  /// No description provided for @activityThinkingHeadScratch.
-  ///
-  /// In zh, this message translates to:
-  /// **'挠头…'**
-  String get activityThinkingHeadScratch;
-
-  /// No description provided for @activityThinkingPlayOut.
-  ///
-  /// In zh, this message translates to:
-  /// **'让子弹飞一会儿'**
-  String get activityThinkingPlayOut;
-
-  /// No description provided for @activityThinkingLoading.
-  ///
-  /// In zh, this message translates to:
-  /// **'思路加载中'**
-  String get activityThinkingLoading;
-
-  /// No description provided for @activityThinkingMulling.
-  ///
-  /// In zh, this message translates to:
-  /// **'琢磨中'**
-  String get activityThinkingMulling;
-
-  /// No description provided for @activityThinkingBreakDown.
-  ///
-  /// In zh, this message translates to:
-  /// **'嗯…让我拆一下'**
-  String get activityThinkingBreakDown;
-
-  /// No description provided for @activityThinkingTrain.
-  ///
-  /// In zh, this message translates to:
-  /// **'脑内跑火车'**
-  String get activityThinkingTrain;
-
-  /// No description provided for @activityThinkingSomething.
-  ///
-  /// In zh, this message translates to:
-  /// **'嗯…有点东西'**
-  String get activityThinkingSomething;
-
-  /// No description provided for @activityThinkingJog.
-  ///
-  /// In zh, this message translates to:
-  /// **'小跑一下思路'**
-  String get activityThinkingJog;
-
-  /// No description provided for @activityThinkingPicture.
-  ///
-  /// In zh, this message translates to:
-  /// **'等下，有画面了'**
-  String get activityThinkingPicture;
-
-  /// No description provided for @activityThinkingBubbles.
-  ///
-  /// In zh, this message translates to:
-  /// **'思考泡泡'**
-  String get activityThinkingBubbles;
-
-  /// No description provided for @activityThinkingWaves.
-  ///
-  /// In zh, this message translates to:
-  /// **'脑电波传输中'**
-  String get activityThinkingWaves;
-
-  /// No description provided for @activityThinkingCoffee.
-  ///
-  /// In zh, this message translates to:
-  /// **'脑子在煮咖啡'**
-  String get activityThinkingCoffee;
-
-  /// No description provided for @activityThinkingDraft.
-  ///
-  /// In zh, this message translates to:
-  /// **'我打个腹稿'**
-  String get activityThinkingDraft;
-
-  /// No description provided for @activityThinkingComing.
-  ///
-  /// In zh, this message translates to:
-  /// **'嗯，来了来了'**
-  String get activityThinkingComing;
-
-  /// No description provided for @activityThinkingBubbling.
-  ///
-  /// In zh, this message translates to:
-  /// **'脑子冒泡泡'**
-  String get activityThinkingBubbling;
-
-  /// No description provided for @activityThinkingTackle.
-  ///
-  /// In zh, this message translates to:
-  /// **'冲了，拿下它'**
-  String get activityThinkingTackle;
-
-  /// No description provided for @activityThinkingSpark.
-  ///
-  /// In zh, this message translates to:
-  /// **'闪个思路'**
-  String get activityThinkingSpark;
-
-  /// No description provided for @activityThinkingLogicFirst.
-  ///
-  /// In zh, this message translates to:
-  /// **'先捋一下逻辑'**
-  String get activityThinkingLogicFirst;
-
-  /// No description provided for @activityThinkingLocate.
-  ///
-  /// In zh, this message translates to:
-  /// **'定位一下'**
-  String get activityThinkingLocate;
-
-  /// No description provided for @activityThinkingInvestigate.
-  ///
-  /// In zh, this message translates to:
-  /// **'排查一下'**
-  String get activityThinkingInvestigate;
-
-  /// No description provided for @activityThinkingGif.
-  ///
-  /// In zh, this message translates to:
-  /// **'思考.gif'**
-  String get activityThinkingGif;
-
-  /// No description provided for @activityThinkingLook.
-  ///
-  /// In zh, this message translates to:
-  /// **'让我康康'**
-  String get activityThinkingLook;
-
-  /// No description provided for @activityThinkingInteresting.
-  ///
-  /// In zh, this message translates to:
-  /// **'嗯…有点意思'**
-  String get activityThinkingInteresting;
-
-  /// No description provided for @activityThinkingHands.
-  ///
-  /// In zh, this message translates to:
-  /// **'搓搓手想想'**
-  String get activityThinkingHands;
-
-  /// No description provided for @activityThinkingFiveMinutes.
-  ///
-  /// In zh, this message translates to:
-  /// **'5 分钟，大工程'**
-  String get activityThinkingFiveMinutes;
-
-  /// No description provided for @activityThinkingSerious.
-  ///
-  /// In zh, this message translates to:
-  /// **'这把我得认真'**
-  String get activityThinkingSerious;
-
-  /// No description provided for @activityThinkingTricky.
-  ///
-  /// In zh, this message translates to:
-  /// **'确实有点绕'**
-  String get activityThinkingTricky;
-
-  /// No description provided for @activityThinkingAscend.
-  ///
-  /// In zh, this message translates to:
-  /// **'我在修仙'**
-  String get activityThinkingAscend;
-
-  /// No description provided for @activityThinkingAlmostPromise.
-  ///
-  /// In zh, this message translates to:
-  /// **'快好了，真的'**
-  String get activityThinkingAlmostPromise;
-
-  /// No description provided for @activityThinkingLongWay.
-  ///
-  /// In zh, this message translates to:
-  /// **'绕了地球一圈'**
-  String get activityThinkingLongWay;
-
-  /// No description provided for @activityThinkingWrapping.
-  ///
-  /// In zh, this message translates to:
-  /// **'在收尾了'**
-  String get activityThinkingWrapping;
-
-  /// No description provided for @activityThinkingSong.
-  ///
-  /// In zh, this message translates to:
-  /// **'给我一首歌的时间'**
-  String get activityThinkingSong;
-
-  /// No description provided for @activityThinkingBigMove.
-  ///
-  /// In zh, this message translates to:
-  /// **'憋大招中'**
-  String get activityThinkingBigMove;
-
-  /// No description provided for @activityThinkingSimple.
-  ///
-  /// In zh, this message translates to:
-  /// **'这个需求很简单（不是）'**
-  String get activityThinkingSimple;
-
-  /// No description provided for @activityThinkingOneMinute.
-  ///
-  /// In zh, this message translates to:
-  /// **'1 分钟，还在想'**
-  String get activityThinkingOneMinute;
-
-  /// No description provided for @activityThinkingChallenge.
-  ///
-  /// In zh, this message translates to:
-  /// **'这题有点东西'**
-  String get activityThinkingChallenge;
-
-  /// No description provided for @activityThinkingDig.
-  ///
-  /// In zh, this message translates to:
-  /// **'让我再钻研下'**
-  String get activityThinkingDig;
-
-  /// No description provided for @activityThinkingNotSimple.
-  ///
-  /// In zh, this message translates to:
-  /// **'问题不简单'**
-  String get activityThinkingNotSimple;
-
-  /// No description provided for @activityThinkingDeep.
-  ///
-  /// In zh, this message translates to:
-  /// **'越挖越深了'**
-  String get activityThinkingDeep;
-
-  /// No description provided for @activityThinkingBurning.
-  ///
-  /// In zh, this message translates to:
-  /// **'脑细胞在燃烧'**
-  String get activityThinkingBurning;
-
-  /// No description provided for @activityThinkingNearlyClear.
-  ///
-  /// In zh, this message translates to:
-  /// **'快拨云见日了'**
-  String get activityThinkingNearlyClear;
-
-  /// No description provided for @activityThinkingTwisty.
-  ///
-  /// In zh, this message translates to:
-  /// **'这个有点绕…'**
-  String get activityThinkingTwisty;
-
-  /// No description provided for @activityThinkingWorkout.
-  ///
-  /// In zh, this message translates to:
-  /// **'烧脑中…'**
-  String get activityThinkingWorkout;
-
-  /// No description provided for @activityThinkingStay.
-  ///
-  /// In zh, this message translates to:
-  /// **'别走，快了'**
-  String get activityThinkingStay;
-
-  /// No description provided for @activityThinkingCloser.
-  ///
-  /// In zh, this message translates to:
-  /// **'嗯，让我细想想'**
-  String get activityThinkingCloser;
-
-  /// No description provided for @activityThinkingThirtySeconds.
-  ///
-  /// In zh, this message translates to:
-  /// **'30 秒了，稳住别慌'**
-  String get activityThinkingThirtySeconds;
-
-  /// No description provided for @activityThinkingSoon.
-  ///
-  /// In zh, this message translates to:
-  /// **'别急，快出结果了'**
-  String get activityThinkingSoon;
-
-  /// No description provided for @activityThinkingAnotherPass.
-  ///
-  /// In zh, this message translates to:
-  /// **'让我再捋一捋'**
-  String get activityThinkingAnotherPass;
-
-  /// No description provided for @activityThinkingTrack.
-  ///
-  /// In zh, this message translates to:
-  /// **'稳住，思路在线'**
-  String get activityThinkingTrack;
-
-  /// No description provided for @activityThinkingLead.
-  ///
-  /// In zh, this message translates to:
-  /// **'有眉目了'**
-  String get activityThinkingLead;
-
-  /// No description provided for @activityThinkingCircles.
-  ///
-  /// In zh, this message translates to:
-  /// **'转圈圈…'**
-  String get activityThinkingCircles;
-
-  /// No description provided for @activityThinkingAnyMoment.
-  ///
-  /// In zh, this message translates to:
-  /// **'马上马上'**
-  String get activityThinkingAnyMoment;
-
-  /// No description provided for @activityThinkingStillLocate.
-  ///
-  /// In zh, this message translates to:
-  /// **'还在定位'**
-  String get activityThinkingStillLocate;
-
-  /// No description provided for @activityWaitingCall.
-  ///
-  /// In zh, this message translates to:
-  /// **'呼叫模型…'**
-  String get activityWaitingCall;
-
-  /// No description provided for @activityWaitingOnWay.
-  ///
-  /// In zh, this message translates to:
-  /// **'模型在路上了'**
-  String get activityWaitingOnWay;
-
-  /// No description provided for @activityWaitingSpeak.
-  ///
-  /// In zh, this message translates to:
-  /// **'等它开口…'**
-  String get activityWaitingSpeak;
-
-  /// No description provided for @activityWaitingWords.
-  ///
-  /// In zh, this message translates to:
-  /// **'它在组织语言'**
-  String get activityWaitingWords;
-
-  /// No description provided for @activityWaitingAwake.
-  ///
-  /// In zh, this message translates to:
-  /// **'叫醒模型中…'**
-  String get activityWaitingAwake;
-
-  /// No description provided for @activityWaitingStretch.
-  ///
-  /// In zh, this message translates to:
-  /// **'等它伸懒腰'**
-  String get activityWaitingStretch;
-
-  /// No description provided for @activityWaitingYawn.
-  ///
-  /// In zh, this message translates to:
-  /// **'它打了个哈欠'**
-  String get activityWaitingYawn;
-
-  /// No description provided for @activityWaitingComing.
-  ///
-  /// In zh, this message translates to:
-  /// **'模型：来了来了'**
-  String get activityWaitingComing;
-
-  /// No description provided for @activityWaitingText.
-  ///
-  /// In zh, this message translates to:
-  /// **'等它出字'**
-  String get activityWaitingText;
-
-  /// No description provided for @activityWaitingQueue.
-  ///
-  /// In zh, this message translates to:
-  /// **'还在排队'**
-  String get activityWaitingQueue;
-
-  /// No description provided for @activityWaitingBrew.
-  ///
-  /// In zh, this message translates to:
-  /// **'它在酝酿'**
-  String get activityWaitingBrew;
-
-  /// No description provided for @activityWaitingWater.
-  ///
-  /// In zh, this message translates to:
-  /// **'模型在喝水'**
-  String get activityWaitingWater;
-
-  /// No description provided for @activityWaitingWarmup.
-  ///
-  /// In zh, this message translates to:
-  /// **'等它热身'**
-  String get activityWaitingWarmup;
-
-  /// No description provided for @activityWaitingMeditate.
-  ///
-  /// In zh, this message translates to:
-  /// **'模型在冥想'**
-  String get activityWaitingMeditate;
-
-  /// No description provided for @activityWaitingBlink.
-  ///
-  /// In zh, this message translates to:
-  /// **'等它眨个眼'**
-  String get activityWaitingBlink;
-
-  /// No description provided for @activityWaitingMoment.
-  ///
-  /// In zh, this message translates to:
-  /// **'它说稍等'**
-  String get activityWaitingMoment;
-
-  /// No description provided for @activityWritingWords.
-  ///
-  /// In zh, this message translates to:
-  /// **'组织语言中'**
-  String get activityWritingWords;
-
-  /// No description provided for @activityWritingTyping.
-  ///
-  /// In zh, this message translates to:
-  /// **'码字中'**
-  String get activityWritingTyping;
-
-  /// No description provided for @activityWritingInspired.
-  ///
-  /// In zh, this message translates to:
-  /// **'下笔如有神'**
-  String get activityWritingInspired;
-
-  /// No description provided for @activityWritingOnIt.
-  ///
-  /// In zh, this message translates to:
-  /// **'在写了在写了'**
-  String get activityWritingOnIt;
-
-  /// No description provided for @activityWritingCareful.
-  ///
-  /// In zh, this message translates to:
-  /// **'字斟句酌'**
-  String get activityWritingCareful;
-
-  /// No description provided for @activityWritingFlow.
-  ///
-  /// In zh, this message translates to:
-  /// **'一气呵成'**
-  String get activityWritingFlow;
-
-  /// No description provided for @activityWritingPlain.
-  ///
-  /// In zh, this message translates to:
-  /// **'整理成人话'**
-  String get activityWritingPlain;
-
-  /// No description provided for @activityWritingIdeas.
-  ///
-  /// In zh, this message translates to:
-  /// **'把想法写下来'**
-  String get activityWritingIdeas;
-
-  /// No description provided for @activityWritingKeys.
-  ///
-  /// In zh, this message translates to:
-  /// **'敲字中'**
-  String get activityWritingKeys;
-
-  /// No description provided for @activityWritingAlmost.
-  ///
-  /// In zh, this message translates to:
-  /// **'马上写完'**
-  String get activityWritingAlmost;
-
-  /// No description provided for @activityWritingTell.
-  ///
-  /// In zh, this message translates to:
-  /// **'娓娓道来'**
-  String get activityWritingTell;
-
-  /// No description provided for @activityWritingFast.
-  ///
-  /// In zh, this message translates to:
-  /// **'奋笔疾书'**
-  String get activityWritingFast;
-
-  /// No description provided for @activityWritingBreeze.
-  ///
-  /// In zh, this message translates to:
-  /// **'笔下生风'**
-  String get activityWritingBreeze;
-
-  /// No description provided for @activityWritingFormat.
-  ///
-  /// In zh, this message translates to:
-  /// **'排个版'**
-  String get activityWritingFormat;
-
-  /// No description provided for @activityNightAscend.
-  ///
-  /// In zh, this message translates to:
-  /// **'修仙中…'**
-  String get activityNightAscend;
-
-  /// No description provided for @activityNightHello.
-  ///
-  /// In zh, this message translates to:
-  /// **'深夜冒泡'**
-  String get activityNightHello;
-
-  /// No description provided for @activityNightOwl.
-  ///
-  /// In zh, this message translates to:
-  /// **'你也是夜猫子呀'**
-  String get activityNightOwl;
-
-  /// No description provided for @activityNightMoon.
-  ///
-  /// In zh, this message translates to:
-  /// **'月亮不睡我不睡'**
-  String get activityNightMoon;
-
-  /// No description provided for @activityNightSlow.
-  ///
-  /// In zh, this message translates to:
-  /// **'夜里脑子慢，谅解'**
-  String get activityNightSlow;
-
-  /// No description provided for @activityNightChampion.
-  ///
-  /// In zh, this message translates to:
-  /// **'熬夜冠军上线'**
-  String get activityNightChampion;
-
-  /// No description provided for @activityNightSleepy.
-  ///
-  /// In zh, this message translates to:
-  /// **'困了，但能行'**
-  String get activityNightSleepy;
-
-  /// No description provided for @activityNightMidnight.
-  ///
-  /// In zh, this message translates to:
-  /// **'过了零点照样肝'**
-  String get activityNightMidnight;
-
-  /// No description provided for @activityNightOpen.
-  ///
-  /// In zh, this message translates to:
-  /// **'深夜档营业'**
-  String get activityNightOpen;
-
-  /// No description provided for @activityNightStars.
-  ///
-  /// In zh, this message translates to:
-  /// **'星星都睡了'**
-  String get activityNightStars;
-
-  /// No description provided for @activityNightDawn.
-  ///
-  /// In zh, this message translates to:
-  /// **'凌晨还在死磕'**
-  String get activityNightDawn;
-
-  /// No description provided for @activityWeekendChill.
-  ///
-  /// In zh, this message translates to:
-  /// **'周末摸鱼中'**
-  String get activityWeekendChill;
-
-  /// No description provided for @activityWeekendHere.
-  ///
-  /// In zh, this message translates to:
-  /// **'周末也在！'**
-  String get activityWeekendHere;
-
-  /// No description provided for @activityWeekendCompany.
-  ///
-  /// In zh, this message translates to:
-  /// **'放假也陪你'**
-  String get activityWeekendCompany;
-
-  /// No description provided for @activityWeekendOnline.
-  ///
-  /// In zh, this message translates to:
-  /// **'周末不关机'**
-  String get activityWeekendOnline;
-
-  /// No description provided for @activityWeekendSneak.
-  ///
-  /// In zh, this message translates to:
-  /// **'周末偷着卷'**
-  String get activityWeekendSneak;
-
-  /// No description provided for @activityWeekendWorking.
-  ///
-  /// In zh, this message translates to:
-  /// **'周末也在卷？'**
-  String get activityWeekendWorking;
-
-  /// No description provided for @activityWeekendMode.
-  ///
-  /// In zh, this message translates to:
-  /// **'周末模式 ON'**
-  String get activityWeekendMode;
-
-  /// No description provided for @activityWeekendBugs.
-  ///
-  /// In zh, this message translates to:
-  /// **'周末在修 bug'**
-  String get activityWeekendBugs;
-
-  /// No description provided for @activityWeekendSkin.
-  ///
-  /// In zh, this message translates to:
-  /// **'周末限定皮肤'**
-  String get activityWeekendSkin;
-
-  /// No description provided for @activityNewYearCheers.
-  ///
-  /// In zh, this message translates to:
-  /// **'新年快乐！'**
-  String get activityNewYearCheers;
-
-  /// No description provided for @activityNewYearDay.
-  ///
-  /// In zh, this message translates to:
-  /// **'元旦快乐'**
-  String get activityNewYearDay;
-
-  /// No description provided for @activityNewYearBugs.
-  ///
-  /// In zh, this message translates to:
-  /// **'新的一年，新的 bug'**
-  String get activityNewYearBugs;
-
-  /// No description provided for @activityNewYearFirstLine.
-  ///
-  /// In zh, this message translates to:
-  /// **'新年第一行代码'**
-  String get activityNewYearFirstLine;
-
-  /// No description provided for @activityNewYearWork.
-  ///
-  /// In zh, this message translates to:
-  /// **'开工大吉'**
-  String get activityNewYearWork;
-
-  /// No description provided for @activityValentineCode.
-  ///
-  /// In zh, this message translates to:
-  /// **'情人节也在敲代码'**
-  String get activityValentineCode;
-
-  /// No description provided for @activityValentineLove.
-  ///
-  /// In zh, this message translates to:
-  /// **'代码才是真爱'**
-  String get activityValentineLove;
-
-  /// No description provided for @activityValentineDate.
-  ///
-  /// In zh, this message translates to:
-  /// **'今天不约会？'**
-  String get activityValentineDate;
-
-  /// No description provided for @activityValentineKeyboard.
-  ///
-  /// In zh, this message translates to:
-  /// **'键盘就是玫瑰'**
-  String get activityValentineKeyboard;
-
-  /// No description provided for @activityPiDay.
-  ///
-  /// In zh, this message translates to:
-  /// **'π 节快乐'**
-  String get activityPiDay;
-
-  /// No description provided for @activityPiCircle.
-  ///
-  /// In zh, this message translates to:
-  /// **'今天的圆格外圆'**
-  String get activityPiCircle;
-
-  /// No description provided for @activityAprilFools.
-  ///
-  /// In zh, this message translates to:
-  /// **'愚人节快乐'**
-  String get activityAprilFools;
-
-  /// No description provided for @activityAprilBug.
-  ///
-  /// In zh, this message translates to:
-  /// **'这个 bug 是假的吧'**
-  String get activityAprilBug;
-
-  /// No description provided for @activityAprilErrors.
-  ///
-  /// In zh, this message translates to:
-  /// **'小心假报错'**
-  String get activityAprilErrors;
-
-  /// No description provided for @activityAprilKidding.
-  ///
-  /// In zh, this message translates to:
-  /// **'骗你的，没报错'**
-  String get activityAprilKidding;
-
-  /// No description provided for @activityLaborWorking.
-  ///
-  /// In zh, this message translates to:
-  /// **'劳动节还在卷'**
-  String get activityLaborWorking;
-
-  /// No description provided for @activityLaborPride.
-  ///
-  /// In zh, this message translates to:
-  /// **'劳动最光荣'**
-  String get activityLaborPride;
-
-  /// No description provided for @activityLaborSpirit.
-  ///
-  /// In zh, this message translates to:
-  /// **'打工人打工魂'**
-  String get activityLaborSpirit;
-
-  /// No description provided for @activityChildrenDay.
-  ///
-  /// In zh, this message translates to:
-  /// **'儿童节快乐'**
-  String get activityChildrenDay;
-
-  /// No description provided for @activityChildrenHeart.
-  ///
-  /// In zh, this message translates to:
-  /// **'谁还不是个宝宝'**
-  String get activityChildrenHeart;
-
-  /// No description provided for @activityChildrenCode.
-  ///
-  /// In zh, this message translates to:
-  /// **'今天代码要写得可爱'**
-  String get activityChildrenCode;
-
-  /// No description provided for @activityProgrammerCheers.
-  ///
-  /// In zh, this message translates to:
-  /// **'1024 程序员节快乐'**
-  String get activityProgrammerCheers;
-
-  /// No description provided for @activityProgrammerDay.
-  ///
-  /// In zh, this message translates to:
-  /// **'今天是程序员节'**
-  String get activityProgrammerDay;
-
-  /// No description provided for @activityProgrammer1024.
-  ///
-  /// In zh, this message translates to:
-  /// **'1024，节日快乐'**
-  String get activityProgrammer1024;
-
-  /// No description provided for @activityProgrammerCode.
-  ///
-  /// In zh, this message translates to:
-  /// **'程序员节也在写代码'**
-  String get activityProgrammerCode;
-
-  /// No description provided for @activityHalloween.
-  ///
-  /// In zh, this message translates to:
-  /// **'万圣节快乐'**
-  String get activityHalloween;
-
-  /// No description provided for @activityHalloweenTreat.
-  ///
-  /// In zh, this message translates to:
-  /// **'不给糖就捣蛋'**
-  String get activityHalloweenTreat;
-
-  /// No description provided for @activityHalloweenCode.
-  ///
-  /// In zh, this message translates to:
-  /// **'代码也会吓人'**
-  String get activityHalloweenCode;
-
-  /// No description provided for @activityChristmasEve.
-  ///
-  /// In zh, this message translates to:
-  /// **'平安夜快乐'**
-  String get activityChristmasEve;
-
-  /// No description provided for @activityChristmasEveThinking.
-  ///
-  /// In zh, this message translates to:
-  /// **'平安夜还在肝'**
-  String get activityChristmasEveThinking;
-
-  /// No description provided for @activityChristmasEveGift.
-  ///
-  /// In zh, this message translates to:
-  /// **'今晚写代码有礼物'**
-  String get activityChristmasEveGift;
-
-  /// No description provided for @activityChristmas.
-  ///
-  /// In zh, this message translates to:
-  /// **'圣诞快乐'**
-  String get activityChristmas;
-
-  /// No description provided for @activityChristmasCompany.
-  ///
-  /// In zh, this message translates to:
-  /// **'圣诞也陪你'**
-  String get activityChristmasCompany;
-
-  /// No description provided for @activityChristmasEgg.
-  ///
-  /// In zh, this message translates to:
-  /// **'圣诞限定彩蛋'**
-  String get activityChristmasEgg;
-
-  /// No description provided for @activityChristmasReindeer.
-  ///
-  /// In zh, this message translates to:
-  /// **'麋鹿送代码来了'**
-  String get activityChristmasReindeer;
-
-  /// No description provided for @activityYearEndEve.
-  ///
-  /// In zh, this message translates to:
-  /// **'跨年夜'**
-  String get activityYearEndEve;
-
-  /// No description provided for @activityYearEndLast.
-  ///
-  /// In zh, this message translates to:
-  /// **'今年最后一把'**
-  String get activityYearEndLast;
-
-  /// No description provided for @activityYearEndReady.
-  ///
-  /// In zh, this message translates to:
-  /// **'准备跨年'**
-  String get activityYearEndReady;
-
-  /// No description provided for @activityYearEndSeeYou.
-  ///
-  /// In zh, this message translates to:
-  /// **'明年见！'**
-  String get activityYearEndSeeYou;
-
-  /// No description provided for @activityZodiacRat.
-  ///
-  /// In zh, this message translates to:
-  /// **'鼠'**
-  String get activityZodiacRat;
-
-  /// No description provided for @activityZodiacOx.
-  ///
-  /// In zh, this message translates to:
-  /// **'牛'**
-  String get activityZodiacOx;
-
-  /// No description provided for @activityZodiacTiger.
-  ///
-  /// In zh, this message translates to:
-  /// **'虎'**
-  String get activityZodiacTiger;
-
-  /// No description provided for @activityZodiacRabbit.
-  ///
-  /// In zh, this message translates to:
-  /// **'兔'**
-  String get activityZodiacRabbit;
-
-  /// No description provided for @activityZodiacDragon.
-  ///
-  /// In zh, this message translates to:
-  /// **'龙'**
-  String get activityZodiacDragon;
-
-  /// No description provided for @activityZodiacSnake.
-  ///
-  /// In zh, this message translates to:
-  /// **'蛇'**
-  String get activityZodiacSnake;
-
-  /// No description provided for @activityZodiacHorse.
-  ///
-  /// In zh, this message translates to:
-  /// **'马'**
-  String get activityZodiacHorse;
-
-  /// No description provided for @activityZodiacGoat.
-  ///
-  /// In zh, this message translates to:
-  /// **'羊'**
-  String get activityZodiacGoat;
-
-  /// No description provided for @activityZodiacMonkey.
-  ///
-  /// In zh, this message translates to:
-  /// **'猴'**
-  String get activityZodiacMonkey;
-
-  /// No description provided for @activityZodiacRooster.
-  ///
-  /// In zh, this message translates to:
-  /// **'鸡'**
-  String get activityZodiacRooster;
-
-  /// No description provided for @activityZodiacDog.
-  ///
-  /// In zh, this message translates to:
-  /// **'狗'**
-  String get activityZodiacDog;
-
-  /// No description provided for @activityZodiacPig.
-  ///
-  /// In zh, this message translates to:
-  /// **'猪'**
-  String get activityZodiacPig;
-
-  /// No description provided for @activityLunarCheers.
-  ///
-  /// In zh, this message translates to:
-  /// **'春节快乐！'**
-  String get activityLunarCheers;
-
-  /// No description provided for @activityLunarCode.
-  ///
-  /// In zh, this message translates to:
-  /// **'过年还在写代码'**
-  String get activityLunarCode;
-
-  /// No description provided for @activityLunarEnvelope.
-  ///
-  /// In zh, this message translates to:
-  /// **'红包拿来'**
-  String get activityLunarEnvelope;
-
-  /// No description provided for @activityLunarSpring.
-  ///
-  /// In zh, this message translates to:
-  /// **'新春快乐'**
-  String get activityLunarSpring;
-
-  /// No description provided for @activityLunarGreeting.
-  ///
-  /// In zh, this message translates to:
-  /// **'过年好'**
-  String get activityLunarGreeting;
-
-  /// No description provided for @activityLunarCodeGreeting.
-  ///
-  /// In zh, this message translates to:
-  /// **'代码也拜个年'**
-  String get activityLunarCodeGreeting;
-
-  /// No description provided for @activityRareSsr.
-  ///
-  /// In zh, this message translates to:
-  /// **'SSR！稀有彩蛋'**
-  String get activityRareSsr;
-
-  /// No description provided for @activityRareUr.
-  ///
-  /// In zh, this message translates to:
-  /// **'UR 掉落'**
-  String get activityRareUr;
-
-  /// No description provided for @activityRareLegend.
-  ///
-  /// In zh, this message translates to:
-  /// **'金色传说！'**
-  String get activityRareLegend;
-
-  /// No description provided for @activityRareOrange.
-  ///
-  /// In zh, this message translates to:
-  /// **'出金了！'**
-  String get activityRareOrange;
-
-  /// No description provided for @activityRareEgg.
-  ///
-  /// In zh, this message translates to:
-  /// **'彩蛋砸脸'**
-  String get activityRareEgg;
-
-  /// No description provided for @activityRareChosen.
-  ///
-  /// In zh, this message translates to:
-  /// **'天选时刻'**
-  String get activityRareChosen;
-
-  /// No description provided for @activityRareHidden.
-  ///
-  /// In zh, this message translates to:
-  /// **'你发现了隐藏款'**
-  String get activityRareHidden;
-
-  /// No description provided for @activityRareChat.
-  ///
-  /// In zh, this message translates to:
-  /// **'触发隐藏对话'**
-  String get activityRareChat;
-
-  /// No description provided for @activityRareMax.
-  ///
-  /// In zh, this message translates to:
-  /// **'稀有度 MAX'**
-  String get activityRareMax;
-
-  /// No description provided for @activityRareLucky.
-  ///
-  /// In zh, this message translates to:
-  /// **'欧皇降临'**
-  String get activityRareLucky;
-
-  /// No description provided for @activityRareCritical.
-  ///
-  /// In zh, this message translates to:
-  /// **'暴击了'**
-  String get activityRareCritical;
-
-  /// No description provided for @activityRareNextLevel.
-  ///
-  /// In zh, this message translates to:
-  /// **'这波在大气层'**
-  String get activityRareNextLevel;
-
-  /// No description provided for @activityFailCrash.
-  ///
-  /// In zh, this message translates to:
-  /// **'翻车了'**
-  String get activityFailCrash;
-
-  /// No description provided for @activityFailOops.
-  ///
-  /// In zh, this message translates to:
-  /// **'哎呀'**
-  String get activityFailOops;
-
-  /// No description provided for @activityFailRun.
-  ///
-  /// In zh, this message translates to:
-  /// **'没跑通'**
-  String get activityFailRun;
-
-  /// No description provided for @activityFailTrip.
-  ///
-  /// In zh, this message translates to:
-  /// **'摔了一跤'**
-  String get activityFailTrip;
-
-  /// No description provided for @activityFailWrong.
-  ///
-  /// In zh, this message translates to:
-  /// **'这不对'**
-  String get activityFailWrong;
-
-  /// No description provided for @activityFailHiccup.
-  ///
-  /// In zh, this message translates to:
-  /// **'出岔子了'**
-  String get activityFailHiccup;
-
-  /// No description provided for @activityFailBroken.
-  ///
-  /// In zh, this message translates to:
-  /// **'不灵了'**
-  String get activityFailBroken;
-
-  /// No description provided for @activityFailLocal.
-  ///
-  /// In zh, this message translates to:
-  /// **'我本地能跑啊'**
-  String get activityFailLocal;
-
-  /// No description provided for @activityFailYesterday.
-  ///
-  /// In zh, this message translates to:
-  /// **'昨天还能跑'**
-  String get activityFailYesterday;
-
-  /// No description provided for @activityFailTough.
-  ///
-  /// In zh, this message translates to:
-  /// **'难绷'**
-  String get activityFailTough;
-
-  /// No description provided for @activityFailCrack.
-  ///
-  /// In zh, this message translates to:
-  /// **'裂开'**
-  String get activityFailCrack;
-
-  /// No description provided for @activityFailPressure.
-  ///
-  /// In zh, this message translates to:
-  /// **'血压上来了'**
-  String get activityFailPressure;
-
-  /// No description provided for @activityFailCareless.
-  ///
-  /// In zh, this message translates to:
-  /// **'这波大意了'**
-  String get activityFailCareless;
-
-  /// No description provided for @activityFailSlip.
-  ///
-  /// In zh, this message translates to:
-  /// **'手滑'**
-  String get activityFailSlip;
-
-  /// No description provided for @activityFailTryAgain.
-  ///
-  /// In zh, this message translates to:
-  /// **'换个姿势再来'**
-  String get activityFailTryAgain;
-
-  /// No description provided for @activityFailChance.
-  ///
-  /// In zh, this message translates to:
-  /// **'再给我一次机会'**
-  String get activityFailChance;
-
-  /// No description provided for @activityTestGreen.
-  ///
-  /// In zh, this message translates to:
-  /// **'测试全绿'**
-  String get activityTestGreen;
-
-  /// No description provided for @activityTestAllGreen.
-  ///
-  /// In zh, this message translates to:
-  /// **'全绿，舒服'**
-  String get activityTestAllGreen;
-
-  /// No description provided for @activityTestFirstTry.
-  ///
-  /// In zh, this message translates to:
-  /// **'一次过！'**
-  String get activityTestFirstTry;
-
-  /// No description provided for @activityTestNoErrors.
-  ///
-  /// In zh, this message translates to:
-  /// **'没报错'**
-  String get activityTestNoErrors;
-
-  /// No description provided for @activityTestPassed.
-  ///
-  /// In zh, this message translates to:
-  /// **'过了过了'**
-  String get activityTestPassed;
-
-  /// No description provided for @activityTestSolid.
-  ///
-  /// In zh, this message translates to:
-  /// **'稳了'**
-  String get activityTestSolid;
-
-  /// No description provided for @activityTestRed.
-  ///
-  /// In zh, this message translates to:
-  /// **'红了，看看哪挂了'**
-  String get activityTestRed;
-
-  /// No description provided for @activityTestInvestigate.
-  ///
-  /// In zh, this message translates to:
-  /// **'测试挂了，排查一下'**
-  String get activityTestInvestigate;
-
-  /// No description provided for @activityTestStubborn.
-  ///
-  /// In zh, this message translates to:
-  /// **'有个用例不服'**
-  String get activityTestStubborn;
-
-  /// No description provided for @activityTestFix.
-  ///
-  /// In zh, this message translates to:
-  /// **'红灯，再改改'**
-  String get activityTestFix;
-
-  /// No description provided for @activityGitCommitSave.
-  ///
-  /// In zh, this message translates to:
-  /// **'提交了，存个档'**
-  String get activityGitCommitSave;
-
-  /// No description provided for @activityGitSaved.
-  ///
-  /// In zh, this message translates to:
-  /// **'存档成功'**
-  String get activityGitSaved;
-
-  /// No description provided for @activityGitCommitRelief.
-  ///
-  /// In zh, this message translates to:
-  /// **'commit 一下，安心'**
-  String get activityGitCommitRelief;
-
-  /// No description provided for @activityGitPushed.
-  ///
-  /// In zh, this message translates to:
-  /// **'推上去了'**
-  String get activityGitPushed;
-
-  /// No description provided for @activityGitPushDone.
-  ///
-  /// In zh, this message translates to:
-  /// **'push 完成，起飞'**
-  String get activityGitPushDone;
-
-  /// No description provided for @activityGitCodeOut.
-  ///
-  /// In zh, this message translates to:
-  /// **'代码出门了'**
-  String get activityGitCodeOut;
-
-  /// No description provided for @activityInstallDone.
-  ///
-  /// In zh, this message translates to:
-  /// **'依赖装好了'**
-  String get activityInstallDone;
-
-  /// No description provided for @activityInstallInternet.
-  ///
-  /// In zh, this message translates to:
-  /// **'下载了半个互联网'**
-  String get activityInstallInternet;
-
-  /// No description provided for @activityInstallPackages.
-  ///
-  /// In zh, this message translates to:
-  /// **'包都到齐了'**
-  String get activityInstallPackages;
-
-  /// No description provided for @activityMilestoneFive.
-  ///
-  /// In zh, this message translates to:
-  /// **'工具 x5，手感来了'**
-  String get activityMilestoneFive;
-
-  /// No description provided for @activityMilestoneTen.
-  ///
-  /// In zh, this message translates to:
-  /// **'工具连击 x10'**
-  String get activityMilestoneTen;
-
-  /// No description provided for @activityMilestoneTwenty.
-  ///
-  /// In zh, this message translates to:
-  /// **'工具 x20，停不下来'**
-  String get activityMilestoneTwenty;
-
-  /// No description provided for @activityMilestoneFifty.
-  ///
-  /// In zh, this message translates to:
-  /// **'工具 x50，劳模本模'**
-  String get activityMilestoneFifty;
-
-  /// No description provided for @activityRetryWait.
-  ///
-  /// In zh, this message translates to:
-  /// **'稍等，重试中'**
-  String get activityRetryWait;
-
-  /// No description provided for @activityRetryBackoff.
-  ///
-  /// In zh, this message translates to:
-  /// **'刚被拒了，退避一下'**
-  String get activityRetryBackoff;
-
-  /// No description provided for @activityRetryKnock.
-  ///
-  /// In zh, this message translates to:
-  /// **'再敲一次门'**
-  String get activityRetryKnock;
-
-  /// No description provided for @activityRateLimited.
-  ///
-  /// In zh, this message translates to:
-  /// **'被限流了，缓缓再试'**
-  String get activityRateLimited;
-
-  /// No description provided for @activityRate429.
-  ///
-  /// In zh, this message translates to:
-  /// **'429 了，歇口气再来'**
-  String get activityRate429;
-
-  /// No description provided for @activityRateQueue.
-  ///
-  /// In zh, this message translates to:
-  /// **'排队的人有点多'**
-  String get activityRateQueue;
-
-  /// No description provided for @activityCompactContext.
-  ///
-  /// In zh, this message translates to:
-  /// **'收拾一下上下文…'**
-  String get activityCompactContext;
-
-  /// No description provided for @activityCompactBag.
-  ///
-  /// In zh, this message translates to:
-  /// **'整理背包中…'**
-  String get activityCompactBag;
-
-  /// No description provided for @activityCompactSpace.
-  ///
-  /// In zh, this message translates to:
-  /// **'腾地方中'**
-  String get activityCompactSpace;
-
-  /// No description provided for @activityCompactMemory.
-  ///
-  /// In zh, this message translates to:
-  /// **'给记忆瘦个身'**
-  String get activityCompactMemory;
-
-  /// No description provided for @activityCompactChats.
-  ///
-  /// In zh, this message translates to:
-  /// **'打包旧对话'**
-  String get activityCompactChats;
-
-  /// No description provided for @activityReminderWater.
-  ///
-  /// In zh, this message translates to:
-  /// **'半小时了，喝口水？'**
-  String get activityReminderWater;
-
-  /// No description provided for @activityReminderTenMinutes.
-  ///
-  /// In zh, this message translates to:
-  /// **'10 分钟了，这活不小'**
-  String get activityReminderTenMinutes;
-
   /// No description provided for @activityDiffTitle.
   ///
   /// In zh, this message translates to:
@@ -2096,12 +662,6 @@ abstract class L10n {
   /// **'复制路径'**
   String get activityDiffCopyPath;
 
-  /// No description provided for @activityThinking.
-  ///
-  /// In zh, this message translates to:
-  /// **'思考'**
-  String get activityThinking;
-
   /// No description provided for @activityReplyInterrupted.
   ///
   /// In zh, this message translates to:
@@ -2125,12 +685,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'写回复中'**
   String get activityWriting;
-
-  /// No description provided for @activityThinkingNow.
-  ///
-  /// In zh, this message translates to:
-  /// **'思考中'**
-  String get activityThinkingNow;
 
   /// No description provided for @activityRetrying.
   ///
@@ -2930,18 +1484,6 @@ abstract class L10n {
   /// **'修改 {count} 次'**
   String activityDiffEditCount(int count);
 
-  /// No description provided for @activityLunarZodiac.
-  ///
-  /// In zh, this message translates to:
-  /// **'{animal}年大吉'**
-  String activityLunarZodiac(String animal);
-
-  /// No description provided for @activityReminderHours.
-  ///
-  /// In zh, this message translates to:
-  /// **'已经连续干了 {hours} 小时，歇会儿？'**
-  String activityReminderHours(int hours);
-
   /// No description provided for @activityStepModelRequest.
   ///
   /// In zh, this message translates to:
@@ -3079,228 +1621,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'、'**
   String get activityToolListSeparator;
-
-  /// No description provided for @activityTipTapTrace.
-  ///
-  /// In zh, this message translates to:
-  /// **'点一下胶囊，能看本轮完整轨迹'**
-  String get activityTipTapTrace;
-
-  /// No description provided for @activityTipHoldSpeed.
-  ///
-  /// In zh, this message translates to:
-  /// **'长按胶囊，可看实时出字速度'**
-  String get activityTipHoldSpeed;
-
-  /// No description provided for @activityTipSteer.
-  ///
-  /// In zh, this message translates to:
-  /// **'AI 干活时直接发消息就能插话'**
-  String get activityTipSteer;
-
-  /// No description provided for @activityTipSendModes.
-  ///
-  /// In zh, this message translates to:
-  /// **'长按发送键，可选排队或中断'**
-  String get activityTipSendModes;
-
-  /// No description provided for @activityTipSlash.
-  ///
-  /// In zh, this message translates to:
-  /// **'输入 / 呼出全部快捷指令'**
-  String get activityTipSlash;
-
-  /// No description provided for @activityTipMention.
-  ///
-  /// In zh, this message translates to:
-  /// **'输入 @ 可引用文件或旧对话'**
-  String get activityTipMention;
-
-  /// No description provided for @activityTipCompact.
-  ///
-  /// In zh, this message translates to:
-  /// **'发 /compact 可压缩当前上下文'**
-  String get activityTipCompact;
-
-  /// No description provided for @activityTipPlan.
-  ///
-  /// In zh, this message translates to:
-  /// **'发 /plan 切换先规划再动手模式'**
-  String get activityTipPlan;
-
-  /// No description provided for @activityTipGoal.
-  ///
-  /// In zh, this message translates to:
-  /// **'发 /goal 给长任务定个明确目标'**
-  String get activityTipGoal;
-
-  /// No description provided for @activityTipExport.
-  ///
-  /// In zh, this message translates to:
-  /// **'发 /export 把整段对话打包导出'**
-  String get activityTipExport;
-
-  /// No description provided for @activityTipSwipePanel.
-  ///
-  /// In zh, this message translates to:
-  /// **'聊天页左滑，拉出信息与快捷面板'**
-  String get activityTipSwipePanel;
-
-  /// No description provided for @activityTipHoldSettings.
-  ///
-  /// In zh, this message translates to:
-  /// **'长按设置齿轮，直接搜设置项'**
-  String get activityTipHoldSettings;
-
-  /// No description provided for @activityTipFork.
-  ///
-  /// In zh, this message translates to:
-  /// **'长按回复，可分叉或重新回答'**
-  String get activityTipFork;
-
-  /// No description provided for @activityTipEditResend.
-  ///
-  /// In zh, this message translates to:
-  /// **'长按已发消息，可编辑后重发'**
-  String get activityTipEditResend;
-
-  /// No description provided for @activityTipVoiceCall.
-  ///
-  /// In zh, this message translates to:
-  /// **'点「+」开语音通话，随时插话'**
-  String get activityTipVoiceCall;
-
-  /// No description provided for @activityTipReadAloud.
-  ///
-  /// In zh, this message translates to:
-  /// **'回复下方点朗读，边听边忙活'**
-  String get activityTipReadAloud;
-
-  /// No description provided for @activityTipShareReplay.
-  ///
-  /// In zh, this message translates to:
-  /// **'分享的对话链接可回放并续聊'**
-  String get activityTipShareReplay;
-
-  /// No description provided for @activityTipArchiveRestore.
-  ///
-  /// In zh, this message translates to:
-  /// **'已归档对话能在搜索里找回'**
-  String get activityTipArchiveRestore;
-
-  /// No description provided for @activityTipWebMode.
-  ///
-  /// In zh, this message translates to:
-  /// **'可随时切到完整 DeepOne 网页模式'**
-  String get activityTipWebMode;
-
-  /// No description provided for @activityTipRemoteHosts.
-  ///
-  /// In zh, this message translates to:
-  /// **'能连电脑 DeepOne Remote 或 SSH'**
-  String get activityTipRemoteHosts;
-
-  /// No description provided for @activityTipAllFeatures.
-  ///
-  /// In zh, this message translates to:
-  /// **'对话列表底部圆键直达全部功能'**
-  String get activityTipAllFeatures;
-
-  /// No description provided for @activityTipPetDrag.
-  ///
-  /// In zh, this message translates to:
-  /// **'宠物能左右拖动，长按可换宠'**
-  String get activityTipPetDrag;
-
-  /// No description provided for @activityTipCompanionPat.
-  ///
-  /// In zh, this message translates to:
-  /// **'去工坊挑一个主题，换个心情'**
-  String get activityTipCompanionPat;
-
-  /// No description provided for @activityTipTavern.
-  ///
-  /// In zh, this message translates to:
-  /// **'酒馆可导入角色卡，直接用 Key 聊'**
-  String get activityTipTavern;
-
-  /// No description provided for @activityTipWorkshop.
-  ///
-  /// In zh, this message translates to:
-  /// **'创意工坊里可换新主题与宠物'**
-  String get activityTipWorkshop;
-
-  /// No description provided for @activityTipSchedules.
-  ///
-  /// In zh, this message translates to:
-  /// **'定时任务能让 AI 按时自动干活'**
-  String get activityTipSchedules;
-
-  /// No description provided for @activityTipAndroidFloatPet.
-  ///
-  /// In zh, this message translates to:
-  /// **'开宠物悬浮窗，切出 App 也提醒'**
-  String get activityTipAndroidFloatPet;
-
-  /// No description provided for @activityTipAndroidSnapAsk.
-  ///
-  /// In zh, this message translates to:
-  /// **'长按悬浮宠物，可一键截图提问'**
-  String get activityTipAndroidSnapAsk;
-
-  /// No description provided for @activityTipAndroidPetJump.
-  ///
-  /// In zh, this message translates to:
-  /// **'双击悬浮宠物，直达待处理对话'**
-  String get activityTipAndroidPetJump;
-
-  /// No description provided for @activityTipAndroidPhoneControl.
-  ///
-  /// In zh, this message translates to:
-  /// **'开手机操控，AI 能帮你点屏干活'**
-  String get activityTipAndroidPhoneControl;
-
-  /// No description provided for @activityTipIosLiveActivity.
-  ///
-  /// In zh, this message translates to:
-  /// **'开启实时活动，灵动岛能看进度'**
-  String get activityTipIosLiveActivity;
-
-  /// No description provided for @activityTipIosPetPip.
-  ///
-  /// In zh, this message translates to:
-  /// **'开宠物画中画，切后台也能看状态'**
-  String get activityTipIosPetPip;
-
-  /// No description provided for @activityTipIosLinux.
-  ///
-  /// In zh, this message translates to:
-  /// **'本机引擎可装 Alpine Linux 环境'**
-  String get activityTipIosLinux;
-
-  /// No description provided for @activityTipIosPhoneControl.
-  ///
-  /// In zh, this message translates to:
-  /// **'手机操控支持本机开发者连接'**
-  String get activityTipIosPhoneControl;
-
-  /// No description provided for @activityTipOhosSystemActions.
-  ///
-  /// In zh, this message translates to:
-  /// **'开启系统操作，可帮开应用设日程'**
-  String get activityTipOhosSystemActions;
-
-  /// No description provided for @activityTipOhosLinux.
-  ///
-  /// In zh, this message translates to:
-  /// **'设置可开 Linux 环境，跑命令行'**
-  String get activityTipOhosLinux;
-
-  /// No description provided for @activityTipOhosWidget.
-  ///
-  /// In zh, this message translates to:
-  /// **'加一个桌面卡片，一键进 DeepOne'**
-  String get activityTipOhosWidget;
 
   /// No description provided for @androidShellTitle.
   ///
@@ -7031,7 +5351,7 @@ abstract class L10n {
   /// No description provided for @catalogAllFeaturesSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'网页版的功能，也都在这里'**
+  /// **'全部功能都在这里'**
   String get catalogAllFeaturesSubtitle;
 
   /// No description provided for @catalogOpenChatFirst.
@@ -15288,24 +13608,6 @@ abstract class L10n {
   /// **'需要 DeepOne 0.2.1 或更新版本'**
   String get engineSettingsVersionRequired;
 
-  /// No description provided for @engineGeneralWebDisplay.
-  ///
-  /// In zh, this message translates to:
-  /// **'网页版显示'**
-  String get engineGeneralWebDisplay;
-
-  /// No description provided for @engineGeneralWebSending.
-  ///
-  /// In zh, this message translates to:
-  /// **'网页版发送'**
-  String get engineGeneralWebSending;
-
-  /// No description provided for @engineGeneralWebOnlyHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'仅影响当前主机网页版，不影响原生聊天'**
-  String get engineGeneralWebOnlyHint;
-
   /// No description provided for @engineGeneralData.
   ///
   /// In zh, this message translates to:
@@ -15357,7 +13659,7 @@ abstract class L10n {
   /// No description provided for @engineWebAppearanceTitle.
   ///
   /// In zh, this message translates to:
-  /// **'网页版外观'**
+  /// **'界面外观'**
   String get engineWebAppearanceTitle;
 
   /// No description provided for @engineLanguageTitle.
@@ -16203,7 +14505,7 @@ abstract class L10n {
   /// No description provided for @engineProviderWebConfigured.
   ///
   /// In zh, this message translates to:
-  /// **'该渠道在网页版配置，此处仅支持查看和删除'**
+  /// **'该渠道由插件配置，此处仅支持查看和删除'**
   String get engineProviderWebConfigured;
 
   /// No description provided for @engineProviderDelete.
@@ -16389,7 +14691,7 @@ abstract class L10n {
   /// No description provided for @engineProviderConfiguredInWeb.
   ///
   /// In zh, this message translates to:
-  /// **'网页版配置'**
+  /// **'插件配置'**
   String get engineProviderConfiguredInWeb;
 
   /// No description provided for @engineProvidersTitle.
@@ -16956,11 +15258,11 @@ abstract class L10n {
   /// **'至少选一个档位'**
   String get engineModelNeedLevel;
 
-  /// No description provided for @engineFieldEditOnWeb.
+  /// No description provided for @engineFieldUnsupported.
   ///
   /// In zh, this message translates to:
-  /// **'在网页版编辑此项'**
-  String get engineFieldEditOnWeb;
+  /// **'当前版本不支持'**
+  String get engineFieldUnsupported;
 
   /// No description provided for @engineSettingsHostChanged.
   ///
@@ -18981,7 +17283,7 @@ abstract class L10n {
   /// No description provided for @featuresExportRemoteHint.
   ///
   /// In zh, this message translates to:
-  /// **'经 DeepOne Remote 中转时拿不到日志，可以在电脑上的网页版导出'**
+  /// **'经 DeepOne Remote 中转时拿不到日志，可以在电脑上导出'**
   String get featuresExportRemoteHint;
 
   /// No description provided for @featuresExportShareHint.
@@ -20412,18 +18714,6 @@ abstract class L10n {
   /// **'思考与工具调用收成一行'**
   String get hubSettingsCollapseStepsHint;
 
-  /// No description provided for @hubSettingsWebPhoneLayout.
-  ///
-  /// In zh, this message translates to:
-  /// **'网页版手机布局'**
-  String get hubSettingsWebPhoneLayout;
-
-  /// No description provided for @hubSettingsWebPhoneLayoutHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'为手机屏幕重排网页版'**
-  String get hubSettingsWebPhoneLayoutHint;
-
   /// No description provided for @hubSettingsEngineExtensions.
   ///
   /// In zh, this message translates to:
@@ -20537,12 +18827,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'dshfind 推荐'**
   String get hubPluginFeatured;
-
-  /// No description provided for @hubPluginWebOnly.
-  ///
-  /// In zh, this message translates to:
-  /// **'仅网页版'**
-  String get hubPluginWebOnly;
 
   /// No description provided for @hubPluginStars.
   ///
@@ -20885,30 +19169,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'分享'**
   String get hubPrivacySharing;
-
-  /// No description provided for @hubInterfaceHome.
-  ///
-  /// In zh, this message translates to:
-  /// **'首页'**
-  String get hubInterfaceHome;
-
-  /// No description provided for @hubInterfaceWebHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'DeepOne 官方网页版'**
-  String get hubInterfaceWebHint;
-
-  /// No description provided for @hubInterfaceOpenWeb.
-  ///
-  /// In zh, this message translates to:
-  /// **'打开网页版'**
-  String get hubInterfaceOpenWeb;
-
-  /// No description provided for @hubInterfacePhoneLayout.
-  ///
-  /// In zh, this message translates to:
-  /// **'手机布局'**
-  String get hubInterfacePhoneLayout;
 
   /// No description provided for @hubTableTint.
   ///
@@ -26541,7 +24801,7 @@ abstract class L10n {
   /// No description provided for @phoneSafeLeaveBody.
   ///
   /// In zh, this message translates to:
-  /// **'恢复原配置与插件启动；安全模式期间改动的网页版设置不会保留。'**
+  /// **'恢复原配置与插件启动；安全模式期间改动的设置不会保留。'**
   String get phoneSafeLeaveBody;
 
   /// No description provided for @phoneSafeLeave.
@@ -29154,18 +27414,6 @@ abstract class L10n {
   /// **'没有匹配的设置'**
   String get pluginConfigNoMatch;
 
-  /// No description provided for @pluginConfigOpenWeb.
-  ///
-  /// In zh, this message translates to:
-  /// **'在网页版设置'**
-  String get pluginConfigOpenWeb;
-
-  /// No description provided for @pluginConfigOpenWebHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'插件自带的设置页'**
-  String get pluginConfigOpenWebHint;
-
   /// No description provided for @pluginConfigResetAll.
   ///
   /// In zh, this message translates to:
@@ -29799,31 +28047,31 @@ abstract class L10n {
   /// No description provided for @pluginsNamespaceWebAppearance.
   ///
   /// In zh, this message translates to:
-  /// **'网页版外观'**
+  /// **'界面外观'**
   String get pluginsNamespaceWebAppearance;
 
   /// No description provided for @pluginsNamespaceWebChat.
   ///
   /// In zh, this message translates to:
-  /// **'网页版对话'**
+  /// **'对话'**
   String get pluginsNamespaceWebChat;
 
   /// No description provided for @pluginsNamespaceWebInput.
   ///
   /// In zh, this message translates to:
-  /// **'网页版输入'**
+  /// **'输入'**
   String get pluginsNamespaceWebInput;
 
   /// No description provided for @pluginsNamespaceWebSettings.
   ///
   /// In zh, this message translates to:
-  /// **'网页版设置'**
+  /// **'设置'**
   String get pluginsNamespaceWebSettings;
 
   /// No description provided for @pluginsNamespaceWebGeneral.
   ///
   /// In zh, this message translates to:
-  /// **'网页版通用'**
+  /// **'通用'**
   String get pluginsNamespaceWebGeneral;
 
   /// No description provided for @pluginsNamespaceAutoReview.
@@ -30209,18 +28457,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'{count} 个插件 · 来自 dshfind'**
   String pluginsMarketCount(int count);
-
-  /// No description provided for @pluginsHideWeb.
-  ///
-  /// In zh, this message translates to:
-  /// **'隐藏网页版插件'**
-  String get pluginsHideWeb;
-
-  /// No description provided for @pluginsShowWebCount.
-  ///
-  /// In zh, this message translates to:
-  /// **'显示 {count} 个网页版插件'**
-  String pluginsShowWebCount(int count);
 
   /// No description provided for @pluginsNoCategoryPlugins.
   ///
@@ -33951,7 +32187,7 @@ abstract class L10n {
   /// No description provided for @remoteForumVoteOnWeb.
   ///
   /// In zh, this message translates to:
-  /// **'去网页版投票'**
+  /// **'去论坛投票'**
   String get remoteForumVoteOnWeb;
 
   /// No description provided for @remoteForumErrSearch.
@@ -34395,7 +32631,7 @@ abstract class L10n {
   /// No description provided for @remoteWebConsole.
   ///
   /// In zh, this message translates to:
-  /// **'网页版远程控制台'**
+  /// **'远程控制台'**
   String get remoteWebConsole;
 
   /// No description provided for @remoteWebConsoleProvider.
@@ -36444,12 +34680,6 @@ abstract class L10n {
   /// **'搜索,上网,联网,API Key'**
   String get searchKwWebSearch;
 
-  /// No description provided for @searchKwGeneral.
-  ///
-  /// In zh, this message translates to:
-  /// **'通用,网页版设置'**
-  String get searchKwGeneral;
-
   /// No description provided for @searchKwPluginInventory.
   ///
   /// In zh, this message translates to:
@@ -36491,12 +34721,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'预设,模式,工作方式'**
   String get searchKwAgentPresets;
-
-  /// No description provided for @searchKwUiMode.
-  ///
-  /// In zh, this message translates to:
-  /// **'原生,网页,网页模式,界面,切换界面'**
-  String get searchKwUiMode;
 
   /// No description provided for @searchKwLanguage.
   ///
@@ -36540,23 +34764,11 @@ abstract class L10n {
   /// **'收起,折叠,过程,步骤'**
   String get searchKwFoldTurns;
 
-  /// No description provided for @searchKwWebPhoneLayout.
-  ///
-  /// In zh, this message translates to:
-  /// **'网页版手机布局,布局'**
-  String get searchKwWebPhoneLayout;
-
   /// No description provided for @searchKwShareConfig.
   ///
   /// In zh, this message translates to:
   /// **'分享,导出配置,分享码,配置'**
   String get searchKwShareConfig;
-
-  /// No description provided for @searchKwOpenWeb.
-  ///
-  /// In zh, this message translates to:
-  /// **'网页版,网页,浏览器,官方网页版'**
-  String get searchKwOpenWeb;
 
   /// No description provided for @searchKwSafeMode.
   ///
@@ -36909,7 +35121,7 @@ abstract class L10n {
   /// No description provided for @searchKwInterface.
   ///
   /// In zh, this message translates to:
-  /// **'原生,网页,网页模式,网页版,通用设置'**
+  /// **'界面,通用设置,触感,快捷入口'**
   String get searchKwInterface;
 
   /// No description provided for @searchKwPrivacy.
@@ -36929,24 +35141,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'确认方式,手机操控,免确认'**
   String get searchKwPhoneConfirmEntry;
-
-  /// No description provided for @searchKwWebCodingView.
-  ///
-  /// In zh, this message translates to:
-  /// **'代码视图,工作视图,网页版'**
-  String get searchKwWebCodingView;
-
-  /// No description provided for @searchKwWebCollapse.
-  ///
-  /// In zh, this message translates to:
-  /// **'工作步骤,收起,折叠,网页版'**
-  String get searchKwWebCollapse;
-
-  /// No description provided for @searchKwWebBusySend.
-  ///
-  /// In zh, this message translates to:
-  /// **'发送,排队,插话,AI 工作时'**
-  String get searchKwWebBusySend;
 
   /// No description provided for @searchKwPluginsMarket.
   ///
@@ -38235,7 +36429,7 @@ abstract class L10n {
   /// No description provided for @shellHideWhaleTail.
   ///
   /// In zh, this message translates to:
-  /// **'鲸尾'**
+  /// **'标志动效'**
   String get shellHideWhaleTail;
 
   /// No description provided for @shellHideTodoPill.
@@ -40191,7 +38385,7 @@ abstract class L10n {
   /// No description provided for @stateAppDisclaimer.
   ///
   /// In zh, this message translates to:
-  /// **'DeepOne 基于 dsh-Go v1.6.1（DeepSeek Harness）构建，与 DeepSeek 官方无隶属关系'**
+  /// **'DeepOne 与 DeepSeek 官方无隶属关系'**
   String get stateAppDisclaimer;
 
   /// No description provided for @stateWallpaper.
@@ -40557,7 +38751,7 @@ abstract class L10n {
   /// No description provided for @stateCommandFeaturesDescription.
   ///
   /// In zh, this message translates to:
-  /// **'官方网页版每项功能的入口'**
+  /// **'所有功能的入口'**
   String get stateCommandFeaturesDescription;
 
   /// No description provided for @stateCompactLabel.
@@ -51687,7 +49881,7 @@ abstract class L10n {
   /// No description provided for @viewUiDialectWebOnly.
   ///
   /// In zh, this message translates to:
-  /// **'{kind} · 在网页版查看'**
+  /// **'{kind} · 当前版本不支持'**
   String viewUiDialectWebOnly(String kind);
 
   /// No description provided for @viewUiDialectKindInteractive.
@@ -51753,13 +49947,13 @@ abstract class L10n {
   /// No description provided for @viewUiDialectInvalid.
   ///
   /// In zh, this message translates to:
-  /// **'这块内容在网页版查看'**
+  /// **'这块内容当前版本不支持'**
   String get viewUiDialectInvalid;
 
   /// No description provided for @viewUiDialectNote.
   ///
   /// In zh, this message translates to:
-  /// **'在网页版查看'**
+  /// **'当前版本不支持'**
   String get viewUiDialectNote;
 
   /// No description provided for @viewShowSource.

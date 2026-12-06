@@ -80,7 +80,6 @@ enum SettingsPageId {
   media,
   plugins,
   appearance,
-  pets,
   interface,
   notifications,
   voice,
@@ -520,15 +519,6 @@ final _pages = <SettingsPageMeta>[
     freq: Freq.medium,
     links: const ['appearance'],
   ),
-  SettingsPageMeta(
-    SettingsPageId.pets,
-    title: (l) => l.botsPets,
-    group: _look,
-    keywords: (l) => l.searchKwPets,
-    ohosKeywords: (l) => l.harmonyKwPets,
-    freq: Freq.medium,
-    links: const ['pets'],
-  ),
   // 通用
   SettingsPageMeta(
     SettingsPageId.interface,
@@ -896,55 +886,6 @@ abstract final class Spots {
     keywords: (l) => l.searchKwWallpaper,
   );
 
-  // 宠物.
-  static final petSize = SettingSpot(
-    'pet-size',
-    page: SettingsPageId.pets,
-    title: (l) => l.botsPetSize,
-    keywords: (l) => l.searchKwPetSize,
-  );
-  static final petQuiet = SettingSpot(
-    'pet-quiet',
-    page: SettingsPageId.pets,
-    title: (l) => l.botsPetQuiet,
-    keywords: (l) => l.searchKwPetQuiet,
-  );
-  static final petOutsideApp = SettingSpot(
-    'pet-outside-app',
-    page: SettingsPageId.pets,
-    title: (l) => l.botsPetOutsideApp,
-    keywords: (l) => l.searchKwPetOutside,
-    androidOnly: true,
-    iosToo: true,
-  );
-  static final petDisplayWhen = SettingSpot(
-    'pet-display-when',
-    page: SettingsPageId.pets,
-    title: (l) => l.botsPetDisplayWhen,
-    keywords: (l) => l.searchKwPetDisplayWhen,
-    androidOnly: true,
-    iosToo: true,
-  );
-  static final petOverlayShows = SettingSpot(
-    'pet-overlay-shows',
-    page: SettingsPageId.pets,
-    title: (l) => l.botsPetOverlayShows,
-    keywords: (l) => l.searchKwPetOverlayShows,
-    androidOnly: true,
-  );
-  static final petOverlayFraming = SettingSpot(
-    'pet-overlay-framing',
-    page: SettingsPageId.pets,
-    title: (l) => l.botsPetOverlayFraming,
-    keywords: (l) => l.searchKwPetOverlayFraming,
-    androidOnly: true,
-  );
-  static final petMake = SettingSpot(
-    'pet-make',
-    page: SettingsPageId.pets,
-    title: (l) => l.botsPetMake,
-    keywords: (l) => l.searchKwPets,
-  );
   static final workshop = SettingSpot(
     'workshop',
     page: SettingsPageId.appearance,
@@ -954,12 +895,6 @@ abstract final class Spots {
   );
 
   // 界面.
-  static final uiMode = SettingSpot(
-    'ui-mode',
-    page: SettingsPageId.interface,
-    title: (l) => l.hubInterfaceHome,
-    keywords: (l) => l.searchKwUiMode,
-  );
   static final hardwareEnterSends = SettingSpot(
     'hardware-enter-sends',
     page: SettingsPageId.interface,
@@ -1012,50 +947,6 @@ abstract final class Spots {
     page: SettingsPageId.interface,
     title: (l) => l.hubTableTint,
     keywords: (l) => l.searchKwTableTint,
-  );
-  static final webApp = SettingSpot(
-    'web-app',
-    page: SettingsPageId.interface,
-    title: (l) => l.commonWeb,
-    keywords: (l) => l.searchKwGeneral,
-    // 通用设置 (gone: its web app fields live here now).
-    link: 'general',
-  );
-  static final openWeb = SettingSpot(
-    'open-web',
-    page: SettingsPageId.interface,
-    title: (l) => l.hubInterfaceOpenWeb,
-    keywords: (l) => l.searchKwOpenWeb,
-  );
-  static final webPhoneLayout = SettingSpot(
-    'web-phone-layout',
-    page: SettingsPageId.interface,
-    title: (l) => l.hubInterfacePhoneLayout,
-    keywords: (l) => l.searchKwWebPhoneLayout,
-  );
-  static final webCodingView = SettingSpot(
-    'web-coding-view',
-    page: SettingsPageId.interface,
-    title: (l) => l.engineGeneralShowCodingView,
-    keywords: (l) => l.searchKwWebCodingView,
-    field: const SpotField(['ui-settings'], 'enabled'),
-    condition: SpotCondition.engineField,
-  );
-  static final webCollapse = SettingSpot(
-    'web-collapse',
-    page: SettingsPageId.interface,
-    title: (l) => l.engineGeneralCollapseTiming,
-    keywords: (l) => l.searchKwWebCollapse,
-    field: const SpotField(['ui-chat'], 'collapseTiming'),
-    condition: SpotCondition.engineField,
-  );
-  static final webBusySend = SettingSpot(
-    'web-busy-send',
-    page: SettingsPageId.interface,
-    title: (l) => l.engineGeneralBusySend,
-    keywords: (l) => l.searchKwWebBusySend,
-    field: const SpotField(['ui-conversation'], 'busyEnter'),
-    condition: SpotCondition.engineField,
   );
 
   // 性能.
@@ -1296,7 +1187,6 @@ final _rows = <SettingSpot>[
   Spots.launchScreen,
   Spots.wallpaper,
   Spots.workshop,
-  Spots.uiMode,
   Spots.hardwareEnterSends,
   Spots.chatSuggestions,
   Spots.feelHaptics,
@@ -1305,12 +1195,6 @@ final _rows = <SettingSpot>[
   Spots.feelLaunchSound,
   Spots.quickPanel,
   Spots.tableTint,
-  Spots.webApp,
-  Spots.openWeb,
-  Spots.webPhoneLayout,
-  Spots.webCodingView,
-  Spots.webCollapse,
-  Spots.webBusySend,
   Spots.refreshRate,
   Spots.blur,
   Spots.animations,

@@ -206,7 +206,6 @@ Semantics: `set(v) = clamp(v*scale + offset, nativeMin, nativeMax)`; `add(d) = c
 | `dart tooling/companion/check-adapt-contract.dart` | Runs the real pure-Dart contract as a self-test | Validates format understanding only, **not your model** |
 | `dart tooling/companion/adapt-dry-run.dart probe.json [candidate.json]` | Generates the real request / checks a candidate | Needs `probe.json` (the stage report); the app offers no export for authors and repo fixtures aren't third-party-facing → **practically unavailable** (UNVERIFIED) |
 | `node --test tooling/companion/replay-model-corpus.test.mjs` | Replays rule bindings against historical 24-model facts with a pinned stage SHA | **Developer evaluation**; doesn't evaluate new models, produces no adapter |
-| `node tooling/companion/sync-adapt-skill.mjs --check` | Checks the `companion-adapt` skill prompt matches the in-app contract byte for byte | Maintainer tool |
 
 ## 7. Publishing and sharing
 

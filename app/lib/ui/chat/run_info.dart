@@ -118,7 +118,7 @@ String? turnSpeedLabel(TurnTrace trace) => speedText(turnTokensPerSecond(trace))
 // -----------------------------------------------------------------------------
 // 一段轨迹叫什么
 
-/// 轨迹行的文字:标题("思考"/"运行"),可选的摘要(命令、路径)。
+/// 轨迹行的文字:标题("模型"/"运行"),可选的摘要(命令、路径)。
 typedef SpanLabel = ({String title, String detail, bool detailIsCode});
 
 /// 工具调用的展示视图:优先用列表里真实的那一项(带结果、状态),
@@ -143,11 +143,9 @@ ToolView viewOfSpan(TraceSpan span, [ToolChatItem? item]) {
 SpanLabel spanLabel(TraceSpan span, [ToolChatItem? item]) {
   switch (span.kind) {
     case TraceKind.model:
-      final title = span.open
-          ? appL10n.activityThinking
-          : span.toolCalls == 0 && span.hasText
+      final title = !span.open && span.toolCalls == 0 && span.hasText
           ? (span.interrupted ? appL10n.activityReplyInterrupted : appL10n.commonReply)
-          : appL10n.activityThinking;
+          : appL10n.activityModel;
       final notes = [
         if (span.retries > 0) appL10n.activitySpanRetries(span.retries),
         if (!span.open && span.toolCalls > 0) appL10n.activitySpanToolCalls(span.toolCalls),
@@ -273,9 +271,6 @@ enum ActivityKind {
   compaction,
 }
 
-/// 刚结束、紧挨着当前这次模型请求的那个工具(彩蛋看它)。
-typedef AfterTool = ({String name, String? command, bool failed});
-
 /// 输入条上方活动条的内容。值相等即不必重建。
 class RunActivity {
   const RunActivity({
@@ -290,10 +285,6 @@ class RunActivity {
     this.todoTotal = 0,
     this.turnStart,
     this.narration,
-    this.firstStep = false,
-    this.after,
-    this.toolsDone = 0,
-    this.rateLimited = false,
   });
 
   final ActivityKind kind;
@@ -308,23 +299,11 @@ class RunActivity {
   final int todoDone;
   final int todoTotal;
 
-  /// 这一轮从什么时候开始(Host 时间);胶囊上的计时和文案种子都看它。
+  /// 这一轮从什么时候开始(Host 时间);胶囊上的计时看它。
   final DateTime? turnStart;
 
   /// 模型这一轮写的最新一行 `⏵ 在做什么`(见 [extractNarration])。
   final String? narration;
-
-  /// 这是一轮里的第一次模型请求(节日、周末、稀有彩蛋只在这里出)。
-  final bool firstStep;
-
-  /// 紧挨着这次模型请求之前结束的工具。
-  final AfterTool? after;
-
-  /// 这一轮已经跑完的工具数。
-  final int toolsDone;
-
-  /// 重试是因为限流(429 / rate limit)。
-  final bool rateLimited;
 
   bool get waiting => kind == ActivityKind.approval || kind == ActivityKind.question;
 
@@ -344,11 +323,7 @@ class RunActivity {
       other.todoDone == todoDone &&
       other.todoTotal == todoTotal &&
       other.turnStart == turnStart &&
-      other.narration == narration &&
-      other.firstStep == firstStep &&
-      other.after == after &&
-      other.toolsDone == toolsDone &&
-      other.rateLimited == rateLimited;
+      other.narration == narration;
 
   @override
   int get hashCode => Object.hash(
@@ -363,10 +338,6 @@ class RunActivity {
     todoTotal,
     turnStart,
     narration,
-    firstStep,
-    after,
-    toolsDone,
-    rateLimited,
   );
 }
 
@@ -392,8 +363,6 @@ RunActivity? runActivityOf(ChatState s) {
   ];
   final todos = s.todos ?? const <TodoItem>[];
   final done = todos.where((t) => t.status == 'completed').length;
-  final models = spans.where((sp) => sp.kind == TraceKind.model).length;
-  final toolsDone = spans.where((sp) => sp.kind == TraceKind.tool && !sp.open).length;
 
   RunActivity make(
     ActivityKind kind,
@@ -402,7 +371,6 @@ RunActivity? runActivityOf(ChatState s) {
     bool code = false,
     String? toolName,
     DateTime? since,
-    bool rateLimited = false,
   }) {
     final model = kind == ActivityKind.waiting || kind == ActivityKind.thinking || kind == ActivityKind.writing;
     return RunActivity(
@@ -417,10 +385,6 @@ RunActivity? runActivityOf(ChatState s) {
       todoTotal: todos.length,
       turnStart: trace?.start,
       narration: model ? narrationOf(s.items) : null,
-      firstStep: models <= 1,
-      after: model ? _afterTool(spans, s.items) : null,
-      toolsDone: toolsDone,
-      rateLimited: rateLimited,
     );
   }
 
@@ -506,7 +470,7 @@ RunActivity? runActivityOf(ChatState s) {
               : thinking
               ? ActivityKind.thinking
               : ActivityKind.waiting,
-          writing ? appL10n.activityWriting : appL10n.activityThinkingNow,
+          writing ? appL10n.activityWriting : appL10n.activityStepProcessing,
           since: model?.start,
         );
       case UserChatItem():
@@ -519,19 +483,14 @@ RunActivity? runActivityOf(ChatState s) {
 
   final retries = model?.retries ?? 0;
   if (retries > 0) {
-    final limited = model!.retryFailures.any(
-      // l10n:keep engine rate-limit error matching
-      (f) => RegExp(r'429|rate.?limit|限流', caseSensitive: false).hasMatch(f),
-    );
     return make(
       ActivityKind.retry,
       appL10n.activityRetrying,
       detail: appL10n.activityRetryAttempt(retries),
-      since: model.start,
-      rateLimited: limited,
+      since: model!.start,
     );
   }
-  return make(ActivityKind.waiting, appL10n.activityThinkingNow, since: model?.start ?? trace?.start);
+  return make(ActivityKind.waiting, appL10n.activityStepProcessing, since: model?.start ?? trace?.start);
 }
 
 /// 正在压缩上下文时活动条的内容(轮次外手动 `/compact` 也算)。
@@ -557,26 +516,6 @@ String? narrationOf(List<ChatItem> items) {
     }
   }
   return null;
-}
-
-/// 最近结束的一段如果是工具,就是它(模型请求紧跟在它后面)。
-AfterTool? _afterTool(List<TraceSpan> spans, List<ChatItem> items) {
-  TraceSpan? last;
-  for (final span in spans) {
-    final end = span.end;
-    if (end == null || span.kind == TraceKind.approval) continue;
-    if (last == null || !end.isBefore(last.end!)) last = span;
-  }
-  if (last == null || last.kind != TraceKind.tool) return null;
-  ToolChatItem? item;
-  for (final candidate in items.reversed) {
-    if (candidate is ToolChatItem && candidate.callId == last.callId) {
-      item = candidate;
-      break;
-    }
-  }
-  final view = viewOfSpan(last, item);
-  return (name: last.toolName ?? '', command: view.command, failed: last.failed);
 }
 
 /// 活动条用的短动词:跑 / 读 / 改 / 写 / 搜 / 找……

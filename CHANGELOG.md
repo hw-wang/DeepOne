@@ -1,0 +1,109 @@
+---
+title: DeepOne 更新日志
+description: DeepOne 每个版本的变更清单，按 Keep a Changelog 格式维护
+date: 2026-12-06
+type: doc
+status: active
+author: 大肥鱼
+originSessionId: unknown
+tags: [deepone, changelog, 版本]
+---
+
+# DeepOne 更新日志
+
+本文件记录每个用户可见版本的改动，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
+版本号规则、构建号生成与发布流程见 `omni-dxj/evolutions/DeepPad/product/software/VERSION-MANAGEMENT.md`。
+
+分类：新增 / 改进 / 修复 / 删除。
+
+## [未发布]
+
+尚未编译的改动见 `omni-dxj/evolutions/DeepPad/product/software/DeepOne需求池.md`。
+
+## [1.1.3] - 2026-12-06
+
+构建号：待编译生成
+
+### 新增
+
+- DeepOne 默认主题预装（深色调配色，新圆环 mark 作为 hero）
+- 版本管理体系：CHANGELOG.md（Keep a Changelog 格式）+ VERSION-MANAGEMENT.md（版本号规则与发布流程）
+- Agent 个性化说明：设置 › 个性化 › 个人偏好中的「DeepOne 助手」说明文档（`/root/.agents/AGENTS.md`）
+- 7 类免责声明自动追加：投资、医疗、法律、宠物护理、职业规划、心理健康、工程安全相关对话，导出时自动在最终回复后追加免责声明
+- 联网搜索免费优先 + New API 兜底：exa → tavily → keenable → parallel → bing → anysearch → New API Search 链式回退，常态 0 元，全挂才花 ¥0.005/次
+- 本地 Agent 人格段预装：随 APK 写入 App 托管的 `/root/.dsh/AGENTS.md`，无需联网，首次启动即可用
+- 云端 deepone-core Skill：冷启动与回前台（缓存超过 12 小时）异步拉取并校验，原子缓存到 `/root/.dsh/skills/deepone-core/SKILL.md`；每个新会话由 SessionStart 钩子在首轮请求前注入，云端不可用时仅本地人格，功能完整
+
+### 改进
+
+- Logo 全面替换为新圆环设计
+  - 品牌 mark：圆环图形，支持浅色/深色/单色三种变体
+  - 桌面图标：68 张尺寸（Android + iOS），新图标替代原 DSH Go 鲸鱼
+  - 生成中动画：新 mark 呼吸动画（替代鲸鱼精灵图）
+  - 开机动画：圆环 mark 居中，渐入渐出（替代鲸鱼动画）
+
+### 删除
+
+- 宠物/伙伴所有 UI 入口与包装层（底层代码保留）
+  - 设置菜单「宠物」选项
+  - 聊天页宠物舞台（`PetStage`）
+  - iOS 画中画宠物叠加层
+  - 空状态鲸鱼 hero（已在 1.1.2 隐藏，本轮删除相关代码）
+  - 29 处 UI 包装层代码（`showPets`、`petsEnabled` 等）
+- 网页版所有入口（web 渲染引擎底层保留）
+  - 设置页：「首页（原生/网页）」、「网页版」整节、「打开网页版」、「网页版手机布局」
+  - 引擎页：右上角「网页版」按钮
+  - 侧栏：网页版切换键
+  - 插件页：「隐藏/显示网页版插件」、「仅网页版」徽标、「在网页版设置」跳转
+  - 远程控制：「远程控制台」网页入口
+  - 46 处改动（设置、引擎、插件、导航、文案）
+- 抽屉「网页模式」和「模式」切换按钮
+
+## [1.1.2] - 2026-12-06
+
+构建号：12061502（2026-12-06 15:02 UTC+8）
+
+### 新增
+
+- 手机号注册登录：输入手机号与验证码完成注册（测试阶段验证码固定为 123456）。
+- 预装模式：首次启动跳过欢迎页、runtime 下载、权限与连接引导，直接进入主界面（`DEEPONE_PREINSTALLED=true`）。
+- 出厂 API Key 预置读取：从 `/system/etc/deepone/api_key` 或应用外部/支持目录的 `deepone_api_key` 读取并写入安全存储（Key 不编进 APK）。
+- 首次启动自动请求添加桌面图标（Android 8.0+）。
+- 新对话模式简化为「研究模式 / 开发模式」两种，替代原「标准 / 创造」。
+
+### 改进
+
+- 全面替换品牌：`DSH` / `dsh` / `DSH Go` / `dsh-Go` → `DeepOne`（l10n 162 个文件 + Android 字符串资源）；保留技术路径例外（`$DSH_HOME`、`~/.dsh`、`dsh` 命令、`dsh.r2049.cn`、`下载/DSH-Go` 文件夹名）。
+- 包名改为 `io.deeppad.deepone`，可与原版 DSH Go 共存。
+- runtime（rootfs）预装到系统镜像，首次启动后台静默解包，不再下载。
+- 对话输入框提示改为「给 DeepOne 发消息…」。
+- 手机操控默认「全程自动」，保留敏感操作（系统设置、权限页、密码、验证码、DeepOne 自身、银行/支付）的人工确认。
+- 权限默认值：自动授权读写文件、手机操控、后台运行；无障碍权限由出厂预装脚本在系统层配置。
+- 桌面图标替换为 DeepOne 品牌素材；iOS 端 22 个文件随品牌改名。
+- 重写 README，移除 DSH Go 的功能描述与社区链接。
+
+### 修复
+
+- proot 依赖版本改为 5.1.107.104（原 5.1.107.102 在仓库 404）。
+
+### 删除
+
+- 应用内版本检查与更新弹窗（编译参数 `DEEPONE_UPDATE_CHECK=false`，预装包强制关闭）；删除更新引擎全部代码。
+- GitHub Star 弹窗（编译参数 `--no-star`，`DSH_STAR_PROMPT` 默认 false）。
+- 欢迎页（「把 DeepSeek 智能体装进口袋」）。
+- 「准备运行环境」页面。
+- 启动页「本机 / 远程主机 / 和角色聊天」选择界面。
+- 引导页「选择外观」页面（外观设置保留在设置菜单）。
+- 权限授权引导全部 4 页（含「都开好了」汇总页），改为首次启动静默授权。
+- 「连接 DeepSeek」引导页。
+- 对话界面桌宠（小鲸鱼）。
+- 工作区「看看工作区 / 写个小脚本 / 新建项目 / 讲讲Git」四个示例。
+- 界面底部动态提示信息。
+- 伙伴 / 宠物的所有用户可见入口。
+- 原作者 CCCC 的相关信息。
+
+## [1.1.1] - 2026-12-03
+
+### 新增
+
+- 基于 DSH Go 1.6.1 fork 初始化 DeepOne 项目（细节见 `VERSION_HISTORY.md`）。

@@ -1,0 +1,19 @@
+<!-- DeepOne Logo - Dark variant -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <style>
+      .outer-ring {
+        fill: none;
+        stroke: #E0E0E0;
+        stroke-width: 8;
+        stroke-linecap: round;
+      }
+      .center-dot {
+        fill: #E0E0E0;
+      }
+    </style>
+  </defs>
+
+  <circle class="outer-ring" cx="100" cy="100" r="80"/>
+  <circle class="center-dot" cx="100" cy="100" r="24"/>
+</svg>

@@ -15,7 +15,7 @@ import '../../state/companion_appearance_state.dart';
 import '../common/fade_in.dart';
 import '../common/pressable.dart';
 import '../common/typing_indicator.dart';
-import '../pets/pet_sprite.dart';
+import 'pet_sprite.dart';
 import '../theme/app_icons.dart';
 import '../theme/glass.dart';
 import '../theme/motion.dart';
@@ -176,11 +176,7 @@ class CompanionNamePlate extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 9),
-                child: Container(
-                  width: 1,
-                  height: 12,
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.14),
-                ),
+                child: Container(width: 1, height: 12, color: theme.colorScheme.onSurface.withValues(alpha: 0.14)),
               ),
               AnimatedContainer(
                 duration: duration,
@@ -262,9 +258,7 @@ class _Rise extends StatelessWidget {
             parent: animation,
             curve: const Interval(0.0, 0.72, curve: AppMotion.enter),
           );
-          final slide = fluid
-              ? CurvedAnimation(parent: animation, curve: AppMotion.riseCurve)
-              : animation;
+          final slide = fluid ? CurvedAnimation(parent: animation, curve: AppMotion.riseCurve) : animation;
           final transition = FadeTransition(
             opacity: opacity,
             child: SlideTransition(
@@ -339,9 +333,7 @@ class CompanionSpeech extends StatelessWidget {
         alignment: Alignment.centerLeft,
         child: GlassSurface(
           tier: GlassTier.card,
-          style: baseGlass.copyWith(
-            hairline: scheme.primary.withValues(alpha: dark ? 0.34 : 0.24),
-          ),
+          style: baseGlass.copyWith(hairline: scheme.primary.withValues(alpha: dark ? 0.34 : 0.24)),
           grouped: true,
           borderRadius: const BorderRadius.only(
             topLeft: Radius.circular(20),
@@ -618,10 +610,7 @@ class CompanionMyLine extends StatelessWidget {
                         bottomLeft: Radius.circular(20),
                         bottomRight: Radius.circular(7),
                       ),
-                      border: Border.all(
-                        color: Colors.white.withValues(alpha: dark ? 0.22 : 0.32),
-                        width: 0.6,
-                      ),
+                      border: Border.all(color: Colors.white.withValues(alpha: dark ? 0.22 : 0.32), width: 0.6),
                       boxShadow: [
                         BoxShadow(
                           color: scheme.primary.withValues(alpha: dark ? 0.22 : 0.18),
@@ -739,9 +728,7 @@ class CompanionBondMeter extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(3),
                     color: i <= step ? pearl : colors.textTertiary.withValues(alpha: 0.28),
-                    boxShadow: i <= step
-                        ? [BoxShadow(color: pearl.withValues(alpha: 0.4), blurRadius: 5)]
-                        : const [],
+                    boxShadow: i <= step ? [BoxShadow(color: pearl.withValues(alpha: 0.4), blurRadius: 5)] : const [],
                   ),
                 ),
               ),
@@ -822,9 +809,7 @@ class CompanionInvite extends StatelessWidget {
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(color: scheme.primary.withValues(alpha: 0.22), width: 0.6),
                             ),
-                            child: Center(
-                              child: ExcludeSemantics(child: mark ?? const CompanionCushionMark()),
-                            ),
+                            child: Center(child: ExcludeSemantics(child: mark ?? const CompanionCushionMark())),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
@@ -1011,10 +996,8 @@ class CompanionComposer extends StatelessWidget {
 
   /// Text or focus changes rebuild the composer, not her room.
   @override
-  Widget build(BuildContext context) => ListenableBuilder(
-    listenable: Listenable.merge([input, focus]),
-    builder: (context, _) => _buildComposer(context),
-  );
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: Listenable.merge([input, focus]), builder: (context, _) => _buildComposer(context));
 
   Widget _buildComposer(BuildContext context) {
     final l10n = context.l10n;
@@ -1089,7 +1072,9 @@ class CompanionComposer extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: colors.success,
                     shape: BoxShape.circle,
-                    boxShadow: [BoxShadow(color: colors.success.withValues(alpha: 0.55), blurRadius: 7, spreadRadius: 1)],
+                    boxShadow: [
+                      BoxShadow(color: colors.success.withValues(alpha: 0.55), blurRadius: 7, spreadRadius: 1),
+                    ],
                   ),
                 ),
               ),
@@ -1296,10 +1281,7 @@ class CompanionWelcome extends StatelessWidget {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             gradient: RadialGradient(
-                              colors: [
-                                scheme.primary.withValues(alpha: 0.24),
-                                scheme.primary.withValues(alpha: 0.0),
-                              ],
+                              colors: [scheme.primary.withValues(alpha: 0.24), scheme.primary.withValues(alpha: 0.0)],
                             ),
                           ),
                         ),
@@ -1324,10 +1306,7 @@ class CompanionWelcome extends StatelessWidget {
                           Text(
                             message,
                             textAlign: TextAlign.center,
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              height: 1.55,
-                              color: scheme.onSurfaceVariant,
-                            ),
+                            style: theme.textTheme.bodyMedium?.copyWith(height: 1.55, color: scheme.onSurfaceVariant),
                           ),
                           const SizedBox(height: 24),
                           AnimatedSwitcher(

@@ -25,7 +25,6 @@ import '../settings/settings_widgets.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
-import '../web/local_web_screen.dart';
 import 'engine_status.dart';
 import 'engine_capabilities.dart';
 import 'linux_section.dart';
@@ -96,13 +95,6 @@ class EngineScreen extends ConsumerWidget {
 
     return AppPage(
       title: l10n.phoneEngineTitle,
-      actions: [
-        GlassIconButton(
-          icon: AppIcons.webApp,
-          tooltip: l10n.commonWeb,
-          onPressed: status.phase == RuntimePhase.running ? () => _push(context, const LocalWebScreen()) : null,
-        ),
-      ],
       hero: PageHero(
         leading: EngineRing(tone: view.tone),
         title: l10n.phoneEngineLocal,

@@ -363,15 +363,7 @@ class _DefaultMini extends StatelessWidget {
         child: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(AppInfo.name, style: AppType.wordmark(size: 22, color: ink)),
-              const SizedBox(height: 6),
-              Text(
-                appL10n.hubAboutUpstream,
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 9, color: ink.withValues(alpha: 0.72)),
-              ),
-            ],
+            children: [Text(AppInfo.name, style: AppType.wordmark(size: 22, color: ink))],
           ),
         ),
       ),

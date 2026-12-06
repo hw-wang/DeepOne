@@ -400,9 +400,6 @@ app/tool/pet_theme_convert.py 把素材转成 schema 1 宠物包，按目录内�
     python3 tool/pet_theme_convert.py --input DIR --out DIR [--id ID] [--input-name NAME] [--source URL] [--crisp]
     python3 -I tool/test_pet_theme_convert.py
 
-技能 app/assets/skills/pet-theme/ 随 App 安装（脚本是 app/tool 的副本，测试会查一致性），
-宠物页的「让 AI 做一只宠物」把 /pet-theme 填进新对话。
-
 两个固定决定（改之前先看 §5 渲染）：
 
 - **像素画保持原尺寸锐利绘制，其它素材用 144×144、pixelArt: false**。小图、硬边素材按原尺寸走像素画

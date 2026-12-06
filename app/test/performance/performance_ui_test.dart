@@ -16,7 +16,7 @@ import 'package:dsh_app/ui/common/display_image.dart';
 import 'package:dsh_app/ui/onboarding/runtime_choice.dart';
 import 'package:dsh_app/runtime/local_footprint.dart';
 import 'package:dsh_app/runtime/runtime_state.dart';
-import 'package:dsh_app/ui/pets/pet_sprite.dart';
+import 'package:dsh_app/ui/companion/pet_sprite.dart';
 import 'package:dsh_app/ui/plugins/plugin_widgets.dart';
 import 'package:dsh_app/ui/settings/performance_page.dart';
 import 'package:dsh_app/ui/settings/settings_widgets.dart';

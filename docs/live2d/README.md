@@ -206,7 +206,6 @@ App 只在「需要判断」时提议适配，任一条件成立即可：缺 4 �
 | `dart tooling/companion/check-adapt-contract.dart` | 用真实纯 Dart 契约跑自测 | 只能验证格式理解，**不检查你的模型** |
 | `dart tooling/companion/adapt-dry-run.dart probe.json [candidate.json]` | 生成真实适配请求 / 校验候选表 | 需要 `probe.json`（舞台体检报告）；App 目前没有给作者的导出入口，仓库 fixture 也不面向第三方 → **实际不可用**（UNVERIFIED） |
 | `node --test tooling/companion/replay-model-corpus.test.mjs` | 用固定 SHA 的 stage 回放历史 24 个模型的规则绑定 | **开发者评测**，不评测新模型，不产出适配表 |
-| `node tooling/companion/sync-adapt-skill.mjs --check` | 校验 `companion-adapt` 技能提示词与 App 内契约逐字一致 | 维护者工具 |
 
 ## 7. 发布与分享
 

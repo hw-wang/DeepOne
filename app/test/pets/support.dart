@@ -1,7 +1,5 @@
 // Shared setup for the pet tests: the shipped packs read straight from disk,
-// sheets decoded ahead (decoding needs real async), and a chat-bottom
-// harness: a page with a list stand-in, the run strip, the composer and the
-// pet stage over them, as on the chat page.
+// and sheets decoded ahead (decoding needs real async).
 
 import 'dart:convert';
 import 'dart:io';
@@ -13,12 +11,7 @@ import 'package:dsh_app/pets/pet_sheets.dart';
 import 'package:dsh_app/pets/pet_signals.dart';
 import 'package:dsh_app/pets/pet_state.dart';
 import 'package:dsh_app/state/hosts_state.dart';
-import 'package:dsh_app/ui/chat/composer.dart';
 import 'package:dsh_app/ui/chat/run_info.dart';
-import 'package:dsh_app/ui/chat/widgets/activity_strip.dart';
-import 'package:dsh_app/ui/chat/widgets/attachments.dart';
-import 'package:dsh_app/ui/pets/pet_perch.dart';
-import 'package:dsh_app/ui/pets/pet_stage.dart';
 import 'package:dsh_app/ui/theme/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -182,146 +175,6 @@ class HarnessConfigController extends Notifier<HarnessConfig> {
 }
 
 final harnessConfigProvider = NotifierProvider<HarnessConfigController, HarnessConfig>(HarnessConfigController.new);
-
-/// The bottom of the chat page as a test sees it: a list stand-in behind
-/// (taking every tap that falls through), then the column above the
-/// composer, inside a [PetStage].
-class ChatBottomHarness extends ConsumerWidget {
-  const ChatBottomHarness({super.key, this.onListTap, this.onComposerTap, this.composerController});
-
-  final ValueChanged<Offset>? onListTap;
-  final VoidCallback? onComposerTap;
-  final TextEditingController? composerController;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final config = ref.watch(harnessConfigProvider);
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      resizeToAvoidBottomInset: true,
-      body: AppBackdrop(
-        child: PetStage(
-          aside: config.aside,
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTapUp: (d) => onListTap?.call(d.globalPosition),
-                  child: const _ListStandIn(),
-                ),
-              ),
-              if (config.avoid)
-                const Positioned(
-                  right: 12,
-                  bottom: 96 + 12,
-                  child: PetAvoid(child: SizedBox.square(key: ValueKey('jump'), dimension: 44)),
-                ),
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: SafeArea(
-                  top: false,
-                  minimum: const EdgeInsets.only(bottom: 8),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: AppSpace.floatingWidth),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            if (config.dock)
-                              const Padding(
-                                padding: EdgeInsets.only(bottom: 6),
-                                child: PetPerch(
-                                  kind: PerchKind.dock,
-                                  child: GlassSurface(
-                                    key: ValueKey('dock'),
-                                    tier: GlassTier.chrome,
-                                    stadium: true,
-                                    child: SizedBox(height: 36),
-                                  ),
-                                ),
-                              ),
-                            if (config.strip)
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 6),
-                                child: PetPerch(
-                                  kind: PerchKind.strip,
-                                  // As ActivityStripSlot does: the whale
-                                  // steps aside while the pet stands here.
-                                  child: Builder(
-                                    builder: (context) => ValueListenableBuilder<PerchKind?>(
-                                      valueListenable: PetPerchScope.maybeOf(context)!.occupied,
-                                      builder: (context, occupied, _) => ActivityStrip(
-                                        key: const ValueKey('strip'),
-                                        activity: stripActivity,
-                                        todoProgress: false,
-                                        whale: occupied != PerchKind.strip,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            PetCover(
-                              active: config.cover,
-                              child: GestureDetector(
-                                behavior: HitTestBehavior.translucent,
-                                onTap: onComposerTap,
-                                child: Composer(
-                                  controller: composerController ?? TextEditingController(),
-                                  connected: true,
-                                  running: false,
-                                  onSend: () {},
-                                  onStop: () {},
-                                  leading: AttachButton(onPressed: () {}),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// A few lines of conversation so goldens show the pet over real content.
-class _ListStandIn extends StatelessWidget {
-  const _ListStandIn();
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('改好了。登录按钮在请求返回前会保持禁用，重复点击不会再发出第二次请求。', style: theme.textTheme.bodyLarge),
-          const SizedBox(height: 12),
-          Text('测试 12 项全部通过。', style: theme.textTheme.bodyLarge),
-        ],
-      ),
-    );
-  }
-}
-
-/// The pet layer's state (foot, perch, hop).
-PetLayerState petLayer(WidgetTester tester) => tester.state<PetLayerState>(find.byType(PetLayer));
-
-/// The pet's canvas on screen.
-Rect petCanvas(WidgetTester tester) => tester.getRect(find.byKey(const ValueKey('pet-body')));
 
 /// Logical px per art px at [size] on the test view.
 double petScaleOn(WidgetTester tester, PetPack pack, [PetSize size = PetSize.medium]) {

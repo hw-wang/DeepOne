@@ -363,7 +363,7 @@
   "phoneSafeRestoreSettings": "• 设置恢复到当时的版本（现在的另存为备份）",
   "phoneSafeRestoreNote": "不卸载插件、无需联网，停用的插件随时可再开。",
   "phoneSafeLeaveTitle": "恢复正常模式？",
-  "phoneSafeLeaveBody": "恢复原配置与插件启动；安全模式期间改动的网页版设置不会保留。",
+  "phoneSafeLeaveBody": "恢复原配置与插件启动；安全模式期间改动的设置不会保留。",
   "phoneSafeLeave": "恢复正常模式",
   "phoneSafeMovePatch": "移开补丁",
   "phoneSafeMoveFiles": "移开文件",

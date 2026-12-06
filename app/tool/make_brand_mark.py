@@ -5,17 +5,23 @@ Run from app/:
 
     python3 tool/make_brand_mark.py
 
-The masters are plain SVG in the launcher's 108 grid: every path is `M x y` followed by
-absolute `C` segments and `Z`; gradients use userSpaceOnUse (a radial one may carry a
-`matrix(a 0 0 d e f)` gradientTransform). This script reads
+The mark is a ring and a centre dot on a 200 grid. The masters are plain SVG:
 
-    glyph-light.svg   colour glyph for light backgrounds   (paths + gradients)
-    glyph-dark.svg    colour glyph for dark backgrounds    (gradients)
-    tile.svg          the launcher tile                    (tile path + its gradient)
+    glyph-light.svg   the mark on light pages   (ink colour)
+    glyph-dark.svg    the mark on dark pages    (ink colour)
+    glyph-mono.svg    one flat colour           (ink colour; the app tints it)
+    tile.svg          the launcher tile's mark  (ink = currentColor, i.e. white)
 
-and writes the paths as `Path` builders, the gradients as `ui.Gradient`s, and the
-measurements the widgets lay out with: the glyph's ink box, its aspect ratio and its
-visual centre (the area centroid of the ink). Pure Python, no dependencies.
+Each master draws two circles, either with the attributes inline or through a
+class in a <style> block:
+
+    <circle class="outer-ring" cx="100" cy="100" r="80"/>   fill: none; stroke; stroke-width
+    <circle class="center-dot" cx="100" cy="100" r="24"/>   fill
+
+The script reads the geometry and the two ink colours, and writes them as
+`Path`s, radii and `Color`s, plus the measurements the widgets lay out with:
+the ink box, its aspect ratio and its visual centre (the area centroid of the
+ink). Pure Python, no dependencies.
 """
 import os
 import re
@@ -27,87 +33,57 @@ OUT = os.path.join(APP, 'lib', 'ui', 'shell', 'brand_glyph.g.dart')
 
 NUM = r'-?\d+(?:\.\d+)?'
 
+# The launcher tile: the mark sits on the Mist Glass gradient, the same one as
+# the default icon's background (android/app/src/main/res/drawable/
+# ic_launcher_background.xml).
+TILE_FROM = '#9AB0E8'
+TILE_TO = '#405AAD'
+TILE_INK = '#FFFFFF'
+
 
 def read(name):
     return open(os.path.join(SRC, name), encoding='utf-8').read()
 
 
-def paths(svg):
+def css(svg):
+    """`{'.outer-ring': {'fill': 'none', ...}}` from the <style> block."""
     out = {}
-    for m in re.finditer(r'<path id="([^"]+)"[^>]*?\sd="([^"]+)"', svg):
-        out[m.group(1)] = parse_d(m.group(2))
+    for block in re.findall(r'<style>(.*?)</style>', svg, re.S):
+        for sel, body in re.findall(r'\.([\w-]+)\s*\{([^}]*)\}', block):
+            out[sel] = {k.strip(): v.strip() for k, v in
+                        (d.split(':', 1) for d in body.split(';') if ':' in d)}
     return out
 
 
-def parse_d(d):
-    """[(x0, y0), [(c1, c2, p3), ...]] per subpath."""
-    toks = re.findall(r'[MCZ]|' + NUM, d)
-    subs, i, cur = [], 0, None
-    while i < len(toks):
-        t = toks[i]
-        if t == 'M':
-            cur = [(float(toks[i + 1]), float(toks[i + 2])), []]
-            subs.append(cur)
-            i += 3
-        elif t == 'C':
-            i += 1
-            while i < len(toks) and toks[i] not in 'MCZ':
-                v = [float(x) for x in toks[i:i + 6]]
-                cur[1].append(((v[0], v[1]), (v[2], v[3]), (v[4], v[5])))
-                i += 6
-        elif t == 'Z':
-            i += 1
-        else:
-            raise ValueError(f'unexpected token {t!r}: only M, C and Z are supported')
-    return subs
-
-
-def gradients(svg):
+def circles(svg):
+    """The two circles of a master: `{role: dict(cx, cy, r, fill, stroke, strokeWidth)}`."""
+    style = css(svg)
+    roles = {'outer-ring': 'ring', 'center-dot': 'dot'}
     out = {}
-    for m in re.finditer(r'<(linear|radial)Gradient id="([^"]+)"([^>]*)>(.*?)</\1Gradient>', svg):
-        kind, gid, attrs, body = m.groups()
-        a = dict(re.findall(r'([\w-]+)="([^"]*)"', attrs))
-        stops = [(float(o), c) for o, c in re.findall(r'<stop offset="([^"]+)" stop-color="(#[0-9A-Fa-f]{6})"/>', body)]
-        g = dict(kind=kind, stops=stops)
-        if kind == 'linear':
-            g.update(p1=(float(a['x1']), float(a['y1'])), p2=(float(a['x2']), float(a['y2'])))
-        else:
-            g.update(c=(float(a['cx']), float(a['cy'])), r=float(a['r']))
-            if 'gradientTransform' in a:
-                v = [float(x) for x in re.findall(NUM, a['gradientTransform'])]
-                if v[1] != 0 or v[2] != 0:
-                    raise ValueError('only axis-aligned gradient transforms are supported')
-                g['matrix'] = v
-        out[gid] = g
+    for m in re.finditer(r'<circle\b([^>]*)/>', svg):
+        attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', m.group(1)))
+        cls = attrs.pop('class', None)
+        merged = dict(attrs)
+        if cls and cls in style:
+            merged = {**style[cls], **attrs}
+        key = roles.get(cls)
+        if key is None:
+            # No class: the ring is the stroked circle, the dot the filled one.
+            key = 'ring' if merged.get('stroke') else 'dot'
+        out[key] = dict(
+            cx=float(merged['cx']),
+            cy=float(merged['cy']),
+            r=float(merged['r']),
+            fill=merged.get('fill', '#000000'),
+            stroke=merged.get('stroke'),
+            stroke_width=float(merged.get('stroke-width', 0)),
+        )
+    for key in ('ring', 'dot'):
+        if key not in out:
+            sys.exit(f'circle for {key!r} missing')
+    if out['ring']['stroke'] is None or out['ring']['stroke_width'] <= 0:
+        sys.exit('the ring needs a stroke and a stroke-width')
     return out
-
-
-def bez(p0, c1, c2, p3, t):
-    mt = 1 - t
-    return tuple(mt ** 3 * a + 3 * mt * mt * t * b + 3 * mt * t * t * c + t ** 3 * d
-                 for a, b, c, d in zip(p0, c1, c2, p3))
-
-
-def flatten(subs, n=256):
-    polys = []
-    for start, segs in subs:
-        pts, cur = [], start
-        for c1, c2, p3 in segs:
-            pts += [bez(cur, c1, c2, p3, k / n) for k in range(n)]
-            cur = p3
-        polys.append(pts)
-    return polys
-
-
-def area_centroid(poly):
-    a = cx = cy = 0.0
-    for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
-        k = x0 * y1 - x1 * y0
-        a += k
-        cx += (x0 + x1) * k
-        cy += (y0 + y1) * k
-    a /= 2
-    return a, cx / (6 * a), cy / (6 * a)
 
 
 def f(v):
@@ -115,117 +91,100 @@ def f(v):
     return '0' if s in ('-0', '') else s
 
 
-def dart_path(subs):
-    lines = ['Path()']
-    for (x, y), segs in subs:
-        lines.append(f'    ..moveTo({f(x)}, {f(y)})')
-        for (a, b), (c, d), (e, g) in segs:
-            lines.append(f'    ..cubicTo({f(a)}, {f(b)}, {f(c)}, {f(d)}, {f(e)}, {f(g)})')
-        lines.append('    ..close()')
-    return '\n'.join(lines)
+def d(v):
+    """[f] with a decimal point: a Dart `double` needs one in a literal."""
+    s = f(v)
+    return s if '.' in s else s + '.0'
 
 
-def dart_color(hexc):
-    return f'Color(0xFF{hexc[1:].upper()})'
-
-
-def dart_gradient(g):
-    cols = ', '.join(dart_color(c) for _, c in g['stops'])
-    stops = ', '.join(f(o) for o, _ in g['stops'])
-    if g['kind'] == 'linear':
-        (a, b), (c, d) = g['p1'], g['p2']
-        return f'ui.Gradient.linear(Offset({f(a)}, {f(b)}), Offset({f(c)}, {f(d)}), const [{cols}], const [{stops}])'
-    cx, cy = g['c']
-    if 'matrix' in g:
-        sa, _, _, sd, e, h = g['matrix']
-        # gradient space (centre cx, cy, radius r) → grid, column-major
-        m = [sa, 0, 0, 0, 0, sd, 0, 0, 0, 0, 1, 0, e, h, 0, 1]
-        mat = ', '.join(f(v) for v in m)
-        return (f'ui.Gradient.radial(Offset({f(cx)}, {f(cy)}), {f(g["r"])}, const [{cols}], const [{stops}], '
-                f'TileMode.clamp, Float64List.fromList(const [{mat}]))')
-    return f'ui.Gradient.radial(Offset({f(cx)}, {f(cy)}), {f(g["r"])}, const [{cols}], const [{stops}])'
+def color(hexc):
+    return f'Color(0xFF{hexc.lstrip("#").upper()})'
 
 
 def main():
-    light, dark, tile = read('glyph-light.svg'), read('glyph-dark.svg'), read('tile.svg')
-    p = paths(light)
-    pt = paths(tile)
-    gl, gd, gt = gradients(light), gradients(dark), gradients(tile)
-    need = {'body': 'body', 'fin': 'fin-layer', 'belly': 'belly-layer', 'bubble': 'bubble-layer'}
-    for key in need.values():
-        if key not in p:
-            sys.exit(f'glyph-light.svg: path id="{key}" missing')
+    light = circles(read('glyph-light.svg'))
+    dark = circles(read('glyph-dark.svg'))
+    mono = circles(read('glyph-mono.svg'))
+    tile = circles(read('tile.svg'))
 
-    # ink box and visual centre: tail/body and bubble (the fin and belly lie inside the body)
-    ink = flatten(p['body']) + flatten(p['bubble-layer'])
-    xs = [x for poly in ink for x, _ in poly]
-    ys = [y for poly in ink for _, y in poly]
-    box = (min(xs), min(ys), max(xs), max(ys))
-    tot = cx = cy = 0.0
-    for poly in ink:
-        a, x, y = area_centroid(poly)
-        tot += a
-        cx += a * x
-        cy += a * y
-    cx, cy = cx / tot, cy / tot
+    # One geometry for every master, or the mark would be a different mark.
+    geo = {k: (v['cx'], v['cy'], v['r']) for k, v in light.items()}
+    for name, master in (('dark', dark), ('mono', mono), ('tile', tile)):
+        other = {k: (v['cx'], v['cy'], v['r']) for k, v in master.items()}
+        if other != geo:
+            sys.exit(f'glyph-{name}.svg draws a different shape than glyph-light.svg')
+
+    cx, cy = light['ring']['cx'], light['ring']['cy']
+    r_ring = light['ring']['r']
+    r_dot = light['dot']['r']
+    stroke = light['ring']['stroke_width']
+    half = stroke / 2
+    box = (cx - r_ring - half, cy - r_ring - half, cx + r_ring + half, cy + r_ring + half)
     w, h = box[2] - box[0], box[3] - box[1]
+    # The ink is symmetric about the centre, so the centroid is the centre.
+    if abs((cx - box[0]) - w / 2) > 1e-6:
+        sys.exit('the mark is expected to be centred in its grid')
 
     out = f'''// GENERATED by tool/make_brand_mark.py from assets/brand/glyph-light.svg,
-// glyph-dark.svg and tile.svg. Do not edit; change the masters and run the tool.
+// glyph-dark.svg, glyph-mono.svg and tile.svg. Do not edit; change the masters
+// and run the tool.
 //
-// The dsh-go glyph in the launcher's 108 grid: the same placement as the themed
-// launcher layer (android/app/src/main/res/drawable/ic_launcher_monochrome.xml).
+// The DeepOne mark on its 200 grid: a ring and a centre dot. The launcher
+// layers draw the same shape (android/app/src/main/res/drawable/
+// ic_launcher_monochrome.xml), and the PNG icons are rasterised from it by
+// tool/make_launcher_icons.py.
 
 // dart format off
-import 'dart:typed_data';
-import 'dart:ui' as ui;
-import 'dart:ui' show Color, Offset, Path, Rect, Shader, TileMode;
+import 'dart:ui' show Color, Offset, Path, Rect;
 
-/// Paths, gradients and measurements of the brand glyph (see `brand_mark.dart`).
+/// Geometry, ink and measurements of the brand mark (see `brand_mark.dart`).
 abstract final class BrandGlyph {{
-  /// The glyph's ink box (tail, body and bubble).
+  /// The grid the masters draw on.
+  static const grid = 200.0;
+
+  /// The mark's ink box (the ring's outer edge).
   static const box = Rect.fromLTRB({f(box[0])}, {f(box[1])}, {f(box[2])}, {f(box[3])});
 
   /// Width / height of [box].
-  static const aspect = {w / h:.6f};
+  static const aspect = {(w / h):.6f};
 
-  /// Visual centre: the area centroid of the ink, in the grid.
+  /// Visual centre: the centre of the ink, in the grid.
   static const centroid = Offset({f(cx)}, {f(cy)});
 
-  /// The tile: the 72-unit visible square of the launcher icon.
+  /// Radius of the ring's centre line, and its stroke.
+  static const ringRadius = {d(r_ring)};
+  static const ringStroke = {d(stroke)};
+
+  /// Radius of the centre dot.
+  static const dotRadius = {d(r_dot)};
+
+  /// The ring, as a circle: stroke it with [ringStroke].
+  static final Path ring = Path()..addOval(Rect.fromCircle(center: centroid, radius: ringRadius));
+
+  /// The centre dot: fill it.
+  static final Path dot = Path()..addOval(Rect.fromCircle(center: centroid, radius: dotRadius));
+
+  /// The launcher tile: the 72-unit visible square of the 108 grid, on the
+  /// Mist Glass gradient.
   static const tileBox = Rect.fromLTWH(18, 18, 72, 72);
+  static const tileCorner = 0.32;
 
-  /// Tail, fin and body as one shape: the silhouette.
-  static final Path body = {dart_path(p['body'])};
+  /// Where the mark sits on the tile: centred, with the tile's padding.
+  static const tileMark = Rect.fromLTWH(23.76, 23.76, 60.48, 60.48);
 
-  /// The fin, behind the tail's stem (drawn over [body] in the colour glyph).
-  static final Path fin = {dart_path(p['fin-layer'])};
+  static const tileFrom = {color(TILE_FROM)};
+  static const tileTo = {color(TILE_TO)};
+  static const tileInk = {color(TILE_INK)};
 
-  /// The belly, in front of the stem (drawn over [body] in the colour glyph).
-  static final Path belly = {dart_path(p['belly-layer'])};
-
-  /// The bubble.
-  static final Path bubble = {dart_path(p['bubble-layer'])};
-
-  /// The tile's rounded square (the app icon's outline).
-  static final Path tile = {dart_path(pt['tile'])};
-
-  static final Shader tileFill = {dart_gradient(gt['tile-bg'])};
-
-  /// Gradients of the colour glyph: for light backgrounds, then for dark ones.
-  static final Shader tailLight = {dart_gradient(gl['tail'])};
-  static final Shader finLight = {dart_gradient(gl['fin'])};
-  static final Shader bellyLight = {dart_gradient(gl['belly'])};
-  static final Shader bubbleLight = {dart_gradient(gl['bubble'])};
-  static final Shader tailDark = {dart_gradient(gd['tail'])};
-  static final Shader finDark = {dart_gradient(gd['fin'])};
-  static final Shader bellyDark = {dart_gradient(gd['belly'])};
-  static final Shader bubbleDark = {dart_gradient(gd['bubble'])};
+  /// The ink on light and on dark pages, and the one-colour master.
+  static const lightInk = {color(light['ring']['stroke'])};
+  static const darkInk = {color(dark['ring']['stroke'])};
+  static const monoInk = {color(mono['ring']['stroke'])};
 }}
 '''
     open(OUT, 'w', encoding='utf-8').write(out)
     print(f'wrote {os.path.relpath(OUT, APP)}: box {box}, aspect {w / h:.4f}, '
-          f'centroid ({cx:.3f}, {cy:.3f}) = ({(cx - box[0]) / w:.4f}, {(cy - box[1]) / h:.4f}) of the box')
+          f'ring r{r_ring:g} w{stroke:g}, dot r{r_dot:g}')
 
 
 if __name__ == '__main__':

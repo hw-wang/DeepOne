@@ -35,7 +35,6 @@ import '../common/bleed.dart';
 import '../common/fluid_bits.dart';
 import '../common/smooth_size.dart';
 import '../common/ui_trace.dart';
-import '../pets/pet_perch.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'chat_rows.dart';
@@ -1773,28 +1772,25 @@ class _JumpToBottom extends StatelessWidget {
 
     return ValueListenableBuilder<bool>(
       valueListenable: visible,
-      builder: (context, show, _) => PetAvoid(
-        active: show,
-        child: IgnorePointer(
-          ignoring: !show,
-          child: AnimatedScale(
-            scale: show ? 1 : (fluid ? 0.6 : 0.8),
-            duration: fluid && show ? AppMotion.popCurve.duration : quick,
-            curve: fluid && show ? AppMotion.popCurve : AppMotion.enter,
-            child: AnimatedOpacity(
-              opacity: show ? 1 : 0,
-              duration: quick,
-              child: Semantics(
-                button: true,
-                label: waiting > 0 ? l10n.chatWaitingBackToBottom(waiting) : l10n.chatBackToBottom,
-                excludeSemantics: true,
-                onTap: onTap,
-                child: AnimatedSwitcher(
-                  duration: quick,
-                  layoutBuilder: (current, previous) =>
-                      Stack(alignment: Alignment.centerRight, children: [...previous, ?current]),
-                  child: waiting > 0 ? pill : circle,
-                ),
+      builder: (context, show, _) => IgnorePointer(
+        ignoring: !show,
+        child: AnimatedScale(
+          scale: show ? 1 : (fluid ? 0.6 : 0.8),
+          duration: fluid && show ? AppMotion.popCurve.duration : quick,
+          curve: fluid && show ? AppMotion.popCurve : AppMotion.enter,
+          child: AnimatedOpacity(
+            opacity: show ? 1 : 0,
+            duration: quick,
+            child: Semantics(
+              button: true,
+              label: waiting > 0 ? l10n.chatWaitingBackToBottom(waiting) : l10n.chatBackToBottom,
+              excludeSemantics: true,
+              onTap: onTap,
+              child: AnimatedSwitcher(
+                duration: quick,
+                layoutBuilder: (current, previous) =>
+                    Stack(alignment: Alignment.centerRight, children: [...previous, ?current]),
+                child: waiting > 0 ? pill : circle,
               ),
             ),
           ),

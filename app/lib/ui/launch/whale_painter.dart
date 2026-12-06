@@ -14,7 +14,7 @@ import 'package:flutter/material.dart';
 import '../../launch/custom_launch.dart';
 import '../../launch/whale_motion.dart';
 import '../../state/app_info.dart';
-import '../shell/brand_glyph.g.dart';
+import 'whale_glyph.g.dart';
 import '../theme/theme.dart';
 
 typedef _W = WhaleMotion;
@@ -201,9 +201,9 @@ class WhalePainter extends CustomPainter {
         ..save()
         ..translate(_W.cx - 54 * _W.k, _W.cy - 54 * _W.k)
         ..scale(_W.k);
-      _edge(canvas, BrandGlyph.body, glow, 1);
+      _edge(canvas, WhaleGlyph.body, glow, 1);
       canvas
-        ..clipPath(BrandGlyph.body)
+        ..clipPath(WhaleGlyph.body)
         ..drawRect(const Rect.fromLTWH(20, 20, 70, 70), Paint()..color = _innerGlow(glow))
         ..restore();
     }
@@ -343,8 +343,8 @@ class WhalePainter extends CustomPainter {
   }
 
   static final _markInk = Path()
-    ..addPath(BrandGlyph.body, Offset.zero)
-    ..addPath(BrandGlyph.bubble, Offset.zero);
+    ..addPath(WhaleGlyph.body, Offset.zero)
+    ..addPath(WhaleGlyph.bubble, Offset.zero);
 
   // ── The water's surface: on the water, then rising with the lockup as the wordmark's line ──
 
@@ -453,7 +453,7 @@ class WhalePainter extends CustomPainter {
         canvas
           ..save()
           ..clipPath(_notFin)
-          ..drawPath(BrandGlyph.body, fill(dark ? BrandGlyph.tailDark : BrandGlyph.tailLight))
+          ..drawPath(WhaleGlyph.body, fill(dark ? WhaleGlyph.tailDark : WhaleGlyph.tailLight))
           ..restore()
           // A soft fillet at the joint: no hairline gap while the fin wags.
           ..drawCircle(
@@ -462,7 +462,7 @@ class WhalePainter extends CustomPainter {
             Paint()..color = _c.finJoint.withValues(alpha: alpha),
           );
       } else {
-        canvas.drawPath(BrandGlyph.body, fill(dark ? BrandGlyph.tailDark : BrandGlyph.tailLight));
+        canvas.drawPath(WhaleGlyph.body, fill(dark ? WhaleGlyph.tailDark : WhaleGlyph.tailLight));
       }
       const j = WhaleMotion.finJoint;
       canvas
@@ -470,18 +470,18 @@ class WhalePainter extends CustomPainter {
         ..translate(j.dx, j.dy)
         ..rotate(flick)
         ..translate(-j.dx, -j.dy)
-        ..drawPath(BrandGlyph.fin, fill(dark ? BrandGlyph.finDark : BrandGlyph.finLight))
+        ..drawPath(WhaleGlyph.fin, fill(dark ? WhaleGlyph.finDark : WhaleGlyph.finLight))
         ..restore()
-        ..drawPath(BrandGlyph.belly, fill(dark ? BrandGlyph.bellyDark : BrandGlyph.bellyLight));
+        ..drawPath(WhaleGlyph.belly, fill(dark ? WhaleGlyph.bellyDark : WhaleGlyph.bellyLight));
     }
-    if (ball) canvas.drawPath(BrandGlyph.bubble, fill(dark ? BrandGlyph.bubbleDark : BrandGlyph.bubbleLight));
+    if (ball) canvas.drawPath(WhaleGlyph.bubble, fill(dark ? WhaleGlyph.bubbleDark : WhaleGlyph.bubbleLight));
     canvas.restore();
   }
 
   static final _notFin = Path()
     ..fillType = PathFillType.evenOdd
     ..addRect(const Rect.fromLTWH(0, 0, 108, 108))
-    ..addPath(BrandGlyph.fin, Offset.zero);
+    ..addPath(WhaleGlyph.fin, Offset.zero);
 
   // ── Water ──
 
@@ -889,7 +889,7 @@ class WhalePainter extends CustomPainter {
       canvas.save();
       inGrid();
       canvas
-        ..drawRect(_grid, _fill(dark ? BrandGlyph.tailDark : BrandGlyph.tailLight, markIn))
+        ..drawRect(_grid, _fill(dark ? WhaleGlyph.tailDark : WhaleGlyph.tailLight, markIn))
         ..restore();
     }
     // The left fluke flushes with the small fin's colours.
@@ -899,7 +899,7 @@ class WhalePainter extends CustomPainter {
         ..clipPath(fin);
       inGrid();
       canvas
-        ..drawRect(_grid, _fill(dark ? BrandGlyph.finDark : BrandGlyph.finLight, finIn))
+        ..drawRect(_grid, _fill(dark ? WhaleGlyph.finDark : WhaleGlyph.finLight, finIn))
         ..restore();
     }
     canvas
@@ -914,7 +914,7 @@ class WhalePainter extends CustomPainter {
       canvas.save();
       inGrid();
       canvas
-        ..drawPaint(_fill(dark ? BrandGlyph.bellyDark : BrandGlyph.bellyLight, markIn))
+        ..drawPaint(_fill(dark ? WhaleGlyph.bellyDark : WhaleGlyph.bellyLight, markIn))
         ..restore();
     }
     canvas.restore();

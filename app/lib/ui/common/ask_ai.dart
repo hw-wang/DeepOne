@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
+import '../../state/android_features.dart' show operatingSystemProvider;
 import '../../state/ask_ai.dart';
 import '../../state/compose_inbox.dart';
 import '../../state/connection_state.dart';
@@ -42,6 +43,7 @@ Future<void> askAiQuestion(BuildContext context, String question, {String guideP
     guidePage,
     route: route,
     read: container.read(guidePageReaderProvider),
+    harmony: container.read(operatingSystemProvider) == 'ohos',
   );
   if (!context.mounted) return;
   // The chat first, then the fill: the composer takes focus on the route

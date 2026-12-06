@@ -20,6 +20,7 @@ import 'hosts_state.dart';
 import 'permission_default_repair.dart';
 import 'provider_backend.dart';
 import 'provider_keys.dart';
+import 'search_fallback.dart';
 import 'settings_state.dart';
 
 /// A connected DSH host: the on-device engine, an SSH host or a relay device.
@@ -146,6 +147,9 @@ class LocalConnectionController extends AsyncNotifier<HostConnection?> {
     if (!r.mounted) return null;
     await _pushModelEndpoint(client);
     await _pushWebSearchEndpoint(client);
+    // Free search first, New API last, without asking the person to configure
+    // anything. No-op when the plugin is missing or a profile overlay owns it.
+    await applySearchFallback(client);
     // Custom providers' keys kept on the phone go back in where the engine
     // lost them; never awaited (the catalog refreshes when they land).
     unawaited(

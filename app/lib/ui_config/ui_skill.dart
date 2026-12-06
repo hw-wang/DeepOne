@@ -24,7 +24,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/l10n.dart';
 import '../runtime/runtime_bridge.dart';
 import '../runtime/runtime_state.dart';
-import '../state/android_features.dart' show operatingSystemProvider;
 import '../state/hosts_state.dart';
 import 'ui_config_state.dart';
 
@@ -37,24 +36,10 @@ const uiSkillAssetDir = 'assets/skills/dsh-go-ui/';
 /// Installed and kept current exactly like [uiSkillName], in its own folder.
 const pluginSkillName = 'dsh-go-plugin';
 
-/// The third: the app's own user guide (docs/guide, built into
-/// assets/skills/dsh-go-guide/ by tool/guide_sync.py), so the agent can answer
-/// how to use the app. Read-only; installed and kept current the same way.
-const guideSkillName = 'dsh-go-guide';
-
-/// The fourth: troubleshooting and bug-report playbook. Reads the diagnostics
+/// The third: troubleshooting and bug-report playbook. Reads the diagnostics
 /// snapshot the app writes into the engine (`$DSH_HOME/dsh-app/diagnostics.md`)
 /// and turns a symptom into a redacted environment summary / issue draft.
 const supportSkillName = 'dsh-go-support';
-
-/// Uses the same report, prompt and checked adapter as companion light mode.
-const companionAdaptSkillName = 'companion-adapt';
-
-/// The fifth: turns a clawd-on-desk theme into an importable pet pack. The converter
-/// and its friends ship as text next to SKILL.md (app/tool/pet_theme_convert.py is
-/// the source of truth) and are written to the skill folder's scripts/ so the agent
-/// can run them on the host.
-const petThemeSkillName = 'pet-theme';
 
 /// The managed line inside SKILL.md's front matter.
 const uiSkillManagedMarker = '# dsh-go:managed';
@@ -167,6 +152,31 @@ Future<UiSkillInstallResult> installUiSkill(Directory rootfs, UiSkillBundle bund
   return changed ? UiSkillInstallResult.updated : UiSkillInstallResult.unchanged;
 }
 
+/// Skills the app used to install but no longer ships. Their folder is removed
+/// on the next launch while the engine is stopped, but only while SKILL.md
+/// still carries the managed line: a folder the person took over stays theirs.
+const retiredSkillNames = ['dsh-go-guide', 'companion-adapt', 'pet-theme'];
+
+/// Deletes the app-managed folders of [retiredSkillNames] under [rootfs].
+/// Only call this while the engine is stopped: the running engine watches that
+/// root, and its live skill transactions belong to the native installer.
+void removeRetiredUiSkills(Directory rootfs) {
+  final skills = Directory('${rootfs.path}/root/.dsh/skills');
+  for (final name in retiredSkillNames) {
+    final dir = Directory('${skills.path}/$name');
+    String text;
+    try {
+      text = File('${dir.path}/SKILL.md').readAsStringSync();
+    } catch (_) {
+      continue;
+    }
+    if (!isManagedUiSkill(text)) continue;
+    try {
+      dir.deleteSync(recursive: true);
+    } catch (_) {}
+  }
+}
+
 // ── On-device auto-install ──────────────────────────────────────────────────
 
 typedef UiSkillBundleLoader = Future<UiSkillBundle> Function();
@@ -175,13 +185,9 @@ final uiSkillBundleLoaderProvider = Provider<UiSkillBundleLoader>((ref) => loadU
 
 /// The other skills installed next to [uiSkillName] on each engine start.
 final extraSkillLoadersProvider = Provider<List<UiSkillBundleLoader>>((ref) {
-  final os = ref.watch(operatingSystemProvider);
   return [
     () => loadUiSkillBundle(null, pluginSkillName),
-    () => loadUiSkillBundle(null, guideSkillName, os),
     () => loadUiSkillBundle(null, supportSkillName),
-    () => loadUiSkillBundle(null, companionAdaptSkillName),
-    () => loadUiSkillBundle(null, petThemeSkillName),
   ];
 });
 
@@ -212,7 +218,25 @@ class UiSkillAutoInstaller extends Notifier<UiSkillInstallResult?> {
     r.listen<RuntimeStatus>(localRuntimeProvider.select((runtime) => runtime.status), (_, status) {
       drain.update(status);
     }, fireImmediately: true);
+    unawaited(_retire(r));
     return null;
+  }
+
+  /// Removes a skill the app no longer ships, before the engine starts.
+  Future<void> _retire(Ref r) async {
+    try {
+      bool stopped() {
+        final phase = r.read(localRuntimeProvider).status.phase;
+        return phase != RuntimePhase.running && !phase.isBusy;
+      }
+
+      if (!stopped()) return;
+      final root = await r.read(uiRootfsResolverProvider)();
+      if (root == null || !stopped()) return;
+      removeRetiredUiSkills(root);
+    } catch (_) {
+      // Missing engine files: the next launch tries again.
+    }
   }
 
   /// The active batch and its one coalesced successor, if any (tests await it).

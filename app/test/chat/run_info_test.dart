@@ -111,10 +111,10 @@ void main() {
           },
       ];
       expect(labels, [
-        '思考', '读取', '搜索', //
-        '思考', '更新待办', '编辑',
-        '思考', '等待确认', '运行',
-        '思考', '写入', '更新待办',
+        '模型', '读取', '搜索', //
+        '模型', '更新待办', '编辑',
+        '模型', '等待确认', '运行',
+        '模型', '写入', '更新待办',
         '回复',
       ]);
       final wait = (rows[7] as SpanRow).span;
@@ -182,7 +182,7 @@ void main() {
           assistant(2, '', reasoning: '嗯', streaming: true),
         ],
       );
-      expect(runActivityOf(thinking)!.title, '思考中');
+      expect(runActivityOf(thinking)!.title, '模型正在处理');
     });
   });
 

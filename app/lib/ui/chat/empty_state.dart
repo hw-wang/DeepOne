@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
-import '../../pets/pet_signals.dart' show petTakesWhaleProvider;
 import '../common/expand_reveal.dart';
 import '../common/fade_in.dart';
 import '../common/pressable.dart';
@@ -13,7 +12,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'empty_actions.dart';
 import 'widgets/stream_row.dart' show StreamChevron;
-import 'widgets/whale_tail.dart';
+import 'widgets/mark_pulse.dart';
 
 /// 一条建议:一枚带色底的线性小图标 + 标题 + 一行说明,点了把 [prompt] 填进输入条。
 class ChatSuggestion {
@@ -22,7 +21,10 @@ class ChatSuggestion {
       _prompt = prompt,
       _defaultIndex = null;
 
-  const ChatSuggestion._default(this.icon, this._defaultIndex, this.tint) : _label = null, _prompt = null, _detail = null;
+  const ChatSuggestion._default(this.icon, this._defaultIndex, this.tint)
+    : _label = null,
+      _prompt = null,
+      _detail = null;
 
   final IconData icon;
   final SuggestionTint tint;
@@ -206,9 +208,9 @@ class ChatEmptyState extends StatelessWidget {
       color: theme.colorScheme.onSurface,
     );
     final greetingStyle = emptySpec.useReadingFontForGreeting
-        ? themeStyle.readingTextStyle(baseGreeting).copyWith(
-            fontSize: (compact ? 24 : 32) * themeStyle.typography.headingScale,
-          )
+        ? themeStyle
+              .readingTextStyle(baseGreeting)
+              .copyWith(fontSize: (compact ? 24 : 32) * themeStyle.typography.headingScale)
         : baseGreeting;
     final effectiveSlotGap = compact ? 10.0 : slotGap;
     final effectiveOptionsGap = compact ? 8.0 : optionsGap;
@@ -269,32 +271,23 @@ class ChatEmptyState extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // DeepPad: no whale mascot on the chat page. The default hero
-              // (a still whale tail) is skipped with the pet; other hero
-              // styles still show.
+              // No mascot on the chat page: the default hero (a still whale
+              // tail) is skipped; other hero styles still show.
               if (emptySpec.heroStyle != ThemeHeroStyle.hidden && emptySpec.heroStyle != ThemeHeroStyle.whale)
                 enter(
-                  Consumer(
-                    builder: (context, ref, child) => AnimatedOpacity(
-                      opacity: ref.watch(petTakesWhaleProvider) ? 0 : 1,
-                      duration: AppMotion.of(context, AppMotion.standard),
-                      curve: AppMotion.std,
-                      child: child,
+                  Padding(
+                    padding: EdgeInsets.only(
+                      bottom: compact
+                          ? 8
+                          : switch (emptySpec.heroStyle) {
+                              ThemeHeroStyle.badge || ThemeHeroStyle.seal => 18,
+                              _ => 12,
+                            },
                     ),
-                    child: Padding(
-                      padding: EdgeInsets.only(
-                        bottom: compact
-                            ? 8
-                            : switch (emptySpec.heroStyle) {
-                                ThemeHeroStyle.badge || ThemeHeroStyle.seal => 18,
-                                _ => 12,
-                              },
-                      ),
-                      child: onLine(
-                        Align(
-                          alignment: blockAlign,
-                          child: _buildHero(context, theme, themeStyle, emptySpec, compact: compact),
-                        ),
+                    child: onLine(
+                      Align(
+                        alignment: blockAlign,
+                        child: _buildHero(context, theme, themeStyle, emptySpec, compact: compact),
                       ),
                     ),
                   ),
@@ -388,7 +381,7 @@ class ChatEmptyState extends StatelessWidget {
       ),
       child: Padding(
         padding: EdgeInsets.all((compact ? 8 : 10) * scale),
-        child: WhaleTail(still: true, height: (compact ? 20 : 26) * scale, color: scheme.primary),
+        child: MarkPulse(still: true, height: (compact ? 20 : 26) * scale, color: scheme.primary),
       ),
     );
     final glyph = emptySpec.heroGlyph;
@@ -396,12 +389,12 @@ class ChatEmptyState extends StatelessWidget {
     TextStyle glyphStyle(double size, Color color) =>
         theme.textTheme.displaySmall!.copyWith(fontSize: size * scale, height: 1.1, color: color);
     return switch (emptySpec.heroStyle) {
-      ThemeHeroStyle.whale => WhaleTail(
+      ThemeHeroStyle.whale => MarkPulse(
         still: true,
         height: (compact ? 30 : 40) * scale,
         // Under a pack the tail takes the pack's colour; lifted on dark, where 0.4 sinks into the page.
         color: themeStyle.pack == null
-            ? whaleColorFor(theme.brightness).withValues(alpha: 0.4)
+            ? markColorFor(theme.brightness).withValues(alpha: 0.4)
             : scheme.primary.withValues(alpha: theme.brightness == Brightness.dark ? 0.6 : 0.45),
       ),
       ThemeHeroStyle.glyph when glyph != null => Text(glyph, style: glyphStyle(compact ? 32 : 40, scheme.primary)),
@@ -453,12 +446,7 @@ class ChatEmptyState extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       if (suggestions.isNotEmpty)
-        SuggestionCards(
-          suggestions: suggestions,
-          enabled: connected,
-          onSuggestion: onSuggestion,
-          firstIndex: order,
-        ),
+        SuggestionCards(suggestions: suggestions, enabled: connected, onSuggestion: onSuggestion, firstIndex: order),
       if (connected && tipList.isNotEmpty) ...[
         const SizedBox(height: tipGap),
         FadeSlideIn(

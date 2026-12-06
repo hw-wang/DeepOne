@@ -107,7 +107,6 @@ class _MarketSliverState extends ConsumerState<MarketSliver> {
       ],
       data: (catalog) {
         final results = filterMarket(catalog, filter);
-        final hidden = hiddenWebOnlyCount(catalog, filter);
         final categories = [
           for (final c in catalog.categories)
             if (filter.showWebOnly ||
@@ -152,16 +151,6 @@ class _MarketSliverState extends ConsumerState<MarketSliver> {
                       style: AppType.tabular(theme.textTheme.bodySmall!.copyWith(color: colors.textTertiary)),
                     ),
                   ),
-                  if (hidden > 0 || filter.showWebOnly)
-                    TextButton(
-                      style: TextButton.styleFrom(
-                        minimumSize: const Size(0, 32),
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        textStyle: theme.textTheme.labelMedium,
-                      ),
-                      onPressed: () => ref.read(marketFilterProvider.notifier).setShowWebOnly(!filter.showWebOnly),
-                      child: Text(filter.showWebOnly ? l10n.pluginsHideWeb : l10n.pluginsShowWebCount(hidden)),
-                    ),
                 ],
               ),
             ),

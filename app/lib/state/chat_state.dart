@@ -9,8 +9,10 @@ import '../diagnostics/app_error_log.dart';
 import '../l10n/l10n.dart';
 import '../usage/usage_stats.dart';
 import 'attachments.dart';
+import 'boundary_check.dart';
 import 'chat_error_text.dart';
 import 'connection_state.dart';
+import 'disclaimer.dart';
 import 'hosts_state.dart';
 import 'models_state.dart';
 import 'notify_state.dart' show appForegroundProvider, callChatProvider;
@@ -462,7 +464,18 @@ class ChatController extends Notifier<ChatState> {
   ChatController(this.sessionId);
 
   final String sessionId;
-  final ChatTranscript _transcript = ChatTranscript();
+  late final ChatTranscript _transcript = ChatTranscript(finalAnswerTransform: _finalAnswerTransform);
+
+  /// A turn's last answer lands here when `turn/end` arrives: the boundary
+  /// check sees it first, then the fixed notices are appended. The check is
+  /// observe-only today — it records hits and returns the text unchanged;
+  /// setting [BoundaryCheck.handler] upgrades it to rewrite or block without
+  /// touching this call site. Must stay idempotent: a rebuild replays events.
+  String _finalAnswerTransform(String answer, String prompt) {
+    final checked = BoundaryCheck.instance.apply(answer, prompt: prompt, sessionId: sessionId);
+    return withDisclaimers(checked, prompt);
+  }
+
   int? _usageTurn;
   String? _usageAttempt;
   void Function(UsageOutcome, {UsageOperation? actual})? _usageTurnEnd;

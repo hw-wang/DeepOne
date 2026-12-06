@@ -35,11 +35,11 @@
   "pluginsNamespaceThinkingTranslation": "思考翻译",
   "pluginsNamespaceTranslation": "翻译",
   "pluginsNamespaceLanguage": "语言",
-  "pluginsNamespaceWebAppearance": "网页版外观",
-  "pluginsNamespaceWebChat": "网页版对话",
-  "pluginsNamespaceWebInput": "网页版输入",
-  "pluginsNamespaceWebSettings": "网页版设置",
-  "pluginsNamespaceWebGeneral": "网页版通用",
+  "pluginsNamespaceWebAppearance": "界面外观",
+  "pluginsNamespaceWebChat": "对话",
+  "pluginsNamespaceWebInput": "输入",
+  "pluginsNamespaceWebSettings": "设置",
+  "pluginsNamespaceWebGeneral": "通用",
   "pluginsNamespaceAutoReview": "自动审查",
   "pluginsNamespaceAgentTeam": "智能体团队",
   "pluginsNamespaceVoiceInput": "语音输入",
@@ -157,15 +157,6 @@
   "pluginsAll": "全部",
   "pluginsMarketCount": "{count} 个插件 · 来自 dshfind",
   "@pluginsMarketCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "pluginsHideWeb": "隐藏网页版插件",
-  "pluginsShowWebCount": "显示 {count} 个网页版插件",
-  "@pluginsShowWebCount": {
     "placeholders": {
       "count": {
         "type": "int"

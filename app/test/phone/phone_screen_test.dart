@@ -97,7 +97,7 @@ void main() {
   }
 
   group('问 AI', () {
-    const question = '/dsh-go-guide 手机操控是怎么工作的？有什么风险？';
+    const question = '关于 DeepOne App：手机操控是怎么工作的？有什么风险？';
     String? queued(WidgetTester tester) =>
         ProviderScope.containerOf(tester.element(find.byType(MaterialApp)))
             .read(composeInboxProvider)
@@ -108,7 +108,7 @@ void main() {
       await pumpPhone(tester, const PhoneControlScreen());
       await tester.tap(find.byTooltip('问 AI'));
       await tester.pumpAndSettle();
-      expect(queued(tester), question);
+      expect(queued(tester), startsWith(question));
     });
 
     testWidgets('the disclosure offers it, and asking leaves phone control off', (tester) async {
@@ -125,7 +125,7 @@ void main() {
       expect(find.text('开启手机操控前'), findsNothing);
       expect(h.native!.callsOf('setEnabled'), isEmpty);
       expect((await SharedPreferences.getInstance()).getBool(PhoneController.disclosureKey), isNot(true));
-      expect(queued(tester), question);
+      expect(queued(tester), startsWith(question));
     });
   });
 

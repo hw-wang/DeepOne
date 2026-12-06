@@ -5,8 +5,6 @@
 
 import 'package:dsh_app/links/page_links.dart';
 import 'package:dsh_app/l10n/l10n.dart';
-import 'package:dsh_app/pets/pet_prefs.dart';
-import 'package:dsh_app/pets/pet_signals.dart';
 import 'package:dsh_app/remote/relay/dsh_remote_backend.dart';
 import 'package:dsh_app/remote/relay/webrtc_peer.dart';
 import 'package:dsh_app/remote/secret_store.dart';
@@ -27,8 +25,6 @@ import 'package:dsh_app/ui/notify/background_pause_host.dart';
 import 'package:dsh_app/ui/onboarding/access_step.dart';
 import 'package:dsh_app/ui/onboarding/connect_page.dart';
 import 'package:dsh_app/ui/onboarding/runtime_setup_page.dart';
-import 'package:dsh_app/ui/pets/overlay_settings_tile.dart';
-import 'package:dsh_app/ui/pets/pet_settings_page.dart';
 import 'package:dsh_app/ui/phone/phone_control_screen.dart';
 import 'package:dsh_app/ui/phone/system_actions_page.dart';
 import 'package:dsh_app/ui/plugins/native/native_taps.dart' show openNativePage;
@@ -54,7 +50,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../onboarding/parallel_setup_support.dart';
-import '../pets/support.dart' show FixedPetPrefs, diskPack;
 import '../phone/support.dart' show FixedActiveHost, FixedHosts;
 import '../safe_mode/support.dart' show FakeBridge, failedAt;
 import '../shell/golden_harness.dart';
@@ -438,30 +433,6 @@ void main() {
         await tester.pump(const Duration(seconds: 1));
       });
     }
-  });
-
-  group('宠物设置', () {
-    List<Override> pets() => [
-      petPackProvider.overrideWith((ref, id) async => diskPack(id)),
-      petPrefsProvider.overrideWith(() => FixedPetPrefs(const PetPrefs(loaded: true))),
-    ];
-
-    testWidgets('on Android: App 外显示', (tester) async {
-      await _pump(tester, const PetSettingsPage(), android: true, overrides: pets());
-      expect(find.byType(PetOverlaySettingsSection), findsOneWidget);
-    });
-
-    testWidgets('on HarmonyOS: the in-app pet\'s rows only', (tester) async {
-      await _pump(tester, const PetSettingsPage(), android: false, overrides: pets());
-      expect(find.byType(PetOverlaySettingsSection), findsNothing);
-      expect(find.text(_zh.botsPetSize), findsOneWidget);
-      expect(find.text(_zh.botsPetQuiet), findsOneWidget);
-    });
-
-    testWidgets('on iOS: the optional out-of-app pet section remains available', (tester) async {
-      await _pump(tester, const PetSettingsPage(), android: false, os: 'ios', overrides: pets());
-      expect(find.byType(PetOverlaySettingsSection), findsOneWidget);
-    });
   });
 
   group('主题', () {

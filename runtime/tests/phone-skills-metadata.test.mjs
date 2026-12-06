@@ -21,7 +21,9 @@ test('the model index names parameters and sends scripted skills to run', () => 
   assert.equal(row.hasScript, true);
   assert.deepEqual(row.parameterNames, ['query']);
   assert.equal(row.needsRelearn, undefined);
-  assert.match(row.description, /\[可直接回放\]/);
+  // D1: description/whenToUse already ride the skill catalog; the index must not repeat them.
+  assert.equal(row.description, undefined);
+  assert.equal(row.whenToUse, undefined);
   assert.match(text, /用 run 的 skill 形式直接回放/);
   assert.match(text, /params 按所列参数名传值/);
   assert(!text.includes('Search text'));
@@ -43,7 +45,8 @@ test('legacy entries keep their original body and have no scripted run guidance'
   assert.equal(row.hasScript, undefined);
   assert.equal(row.parameterNames, undefined);
   assert.equal(row.needsRelearn, undefined);
-  assert(!row.description.includes('[可直接回放]'));
+  assert.equal(row.description, undefined);
+  assert.equal(row.whenToUse, undefined);
   assert(!text.includes('params'));
 });
 
@@ -52,7 +55,6 @@ test('a relearn marker is visible without changing selection or the original pro
   const [row] = rows(indexText(state([skill])));
   assert.equal(row.name, skill.name);
   assert.equal(row.needsRelearn, true);
-  assert.match(row.description, /\[需重新学习\]/);
   assert.match(skillContent(skill), /需要重新学习：是/);
   assert(skillContent(skill).endsWith(body));
 });

@@ -292,723 +292,6 @@ class L10nEn extends L10n {
   String get accessPageSubtitle => 'What each feature needs from Android';
 
   @override
-  String get activityThinkingUntangle => 'Hmm… let me untangle this';
-
-  @override
-  String get activityThinkingWorkThrough => 'Let’s work through this';
-
-  @override
-  String get activityThinkingGears => 'Brain gears turning';
-
-  @override
-  String get activityThinkingSecond => 'Give me a second';
-
-  @override
-  String get activityThinkingSmoking => 'Brain’s working overtime';
-
-  @override
-  String get activityThinkingOnIt => 'Thinking, thinking';
-
-  @override
-  String get activityThinkingNoRush => 'One thought at a time';
-
-  @override
-  String get activityThinkingPonder => 'Let me ponder that';
-
-  @override
-  String get activityThinkingLogic => 'Sorting out the logic';
-
-  @override
-  String get activityThinkingBrain => 'Putting my brain to work';
-
-  @override
-  String get activityThinkingSort => 'Let me sort this out';
-
-  @override
-  String get activityThinkingMemory => 'Searching my memory';
-
-  @override
-  String get activityThinkingStorm => 'Brainstorming';
-
-  @override
-  String get activityThinkingSavor => 'Hmm… let that sink in';
-
-  @override
-  String get activityThinkingMoment => 'One moment, thinking';
-
-  @override
-  String get activityThinkingHeadScratch => 'Scratching my head…';
-
-  @override
-  String get activityThinkingPlayOut => 'Let’s see how this lands';
-
-  @override
-  String get activityThinkingLoading => 'Thoughts loading';
-
-  @override
-  String get activityThinkingMulling => 'Mulling it over';
-
-  @override
-  String get activityThinkingBreakDown => 'Hmm… let me break it down';
-
-  @override
-  String get activityThinkingTrain => 'All aboard the thought train';
-
-  @override
-  String get activityThinkingSomething => 'Hmm… there’s something here';
-
-  @override
-  String get activityThinkingJog => 'Taking this idea for a jog';
-
-  @override
-  String get activityThinkingPicture => 'Wait, I can picture it';
-
-  @override
-  String get activityThinkingBubbles => 'Thought bubbles';
-
-  @override
-  String get activityThinkingWaves => 'Brainwaves incoming';
-
-  @override
-  String get activityThinkingCoffee => 'Brain’s brewing coffee';
-
-  @override
-  String get activityThinkingDraft => 'Drafting it in my head';
-
-  @override
-  String get activityThinkingComing => 'Ah, it’s coming to me';
-
-  @override
-  String get activityThinkingBubbling => 'Ideas bubbling up';
-
-  @override
-  String get activityThinkingTackle => 'Rolling up my sleeves';
-
-  @override
-  String get activityThinkingSpark => 'A spark of an idea';
-
-  @override
-  String get activityThinkingLogicFirst => 'Let’s sort the logic first';
-
-  @override
-  String get activityThinkingLocate => 'Pinpointing it';
-
-  @override
-  String get activityThinkingInvestigate => 'Looking into it';
-
-  @override
-  String get activityThinkingGif => 'thinking.gif';
-
-  @override
-  String get activityThinkingLook => 'Lemme take a look';
-
-  @override
-  String get activityThinkingInteresting => 'Hmm… interesting';
-
-  @override
-  String get activityThinkingHands => 'Warming up my brain';
-
-  @override
-  String get activityThinkingFiveMinutes => 'Five minutes. Quite a project';
-
-  @override
-  String get activityThinkingSerious => 'Time to get serious';
-
-  @override
-  String get activityThinkingTricky => 'This is a bit tricky';
-
-  @override
-  String get activityThinkingAscend => 'Reaching a higher plane';
-
-  @override
-  String get activityThinkingAlmostPromise => 'Almost there, promise';
-
-  @override
-  String get activityThinkingLongWay => 'Took the scenic route';
-
-  @override
-  String get activityThinkingWrapping => 'Wrapping things up';
-
-  @override
-  String get activityThinkingSong => 'Give me one song’s worth';
-
-  @override
-  String get activityThinkingBigMove => 'Preparing the big move';
-
-  @override
-  String get activityThinkingSimple => 'Easy request. Or is it?';
-
-  @override
-  String get activityThinkingOneMinute => 'One minute, still thinking';
-
-  @override
-  String get activityThinkingChallenge => 'Now that’s a challenge';
-
-  @override
-  String get activityThinkingDig => 'Let me dig a little deeper';
-
-  @override
-  String get activityThinkingNotSimple => 'There’s more to this';
-
-  @override
-  String get activityThinkingDeep => 'Going down the rabbit hole';
-
-  @override
-  String get activityThinkingBurning => 'Brain cells firing away';
-
-  @override
-  String get activityThinkingNearlyClear => 'Almost cracked it';
-
-  @override
-  String get activityThinkingTwisty => 'This one’s a little twisty…';
-
-  @override
-  String get activityThinkingWorkout => 'Giving my brain a workout…';
-
-  @override
-  String get activityThinkingStay => 'Stay with me, almost there';
-
-  @override
-  String get activityThinkingCloser => 'Let me think this through';
-
-  @override
-  String get activityThinkingThirtySeconds => '30 seconds in, staying cool';
-
-  @override
-  String get activityThinkingSoon => 'Hang tight, nearly there';
-
-  @override
-  String get activityThinkingAnotherPass => 'Let me take another pass';
-
-  @override
-  String get activityThinkingTrack => 'Locked in, still on track';
-
-  @override
-  String get activityThinkingLead => 'Getting somewhere';
-
-  @override
-  String get activityThinkingCircles => 'Going in circles…';
-
-  @override
-  String get activityThinkingAnyMoment => 'Any moment now';
-
-  @override
-  String get activityThinkingStillLocate => 'Still narrowing it down';
-
-  @override
-  String get activityWaitingCall => 'Calling the model…';
-
-  @override
-  String get activityWaitingOnWay => 'Model’s on its way';
-
-  @override
-  String get activityWaitingSpeak => 'Waiting for a word…';
-
-  @override
-  String get activityWaitingWords => 'Finding the right words';
-
-  @override
-  String get activityWaitingAwake => 'Waking the model up…';
-
-  @override
-  String get activityWaitingStretch => 'Letting it stretch';
-
-  @override
-  String get activityWaitingYawn => 'The model just yawned';
-
-  @override
-  String get activityWaitingComing => 'Model: on my way';
-
-  @override
-  String get activityWaitingText => 'Waiting for the first words';
-
-  @override
-  String get activityWaitingQueue => 'Still in the queue';
-
-  @override
-  String get activityWaitingBrew => 'Something’s brewing';
-
-  @override
-  String get activityWaitingWater => 'Model’s taking a sip';
-
-  @override
-  String get activityWaitingWarmup => 'Letting it warm up';
-
-  @override
-  String get activityWaitingMeditate => 'Model’s meditating';
-
-  @override
-  String get activityWaitingBlink => 'Waiting for it to blink';
-
-  @override
-  String get activityWaitingMoment => 'It says, “one moment”';
-
-  @override
-  String get activityWritingWords => 'Finding the words';
-
-  @override
-  String get activityWritingTyping => 'Typing away';
-
-  @override
-  String get activityWritingInspired => 'Words flowing like magic';
-
-  @override
-  String get activityWritingOnIt => 'Writing, writing';
-
-  @override
-  String get activityWritingCareful => 'Choosing each word';
-
-  @override
-  String get activityWritingFlow => 'All in one flow';
-
-  @override
-  String get activityWritingPlain => 'Putting it in plain words';
-
-  @override
-  String get activityWritingIdeas => 'Putting ideas into words';
-
-  @override
-  String get activityWritingKeys => 'Tapping away';
-
-  @override
-  String get activityWritingAlmost => 'Almost done writing';
-
-  @override
-  String get activityWritingTell => 'Let me tell you';
-
-  @override
-  String get activityWritingFast => 'Writing up a storm';
-
-  @override
-  String get activityWritingBreeze => 'Words flying onto the page';
-
-  @override
-  String get activityWritingFormat => 'Tidying up the layout';
-
-  @override
-  String get activityNightAscend => 'Transcending bedtime…';
-
-  @override
-  String get activityNightHello => 'A little late-night hello';
-
-  @override
-  String get activityNightOwl => 'You’re a night owl too?';
-
-  @override
-  String get activityNightMoon => 'If the moon’s up, I’m up';
-
-  @override
-  String get activityNightSlow => 'Late-night brain, go easy';
-
-  @override
-  String get activityNightChampion => 'Night owl champion online';
-
-  @override
-  String get activityNightSleepy => 'Sleepy, but I’ve got this';
-
-  @override
-  String get activityNightMidnight => 'Still going past midnight';
-
-  @override
-  String get activityNightOpen => 'Open for the night shift';
-
-  @override
-  String get activityNightStars => 'Even the stars are asleep';
-
-  @override
-  String get activityNightDawn => 'Grinding into the small hours';
-
-  @override
-  String get activityWeekendChill => 'A little weekend chill';
-
-  @override
-  String get activityWeekendHere => 'Here on weekends too!';
-
-  @override
-  String get activityWeekendCompany => 'Here on days off too';
-
-  @override
-  String get activityWeekendOnline => 'No weekend shutdown';
-
-  @override
-  String get activityWeekendSneak => 'Sneaky weekend grind';
-
-  @override
-  String get activityWeekendWorking => 'Working on the weekend too?';
-
-  @override
-  String get activityWeekendMode => 'Weekend mode ON';
-
-  @override
-  String get activityWeekendBugs => 'Weekend bug fixing';
-
-  @override
-  String get activityWeekendSkin => 'Weekend-exclusive look';
-
-  @override
-  String get activityNewYearCheers => 'Happy New Year!';
-
-  @override
-  String get activityNewYearDay => 'Happy New Year';
-
-  @override
-  String get activityNewYearBugs => 'New year, new bugs';
-
-  @override
-  String get activityNewYearFirstLine => 'First line of code this year';
-
-  @override
-  String get activityNewYearWork => 'Here’s to a great start';
-
-  @override
-  String get activityValentineCode => 'Coding on Valentine’s Day too';
-
-  @override
-  String get activityValentineLove => 'Code is true love';
-
-  @override
-  String get activityValentineDate => 'No date today?';
-
-  @override
-  String get activityValentineKeyboard => 'Keyboards are my roses';
-
-  @override
-  String get activityPiDay => 'Happy π Day';
-
-  @override
-  String get activityPiCircle => 'Extra-round circles today';
-
-  @override
-  String get activityAprilFools => 'Happy April Fools’ Day';
-
-  @override
-  String get activityAprilBug => 'This bug’s a prank, right?';
-
-  @override
-  String get activityAprilErrors => 'Watch out for prank errors';
-
-  @override
-  String get activityAprilKidding => 'Just kidding, no errors';
-
-  @override
-  String get activityLaborWorking => 'Still working on Labor Day';
-
-  @override
-  String get activityLaborPride => 'A little pride in the work';
-
-  @override
-  String get activityLaborSpirit => 'Worker mode: all in';
-
-  @override
-  String get activityChildrenDay => 'Happy Children’s Day';
-
-  @override
-  String get activityChildrenHeart => 'We’re all kids at heart';
-
-  @override
-  String get activityChildrenCode => 'Cute code only today';
-
-  @override
-  String get activityProgrammerCheers => 'Happy 1024 Programmers’ Day';
-
-  @override
-  String get activityProgrammerDay => 'It’s Programmers’ Day';
-
-  @override
-  String get activityProgrammer1024 => '1024, happy coding day';
-
-  @override
-  String get activityProgrammerCode => 'Coding on our holiday too';
-
-  @override
-  String get activityHalloween => 'Happy Halloween';
-
-  @override
-  String get activityHalloweenTreat => 'Trick or treat';
-
-  @override
-  String get activityHalloweenCode => 'Code can be spooky too';
-
-  @override
-  String get activityChristmasEve => 'Happy Christmas Eve';
-
-  @override
-  String get activityChristmasEveThinking => 'Shipping on Christmas Eve';
-
-  @override
-  String get activityChristmasEveGift => 'Code tonight, gifts await';
-
-  @override
-  String get activityChristmas => 'Merry Christmas';
-
-  @override
-  String get activityChristmasCompany => 'Here with you for Christmas';
-
-  @override
-  String get activityChristmasEgg => 'A Christmas-only Easter egg';
-
-  @override
-  String get activityChristmasReindeer => 'Reindeer delivering code';
-
-  @override
-  String get activityYearEndEve => 'New Year’s Eve';
-
-  @override
-  String get activityYearEndLast => 'One last run this year';
-
-  @override
-  String get activityYearEndReady => 'Ready for the new year';
-
-  @override
-  String get activityYearEndSeeYou => 'See you next year!';
-
-  @override
-  String get activityZodiacRat => 'Rat';
-
-  @override
-  String get activityZodiacOx => 'Ox';
-
-  @override
-  String get activityZodiacTiger => 'Tiger';
-
-  @override
-  String get activityZodiacRabbit => 'Rabbit';
-
-  @override
-  String get activityZodiacDragon => 'Dragon';
-
-  @override
-  String get activityZodiacSnake => 'Snake';
-
-  @override
-  String get activityZodiacHorse => 'Horse';
-
-  @override
-  String get activityZodiacGoat => 'Goat';
-
-  @override
-  String get activityZodiacMonkey => 'Monkey';
-
-  @override
-  String get activityZodiacRooster => 'Rooster';
-
-  @override
-  String get activityZodiacDog => 'Dog';
-
-  @override
-  String get activityZodiacPig => 'Pig';
-
-  @override
-  String get activityLunarCheers => 'Happy Lunar New Year!';
-
-  @override
-  String get activityLunarCode => 'Still coding over New Year';
-
-  @override
-  String get activityLunarEnvelope => 'Red envelopes, please';
-
-  @override
-  String get activityLunarSpring => 'Happy Spring Festival';
-
-  @override
-  String get activityLunarGreeting => 'New Year greetings';
-
-  @override
-  String get activityLunarCodeGreeting => 'The code says Happy New Year';
-
-  @override
-  String get activityRareSsr => 'SSR! Rare Easter egg';
-
-  @override
-  String get activityRareUr => 'UR drop';
-
-  @override
-  String get activityRareLegend => 'Legendary drop!';
-
-  @override
-  String get activityRareOrange => 'Gold drop!';
-
-  @override
-  String get activityRareEgg => 'An Easter egg found you';
-
-  @override
-  String get activityRareChosen => 'The chosen moment';
-
-  @override
-  String get activityRareHidden => 'You found the hidden edition';
-
-  @override
-  String get activityRareChat => 'Secret chat unlocked';
-
-  @override
-  String get activityRareMax => 'Rarity MAX';
-
-  @override
-  String get activityRareLucky => 'Luck is on your side';
-
-  @override
-  String get activityRareCritical => 'Critical hit';
-
-  @override
-  String get activityRareNextLevel => 'Next-level thinking';
-
-  @override
-  String get activityFailCrash => 'Well, that went sideways';
-
-  @override
-  String get activityFailOops => 'Oops';
-
-  @override
-  String get activityFailRun => 'That didn’t run';
-
-  @override
-  String get activityFailTrip => 'A little stumble';
-
-  @override
-  String get activityFailWrong => 'That’s not right';
-
-  @override
-  String get activityFailHiccup => 'Hit a hiccup';
-
-  @override
-  String get activityFailBroken => 'That’s not working';
-
-  @override
-  String get activityFailLocal => 'It works on my machine';
-
-  @override
-  String get activityFailYesterday => 'It worked yesterday';
-
-  @override
-  String get activityFailTough => 'That’s a tough one';
-
-  @override
-  String get activityFailCrack => 'Well, that fell apart';
-
-  @override
-  String get activityFailPressure => 'Feeling the pressure';
-
-  @override
-  String get activityFailCareless => 'Got a little careless there';
-
-  @override
-  String get activityFailSlip => 'A slip of the keys';
-
-  @override
-  String get activityFailTryAgain => 'Let’s try another way';
-
-  @override
-  String get activityFailChance => 'Give me another shot';
-
-  @override
-  String get activityTestGreen => 'All tests green';
-
-  @override
-  String get activityTestAllGreen => 'All green. Nice';
-
-  @override
-  String get activityTestFirstTry => 'Passed first try!';
-
-  @override
-  String get activityTestNoErrors => 'No errors';
-
-  @override
-  String get activityTestPassed => 'It passed!';
-
-  @override
-  String get activityTestSolid => 'Looking solid';
-
-  @override
-  String get activityTestRed => 'Red. Let’s see what broke';
-
-  @override
-  String get activityTestInvestigate => 'Tests failed. Looking into it';
-
-  @override
-  String get activityTestStubborn => 'One stubborn test';
-
-  @override
-  String get activityTestFix => 'Red light. Back to fixing';
-
-  @override
-  String get activityGitCommitSave => 'Committed. Progress saved';
-
-  @override
-  String get activityGitSaved => 'Progress saved';
-
-  @override
-  String get activityGitCommitRelief => 'Committed. Peace of mind';
-
-  @override
-  String get activityGitPushed => 'Pushed';
-
-  @override
-  String get activityGitPushDone => 'Pushed. Off it goes';
-
-  @override
-  String get activityGitCodeOut => 'Code’s out the door';
-
-  @override
-  String get activityInstallDone => 'Dependencies installed';
-
-  @override
-  String get activityInstallInternet => 'Downloaded half the internet';
-
-  @override
-  String get activityInstallPackages => 'All packages present';
-
-  @override
-  String get activityMilestoneFive => 'Tools x5, getting into it';
-
-  @override
-  String get activityMilestoneTen => 'Tool combo x10';
-
-  @override
-  String get activityMilestoneTwenty => 'Tools x20, on a roll';
-
-  @override
-  String get activityMilestoneFifty => 'Tools x50, working overtime';
-
-  @override
-  String get activityRetryWait => 'Hang tight, retrying';
-
-  @override
-  String get activityRetryBackoff => 'Turned away. Backing off';
-
-  @override
-  String get activityRetryKnock => 'Knocking once more';
-
-  @override
-  String get activityRateLimited => 'Rate limited. Taking a break';
-
-  @override
-  String get activityRate429 => '429. A breather, then retry';
-
-  @override
-  String get activityRateQueue => 'Quite a queue today';
-
-  @override
-  String get activityCompactContext => 'Tidying up the context…';
-
-  @override
-  String get activityCompactBag => 'Organizing my backpack…';
-
-  @override
-  String get activityCompactSpace => 'Making some room';
-
-  @override
-  String get activityCompactMemory => 'Trimming my memory';
-
-  @override
-  String get activityCompactChats => 'Packing up old chats';
-
-  @override
-  String get activityReminderWater => 'Half an hour. Water break?';
-
-  @override
-  String get activityReminderTenMinutes => 'Ten minutes. Quite a task';
-
-  @override
   String get activityDiffTitle => 'Turn changes';
 
   @override
@@ -1036,9 +319,6 @@ class L10nEn extends L10n {
   String get activityDiffCopyPath => 'Copy path';
 
   @override
-  String get activityThinking => 'Thinking';
-
-  @override
   String get activityReplyInterrupted => 'Reply (interrupted)';
 
   @override
@@ -1049,9 +329,6 @@ class L10nEn extends L10n {
 
   @override
   String get activityWriting => 'Writing reply';
-
-  @override
-  String get activityThinkingNow => 'Thinking';
 
   @override
   String get activityRetrying => 'Retrying';
@@ -1612,22 +889,6 @@ class L10nEn extends L10n {
   }
 
   @override
-  String activityLunarZodiac(String animal) {
-    return 'Good luck in the Year of the $animal';
-  }
-
-  @override
-  String activityReminderHours(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other: '$hours hours straight. Take a break?',
-      one: 'One hour straight. Take a break?',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get activityStepModelRequest => 'One model request';
 
   @override
@@ -1705,117 +966,6 @@ class L10nEn extends L10n {
 
   @override
   String get activityToolListSeparator => ', ';
-
-  @override
-  String get activityTipTapTrace => 'Tap this pill for the turn trace';
-
-  @override
-  String get activityTipHoldSpeed => 'Hold this pill for live speed';
-
-  @override
-  String get activityTipSteer => 'Send while running to steer live';
-
-  @override
-  String get activityTipSendModes => 'Hold Send to queue or interrupt';
-
-  @override
-  String get activityTipSlash => 'Type / to open slash commands';
-
-  @override
-  String get activityTipMention => 'Type @ to reference files or chats';
-
-  @override
-  String get activityTipCompact => 'Send /compact to free context';
-
-  @override
-  String get activityTipPlan => 'Send /plan to toggle plan mode';
-
-  @override
-  String get activityTipGoal => 'Send /goal to set a long-run goal';
-
-  @override
-  String get activityTipExport => 'Send /export to save chat as ZIP';
-
-  @override
-  String get activityTipSwipePanel => 'Swipe left for chat info & panel';
-
-  @override
-  String get activityTipHoldSettings => 'Hold Settings gear to search';
-
-  @override
-  String get activityTipFork => 'Hold a reply to fork or retry';
-
-  @override
-  String get activityTipEditResend => 'Hold your message to edit & resend';
-
-  @override
-  String get activityTipVoiceCall => 'Tap + for interruptible voice call';
-
-  @override
-  String get activityTipReadAloud => 'Tap Read Aloud below any reply';
-
-  @override
-  String get activityTipShareReplay => 'Shared links can replay & continue';
-
-  @override
-  String get activityTipArchiveRestore => 'Find archived chats via search';
-
-  @override
-  String get activityTipWebMode => 'Switch to full DeepOne Web anytime';
-
-  @override
-  String get activityTipRemoteHosts => 'Connect PCs via Remote or SSH';
-
-  @override
-  String get activityTipAllFeatures => 'Use the hub button for all tools';
-
-  @override
-  String get activityTipPetDrag => 'Drag the pet, or hold to swap it';
-
-  @override
-  String get activityTipCompanionPat => 'Pick a theme in the workshop for a change of mood';
-
-  @override
-  String get activityTipTavern => 'Import character cards in Tavern';
-
-  @override
-  String get activityTipWorkshop => 'Grab themes & pets in Workshop';
-
-  @override
-  String get activityTipSchedules => 'Use Schedules for recurring runs';
-
-  @override
-  String get activityTipAndroidFloatPet => 'Float a pet over apps for alerts';
-
-  @override
-  String get activityTipAndroidSnapAsk => 'Hold floating pet to snap & ask';
-
-  @override
-  String get activityTipAndroidPetJump => 'Double-tap floating pet to reply';
-
-  @override
-  String get activityTipAndroidPhoneControl => 'Phone Control lets AI tap for you';
-
-  @override
-  String get activityTipIosLiveActivity => 'Track runs on Dynamic Island';
-
-  @override
-  String get activityTipIosPetPip => 'Use Pet PiP when switching apps';
-
-  @override
-  String get activityTipIosLinux => 'Add Alpine Linux in Local Engine';
-
-  @override
-  String get activityTipIosPhoneControl => 'Phone Control uses local dev link';
-
-  @override
-  String get activityTipOhosSystemActions => 'System Actions opens apps for you';
-
-  @override
-  String get activityTipOhosLinux => 'Enable Linux in Settings for CLI';
-
-  @override
-  String get activityTipOhosWidget => 'Add a home-screen card to open DeepOne in one tap';
 
   @override
   String get androidShellTitle => 'Android Shell';
@@ -3965,7 +3115,7 @@ class L10nEn extends L10n {
   String get catalogAllFeatures => 'All features';
 
   @override
-  String get catalogAllFeaturesSubtitle => 'DeepOne Web features, all here';
+  String get catalogAllFeaturesSubtitle => 'Everything the app can do, in one place';
 
   @override
   String get catalogOpenChatFirst => 'Open a chat first';
@@ -8663,15 +7813,6 @@ class L10nEn extends L10n {
   String get engineSettingsVersionRequired => 'Requires DeepOne 0.2.1 or later';
 
   @override
-  String get engineGeneralWebDisplay => 'Web display';
-
-  @override
-  String get engineGeneralWebSending => 'Web sending';
-
-  @override
-  String get engineGeneralWebOnlyHint => 'Affects this host’s web app only, not native chat';
-
-  @override
   String get engineGeneralData => 'Data';
 
   @override
@@ -8696,7 +7837,7 @@ class L10nEn extends L10n {
   String get engineDefaultModelTitle => 'Default model';
 
   @override
-  String get engineWebAppearanceTitle => 'Web appearance';
+  String get engineWebAppearanceTitle => 'Interface appearance';
 
   @override
   String get engineLanguageTitle => 'Language';
@@ -9122,7 +8263,7 @@ class L10nEn extends L10n {
   String get engineProviderNoModels => 'No models yet';
 
   @override
-  String get engineProviderWebConfigured => 'Configured in Web—view or delete only here';
+  String get engineProviderWebConfigured => 'Configured by the plugin—view or delete only here';
 
   @override
   String get engineProviderDelete => 'Delete provider';
@@ -9215,7 +8356,7 @@ class L10nEn extends L10n {
   String get engineProviderInactive => 'Not enabled';
 
   @override
-  String get engineProviderConfiguredInWeb => 'Configured in Web';
+  String get engineProviderConfiguredInWeb => 'Configured by the plugin';
 
   @override
   String get engineProvidersTitle => 'Models';
@@ -9626,7 +8767,7 @@ class L10nEn extends L10n {
   String get engineModelNeedLevel => 'Pick at least one level';
 
   @override
-  String get engineFieldEditOnWeb => 'Edit this item on the web';
+  String get engineFieldUnsupported => 'Not supported in this version';
 
   @override
   String get engineSettingsHostChanged => 'The host changed. Reopen these settings to edit.';
@@ -10745,8 +9886,7 @@ class L10nEn extends L10n {
   String get featuresExportUnavailable => 'Can’t export over this connection';
 
   @override
-  String get featuresExportRemoteHint =>
-      'Logs aren’t available over DeepOne Remote. Export them from DeepOne Web on your computer.';
+  String get featuresExportRemoteHint => 'Logs aren’t available over DeepOne Remote. Export them on your computer.';
 
   @override
   String get featuresExportShareHint => 'Attach to feedback or send to yourself';
@@ -11587,12 +10727,6 @@ class L10nEn extends L10n {
   String get hubSettingsCollapseStepsHint => 'Fold thinking and tool calls into one line';
 
   @override
-  String get hubSettingsWebPhoneLayout => 'Web phone layout';
-
-  @override
-  String get hubSettingsWebPhoneLayoutHint => 'Adapt DeepOne Web to phone screens';
-
-  @override
   String get hubSettingsEngineExtensions => 'Engine and extensions';
 
   @override
@@ -11648,9 +10782,6 @@ class L10nEn extends L10n {
 
   @override
   String get hubPluginFeatured => 'Featured on dshfind';
-
-  @override
-  String get hubPluginWebOnly => 'Web only';
 
   @override
   String get hubPluginStars => 'Stars';
@@ -11894,18 +11025,6 @@ class L10nEn extends L10n {
 
   @override
   String get hubPrivacySharing => 'Sharing';
-
-  @override
-  String get hubInterfaceHome => 'Home';
-
-  @override
-  String get hubInterfaceWebHint => 'DeepOne\'s own web app';
-
-  @override
-  String get hubInterfaceOpenWeb => 'Open the web app';
-
-  @override
-  String get hubInterfacePhoneLayout => 'Phone layout';
 
   @override
   String get hubTableTint => 'Table tint';
@@ -14928,7 +14047,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneSafeLeaveBody =>
-      'Starts with your original config and plugins. Web settings changed in Safe mode won’t be kept.';
+      'Starts with your original config and plugins. Settings changed in Safe mode won’t be kept.';
 
   @override
   String get phoneSafeLeave => 'Return to normal mode';
@@ -16609,12 +15728,6 @@ class L10nEn extends L10n {
   String get pluginConfigNoMatch => 'No matching settings';
 
   @override
-  String get pluginConfigOpenWeb => 'Set up on the web';
-
-  @override
-  String get pluginConfigOpenWebHint => 'The plugin\'s own page';
-
-  @override
   String get pluginConfigResetAll => 'Reset all to defaults';
 
   @override
@@ -16948,19 +16061,19 @@ class L10nEn extends L10n {
   String get pluginsNamespaceLanguage => 'Language';
 
   @override
-  String get pluginsNamespaceWebAppearance => 'Web appearance';
+  String get pluginsNamespaceWebAppearance => 'Interface appearance';
 
   @override
-  String get pluginsNamespaceWebChat => 'Web chat';
+  String get pluginsNamespaceWebChat => 'Chat';
 
   @override
-  String get pluginsNamespaceWebInput => 'Web input';
+  String get pluginsNamespaceWebInput => 'Input';
 
   @override
-  String get pluginsNamespaceWebSettings => 'Web settings';
+  String get pluginsNamespaceWebSettings => 'Settings';
 
   @override
-  String get pluginsNamespaceWebGeneral => 'Web general';
+  String get pluginsNamespaceWebGeneral => 'General';
 
   @override
   String get pluginsNamespaceAutoReview => 'Auto review';
@@ -17171,20 +16284,6 @@ class L10nEn extends L10n {
   String pluginsMarketCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count plugins', one: '1 plugin');
     return '$_temp0 · from dshfind';
-  }
-
-  @override
-  String get pluginsHideWeb => 'Hide Web plugins';
-
-  @override
-  String pluginsShowWebCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Show $count Web plugins',
-      one: 'Show 1 Web plugin',
-    );
-    return '$_temp0';
   }
 
   @override
@@ -19423,7 +18522,7 @@ class L10nEn extends L10n {
   String get remoteForumEmbed => 'Embedded content';
 
   @override
-  String get remoteForumVoteOnWeb => 'Vote on Web';
+  String get remoteForumVoteOnWeb => 'Vote on the forum';
 
   @override
   String get remoteForumErrSearch => 'Couldn’t search';
@@ -19678,7 +18777,7 @@ class L10nEn extends L10n {
   String get remoteSshDirect => 'No third-party server';
 
   @override
-  String get remoteWebConsole => 'Web remote console';
+  String get remoteWebConsole => 'Remote console';
 
   @override
   String get remoteWebConsoleProvider => 'dsh.r2049.cn · Third-party page';
@@ -20879,9 +19978,6 @@ class L10nEn extends L10n {
   String get searchKwWebSearch => 'search,internet,browse,api key';
 
   @override
-  String get searchKwGeneral => 'general,web settings';
-
-  @override
   String get searchKwPluginInventory => 'inventory,installed plugins,bundles';
 
   @override
@@ -20901,9 +19997,6 @@ class L10nEn extends L10n {
 
   @override
   String get searchKwAgentPresets => 'presets,mode,agent mode';
-
-  @override
-  String get searchKwUiMode => 'native,web,web mode,interface';
 
   @override
   String get searchKwLanguage => 'chinese,english,locale';
@@ -20927,13 +20020,7 @@ class L10nEn extends L10n {
   String get searchKwFoldTurns => 'collapse,fold,steps';
 
   @override
-  String get searchKwWebPhoneLayout => 'web phone layout,layout';
-
-  @override
   String get searchKwShareConfig => 'share,export,share code,config';
-
-  @override
-  String get searchKwOpenWeb => 'web,browser,web ui';
 
   @override
   String get searchKwSafeMode => 'safe mode,leave safe mode,troubleshoot';
@@ -21114,7 +20201,7 @@ class L10nEn extends L10n {
   String get searchKwPersonalization => 'personalization,preferences,style';
 
   @override
-  String get searchKwInterface => 'native,web,web mode,web app,general';
+  String get searchKwInterface => 'interface,general,feel,shortcuts';
 
   @override
   String get searchKwPrivacy => 'privacy,data,logs,sharing,statistics';
@@ -21124,15 +20211,6 @@ class L10nEn extends L10n {
 
   @override
   String get searchKwPhoneConfirmEntry => 'confirmation,phone control,don\'t ask';
-
-  @override
-  String get searchKwWebCodingView => 'coding view,work view,web';
-
-  @override
-  String get searchKwWebCollapse => 'work steps,collapse,web';
-
-  @override
-  String get searchKwWebBusySend => 'send,queue,while AI works';
 
   @override
   String get searchKwPluginsMarket => 'plugin market,install plugins,marketplace';
@@ -21923,7 +21001,7 @@ class L10nEn extends L10n {
   String get shellHideActivityStrip => 'Activity strip';
 
   @override
-  String get shellHideWhaleTail => 'Whale tail';
+  String get shellHideWhaleTail => 'Mark motion';
 
   @override
   String get shellHideTodoPill => 'To-do bar';
@@ -23021,8 +22099,7 @@ class L10nEn extends L10n {
   String get stateIconInk => 'Ink';
 
   @override
-  String get stateAppDisclaimer =>
-      'DeepOne is built on dsh-Go v1.6.1 (DeepSeek Harness) and is not affiliated with DeepSeek';
+  String get stateAppDisclaimer => 'DeepOne is not affiliated with DeepSeek';
 
   @override
   String get stateWallpaper => 'Wallpaper';
@@ -23207,7 +22284,7 @@ class L10nEn extends L10n {
   String get stateAllFeatures => 'All features';
 
   @override
-  String get stateCommandFeaturesDescription => 'Access every feature in DeepOne Web';
+  String get stateCommandFeaturesDescription => 'Access every feature in the app';
 
   @override
   String get stateCompactLabel => 'Compact';
@@ -29832,7 +28909,7 @@ class L10nEn extends L10n {
 
   @override
   String viewUiDialectWebOnly(String kind) {
-    return '$kind · View in DeepOne Web';
+    return '$kind · Not supported in this version';
   }
 
   @override
@@ -29866,10 +28943,10 @@ class L10nEn extends L10n {
   String get viewUiDialectKindOther => 'This part';
 
   @override
-  String get viewUiDialectInvalid => 'This block shows in DeepOne Web';
+  String get viewUiDialectInvalid => 'This block is not supported in this version';
 
   @override
-  String get viewUiDialectNote => 'Shown in DeepOne Web';
+  String get viewUiDialectNote => 'Not supported in this version';
 
   @override
   String get viewShowSource => 'View source';

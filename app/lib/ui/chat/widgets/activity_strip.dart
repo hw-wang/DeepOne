@@ -1,6 +1,6 @@
 // The live "what is happening now" pill above the composer while a turn runs
 // (layer 1 of the run information): live status, the model's `⏵` narration,
-// rotating copy and easter eggs (see activity_copy.dart), and the turn clock.
+// and the turn clock.
 
 import 'dart:async';
 
@@ -10,28 +10,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../feel/feel.dart';
 import '../../../l10n/l10n.dart';
-import '../../../state/android_features.dart';
 import '../../../state/chat_state.dart';
 import '../../../state/run_pulse.dart';
 import '../../common/fluid_bits.dart';
-import '../../pets/pet_perch.dart';
 import '../../theme/theme.dart';
-import '../activity_copy.dart';
 import '../run_info.dart';
 import 'live_clock.dart';
-import 'whale_tail.dart';
+import 'mark_pulse.dart';
 
 /// 生成中,输入条正上方的一颗玻璃胶囊:鲸尾(游速 = 出字速度)+ 此刻在做
-/// 什么 + 一句自述或趣味文案 + 本轮用时,有待办时右端是进度。点一下看本轮
+/// 什么 + 模型的一句自述 + 本轮用时,有待办时右端是进度。点一下看本轮
 /// 轨迹;长按几秒内换成这一步的用时和估算速度。
 ///
 /// ```
 /// ( 🐋 跑  flutter test test/auth           0:19 │ 进度 3/5 ▰▰▰▱▱ )
-/// ( 🐋 思考中  脑子在冒烟                    0:07 )
+/// ( 🐋 模型正在处理  查一下配置              0:07 )
 /// ```
 ///
 /// 只订阅 [runActivityOf] 的结果(值相等不重建)和 [RunPulse](换档、压缩
-/// 开始结束时才通知);走秒和文案轮换只重建文字那一段。
+/// 开始结束时才通知);走秒只重建文字那一段。
 class ActivityStripSlot extends ConsumerStatefulWidget {
   const ActivityStripSlot({super.key, required this.sessionId, this.onTap, this.todoProgress = true});
 
@@ -102,7 +99,6 @@ class _ActivityStripSlotState extends ConsumerState<ActivityStripSlot> with Sing
     final sessionId = widget.sessionId;
     final activity = ref.watch(runActivityProvider(sessionId));
     final pulse = ref.watch(runPulseProvider(sessionId));
-    final operatingSystem = ref.watch(operatingSystemProvider);
     return ListenableBuilder(
       listenable: pulse,
       builder: (context, _) {
@@ -116,29 +112,17 @@ class _ActivityStripSlotState extends ConsumerState<ActivityStripSlot> with Sing
         _drive(shown != null);
         final strip = _last;
         if (strip == null) return const SizedBox(width: double.infinity);
-        // The chat page's pet stands on the strip: one mascot a screen, so
-        // the whale tail steps aside while it does.
-        final perches = PetPerchScope.maybeOf(context);
         return AnimatedBuilder(
           animation: _height,
           builder: (context, child) => Align(alignment: Alignment.topCenter, heightFactor: _height.value, child: child),
           child: Padding(
             padding: const EdgeInsets.only(bottom: 6),
-            child: PetPerch(
-              kind: PerchKind.strip,
-              active: shown != null,
-              child: ValueListenableBuilder<PerchKind?>(
-                valueListenable: perches?.occupied ?? _noPet,
-                builder: (context, occupied, _) => ActivityStrip(
-                  activity: strip,
-                  speedLevel: _lastLevel,
-                  tokensPerSecond: () => pulse.tokensPerSecond,
-                  onTap: shown == null ? null : widget.onTap,
-                  todoProgress: widget.todoProgress,
-                  whale: occupied != PerchKind.strip,
-                  operatingSystem: operatingSystem,
-                ),
-              ),
+            child: ActivityStrip(
+              activity: strip,
+              speedLevel: _lastLevel,
+              tokensPerSecond: () => pulse.tokensPerSecond,
+              onTap: shown == null ? null : widget.onTap,
+              todoProgress: widget.todoProgress,
             ),
           ),
         );
@@ -146,9 +130,6 @@ class _ActivityStripSlotState extends ConsumerState<ActivityStripSlot> with Sing
     );
   }
 }
-
-/// Outside a pet stage nothing ever stands on the strip.
-final _noPet = ValueNotifier<PerchKind?>(null);
 
 class ActivityStrip extends StatefulWidget {
   const ActivityStrip({
@@ -160,12 +141,11 @@ class ActivityStrip extends StatefulWidget {
     this.whaleColor,
     this.todoProgress = true,
     this.whale = true,
-    this.operatingSystem,
   });
 
   final RunActivity activity;
 
-  /// 鲸尾档位:0 等你,1–4 见 [SpeedGauge](见 [WhaleTail])。
+  /// 呼吸档位:0 等你,1–4 见 [SpeedGauge](见 [MarkPulse])。
   final int speedLevel;
 
   /// 长按时读一次当前估算速度。
@@ -180,9 +160,6 @@ class ActivityStrip extends StatefulWidget {
 
   /// 左端的鲸尾。宠物站在胶囊上时收起(位置一起收掉,左右内边距相等)。
   final bool whale;
-
-  /// 当前运行平台(`operatingSystemProvider`),用于混入对应平台的专属技巧。
-  final String? operatingSystem;
 
   /// 长按后统计显示多久。
   static const statsFor = Duration(seconds: 4);
@@ -215,7 +192,7 @@ class _ActivityStripState extends State<ActivityStrip> {
     final theme = Theme.of(context);
     final dsh = DshColors.of(context);
     final a = widget.activity;
-    final whale = widget.whaleColor ?? (a.waiting ? dsh.warning : whaleColorFor(theme.brightness));
+    final whale = widget.whaleColor ?? (a.waiting ? dsh.warning : markColorFor(theme.brightness));
 
     return Semantics(
       button: widget.onTap != null,
@@ -253,9 +230,9 @@ class _ActivityStripState extends State<ActivityStrip> {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              // 自己一层:鲸尾每帧在动,不连累玻璃里的其余内容重绘。
+                              // 自己一层:标志每帧在动,不连累玻璃里的其余内容重绘。
                               RepaintBoundary(
-                                child: WhaleTail(level: widget.speedLevel, color: whale, height: 20),
+                                child: MarkPulse(level: widget.speedLevel, color: whale, height: 20),
                               ),
                               const SizedBox(width: 6),
                             ],
@@ -271,7 +248,6 @@ class _ActivityStripState extends State<ActivityStrip> {
                         activity: a,
                         elapsed: elapsed,
                         stats: _statsTimer == null ? null : _stats(a, widget.tokensPerSecond?.call() ?? 0),
-                        operatingSystem: widget.operatingSystem,
                       ),
                     ),
                   ),
@@ -302,14 +278,13 @@ class _ActivityStripState extends State<ActivityStrip> {
   }
 }
 
-/// 标题 + 第二段(工具目标 / 自述 / 文案 / 统计)+ 本轮用时。
+/// 标题 + 第二段(工具目标 / 自述 / 统计)+ 本轮用时。
 class _Line extends StatelessWidget {
-  const _Line({required this.activity, required this.elapsed, this.stats, this.operatingSystem});
+  const _Line({required this.activity, required this.elapsed, this.stats});
 
   final RunActivity activity;
   final Duration? elapsed;
   final String? stats;
-  final String? operatingSystem;
 
   // Leave the transition unkeyed so AnimatedSwitcher assigns each fade its own key.
   // The same activity can return while an older copy is still fading out.
@@ -323,8 +298,8 @@ class _Line extends StatelessWidget {
     final a = activity;
 
     // Three tiers: what (title, onSurface 600) › on what (detail, secondary)
-    // › colour (narration secondary, fun copy and the clock tertiary).
-    final flavor = stats != null ? null : activityFlavor(a, runClock(), operatingSystem: operatingSystem);
+    // › colour (narration and the clock, tertiary).
+    final narration = stats != null ? null : activity.narration;
     final secondary = colors.onSurfaceVariant;
     final body = theme.textTheme.bodySmall?.copyWith(height: 1.3);
     final spans = <TextSpan>[
@@ -341,12 +316,10 @@ class _Line extends StatelessWidget {
                 ? AppType.mono(size: 12, color: secondary, height: 1.3)
                 : body?.copyWith(color: secondary),
           ),
-        if (flavor != null)
+        if (narration != null)
           TextSpan(
-            text: a.detail.isNotEmpty ? ' · ${flavor.text}' : flavor.text,
-            style: body?.copyWith(
-              color: flavor.source == FlavorSource.narration && a.detail.isEmpty ? secondary : dsh.textTertiary,
-            ),
+            text: a.detail.isNotEmpty ? ' · $narration' : narration,
+            style: body?.copyWith(color: a.detail.isEmpty ? secondary : dsh.textTertiary),
           ),
       ],
     ];

@@ -78,28 +78,26 @@ class GuideSyncTest(unittest.TestCase):
         self.assertEqual(self.errors(), [])
         self.assertEqual(guide_sync.run(self.repo, write=True), [])
         self.assertEqual(guide_sync.run(self.repo, write=False), [])
-        assets = self.repo / 'app/assets/skills/dsh-go-guide'
-        manifest = json.loads((assets / 'manifest.json').read_text())
-        self.assertEqual(manifest['name'], 'dsh-go-guide')
-        self.assertEqual(manifest['files']['zh-01-engine.md'], 'zh/01-engine.md')
-        self.assertEqual(set(manifest['files']), {p.name for p in assets.iterdir()} - {'manifest.json'})
-        for flat, target in manifest['files'].items():
-            self.assertEqual((assets / flat).read_bytes(), (self.guide / target).read_bytes())
+        assets = self.repo / 'app/assets/guide'
+        self.assertEqual({p.name for p in assets.iterdir()},
+                         {'zh-01-engine.md', 'zh-02-settings.md', 'en-01-engine.md', 'en-02-settings.md'})
+        for locale in ('zh', 'en'):
+            for page in ('01-engine.md', '02-settings.md'):
+                self.assertEqual((assets / f'{locale}-{page}').read_bytes(),
+                                 (self.guide / locale / page).read_bytes())
 
     def test_appledouble_metadata_does_not_enter_the_bundled_guide(self):
         self.write('docs/guide/zh/._01-engine.md', 'not a guide page')
         self.write('app/lib/l10n/parts/._hub_zh.arb', 'not JSON')
         self.write('app/android/app/src/main/res/values/._s.xml', 'not XML')
         self.assertEqual(guide_sync.run(self.repo, write=True), [])
-        assets = self.repo / 'app/assets/skills/dsh-go-guide'
-        (assets / '._SKILL.md').write_bytes(b'\x00\x05\x16\x07metadata')
+        assets = self.repo / 'app/assets/guide'
+        (assets / '._zh-01-engine.md').write_bytes(b'\x00\x05\x16\x07metadata')
         self.assertEqual(guide_sync.run(self.repo, write=False), [])
-        manifest = json.loads((assets / 'manifest.json').read_text())
-        self.assertFalse(any(name.startswith('._') for name in manifest['files']))
 
     def test_generated_assets_cannot_drift(self):
         guide_sync.run(self.repo, write=True)
-        assets = self.repo / 'app/assets/skills/dsh-go-guide'
+        assets = self.repo / 'app/assets/guide'
         (assets / 'zh-01-engine.md').write_text('edited by hand')
         self.assertTrue(any('out of date' in e for e in guide_sync.run(self.repo, write=False)))
         guide_sync.run(self.repo, write=True)
@@ -118,20 +116,21 @@ class GuideSyncTest(unittest.TestCase):
         self.write('docs/guide/harmony/README.md', '# Guide\n\n> dsh-go 0.9.2\n\n[引擎](zh/01-engine.md)\n')
         self.assertEqual(guide_sync.run(self.repo, write=True), [])
         self.assertEqual(guide_sync.run(self.repo, write=False), [])
-        assets = self.repo / 'app/assets/skills/dsh-go-guide'
-        manifest = json.loads((assets / 'manifest.json').read_text())
-        self.assertEqual(manifest['harmony']['harmony-zh-01-engine.md'], 'zh/01-engine.md')
-        self.assertEqual(manifest['harmony']['harmony-SKILL.md'], 'SKILL.md')
-        # Android's own map doesn't move: the file set and what each file holds.
-        self.assertEqual(manifest['files']['zh-01-engine.md'], 'zh/01-engine.md')
-        self.assertNotIn('harmony-zh-01-engine.md', manifest['files'])
-        self.assertEqual(
-            set(manifest['files']) | set(manifest['harmony']), {p.name for p in assets.iterdir()} - {'manifest.json'})
+        assets = self.repo / 'app/assets/guide'
+        # HarmonyOS pages ship beside the pages they replace.
+        self.assertEqual((assets / 'harmony-zh-01-engine.md').read_bytes(),
+                         (self.guide / 'harmony/zh/01-engine.md').read_bytes())
+        # Android's own pages don't move, and only pages ship.
+        self.assertEqual((assets / 'zh-01-engine.md').read_bytes(),
+                         (self.guide / 'zh/01-engine.md').read_bytes())
+        self.assertEqual({p.name for p in assets.iterdir()},
+                         {'zh-01-engine.md', 'zh-02-settings.md', 'en-01-engine.md', 'en-02-settings.md',
+                          'harmony-zh-01-engine.md', 'harmony-en-01-engine.md'})
 
     def test_no_harmony_pages_no_harmony_in_the_manifest(self):
         self.assertEqual(guide_sync.run(self.repo, write=True), [])
-        manifest = json.loads((self.repo / 'app/assets/skills/dsh-go-guide/manifest.json').read_text())
-        self.assertNotIn('harmony', manifest)
+        self.assertFalse(any(p.name.startswith('harmony-')
+                             for p in (self.repo / 'app/assets/guide').iterdir()))
 
     def test_harmony_page_must_replace_a_page_in_both_languages(self):
         self.write('docs/guide/harmony/zh/09-new.md', '# 新\n')

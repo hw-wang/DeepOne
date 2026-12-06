@@ -225,36 +225,6 @@
             android:taskAffinity=""
             android:theme="@android:style/Theme.NoDisplay" />
 
-        <activity
-            android:name=".companion.CompanionAssistantUnlockActivity"
-            android:exported="false"
-            android:excludeFromRecents="true"
-            android:theme="@android:style/Theme.Material.NoActionBar" />
-
-        <service
-            android:name=".companion.CompanionAssistantService"
-            android:exported="true"
-            android:label="@string/companion_assistant_label"
-            android:permission="android.permission.BIND_VOICE_INTERACTION">
-            <intent-filter>
-                <action android:name="android.service.voice.VoiceInteractionService" />
-            </intent-filter>
-            <meta-data android:name="android.voice_interaction" android:resource="@xml/companion_assistant" />
-        </service>
-        <service
-            android:name=".companion.CompanionAssistantSessionService"
-            android:exported="true"
-            android:permission="android.permission.BIND_VOICE_INTERACTION" />
-        <service
-            android:name=".companion.CompanionAssistantRecognitionService"
-            android:exported="true"
-            android:permission="android.permission.RECORD_AUDIO">
-            <intent-filter>
-                <action android:name="android.speech.RecognitionService" />
-            </intent-filter>
-            <meta-data android:name="android.speech" android:resource="@xml/companion_assistant_recognition" />
-        </service>
-
         <!-- The privileged gate starts only this inert receiver. Ordinary apps cannot launch it. -->
         <activity
             android:name=".phone.background.BackgroundProbeActivity"
@@ -378,19 +348,6 @@
             <intent-filter>
                 <action android:name="io.deeppad.deepone.PHONE_ADB_PAIR_CODE" />
             </intent-filter>
-        </receiver>
-
-        <!-- 伙伴小屋 on the home screen (companion/CompanionWidget.kt). -->
-        <receiver
-            android:name=".companion.CompanionWidgetProvider"
-            android:exported="false"
-            android:label="@string/companion_widget_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/companion_widget_info" />
         </receiver>
 
         <receiver android:name=".notify.NotifyActionReceiver" android:exported="false" />

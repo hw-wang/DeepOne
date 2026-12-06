@@ -66,7 +66,10 @@ Future<void> _pump(
     goldenApp(
       home: _page(),
       brightness: brightness,
-      overrides: [launcherIconChannelProvider.overrideWithValue(launcher), operatingSystemProvider.overrideWithValue(os)],
+      overrides: [
+        launcherIconChannelProvider.overrideWithValue(launcher),
+        operatingSystemProvider.overrideWithValue(os),
+      ],
     ),
   );
   await tester.pumpAndSettle();
@@ -302,10 +305,10 @@ void main() {
         final frame = await (await ui.instantiateImageCodec(bytes)).getNextFrame();
         return (await frame.image.toByteData())!;
       });
-      // Inside the body (108 grid (53.5, 70)), at 4 px per unit.
-      final at = (280 * 432 + 214) * 4;
+      // The centre dot (108 grid (54, 54)), at 4 px per unit on the xxxhdpi canvas.
+      final at = (216 * 432 + 216) * 4;
       final pixel = [for (var i = 0; i < 4; i++) rgba!.getUint8(at + i)];
-      final mono = AppIconArt.of(AppIcon.ink).mono!;
+      final mono = AppIconArt.of(AppIcon.ink).mark;
       expect(pixel[3], 255);
       expect(pixel[0], closeTo((mono.r * 255).round(), 2));
       expect(pixel[1], closeTo((mono.g * 255).round(), 2));

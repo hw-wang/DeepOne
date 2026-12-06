@@ -101,8 +101,8 @@ void main() {
         ))
           hit.spot?.id,
       ];
-      expect(ids('桌面宠物'), contains(Spots.petOutsideApp.id));
-      expect(ids('悬浮窗里显示'), isNot(contains(Spots.petOverlayShows.id)));
+      expect(ids('桌面宠物'), isEmpty);
+      expect(ids('悬浮窗里显示'), isEmpty);
     });
 
     test('Android system commands find the phone page, not the engine shell', () {
@@ -180,9 +180,9 @@ void main() {
       expect(ids, contains(Spots.webSearchKey.id));
     });
 
-    test('「宠物」: the pets page first', () {
-      expect(_ids('宠物').first, SettingsIndex.entry(SettingsPageId.pets).id);
-      expect(_ids('pets').first, SettingsIndex.entry(SettingsPageId.pets).id);
+    test('「宠物」 no longer leads anywhere: the pet pages are gone', () {
+      expect(_ids('宠物'), isEmpty);
+      expect(_ids('pets'), isEmpty);
     });
 
     test('a title beats a synonym, a synonym the path; frequent wins a tie', () {
@@ -268,7 +268,7 @@ void main() {
       expect(find.text('没有找到相关设置'), findsOneWidget);
       await tester.tap(find.text('问 AI：「怎么把对话导出成 PDF」'));
       await tester.pumpAndSettle();
-      expect(_container(tester).read(composeInboxProvider).single.text, '/dsh-go-guide 怎么把对话导出成 PDF');
+      expect(_container(tester).read(composeInboxProvider).single.text, startsWith('关于 DeepOne App：怎么把对话导出成 PDF'));
     });
 
     testWidgets('no 问 AI in 网页模式', (tester) async {

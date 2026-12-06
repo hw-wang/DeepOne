@@ -29,8 +29,6 @@ import '../settings/settings_widgets.dart' show SettingsMetrics;
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
-import '../web/dsh_web_launcher.dart';
-import '../web/web_target.dart';
 import 'field_row.dart';
 import 'field_sheets.dart';
 import 'schema_fields.dart';
@@ -705,21 +703,18 @@ List<SchemaFormSection> schemaSections(
   return sections;
 }
 
-/// One unsupported item still leaves the rest of the native form available:
-/// its title over 「在网页版编辑此项」 (wrapping, never cut), the
-/// open-external glyph where a chevron would be, the row opening the item on
-/// the web.
-class SchemaUnsupportedField extends ConsumerWidget {
+/// An unsupported item still leaves the rest of the native form available:
+/// its title over 「当前版本不支持」. DeepOne has no web client to send it to.
+class SchemaUnsupportedField extends StatelessWidget {
   const SchemaUnsupportedField({super.key, required this.title, required this.ns});
   final String title;
   final String ns;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => EngineFieldRow(
+  Widget build(BuildContext context) => EngineFieldRow(
     title: title,
-    subtitle: context.l10n.engineFieldEditOnWeb,
-    opensExternally: true,
-    onTap: () => openDshWeb(context, ref, target: DshWebTarget(pluginItem: [ns])),
+    subtitle: context.l10n.engineFieldUnsupported,
+    chevron: false,
   );
 }
 

@@ -332,7 +332,7 @@
   "featuresExportTitle": "Export chat logs",
   "featuresExportSubtitle": "A ZIP for feedback or backup",
   "featuresExportUnavailable": "Can’t export over this connection",
-  "featuresExportRemoteHint": "Logs aren’t available over DeepOne Remote. Export them from DeepOne Web on your computer.",
+  "featuresExportRemoteHint": "Logs aren’t available over DeepOne Remote. Export them on your computer.",
   "featuresExportShareHint": "Attach to feedback or send to yourself",
   "featuresExportSaveDownloads": "Save to Downloads",
   "featuresExportDownloadsHint": "Save in Downloads/DeepOne",

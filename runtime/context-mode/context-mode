@@ -1,0 +1,13 @@
+#!/bin/sh
+# dsh-app: Context Mode MCP server launcher.
+#
+# The MCP client spawns this file as the server command. Resolving `server.mjs`
+# relative to the launcher keeps the same command working under PRoot (guest
+# path /opt/dsh-app/context-mode) and under the Direct engine, where the spawn
+# adapter maps only the executable to the physical rootfs path, not argv.
+#
+# `--agent codex` is the generic context-mode host profile: it takes the
+# project directory from the process cwd, which dsh-app sets per session.
+set -e
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+exec node "$here/server.mjs" --agent codex

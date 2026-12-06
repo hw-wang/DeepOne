@@ -5,6 +5,13 @@
       name: dsh-go-bridge
     # rtbuild.py copies the rows below this line into that overlay too, so both get them.
     # --- shared rows ---
+    # skill-on-demand (runtime/bridge/deepone-core/skill-on-demand.mjs): a keyword-matched
+    # skill that `disable-model-invocation` keeps out of the catalog is injected in full at
+    # that step, so the catalog stays small without losing the skills. The app root loads it
+    # by absolute path; profile hosts without the file keep loading (existence guard).
+    - id: deepone-core-skill-on-demand
+      name: /opt/dsh-app/skill-on-demand.mjs
+      disabled: !!js "typeof process.getBuiltinModule !== 'function' || !process.getBuiltinModule('fs').existsSync('/opt/dsh-app/skill-on-demand.mjs')"
     # 伙伴小屋's conversation (app/lib/companion/companion_state.dart, docs/design/companion.md):
     # the persona owns the whole system prompt and there are no tools. Keep the persona in step
     # with companionPersonaCore there, which reaches hosts that don't have this preset yet.

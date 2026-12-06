@@ -14,7 +14,6 @@ import 'package:dsh_app/state/notify_state.dart';
 import 'package:dsh_app/state/sessions_state.dart';
 import 'package:dsh_app/state/ui_mode_state.dart';
 import 'package:dsh_app/ui/common/side_insets.dart';
-import 'package:dsh_app/ui/pets/pet_settings_page.dart';
 import 'package:dsh_app/ui/shell/page_frame.dart';
 import 'package:dsh_app/ui/web/dsh_web_launcher.dart';
 import 'package:dsh_app/ui/web/mode_home.dart';
@@ -32,7 +31,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:webview_flutter_platform_interface/webview_flutter_platform_interface.dart';
 
 import '../chat/support/harness.dart';
-import '../pets/overlay/fake_overlay_native.dart';
 import '../support/english_preview.dart';
 import 'support/fake_webview.dart';
 
@@ -545,21 +543,6 @@ void main() {
     });
   });
 
-  testWidgets('the floating pet hears every state and opens its settings from the web home', (tester) async {
-    final native = FakeOverlayNative()..install();
-    await _pumpHome(tester, _windows.first);
-    expect(native.methods, contains('push'));
-    await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
-      FakeOverlayNative.channel.name,
-      const StandardMethodCodec().encodeMethodCall(MethodCall('openSettings')),
-      (_) {},
-    );
-    for (var i = 0; i < 6; i++) {
-      await tester.pump(const Duration(milliseconds: 200));
-    }
-    expect(find.byType(PetSettingsPage), findsOneWidget);
-  });
-
   group('ModeHome', () {
     Widget home() => ModeHome(native: const Text('原生首页'), web: (initial) => Text('网页首页 ${initial?.toJson()}'));
 
@@ -593,17 +576,6 @@ void main() {
       await container.read(uiModeProvider.notifier).set(UiMode.web);
       await tester.pumpAndSettle();
       expect(find.text('网页首页 {newSession: true}'), findsOneWidget);
-    });
-
-    testWidgets('the drawer\'s key switches to the web', (tester) async {
-      SharedPreferences.setMockInitialValues({UiModeController.key: 'native'});
-      await tester.pumpWidget(testApp(const Scaffold(body: Center(child: WebModeKey()))));
-      await tester.pumpAndSettle();
-      final container = ProviderScope.containerOf(tester.element(find.byType(WebModeKey)));
-      expect(tester.getSize(find.byType(GlassIconButton)), const Size.square(36));
-      await tester.tap(find.byType(WebModeKey));
-      await tester.pumpAndSettle();
-      expect(container.read(uiModeProvider).mode, UiMode.web);
     });
   });
 }

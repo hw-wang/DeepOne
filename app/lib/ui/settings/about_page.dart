@@ -1,12 +1,11 @@
-// About DeepOne: the installed version, the open-source licences, the upstream
-// credit (based on DSH Go v1.6.1) and the unofficial-app disclaimer.
+// About DeepOne: the installed version, the open-source licences, the licence
+// notice of the project DeepOne is built on, and the unofficial-app disclaimer.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
 import '../../state/app_info.dart';
-import '../shell/brand_mark.dart';
 import '../shell/page_frame.dart';
 import '../theme/theme.dart';
 import 'settings_widgets.dart';
@@ -38,18 +37,15 @@ class AboutPage extends ConsumerWidget {
                 context: context,
                 applicationName: AppInfo.name,
                 applicationVersion: version,
-                applicationIcon: const Padding(padding: EdgeInsets.all(12), child: BrandMark(size: 56, tile: true)),
                 applicationLegalese: AppInfo.disclaimer,
               ),
             ),
           ],
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+          padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
           child: Column(
             children: [
-              BrandMark(size: 18, color: colors.textDisabled),
-              const SizedBox(height: 10),
               Text(
                 l10n.hubAboutUpstream,
                 textAlign: TextAlign.center,

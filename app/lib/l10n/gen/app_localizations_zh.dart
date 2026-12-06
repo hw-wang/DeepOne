@@ -286,723 +286,6 @@ class L10nZh extends L10n {
   String get accessPageSubtitle => '各项功能用到的系统权限';
 
   @override
-  String get activityThinkingUntangle => '嗯…让我捋捋';
-
-  @override
-  String get activityThinkingWorkThrough => '盘一下盘一下';
-
-  @override
-  String get activityThinkingGears => '大脑转起来了';
-
-  @override
-  String get activityThinkingSecond => '给我一秒';
-
-  @override
-  String get activityThinkingSmoking => '脑子在冒烟';
-
-  @override
-  String get activityThinkingOnIt => '想呢想呢';
-
-  @override
-  String get activityThinkingNoRush => '别催别催';
-
-  @override
-  String get activityThinkingPonder => '让我琢磨下';
-
-  @override
-  String get activityThinkingLogic => '理一理逻辑';
-
-  @override
-  String get activityThinkingBrain => '小脑瓜动一下';
-
-  @override
-  String get activityThinkingSort => '让我理理';
-
-  @override
-  String get activityThinkingMemory => '翻翻脑子';
-
-  @override
-  String get activityThinkingStorm => '脑内风暴中';
-
-  @override
-  String get activityThinkingSavor => '嗯…让我品品';
-
-  @override
-  String get activityThinkingMoment => '稍等，在想';
-
-  @override
-  String get activityThinkingHeadScratch => '挠头…';
-
-  @override
-  String get activityThinkingPlayOut => '让子弹飞一会儿';
-
-  @override
-  String get activityThinkingLoading => '思路加载中';
-
-  @override
-  String get activityThinkingMulling => '琢磨中';
-
-  @override
-  String get activityThinkingBreakDown => '嗯…让我拆一下';
-
-  @override
-  String get activityThinkingTrain => '脑内跑火车';
-
-  @override
-  String get activityThinkingSomething => '嗯…有点东西';
-
-  @override
-  String get activityThinkingJog => '小跑一下思路';
-
-  @override
-  String get activityThinkingPicture => '等下，有画面了';
-
-  @override
-  String get activityThinkingBubbles => '思考泡泡';
-
-  @override
-  String get activityThinkingWaves => '脑电波传输中';
-
-  @override
-  String get activityThinkingCoffee => '脑子在煮咖啡';
-
-  @override
-  String get activityThinkingDraft => '我打个腹稿';
-
-  @override
-  String get activityThinkingComing => '嗯，来了来了';
-
-  @override
-  String get activityThinkingBubbling => '脑子冒泡泡';
-
-  @override
-  String get activityThinkingTackle => '冲了，拿下它';
-
-  @override
-  String get activityThinkingSpark => '闪个思路';
-
-  @override
-  String get activityThinkingLogicFirst => '先捋一下逻辑';
-
-  @override
-  String get activityThinkingLocate => '定位一下';
-
-  @override
-  String get activityThinkingInvestigate => '排查一下';
-
-  @override
-  String get activityThinkingGif => '思考.gif';
-
-  @override
-  String get activityThinkingLook => '让我康康';
-
-  @override
-  String get activityThinkingInteresting => '嗯…有点意思';
-
-  @override
-  String get activityThinkingHands => '搓搓手想想';
-
-  @override
-  String get activityThinkingFiveMinutes => '5 分钟，大工程';
-
-  @override
-  String get activityThinkingSerious => '这把我得认真';
-
-  @override
-  String get activityThinkingTricky => '确实有点绕';
-
-  @override
-  String get activityThinkingAscend => '我在修仙';
-
-  @override
-  String get activityThinkingAlmostPromise => '快好了，真的';
-
-  @override
-  String get activityThinkingLongWay => '绕了地球一圈';
-
-  @override
-  String get activityThinkingWrapping => '在收尾了';
-
-  @override
-  String get activityThinkingSong => '给我一首歌的时间';
-
-  @override
-  String get activityThinkingBigMove => '憋大招中';
-
-  @override
-  String get activityThinkingSimple => '这个需求很简单（不是）';
-
-  @override
-  String get activityThinkingOneMinute => '1 分钟，还在想';
-
-  @override
-  String get activityThinkingChallenge => '这题有点东西';
-
-  @override
-  String get activityThinkingDig => '让我再钻研下';
-
-  @override
-  String get activityThinkingNotSimple => '问题不简单';
-
-  @override
-  String get activityThinkingDeep => '越挖越深了';
-
-  @override
-  String get activityThinkingBurning => '脑细胞在燃烧';
-
-  @override
-  String get activityThinkingNearlyClear => '快拨云见日了';
-
-  @override
-  String get activityThinkingTwisty => '这个有点绕…';
-
-  @override
-  String get activityThinkingWorkout => '烧脑中…';
-
-  @override
-  String get activityThinkingStay => '别走，快了';
-
-  @override
-  String get activityThinkingCloser => '嗯，让我细想想';
-
-  @override
-  String get activityThinkingThirtySeconds => '30 秒了，稳住别慌';
-
-  @override
-  String get activityThinkingSoon => '别急，快出结果了';
-
-  @override
-  String get activityThinkingAnotherPass => '让我再捋一捋';
-
-  @override
-  String get activityThinkingTrack => '稳住，思路在线';
-
-  @override
-  String get activityThinkingLead => '有眉目了';
-
-  @override
-  String get activityThinkingCircles => '转圈圈…';
-
-  @override
-  String get activityThinkingAnyMoment => '马上马上';
-
-  @override
-  String get activityThinkingStillLocate => '还在定位';
-
-  @override
-  String get activityWaitingCall => '呼叫模型…';
-
-  @override
-  String get activityWaitingOnWay => '模型在路上了';
-
-  @override
-  String get activityWaitingSpeak => '等它开口…';
-
-  @override
-  String get activityWaitingWords => '它在组织语言';
-
-  @override
-  String get activityWaitingAwake => '叫醒模型中…';
-
-  @override
-  String get activityWaitingStretch => '等它伸懒腰';
-
-  @override
-  String get activityWaitingYawn => '它打了个哈欠';
-
-  @override
-  String get activityWaitingComing => '模型：来了来了';
-
-  @override
-  String get activityWaitingText => '等它出字';
-
-  @override
-  String get activityWaitingQueue => '还在排队';
-
-  @override
-  String get activityWaitingBrew => '它在酝酿';
-
-  @override
-  String get activityWaitingWater => '模型在喝水';
-
-  @override
-  String get activityWaitingWarmup => '等它热身';
-
-  @override
-  String get activityWaitingMeditate => '模型在冥想';
-
-  @override
-  String get activityWaitingBlink => '等它眨个眼';
-
-  @override
-  String get activityWaitingMoment => '它说稍等';
-
-  @override
-  String get activityWritingWords => '组织语言中';
-
-  @override
-  String get activityWritingTyping => '码字中';
-
-  @override
-  String get activityWritingInspired => '下笔如有神';
-
-  @override
-  String get activityWritingOnIt => '在写了在写了';
-
-  @override
-  String get activityWritingCareful => '字斟句酌';
-
-  @override
-  String get activityWritingFlow => '一气呵成';
-
-  @override
-  String get activityWritingPlain => '整理成人话';
-
-  @override
-  String get activityWritingIdeas => '把想法写下来';
-
-  @override
-  String get activityWritingKeys => '敲字中';
-
-  @override
-  String get activityWritingAlmost => '马上写完';
-
-  @override
-  String get activityWritingTell => '娓娓道来';
-
-  @override
-  String get activityWritingFast => '奋笔疾书';
-
-  @override
-  String get activityWritingBreeze => '笔下生风';
-
-  @override
-  String get activityWritingFormat => '排个版';
-
-  @override
-  String get activityNightAscend => '修仙中…';
-
-  @override
-  String get activityNightHello => '深夜冒泡';
-
-  @override
-  String get activityNightOwl => '你也是夜猫子呀';
-
-  @override
-  String get activityNightMoon => '月亮不睡我不睡';
-
-  @override
-  String get activityNightSlow => '夜里脑子慢，谅解';
-
-  @override
-  String get activityNightChampion => '熬夜冠军上线';
-
-  @override
-  String get activityNightSleepy => '困了，但能行';
-
-  @override
-  String get activityNightMidnight => '过了零点照样肝';
-
-  @override
-  String get activityNightOpen => '深夜档营业';
-
-  @override
-  String get activityNightStars => '星星都睡了';
-
-  @override
-  String get activityNightDawn => '凌晨还在死磕';
-
-  @override
-  String get activityWeekendChill => '周末摸鱼中';
-
-  @override
-  String get activityWeekendHere => '周末也在！';
-
-  @override
-  String get activityWeekendCompany => '放假也陪你';
-
-  @override
-  String get activityWeekendOnline => '周末不关机';
-
-  @override
-  String get activityWeekendSneak => '周末偷着卷';
-
-  @override
-  String get activityWeekendWorking => '周末也在卷？';
-
-  @override
-  String get activityWeekendMode => '周末模式 ON';
-
-  @override
-  String get activityWeekendBugs => '周末在修 bug';
-
-  @override
-  String get activityWeekendSkin => '周末限定皮肤';
-
-  @override
-  String get activityNewYearCheers => '新年快乐！';
-
-  @override
-  String get activityNewYearDay => '元旦快乐';
-
-  @override
-  String get activityNewYearBugs => '新的一年，新的 bug';
-
-  @override
-  String get activityNewYearFirstLine => '新年第一行代码';
-
-  @override
-  String get activityNewYearWork => '开工大吉';
-
-  @override
-  String get activityValentineCode => '情人节也在敲代码';
-
-  @override
-  String get activityValentineLove => '代码才是真爱';
-
-  @override
-  String get activityValentineDate => '今天不约会？';
-
-  @override
-  String get activityValentineKeyboard => '键盘就是玫瑰';
-
-  @override
-  String get activityPiDay => 'π 节快乐';
-
-  @override
-  String get activityPiCircle => '今天的圆格外圆';
-
-  @override
-  String get activityAprilFools => '愚人节快乐';
-
-  @override
-  String get activityAprilBug => '这个 bug 是假的吧';
-
-  @override
-  String get activityAprilErrors => '小心假报错';
-
-  @override
-  String get activityAprilKidding => '骗你的，没报错';
-
-  @override
-  String get activityLaborWorking => '劳动节还在卷';
-
-  @override
-  String get activityLaborPride => '劳动最光荣';
-
-  @override
-  String get activityLaborSpirit => '打工人打工魂';
-
-  @override
-  String get activityChildrenDay => '儿童节快乐';
-
-  @override
-  String get activityChildrenHeart => '谁还不是个宝宝';
-
-  @override
-  String get activityChildrenCode => '今天代码要写得可爱';
-
-  @override
-  String get activityProgrammerCheers => '1024 程序员节快乐';
-
-  @override
-  String get activityProgrammerDay => '今天是程序员节';
-
-  @override
-  String get activityProgrammer1024 => '1024，节日快乐';
-
-  @override
-  String get activityProgrammerCode => '程序员节也在写代码';
-
-  @override
-  String get activityHalloween => '万圣节快乐';
-
-  @override
-  String get activityHalloweenTreat => '不给糖就捣蛋';
-
-  @override
-  String get activityHalloweenCode => '代码也会吓人';
-
-  @override
-  String get activityChristmasEve => '平安夜快乐';
-
-  @override
-  String get activityChristmasEveThinking => '平安夜还在肝';
-
-  @override
-  String get activityChristmasEveGift => '今晚写代码有礼物';
-
-  @override
-  String get activityChristmas => '圣诞快乐';
-
-  @override
-  String get activityChristmasCompany => '圣诞也陪你';
-
-  @override
-  String get activityChristmasEgg => '圣诞限定彩蛋';
-
-  @override
-  String get activityChristmasReindeer => '麋鹿送代码来了';
-
-  @override
-  String get activityYearEndEve => '跨年夜';
-
-  @override
-  String get activityYearEndLast => '今年最后一把';
-
-  @override
-  String get activityYearEndReady => '准备跨年';
-
-  @override
-  String get activityYearEndSeeYou => '明年见！';
-
-  @override
-  String get activityZodiacRat => '鼠';
-
-  @override
-  String get activityZodiacOx => '牛';
-
-  @override
-  String get activityZodiacTiger => '虎';
-
-  @override
-  String get activityZodiacRabbit => '兔';
-
-  @override
-  String get activityZodiacDragon => '龙';
-
-  @override
-  String get activityZodiacSnake => '蛇';
-
-  @override
-  String get activityZodiacHorse => '马';
-
-  @override
-  String get activityZodiacGoat => '羊';
-
-  @override
-  String get activityZodiacMonkey => '猴';
-
-  @override
-  String get activityZodiacRooster => '鸡';
-
-  @override
-  String get activityZodiacDog => '狗';
-
-  @override
-  String get activityZodiacPig => '猪';
-
-  @override
-  String get activityLunarCheers => '春节快乐！';
-
-  @override
-  String get activityLunarCode => '过年还在写代码';
-
-  @override
-  String get activityLunarEnvelope => '红包拿来';
-
-  @override
-  String get activityLunarSpring => '新春快乐';
-
-  @override
-  String get activityLunarGreeting => '过年好';
-
-  @override
-  String get activityLunarCodeGreeting => '代码也拜个年';
-
-  @override
-  String get activityRareSsr => 'SSR！稀有彩蛋';
-
-  @override
-  String get activityRareUr => 'UR 掉落';
-
-  @override
-  String get activityRareLegend => '金色传说！';
-
-  @override
-  String get activityRareOrange => '出金了！';
-
-  @override
-  String get activityRareEgg => '彩蛋砸脸';
-
-  @override
-  String get activityRareChosen => '天选时刻';
-
-  @override
-  String get activityRareHidden => '你发现了隐藏款';
-
-  @override
-  String get activityRareChat => '触发隐藏对话';
-
-  @override
-  String get activityRareMax => '稀有度 MAX';
-
-  @override
-  String get activityRareLucky => '欧皇降临';
-
-  @override
-  String get activityRareCritical => '暴击了';
-
-  @override
-  String get activityRareNextLevel => '这波在大气层';
-
-  @override
-  String get activityFailCrash => '翻车了';
-
-  @override
-  String get activityFailOops => '哎呀';
-
-  @override
-  String get activityFailRun => '没跑通';
-
-  @override
-  String get activityFailTrip => '摔了一跤';
-
-  @override
-  String get activityFailWrong => '这不对';
-
-  @override
-  String get activityFailHiccup => '出岔子了';
-
-  @override
-  String get activityFailBroken => '不灵了';
-
-  @override
-  String get activityFailLocal => '我本地能跑啊';
-
-  @override
-  String get activityFailYesterday => '昨天还能跑';
-
-  @override
-  String get activityFailTough => '难绷';
-
-  @override
-  String get activityFailCrack => '裂开';
-
-  @override
-  String get activityFailPressure => '血压上来了';
-
-  @override
-  String get activityFailCareless => '这波大意了';
-
-  @override
-  String get activityFailSlip => '手滑';
-
-  @override
-  String get activityFailTryAgain => '换个姿势再来';
-
-  @override
-  String get activityFailChance => '再给我一次机会';
-
-  @override
-  String get activityTestGreen => '测试全绿';
-
-  @override
-  String get activityTestAllGreen => '全绿，舒服';
-
-  @override
-  String get activityTestFirstTry => '一次过！';
-
-  @override
-  String get activityTestNoErrors => '没报错';
-
-  @override
-  String get activityTestPassed => '过了过了';
-
-  @override
-  String get activityTestSolid => '稳了';
-
-  @override
-  String get activityTestRed => '红了，看看哪挂了';
-
-  @override
-  String get activityTestInvestigate => '测试挂了，排查一下';
-
-  @override
-  String get activityTestStubborn => '有个用例不服';
-
-  @override
-  String get activityTestFix => '红灯，再改改';
-
-  @override
-  String get activityGitCommitSave => '提交了，存个档';
-
-  @override
-  String get activityGitSaved => '存档成功';
-
-  @override
-  String get activityGitCommitRelief => 'commit 一下，安心';
-
-  @override
-  String get activityGitPushed => '推上去了';
-
-  @override
-  String get activityGitPushDone => 'push 完成，起飞';
-
-  @override
-  String get activityGitCodeOut => '代码出门了';
-
-  @override
-  String get activityInstallDone => '依赖装好了';
-
-  @override
-  String get activityInstallInternet => '下载了半个互联网';
-
-  @override
-  String get activityInstallPackages => '包都到齐了';
-
-  @override
-  String get activityMilestoneFive => '工具 x5，手感来了';
-
-  @override
-  String get activityMilestoneTen => '工具连击 x10';
-
-  @override
-  String get activityMilestoneTwenty => '工具 x20，停不下来';
-
-  @override
-  String get activityMilestoneFifty => '工具 x50，劳模本模';
-
-  @override
-  String get activityRetryWait => '稍等，重试中';
-
-  @override
-  String get activityRetryBackoff => '刚被拒了，退避一下';
-
-  @override
-  String get activityRetryKnock => '再敲一次门';
-
-  @override
-  String get activityRateLimited => '被限流了，缓缓再试';
-
-  @override
-  String get activityRate429 => '429 了，歇口气再来';
-
-  @override
-  String get activityRateQueue => '排队的人有点多';
-
-  @override
-  String get activityCompactContext => '收拾一下上下文…';
-
-  @override
-  String get activityCompactBag => '整理背包中…';
-
-  @override
-  String get activityCompactSpace => '腾地方中';
-
-  @override
-  String get activityCompactMemory => '给记忆瘦个身';
-
-  @override
-  String get activityCompactChats => '打包旧对话';
-
-  @override
-  String get activityReminderWater => '半小时了，喝口水？';
-
-  @override
-  String get activityReminderTenMinutes => '10 分钟了，这活不小';
-
-  @override
   String get activityDiffTitle => '本轮改动';
 
   @override
@@ -1030,9 +313,6 @@ class L10nZh extends L10n {
   String get activityDiffCopyPath => '复制路径';
 
   @override
-  String get activityThinking => '思考';
-
-  @override
   String get activityReplyInterrupted => '回复（已中断）';
 
   @override
@@ -1043,9 +323,6 @@ class L10nZh extends L10n {
 
   @override
   String get activityWriting => '写回复中';
-
-  @override
-  String get activityThinkingNow => '思考中';
 
   @override
   String get activityRetrying => '重试中';
@@ -1539,16 +816,6 @@ class L10nZh extends L10n {
   }
 
   @override
-  String activityLunarZodiac(String animal) {
-    return '$animal年大吉';
-  }
-
-  @override
-  String activityReminderHours(int hours) {
-    return '已经连续干了 $hours 小时，歇会儿？';
-  }
-
-  @override
   String get activityStepModelRequest => '一次模型请求';
 
   @override
@@ -1626,117 +893,6 @@ class L10nZh extends L10n {
 
   @override
   String get activityToolListSeparator => '、';
-
-  @override
-  String get activityTipTapTrace => '点一下胶囊，能看本轮完整轨迹';
-
-  @override
-  String get activityTipHoldSpeed => '长按胶囊，可看实时出字速度';
-
-  @override
-  String get activityTipSteer => 'AI 干活时直接发消息就能插话';
-
-  @override
-  String get activityTipSendModes => '长按发送键，可选排队或中断';
-
-  @override
-  String get activityTipSlash => '输入 / 呼出全部快捷指令';
-
-  @override
-  String get activityTipMention => '输入 @ 可引用文件或旧对话';
-
-  @override
-  String get activityTipCompact => '发 /compact 可压缩当前上下文';
-
-  @override
-  String get activityTipPlan => '发 /plan 切换先规划再动手模式';
-
-  @override
-  String get activityTipGoal => '发 /goal 给长任务定个明确目标';
-
-  @override
-  String get activityTipExport => '发 /export 把整段对话打包导出';
-
-  @override
-  String get activityTipSwipePanel => '聊天页左滑，拉出信息与快捷面板';
-
-  @override
-  String get activityTipHoldSettings => '长按设置齿轮，直接搜设置项';
-
-  @override
-  String get activityTipFork => '长按回复，可分叉或重新回答';
-
-  @override
-  String get activityTipEditResend => '长按已发消息，可编辑后重发';
-
-  @override
-  String get activityTipVoiceCall => '点「+」开语音通话，随时插话';
-
-  @override
-  String get activityTipReadAloud => '回复下方点朗读，边听边忙活';
-
-  @override
-  String get activityTipShareReplay => '分享的对话链接可回放并续聊';
-
-  @override
-  String get activityTipArchiveRestore => '已归档对话能在搜索里找回';
-
-  @override
-  String get activityTipWebMode => '可随时切到完整 DeepOne 网页模式';
-
-  @override
-  String get activityTipRemoteHosts => '能连电脑 DeepOne Remote 或 SSH';
-
-  @override
-  String get activityTipAllFeatures => '对话列表底部圆键直达全部功能';
-
-  @override
-  String get activityTipPetDrag => '宠物能左右拖动，长按可换宠';
-
-  @override
-  String get activityTipCompanionPat => '去工坊挑一个主题，换个心情';
-
-  @override
-  String get activityTipTavern => '酒馆可导入角色卡，直接用 Key 聊';
-
-  @override
-  String get activityTipWorkshop => '创意工坊里可换新主题与宠物';
-
-  @override
-  String get activityTipSchedules => '定时任务能让 AI 按时自动干活';
-
-  @override
-  String get activityTipAndroidFloatPet => '开宠物悬浮窗，切出 App 也提醒';
-
-  @override
-  String get activityTipAndroidSnapAsk => '长按悬浮宠物，可一键截图提问';
-
-  @override
-  String get activityTipAndroidPetJump => '双击悬浮宠物，直达待处理对话';
-
-  @override
-  String get activityTipAndroidPhoneControl => '开手机操控，AI 能帮你点屏干活';
-
-  @override
-  String get activityTipIosLiveActivity => '开启实时活动，灵动岛能看进度';
-
-  @override
-  String get activityTipIosPetPip => '开宠物画中画，切后台也能看状态';
-
-  @override
-  String get activityTipIosLinux => '本机引擎可装 Alpine Linux 环境';
-
-  @override
-  String get activityTipIosPhoneControl => '手机操控支持本机开发者连接';
-
-  @override
-  String get activityTipOhosSystemActions => '开启系统操作，可帮开应用设日程';
-
-  @override
-  String get activityTipOhosLinux => '设置可开 Linux 环境，跑命令行';
-
-  @override
-  String get activityTipOhosWidget => '加一个桌面卡片，一键进 DeepOne';
 
   @override
   String get androidShellTitle => 'Android Shell';
@@ -3778,7 +2934,7 @@ class L10nZh extends L10n {
   String get catalogAllFeatures => '全部功能';
 
   @override
-  String get catalogAllFeaturesSubtitle => '网页版的功能，也都在这里';
+  String get catalogAllFeaturesSubtitle => '全部功能都在这里';
 
   @override
   String get catalogOpenChatFirst => '先打开一个对话';
@@ -8185,15 +7341,6 @@ class L10nZh extends L10n {
   String get engineSettingsVersionRequired => '需要 DeepOne 0.2.1 或更新版本';
 
   @override
-  String get engineGeneralWebDisplay => '网页版显示';
-
-  @override
-  String get engineGeneralWebSending => '网页版发送';
-
-  @override
-  String get engineGeneralWebOnlyHint => '仅影响当前主机网页版，不影响原生聊天';
-
-  @override
   String get engineGeneralData => '数据';
 
   @override
@@ -8218,7 +7365,7 @@ class L10nZh extends L10n {
   String get engineDefaultModelTitle => '默认模型';
 
   @override
-  String get engineWebAppearanceTitle => '网页版外观';
+  String get engineWebAppearanceTitle => '界面外观';
 
   @override
   String get engineLanguageTitle => '语言';
@@ -8641,7 +7788,7 @@ class L10nZh extends L10n {
   String get engineProviderNoModels => '还没有模型';
 
   @override
-  String get engineProviderWebConfigured => '该渠道在网页版配置，此处仅支持查看和删除';
+  String get engineProviderWebConfigured => '该渠道由插件配置，此处仅支持查看和删除';
 
   @override
   String get engineProviderDelete => '删除渠道';
@@ -8734,7 +7881,7 @@ class L10nZh extends L10n {
   String get engineProviderInactive => '未启用';
 
   @override
-  String get engineProviderConfiguredInWeb => '网页版配置';
+  String get engineProviderConfiguredInWeb => '插件配置';
 
   @override
   String get engineProvidersTitle => '模型';
@@ -9115,7 +8262,7 @@ class L10nZh extends L10n {
   String get engineModelNeedLevel => '至少选一个档位';
 
   @override
-  String get engineFieldEditOnWeb => '在网页版编辑此项';
+  String get engineFieldUnsupported => '当前版本不支持';
 
   @override
   String get engineSettingsHostChanged => '主机已切换，请重新打开设置后编辑。';
@@ -10210,7 +9357,7 @@ class L10nZh extends L10n {
   String get featuresExportUnavailable => '这个连接导不了';
 
   @override
-  String get featuresExportRemoteHint => '经 DeepOne Remote 中转时拿不到日志，可以在电脑上的网页版导出';
+  String get featuresExportRemoteHint => '经 DeepOne Remote 中转时拿不到日志，可以在电脑上导出';
 
   @override
   String get featuresExportShareHint => '附在问题反馈里，或发给自己';
@@ -10982,12 +10129,6 @@ class L10nZh extends L10n {
   String get hubSettingsCollapseStepsHint => '思考与工具调用收成一行';
 
   @override
-  String get hubSettingsWebPhoneLayout => '网页版手机布局';
-
-  @override
-  String get hubSettingsWebPhoneLayoutHint => '为手机屏幕重排网页版';
-
-  @override
   String get hubSettingsEngineExtensions => '引擎与扩展';
 
   @override
@@ -11043,9 +10184,6 @@ class L10nZh extends L10n {
 
   @override
   String get hubPluginFeatured => 'dshfind 推荐';
-
-  @override
-  String get hubPluginWebOnly => '仅网页版';
 
   @override
   String get hubPluginStars => '星标';
@@ -11257,18 +10395,6 @@ class L10nZh extends L10n {
 
   @override
   String get hubPrivacySharing => '分享';
-
-  @override
-  String get hubInterfaceHome => '首页';
-
-  @override
-  String get hubInterfaceWebHint => 'DeepOne 官方网页版';
-
-  @override
-  String get hubInterfaceOpenWeb => '打开网页版';
-
-  @override
-  String get hubInterfacePhoneLayout => '手机布局';
 
   @override
   String get hubTableTint => '表格底色';
@@ -14182,7 +13308,7 @@ class L10nZh extends L10n {
   String get phoneSafeLeaveTitle => '恢复正常模式？';
 
   @override
-  String get phoneSafeLeaveBody => '恢复原配置与插件启动；安全模式期间改动的网页版设置不会保留。';
+  String get phoneSafeLeaveBody => '恢复原配置与插件启动；安全模式期间改动的设置不会保留。';
 
   @override
   String get phoneSafeLeave => '恢复正常模式';
@@ -15766,12 +14892,6 @@ class L10nZh extends L10n {
   String get pluginConfigNoMatch => '没有匹配的设置';
 
   @override
-  String get pluginConfigOpenWeb => '在网页版设置';
-
-  @override
-  String get pluginConfigOpenWebHint => '插件自带的设置页';
-
-  @override
   String get pluginConfigResetAll => '全部恢复默认';
 
   @override
@@ -16103,19 +15223,19 @@ class L10nZh extends L10n {
   String get pluginsNamespaceLanguage => '语言';
 
   @override
-  String get pluginsNamespaceWebAppearance => '网页版外观';
+  String get pluginsNamespaceWebAppearance => '界面外观';
 
   @override
-  String get pluginsNamespaceWebChat => '网页版对话';
+  String get pluginsNamespaceWebChat => '对话';
 
   @override
-  String get pluginsNamespaceWebInput => '网页版输入';
+  String get pluginsNamespaceWebInput => '输入';
 
   @override
-  String get pluginsNamespaceWebSettings => '网页版设置';
+  String get pluginsNamespaceWebSettings => '设置';
 
   @override
-  String get pluginsNamespaceWebGeneral => '网页版通用';
+  String get pluginsNamespaceWebGeneral => '通用';
 
   @override
   String get pluginsNamespaceAutoReview => '自动审查';
@@ -16323,14 +15443,6 @@ class L10nZh extends L10n {
   @override
   String pluginsMarketCount(int count) {
     return '$count 个插件 · 来自 dshfind';
-  }
-
-  @override
-  String get pluginsHideWeb => '隐藏网页版插件';
-
-  @override
-  String pluginsShowWebCount(int count) {
-    return '显示 $count 个网页版插件';
   }
 
   @override
@@ -18481,7 +17593,7 @@ class L10nZh extends L10n {
   String get remoteForumEmbed => '嵌入内容';
 
   @override
-  String get remoteForumVoteOnWeb => '去网页版投票';
+  String get remoteForumVoteOnWeb => '去论坛投票';
 
   @override
   String get remoteForumErrSearch => '没能搜索';
@@ -18729,7 +17841,7 @@ class L10nZh extends L10n {
   String get remoteSshDirect => '不经过第三方服务器';
 
   @override
-  String get remoteWebConsole => '网页版远程控制台';
+  String get remoteWebConsole => '远程控制台';
 
   @override
   String get remoteWebConsoleProvider => 'dsh.r2049.cn · 第三方页面';
@@ -19843,9 +18955,6 @@ class L10nZh extends L10n {
   String get searchKwWebSearch => '搜索,上网,联网,API Key';
 
   @override
-  String get searchKwGeneral => '通用,网页版设置';
-
-  @override
   String get searchKwPluginInventory => '插件清单,已装插件';
 
   @override
@@ -19865,9 +18974,6 @@ class L10nZh extends L10n {
 
   @override
   String get searchKwAgentPresets => '预设,模式,工作方式';
-
-  @override
-  String get searchKwUiMode => '原生,网页,网页模式,界面,切换界面';
 
   @override
   String get searchKwLanguage => '中文,英文,简体,English';
@@ -19891,13 +18997,7 @@ class L10nZh extends L10n {
   String get searchKwFoldTurns => '收起,折叠,过程,步骤';
 
   @override
-  String get searchKwWebPhoneLayout => '网页版手机布局,布局';
-
-  @override
   String get searchKwShareConfig => '分享,导出配置,分享码,配置';
-
-  @override
-  String get searchKwOpenWeb => '网页版,网页,浏览器,官方网页版';
 
   @override
   String get searchKwSafeMode => '安全模式,恢复正常模式,排障,插件崩溃';
@@ -20076,7 +19176,7 @@ class L10nZh extends L10n {
   String get searchKwPersonalization => '个性化,偏好,风格,习惯';
 
   @override
-  String get searchKwInterface => '原生,网页,网页模式,网页版,通用设置';
+  String get searchKwInterface => '界面,通用设置,触感,快捷入口';
 
   @override
   String get searchKwPrivacy => '隐私,数据,日志,分享,统计';
@@ -20086,15 +19186,6 @@ class L10nZh extends L10n {
 
   @override
   String get searchKwPhoneConfirmEntry => '确认方式,手机操控,免确认';
-
-  @override
-  String get searchKwWebCodingView => '代码视图,工作视图,网页版';
-
-  @override
-  String get searchKwWebCollapse => '工作步骤,收起,折叠,网页版';
-
-  @override
-  String get searchKwWebBusySend => '发送,排队,插话,AI 工作时';
 
   @override
   String get searchKwPluginsMarket => '插件市场,安装插件,市场,获取插件';
@@ -20810,7 +19901,7 @@ class L10nZh extends L10n {
   String get shellHideActivityStrip => '活动条';
 
   @override
-  String get shellHideWhaleTail => '鲸尾';
+  String get shellHideWhaleTail => '标志动效';
 
   @override
   String get shellHideTodoPill => '待办条';
@@ -21847,7 +20938,7 @@ class L10nZh extends L10n {
   String get stateIconInk => '墨';
 
   @override
-  String get stateAppDisclaimer => 'DeepOne 基于 dsh-Go v1.6.1（DeepSeek Harness）构建，与 DeepSeek 官方无隶属关系';
+  String get stateAppDisclaimer => 'DeepOne 与 DeepSeek 官方无隶属关系';
 
   @override
   String get stateWallpaper => '壁纸';
@@ -22030,7 +21121,7 @@ class L10nZh extends L10n {
   String get stateAllFeatures => '全部功能';
 
   @override
-  String get stateCommandFeaturesDescription => '官方网页版每项功能的入口';
+  String get stateCommandFeaturesDescription => '所有功能的入口';
 
   @override
   String get stateCompactLabel => '压缩';
@@ -28329,7 +27420,7 @@ class L10nZh extends L10n {
 
   @override
   String viewUiDialectWebOnly(String kind) {
-    return '$kind · 在网页版查看';
+    return '$kind · 当前版本不支持';
   }
 
   @override
@@ -28363,10 +27454,10 @@ class L10nZh extends L10n {
   String get viewUiDialectKindOther => '这部分';
 
   @override
-  String get viewUiDialectInvalid => '这块内容在网页版查看';
+  String get viewUiDialectInvalid => '这块内容当前版本不支持';
 
   @override
-  String get viewUiDialectNote => '在网页版查看';
+  String get viewUiDialectNote => '当前版本不支持';
 
   @override
   String get viewShowSource => '看源码';

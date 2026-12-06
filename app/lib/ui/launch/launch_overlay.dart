@@ -20,7 +20,6 @@ import '../../launch/launch_motion.dart';
 import '../../launch/launch_state.dart';
 import '../../runtime/runtime_bridge.dart';
 import '../../runtime/runtime_state.dart';
-import '../../l10n/l10n.dart';
 import '../../state/app_info.dart';
 import '../theme/theme.dart';
 
@@ -309,11 +308,7 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
                     children: [
                       LaunchBackground(snapshot: snapshot),
                       if (defaultMotion)
-                        _LaunchTextStage(
-                          key: LaunchOverlay.whaleKey,
-                          dark: snapshot.dark,
-                          progress: _play,
-                        )
+                        _LaunchTextStage(key: LaunchOverlay.whaleKey, dark: snapshot.dark, progress: _play)
                       else
                         LaunchMark(
                           snapshot: snapshot,
@@ -355,22 +350,17 @@ class _LaunchTextStage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final shown = CurvedAnimation(parent: progress, curve: const Interval(0.05, 0.55, curve: Curves.easeOut));
+    final shown = CurvedAnimation(
+      parent: progress,
+      curve: const Interval(0.05, 0.55, curve: Curves.easeOut),
+    );
     final ink = dark ? LaunchColors.paper : LaunchColors.ink;
     return Center(
       child: FadeTransition(
         opacity: shown,
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(AppInfo.name, style: AppType.wordmark(size: 34, color: ink)),
-            const SizedBox(height: 10),
-            Text(
-              appL10n.hubAboutUpstream,
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 11, color: ink.withValues(alpha: 0.72)),
-            ),
-          ],
+          children: [Text(AppInfo.name, style: AppType.wordmark(size: 34, color: ink))],
         ),
       ),
     );

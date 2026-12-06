@@ -3,6 +3,7 @@
 
 import 'package:dsh_app/state/chat_state.dart';
 import 'package:dsh_app/ui/chat/chat_header.dart';
+import 'package:dsh_app/ui/chat/widgets/mark_pulse.dart';
 import 'package:dsh_app/ui/chat/chat_screen.dart';
 import 'package:dsh_app/ui/chat/composer.dart';
 import 'package:dsh_app/ui/chat/empty_actions.dart';
@@ -15,7 +16,6 @@ import 'package:dsh_app/ui/chat/widgets/assistant_message.dart';
 import 'package:dsh_app/ui/chat/widgets/attachments.dart';
 import 'package:dsh_app/ui/chat/widgets/quote_chip.dart';
 import 'package:dsh_app/ui/chat/widgets/user_bubble.dart';
-import 'package:dsh_app/ui/chat/widgets/whale_tail.dart';
 import 'package:dsh_app/ui/common/status_dot.dart';
 import 'package:dsh_app/ui/theme/app_icons.dart';
 import 'package:dsh_app/ui/theme/theme.dart';
@@ -135,7 +135,6 @@ T _decorationOf<T extends Decoration>(WidgetTester tester, Finder within) => tes
 void main() {
   setUpAll(() async {
     await loadTestFonts();
-    await WhaleSprites.load();
     chatClock = () => DateTime(2026, 10, 23, 15, 20);
   });
 
@@ -440,7 +439,7 @@ void main() {
     expect(find.text('见字如面'), findsOneWidget);
     expect(find.text('落笔吧'), findsOneWidget);
     expect(find.text('墨'), findsOneWidget);
-    expect(find.byType(WhaleTail), findsNothing);
+    expect(find.byType(MarkPulse), findsNothing);
     final theme = Theme.of(tester.element(find.byType(ChatEmptyState)));
     final seal = find.ancestor(of: find.text('墨'), matching: find.byType(DecoratedBox)).first;
     final sealDecoration = tester.widget<DecoratedBox>(seal).decoration as ShapeDecoration;

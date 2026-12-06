@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <style>
+      .outer-ring {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 8;
+        stroke-linecap: round;
+      }
+      .center-dot {
+        fill: currentColor;
+      }
+    </style>
+  </defs>
+
+  <!-- 外圈 -->
+  <circle class="outer-ring" cx="100" cy="100" r="80"/>
+
+  <!-- 中心圆点 -->
+  <circle class="center-dot" cx="100" cy="100" r="24"/>
+</svg>
