@@ -60,48 +60,16 @@ class ChatSuggestion {
       };
 }
 
-const defaultSuggestions = <ChatSuggestion>[
-  ChatSuggestion._default(AppIcons.folderOpen, 0, SuggestionTint.teal),
-  ChatSuggestion._default(AppIcons.code, 1, SuggestionTint.violet),
-  ChatSuggestion._default(AppIcons.terminal, 2, SuggestionTint.amber),
-  ChatSuggestion._default(AppIcons.tip, 3, SuggestionTint.blue),
-];
+/// DeepPad: no built-in examples on the new-chat screen. The four cards
+/// (看看工作区 / 写个小脚本 / 新建项目 / 讲讲 Git) went with the Pad's own
+/// guidance, to be redesigned around its real use; the row stays empty until
+/// then, and the layout simply has nothing to draw.
+const defaultSuggestions = <ChatSuggestion>[];
 
-/// Tips about using DSH Go, one at a time under the suggestions. Each names
-/// a gesture or entry the app really has (see the handlers it describes).
-List<String> defaultTips() => [
-  appL10n.viewTipSteer,
-  appL10n.viewTipMidRun,
-  appL10n.viewTipSlash,
-  appL10n.viewTipMention,
-  appL10n.viewTipReplyMenu,
-  appL10n.viewTipEditResend,
-  appL10n.viewTipQuote,
-  appL10n.viewTipTitleDetails,
-  appL10n.viewTipContextRing,
-  appL10n.viewTipDrawerMenu,
-  appL10n.viewTipSearch,
-  appL10n.viewTipSettingsSearch,
-  appL10n.viewTipModelHere,
-  appL10n.viewTipQuickPanel,
-  appL10n.viewTipFolderNewChat,
-  appL10n.viewTipSwitchHost,
-  appL10n.viewTipPasteImage,
-  appL10n.viewTipLauncher,
-  appL10n.viewTipPetBubble,
-  appL10n.viewTipPetPlay,
-  appL10n.viewTipActivityStrip,
-  appL10n.viewTipImageZoom,
-  appL10n.viewTipQueuedRecall,
-  appL10n.viewTipKeyboard,
-  appL10n.viewTipShareIn,
-  appL10n.viewTipShareSelect,
-  appL10n.viewTipChartDrag,
-  appL10n.viewTipCopyPath,
-  appL10n.viewTipCompanion,
-  appL10n.viewTipAnswerInline,
-  appL10n.viewTipWallpaper,
-];
+/// DeepPad: no rotating tip line at the bottom of the new-chat screen (需求池
+/// 「删除界面底部的动态提示信息」). The tips stay in the string catalogue for a
+/// future, quieter guidance design; the screen draws nothing here.
+List<String> defaultTips() => const [];
 
 /// 当前时间的来源(测试里固定它,让问候语可复现)。
 @visibleForTesting
@@ -301,10 +269,10 @@ class ChatEmptyState extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // The pet stands on the composer below: one mascot a screen,
-              // so the still whale tail fades while the pet is drawn. Its
-              // room stays, so nothing moves when the pet comes and goes.
-              if (emptySpec.heroStyle != ThemeHeroStyle.hidden)
+              // DeepPad: no whale mascot on the chat page. The default hero
+              // (a still whale tail) is skipped with the pet; other hero
+              // styles still show.
+              if (emptySpec.heroStyle != ThemeHeroStyle.hidden && emptySpec.heroStyle != ThemeHeroStyle.whale)
                 enter(
                   Consumer(
                     builder: (context, ref, child) => AnimatedOpacity(

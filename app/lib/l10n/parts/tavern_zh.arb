@@ -68,8 +68,8 @@
   "tavernDeleteFrom": "删除这条及以后",
   "tavernPrevious": "上一个回答",
   "tavernNext": "下一个回答",
-  "tavernErrorNoKey": "先在设置里填 DeepSeek API Key",
-  "tavernKeyMissing": "还没填 DeepSeek API Key",
+  "tavernErrorNoKey": "先在设置里填 DeepOne API Key",
+  "tavernKeyMissing": "还没填 DeepOne API Key",
   "tavernKeyMissingAction": "去填写",
   "tavernErrorBadKey": "API Key 不对，去设置里检查一下",
   "tavernErrorBusy": "模型现在有点忙，稍后再试",
@@ -77,7 +77,7 @@
   "tavernErrorTooLong": "对话太长了，超出了模型的上下文",
   "tavernCutShort": "撞到回复字数上限了。可以直接「接着写」，或在预设里把上限调大。",
   "tavernFiltered": "回复有一部分被内容过滤拦下了。",
-  "tavernErrorBalance": "DeepSeek 账户余额不足，充值后再试",
+  "tavernErrorBalance": "DeepOne 余额不足，充值后再试",
   "tavernErrorParameters": "模型不接受这次请求的参数",
   "tavernErrorParametersDetail": "模型不接受这次请求的参数：{detail}",
   "@tavernErrorParametersDetail": {
@@ -101,7 +101,7 @@
   "tavernModelPro": "V4 Pro",
   "tavernThinking": "思考",
   "tavernThinkingSubtitle": "回复前先想一想",
-  "tavernApiKey": "DeepSeek API Key",
+  "tavernApiKey": "DeepOne API Key",
   "tavernApiKeySet": "已填",
   "tavernApiKeyMissing": "未填",
   "tavernDeleteChat": "删除对话",
@@ -674,7 +674,7 @@
       }
     }
   },
-  "tavernStorybookMadeWith": "用 DSH Go 酒馆写成",
+  "tavernStorybookMadeWith": "用 DeepOne 酒馆写成",
   "tavernStorybookContents": "目录",
   "tavernStorybookChapter": "第 {n} 章",
   "@tavernStorybookChapter": {

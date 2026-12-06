@@ -4,13 +4,15 @@ import 'dart:math' as math;
 import 'package:crypto/crypto.dart';
 import 'package:dsh_client/dsh_client.dart';
 
+import '../../tavern/tavern_channels.dart';
 import 'phone_operator_model.dart';
 
 PhoneOperatorModel? officialPhoneOperatorModel(ModelInfo model, String key, {required bool verified}) {
   if (!verified || key.trim().isEmpty || model.provider != 'deepseek-official') return null;
   final level = _requiredThinking(model);
+  final base = tavernDeepSeekBaseUrl.replaceFirst(RegExp(r'/v1$'), '');
   return PhoneOperatorModel(
-    endpoint: Uri.parse('https://api.deepseek.com/anthropic/v1/messages'),
+    endpoint: Uri.parse('$base/anthropic/v1/messages'),
     thinkingOptions: level == null
         ? const {}
         : {
@@ -97,7 +99,9 @@ PhoneOperatorModelLookup? bindPhoneOperatorRoute(
 // and model compatibility settings always take precedence.
 Map<String, Object?> _knownCompatibility(Uri endpoint) {
   final host = endpoint.host.toLowerCase();
+  final deepseekHost = Uri.parse(tavernDeepSeekBaseUrl).host.toLowerCase();
   return switch (host) {
+    _ when host == deepseekHost => {'thinkingFormat': 'deepseek', 'maxTokensField': 'max_tokens', 'supportsStore': false},
     'api.deepseek.com' => {'thinkingFormat': 'deepseek', 'maxTokensField': 'max_tokens', 'supportsStore': false},
     'api.z.ai' || 'open.bigmodel.cn' => {
       'thinkingFormat': 'zai',
@@ -220,8 +224,11 @@ Map<String, Object?>? _thinkingOff(
   ProviderModelSpec model,
   Map<String, Object?> compat,
 ) {
+  final base = tavernDeepSeekBaseUrl.replaceFirst(RegExp(r'/v1$'), '');
   if (api == ProviderApi.openaiCompletions &&
-      const {
+      {
+        '$base/chat/completions',
+        '$base/v1/chat/completions',
         'https://api.deepseek.com/chat/completions',
         'https://api.deepseek.com/v1/chat/completions',
       }.contains(endpoint.toString())) {
@@ -274,8 +281,13 @@ bool phoneOperatorUsesOfficialEndpoint(Map<String, Object?> settings, {required 
   if (keyRef != null && keyRef != 'DEEPSEEK_API_KEY') return false;
   final base = settings['baseURL'];
   if (base == null) return baseEnvironmentAbsent;
+  final configuredBase = tavernDeepSeekBaseUrl.replaceFirst(RegExp(r'/v1$'), '');
   return base is String &&
-      const {
+      {
+        '$configuredBase/anthropic',
+        '$configuredBase/anthropic/',
+        '$configuredBase/anthropic/v1',
+        '$configuredBase/anthropic/v1/',
         'https://api.deepseek.com/anthropic',
         'https://api.deepseek.com/anthropic/',
         'https://api.deepseek.com/anthropic/v1',

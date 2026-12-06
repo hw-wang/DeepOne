@@ -126,7 +126,8 @@ class ShareCard extends StatelessWidget {
   /// null when even the plain code would be finer than [qrMinModule] (a
   /// plugin's landing link carries the whole plugin): the card then goes
   /// without a QR code rather than print one that can't be scanned.
-  static (QrCode, QrLogoPlate?)? qrFor(String link) {
+  static (QrCode, QrLogoPlate?)? qrFor(String? link) {
+    if (link == null) return null;
     bool scans(QrCode code) => qrSize / (code.size + 2 * qrQuietZone) >= qrMinModule;
     final drawn = QrCodeView.codeFor(link, QrEcc.medium, logo: true, size: qrSize, quietZone: qrQuietZone);
     if (scans(drawn.$1)) return drawn;
@@ -938,7 +939,7 @@ class _Plugin extends StatelessWidget {
 class _Footer extends StatelessWidget {
   const _Footer({required this.link, required this.template, this.qrBackground});
 
-  final String link;
+  final String? link;
   final ShareTemplate template;
 
   /// Paper prints the code straight on the page: its ground is the paper.
@@ -989,7 +990,7 @@ class _Footer extends StatelessWidget {
       );
     }
     final qr = QrCodeView(
-      data: link,
+      data: link!,
       size: ShareCard.qrSize,
       color: paper ? _PaperLook.ink : const Color(0xFF111318),
       background:

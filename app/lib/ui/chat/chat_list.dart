@@ -26,7 +26,7 @@ import '../../state/chat_state.dart';
 import '../../state/connection_state.dart';
 import '../../companion/companion_reply.dart' show companionHasMarks, companionWithoutMarks;
 import '../../companion/companion_state.dart' show companionSessionFilterProvider;
-import '../../state/hosts_state.dart' show HostKind, activeHostProvider;
+import '../../state/hosts_state.dart' show activeHostProvider;
 import '../../state/regenerate.dart';
 import '../../state/sessions_state.dart';
 import '../../state/settings_state.dart';
@@ -38,7 +38,6 @@ import '../common/ui_trace.dart';
 import '../pets/pet_perch.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
-import '../update/update_sheet.dart' show checkForUpdates;
 import 'chat_rows.dart';
 import 'chat_rows_cache.dart';
 import 'media/media_paths.dart';
@@ -1489,9 +1488,6 @@ class _ChatListState extends ConsumerState<ChatList> with SingleTickerProviderSt
       return null;
     }
     if (refused) {
-      if (code == 'CLIENT_UPGRADE_REQUIRED' && !wordsForIos && ref.read(activeHostProvider).kind == HostKind.local) {
-        return (label: appL10n.updateCheck, onPressed: () => checkForUpdates(context, ref));
-      }
       return widget.onSwitchModel == null ? null : (label: appL10n.chatSwitchModel, onPressed: _switchModel);
     }
     if (s.pending.isNotEmpty) return null;

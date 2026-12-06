@@ -11,11 +11,15 @@ import 'welcome_page.dart';
 /// first, API key as the alternative.
 ///
 /// On this phone, first run sets up while the runtime unpacks
-/// (docs/design/onboarding-parallel-setup.md): [runtime] asks where DSH runs,
-/// [appearance], [access] (what DSH Go should do, and the permissions for it)
-/// and [apiKey] follow while it unpacks, and [finishing] waits for whatever
-/// is left of it. Upgrades, resets and a phone that only needs a key go
-/// [runtime] (the unpack itself) → [apiKey].
+/// (docs/design/onboarding-parallel-setup.md): [runtime] installs on this
+/// phone at once (no where-does-DSH-run choice), then [access] (what DSH Go
+/// should do, and the permissions for it) and [apiKey] follow. [finishing]
+/// remains for a setup resumed with the unpack still running. Upgrades,
+/// resets and a phone that only needs a key go [runtime] (the unpack itself)
+/// → [apiKey].
+///
+/// [appearance] is kept for the page it used to show, but it is no longer a
+/// step of the flow.
 enum OnboardingStep { welcome, runtime, appearance, access, apiKey, finishing }
 
 /// Moves between the first-run pages. The step itself is owned by the root
@@ -54,7 +58,8 @@ class OnboardingFlow extends StatefulWidget {
   final VoidCallback? onRemote;
 
   /// Picked 「本机」: the caller starts the unpack and moves on to
-  /// [OnboardingStep.appearance]. Null: the runtime page installs itself.
+  /// [OnboardingStep.access]. Null: the runtime page installs itself. The
+  /// choice is not shown any more; kept for the pages that still pass it.
   final VoidCallback? onLocal;
 
   /// Picked 和角色聊天: 酒馆, with nothing installed and no key asked for yet.
@@ -90,8 +95,10 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     final Widget page = switch (step) {
       OnboardingStep.welcome => WelcomePage(onStart: widget.onWelcomeDone),
       OnboardingStep.runtime => RuntimeSetupPage(
+        // No 本机 / 远程主机 / 和角色聊天 choice: the page installs on this
+        // phone at once.
+        choose: false,
         onDone: widget.onRuntimeDone,
-        choose: widget.chooseRuntime,
         onRemote: widget.onRemote,
         onLocal: widget.onLocal,
         onTavern: widget.onTavern,
@@ -105,11 +112,11 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         onRemote: widget.onRemote,
       ),
     };
-    // The step bar counts the questions: where DSH runs, then (on this
-    // phone, first run) the look and what DSH Go should do, then the
-    // connection.
+    // The step bar counts the questions: the unpack, then (on this phone,
+    // first run) what DSH Go should do, then the connection. 外观 is no
+    // longer part of the flow.
     final steps = widget.chooseRuntime || widget.beside
-        ? const [OnboardingStep.runtime, OnboardingStep.appearance, OnboardingStep.access, OnboardingStep.apiKey]
+        ? const [OnboardingStep.runtime, OnboardingStep.access, OnboardingStep.apiKey]
         : const [OnboardingStep.runtime, OnboardingStep.apiKey];
     final index = steps.indexOf(step);
     return OnboardingSwitcher(

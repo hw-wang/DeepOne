@@ -5,6 +5,8 @@ import android.os.Process as AndroidProcess
 import android.system.ErrnoException
 import android.system.Os
 import android.system.OsConstants
+import io.github.ccch1mneyyy.dsh_app.BuildConfig
+import io.github.ccch1mneyyy.dsh_app.R
 import io.github.ccch1mneyyy.dsh_app.phone.PhoneGuest
 import java.io.File
 import java.io.IOException
@@ -130,9 +132,28 @@ class DshProcess(
         val sameBind = DirectLaunch.samePathBind(rootfs)
         val launchArgv = DirectLaunch.prootArguments(rootfs, manifest.launchArgv, direct)
         val allBinds = binds.filterNot { expand(it) == sameBind }.distinct()
+        // Test stage: the IP+443 gateway uses a self-signed CA, and the Node
+        // engine (unlike the Flutter app) does not trust it. Place the CA in
+        // the rootfs and point Node at it; the guest path stays valid for
+        // proot/tawcroot and is translated to the host path in direct mode.
+        val relayCa = File(rootfs, "etc/ssl/certs/deepone_test_ca.pem")
+        runCatching {
+            relayCa.parentFile?.mkdirs()
+            context.resources.openRawResource(R.raw.deepone_test_ca).use { input ->
+                relayCa.outputStream().use { output -> input.copyTo(output) }
+            }
+        }.onFailure { listener.onLog("[dsh-app] test CA unavailable: ${it.message}", "system") }
         // PRoot's Node resolves through glibc, which fails A with a refused AAAA (#152): add Direct's resolver.
         val effectiveGuestEnv = guestEnv + ("DSH_GO_RUNTIME_ROOT" to rootfs.canonicalPath) +
-            listOfNotNull(if (direct) null else "NODE_OPTIONS" to DirectLaunch.prootNodeOptions(guestEnv["NODE_OPTIONS"]))
+            listOfNotNull(
+                if (relayCa.isFile) "NODE_EXTRA_CA_CERTS" to "/etc/ssl/certs/deepone_test_ca.pem" else null,
+                // The relay endpoint the app was built for; DSH's llm-deepseek reads
+                // it from $DEEPSEEK_BASE_URL (its config baseURL is volatile). Set
+                // here, not only from Flutter, because LaunchStart starts the engine
+                // natively before Dart can pass a launch environment.
+                BuildConfig.RELAY_API_BASE_URL.takeIf { it.isNotEmpty() }?.let { "DEEPSEEK_BASE_URL" to it },
+                if (direct) null else "NODE_OPTIONS" to DirectLaunch.prootNodeOptions(guestEnv["NODE_OPTIONS"]),
+            )
         var guestEnvPlaced = false
         check(manifest.launchArgv.isNotEmpty()) { "runtime manifest has no launch.argv" }
         var bindsPlaced = false

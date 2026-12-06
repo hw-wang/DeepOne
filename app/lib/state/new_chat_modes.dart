@@ -14,8 +14,9 @@ import 'hosts_state.dart' show HostRef;
 import 'models_state.dart' show modelSelectionScopeProvider;
 
 /// Presets a new chat never offers: the companion room's own preset is set up
-/// by the room, and the diagnostics one is internal and carries no tools.
-const hiddenNewChatPresets = {'dsh-go-companion-full', 'dsh-go-diagnostics'};
+/// by the room, the diagnostics one is internal and carries no tools, and
+/// DeepPad keeps only two modes — 研究模式 (`standard`) and 开发模式 (`cordis`).
+const hiddenNewChatPresets = {'dsh-go-companion-full', 'dsh-go-diagnostics', 'ptc', 'minimal'};
 
 /// What the new-chat screen asked for. Null fields keep the Host's default.
 class NewChatModes {

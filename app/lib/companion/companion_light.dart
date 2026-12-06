@@ -12,9 +12,14 @@ import 'dart:math';
 import 'package:dsh_client/companion.dart' show MemorySelection;
 import 'package:http/http.dart' as http;
 
+import '../tavern/tavern_channels.dart';
 import 'companion_context.dart';
 
-const companionLightEndpoint = 'https://api.deepseek.com/anthropic/v1/messages';
+/// Companion light endpoint: use Messages API path on the configured base URL
+String get companionLightEndpoint {
+  final base = tavernDeepSeekBaseUrl.replaceFirst(RegExp(r'/v1$'), '');
+  return '$base/anthropic/v1/messages';
+}
 
 /// The fast model of the official route (text and images); thinking off, so a
 /// line comes back as quickly as she would say it.

@@ -481,7 +481,7 @@
   "activityUsageInputIncludesCache": "输入含缓存命中",
   "activityCacheHit": "缓存命中",
   "activitySummaryTodo": "更新了待办",
-  "activityUsageBalance": "DeepSeek 余额",
+  "activityUsageBalance": "DeepOne 余额",
   "activityUsageContext": "上下文",
   "activityUsageChat": "本对话",
   "activityUsageAfterMessage": "发送消息后显示",
@@ -998,11 +998,11 @@
   "activityTipReadAloud": "回复下方点朗读，边听边忙活",
   "activityTipShareReplay": "分享的对话链接可回放并续聊",
   "activityTipArchiveRestore": "已归档对话能在搜索里找回",
-  "activityTipWebMode": "可随时切到完整 DSH 网页模式",
-  "activityTipRemoteHosts": "能连电脑 DSH Remote 或 SSH",
+  "activityTipWebMode": "可随时切到完整 DeepOne 网页模式",
+  "activityTipRemoteHosts": "能连电脑 DeepOne Remote 或 SSH",
   "activityTipAllFeatures": "对话列表底部圆键直达全部功能",
   "activityTipPetDrag": "宠物能左右拖动，长按可换宠",
-  "activityTipCompanionPat": "去伙伴小屋摸头互动，不花 token",
+  "activityTipCompanionPat": "去工坊挑一个主题，换个心情",
   "activityTipTavern": "酒馆可导入角色卡，直接用 Key 聊",
   "activityTipWorkshop": "创意工坊里可换新主题与宠物",
   "activityTipSchedules": "定时任务能让 AI 按时自动干活",
@@ -1016,7 +1016,7 @@
   "activityTipIosPhoneControl": "手机操控支持本机开发者连接",
   "activityTipOhosSystemActions": "开启系统操作，可帮开应用设日程",
   "activityTipOhosLinux": "设置可开 Linux 环境，跑命令行",
-  "activityTipOhosWidget": "加伙伴小屋桌面卡片，一键进小屋",
+  "activityTipOhosWidget": "加一个桌面卡片，一键进 DeepOne",
   "androidShellTitle": "Android Shell",
   "androidShellEntryHint": "独立的系统命令通道，默认关闭",
   "androidShellSubtitle": "经 Shizuku 或自连 ADB 执行本机 Android 系统命令（独立于 Ubuntu 里的 bash）。",
@@ -1039,7 +1039,7 @@
   "androidShellPaired": "ADB 已配对",
   "androidShellConnected": "ADB 已连接",
   "androidShellAuthorize": "申请 Shizuku 授权",
-  "androidShellAuthorizeHint": "先安装并启动 Shizuku，再点此授权 dsh-Go；打开或刷新本页不会自动弹窗。",
+  "androidShellAuthorizeHint": "先安装并启动 Shizuku，再点此授权 DeepOne；打开或刷新本页不会自动弹窗。",
   "androidShellStatus": "执行状态",
   "androidShellUid": "实际 UID",
   "androidShellUidUnknown": "尚未报告",
@@ -1760,7 +1760,7 @@
   "botsCommunity": "社区",
   "botsForum": "论坛",
   "botsForumSubtitle": "提问、分享、找同好",
-  "botsProjectHome": "DSH Go 项目主页",
+  "botsProjectHome": "DeepOne 项目主页",
   "botsOpenSource": "开源项目",
   "botsPluginCatalogFailed": "插件目录没打开",
   "botsTapRetry": "点一下重试",
@@ -1904,7 +1904,7 @@
   "botsPetCodexWebp": "WebP 图转成了 PNG",
   "botsPetCodexCustomTracks": "自定义的动作行没接到任何状态上",
   "botsPetCodexFps": "帧率换算成毫秒时取了整",
-  "botsPetCodexOneShot": "只播一次的动作，播完回到哪里由 DSH 决定",
+  "botsPetCodexOneShot": "只播一次的动作，播完回到哪里由 DeepOne 决定",
   "botsPetCodexMissingAuthor": "包里没写作者",
   "botsPetCodexMissingLicense": "包里没写授权",
   "botsPetCodexMissingSource": "包里没写来源",
@@ -2277,7 +2277,7 @@
   "catalogEngineSummary": "本机引擎状态与日志",
   "catalogDiagnostics": "诊断",
   "catalogDiagnosticsSummary": "导出诊断包",
-  "catalogWebSummary": "DSH 官方界面",
+  "catalogWebSummary": "DeepOne 官方界面",
   "catalogPluginPanel": "插件面板",
   "catalogHostPluginMissing": "这台主机没有这个插件",
   "catalogAllFeatures": "全部功能",
@@ -2430,7 +2430,7 @@
   "chatTranscribingEllipsis": "正在转写…",
   "chatConnectToSend": "连接引擎后即可发送",
   "chatGeneratingSteerHint": "生成中 · 可直接插话",
-  "chatComposerHint": "给 DSH 发消息…",
+  "chatComposerHint": "给 DeepOne 发消息…",
   "chatStopGenerating": "停止生成",
   "chatVoiceInput": "语音输入",
   "chatStopVoiceInput": "停止语音输入",
@@ -2569,7 +2569,7 @@
   "chatAlertCaution": "小心",
   "chatImage": "图片",
   "chatImageNotFound": "找不到图片",
-  "chatImageOffline": "未连接 DSH",
+  "chatImageOffline": "未连接 DeepOne",
   "chatImageTooLarge": "图片过大",
   "chatImageReadFailed": "无法读取文件",
   "chatImageDisplayFailed": "无法显示",
@@ -2654,7 +2654,7 @@
   "chatSaveToDownloads": "存到「下载」",
   "chatCopyPath": "复制路径",
   "chatOpenInDefaultApp": "用默认应用打开",
-  "chatDownloadsFolderHint": "下载/DSH-Go 文件夹",
+  "chatDownloadsFolderHint": "下载/DeepOne 文件夹",
   "chatSavedToDownloadsPath": "已存到 下载/{path}",
   "@chatSavedToDownloadsPath": {
     "placeholders": {
@@ -2898,7 +2898,7 @@
     }
   },
   "chatProviderKeyMissing": "该渠道还没填 API Key",
-  "chatDeepSeekKeyMissing": "还没有 DeepSeek API Key",
+  "chatDeepSeekKeyMissing": "还没有 DeepOne API Key",
   "chatOutputLimitReached": "已达单次输出上限",
   "chatTurnBlocked": "本轮已被拦截",
   "chatTurnEngineRestarted": "引擎重启过，本轮已中断",
@@ -3387,7 +3387,7 @@
   "companionMemoryEmpty": "还没有记下什么",
   "companionMemoryEmptyHint": "聊过的事她会慢慢记住；想让她特别记牢的，直接写在这里就行。",
   "companionMemoryUnsupported": "这台主机还不能保存她的记忆",
-  "companionMemoryUnsupportedHint": "DSH Remote 中继暂不支持，或这台主机的 dsh-go 桥接太旧。",
+  "companionMemoryUnsupportedHint": "DeepOne Remote 中继暂不支持，或这台主机的 dsh-go 桥接太旧。",
   "companionMemoryLoadFailed": "没读到",
   "companionMemoryRetry": "重试",
   "companionMemoryConflict": "刚才另一处改过了，已经刷新",
@@ -3409,7 +3409,7 @@
   "companionModeLight": "轻量",
   "companionModeLightHint": "只聊天。手机直连模型，不用启动引擎",
   "companionModeFull": "完整",
-  "companionModeFullHint": "主机上的 DSH 引擎，带工具和手机操控",
+  "companionModeFullHint": "主机上的 DeepOne 引擎，带工具和手机操控",
   "companionModelTitle": "她的模型",
   "companionModelFullHint": "她这个会话的模型，看屏吐槽和整理记忆也跟着用",
   "companionModelFlash": "DeepSeek Flash",
@@ -4656,15 +4656,15 @@
   "engineNewChatDefaultsSaving": "正在保存并确认默认值…",
   "engineNewChatDefaultsUnconfirmed": "未能确认完整默认值（可能被主机配置或其他客户端改过），请刷新检查模型与思考深度。",
   "engineModelDefaultSaveFailed": "当前对话已切换模型，但新对话默认未保存，请到「设置 › 模型」重试。",
-  "engineAccountSignedIn": "已登录 DeepSeek 账号",
-  "engineAccountSignOutTitle": "退出 DeepSeek 账号？",
+  "engineAccountSignedIn": "已登录 DeepOne 账号",
+  "engineAccountSignOutTitle": "退出 DeepOne 账号？",
   "engineAccountSignOutBusy": "退出会立即中断正在使用账号模型的任务，对话和文件会保留。",
   "engineAccountSignOutBody": "退出后账号模型不可用；对话、文件和 API Key 均会保留，随时可重登。",
   "engineAccountSignOutUnknown": "无法确认是否有运行中的账号模型任务；若有，退出会立即中断。",
   "engineAccountSignOutFailed": "没能退出，稍后再试",
   "engineAccountTitle": "账号",
   "engineAccountRefresh": "刷新",
-  "engineAccountDeepSeek": "DeepSeek 账号",
+  "engineAccountDeepSeek": "DeepOne 账号",
   "engineAccountProfileUnavailable": "资料暂时读不到",
   "engineAccountBalance": "余额",
   "engineAccountBalanceHint": "账号模型的费用从余额中扣除",
@@ -4676,7 +4676,7 @@
   "engineAccountBalanceUnavailable": "余额暂时读不到",
   "engineAccountNoKeyNeeded": "登录后无需 API Key",
   "engineAccountUnsupported": "当前引擎不支持账号登录",
-  "engineAccountSignInDeepSeek": "用 DeepSeek 账号登录",
+  "engineAccountSignInDeepSeek": "用 DeepOne 账号登录",
   "engineAccountAutoStart": "引擎未运行，登录时会自动启动",
   "engineAccountReplaceKey": "更换 Key",
   "engineAccountClearKeyTitle": "清除 API Key？",
@@ -4687,7 +4687,7 @@
   "engineAccountStartingEngine": "正在启动引擎",
   "engineAccountOpenSignInNext": "随后打开登录页",
   "engineAccountPreparingSignIn": "正在准备登录",
-  "engineAccountOpenDeepSeekNext": "马上打开 DeepSeek 登录页",
+  "engineAccountOpenDeepSeekNext": "马上打开 DeepOne 登录页",
   "engineAccountFinishInBrowser": "在浏览器中完成登录",
   "engineAccountReturnToDsh": "登录完成后回到 DeepOne",
   "engineAccountFinishingSignIn": "正在完成登录",
@@ -4700,7 +4700,7 @@
   "engineAccountSigningIn": "登录中",
   "engineAccountSignedOut": "未登录",
   "engineAccountUsageFact": "用量从账号余额中扣除",
-  "engineAccountBrowserFact": "在浏览器中登录，密码不经过 DSH",
+  "engineAccountBrowserFact": "在浏览器中登录，密码不经过 DeepOne",
   "engineAccountCredentialsFact": "登录凭据只保存在本机",
   "engineSubagentTitle": "子代理",
   "engineAgentLoopTitle": "Agent 循环",
@@ -4730,7 +4730,7 @@
   "engineFieldNew": "新建",
   "engineFieldRequired": "必填",
   "engineGeneralMissing": "这台主机没有通用设置",
-  "engineSettingsVersionRequired": "需要 DSH 0.2.1 或更新版本",
+  "engineSettingsVersionRequired": "需要 DeepOne 0.2.1 或更新版本",
   "engineGeneralWebDisplay": "网页版显示",
   "engineGeneralWebSending": "网页版发送",
   "engineGeneralWebOnlyHint": "仅影响当前主机网页版，不影响原生聊天",
@@ -4769,10 +4769,10 @@
   "engineSearchResultsPerSearch": "每次搜索结果数",
   "engineFieldResultsUnit": "条",
   "engineSearchSendOriginalQuestion": "搜索时附带用户原问题",
-  "engineChatLogUpload": "向 DeepSeek 上传对话日志",
+  "engineChatLogUpload": "向 DeepOne 上传对话日志",
   "engineTranslationProvider": "翻译服务",
-  "engineTranslationAccountPaid": "DeepSeek 账号（付费）",
-  "engineTranslationApiPaid": "DeepSeek API（付费）",
+  "engineTranslationAccountPaid": "DeepOne 账号（付费）",
+  "engineTranslationApiPaid": "DeepOne API（付费）",
   "engineTranslationTargetLanguage": "目标语言",
   "engineTranslationFollowLanguage": "跟随界面语言",
   "engineTranslationLanguageHint": "填 auto 或语言代码，如 zh、en、ja",
@@ -5367,7 +5367,7 @@
   },
   "featuresCordisSubtitle": "动态插件 · 引擎重启后清空",
   "featuresCordisUnavailable": "这个连接看不到 Cordis",
-  "featuresCordisRemoteUnavailable": "经 DSH Remote 中转时不可用",
+  "featuresCordisRemoteUnavailable": "经 DeepOne Remote 中转时不可用",
   "featuresCordisReadFailed": "没能读取插件",
   "featuresCordisEmpty": "还没有动态插件",
   "featuresCordisEmptyHint": "插件创建后会出现在这里",
@@ -5475,14 +5475,14 @@
   "featuresPermissionWorkspaceWriteHint": "可改工作区内的文件，越界先问你",
   "featuresPermissionFullAccessHint": "不再确认，直接执行",
   "featuresPermissionAutoReviewHint": "由模型逐次审查，拿不准再问你",
-  "featuresPresetStandard": "标准模式",
+  "featuresPresetStandard": "研究模式",
   "featuresPresetPtc": "PTC 模式",
   "featuresPresetMinimal": "极简模式",
-  "featuresPresetCreator": "创造模式",
-  "featuresPresetStandardDescription": "代码、文件和资料，适合大多数任务",
+  "featuresPresetCreator": "开发模式",
+  "featuresPresetStandardDescription": "查资料、读文件、做研究",
   "featuresPresetPtcDescription": "批量调用工具，再筛选、统计、汇总",
   "featuresPresetMinimalDescription": "只用终端和读图，适合测试对比",
-  "featuresPresetCreatorDescription": "让 Agent 写插件，定制 DSH 本身",
+  "featuresPresetCreatorDescription": "写代码、做项目、开发插件",
   "featuresHostUnreachable": "连不上「{name}」",
   "@featuresHostUnreachable": {
     "placeholders": {
@@ -5525,7 +5525,7 @@
       }
     }
   },
-  "featuresJobOutputSubject": "DSH 任务输出",
+  "featuresJobOutputSubject": "DeepOne 任务输出",
   "featuresJobOutputReadFailed": "没能读取输出",
   "featuresJobOutputWaiting": "等待输出…",
   "featuresJobOutputEmpty": "没有输出",
@@ -5581,7 +5581,7 @@
   },
   "featuresPresetBasedOn": "基于",
   "featuresNameRequired": "填写名称",
-  "featuresCreatorOpenFailed": "没能打开创造模式",
+  "featuresCreatorOpenFailed": "没能打开开发模式",
   "featuresPresetNameHint": "比如：代码审查",
   "featuresPresetId": "标识",
   "featuresPresetIdHint": "小写字母、数字和连字符",
@@ -5591,9 +5591,9 @@
   "featuresPresetCreateTitle": "新建 Agent 预设",
   "featuresPresetDuplicateTitle": "复制 Agent 预设",
   "featuresPresetEditTitle": "编辑 Agent 预设",
-  "featuresCreatorOpening": "正在打开创造模式",
+  "featuresCreatorOpening": "正在打开开发模式",
   "featuresWaitingEngine": "等待引擎连接",
-  "featuresCreatorUnavailable": "创造模式不可用",
+  "featuresCreatorUnavailable": "开发模式不可用",
   "featuresPresetStartUpdate": "开始更新",
   "featuresPresetStartCreate": "开始创建",
   "featuresPresetSystemPrompt": "系统提示",
@@ -6024,10 +6024,10 @@
   "featuresExportTitle": "导出对话日志",
   "featuresExportSubtitle": "打包成一个 ZIP，用于反馈或备份",
   "featuresExportUnavailable": "这个连接导不了",
-  "featuresExportRemoteHint": "经 DSH Remote 中转时拿不到日志，可以在电脑上的网页版导出",
+  "featuresExportRemoteHint": "经 DeepOne Remote 中转时拿不到日志，可以在电脑上的网页版导出",
   "featuresExportShareHint": "附在问题反馈里，或发给自己",
   "featuresExportSaveDownloads": "存到「下载」",
-  "featuresExportDownloadsHint": "存进 下载/DSH-Go",
+  "featuresExportDownloadsHint": "存进 下载/DeepOne",
   "featuresExportContents": "含这个对话和子代理的全部记录与附件",
   "featuresSkillUseHere": "在对话里用",
   "featuresSkillUseNew": "新对话里用",
@@ -6347,7 +6347,7 @@
   "harmonyCredentialsUnreadable": "已保存的密钥无法读取",
   "harmonyCredentialsUnreadableHint": "已保存的密钥无法读取。到「设置 → 隐私与分享」清除后再试",
   "harmonyCredentialsClear": "清除已保存的密钥",
-  "harmonyCredentialsClearBody": "重试无法恢复，必须清除重来。\n\n将删除本机保存的 API Key、DSH Remote 登录、SSH 密码/私钥和论坛登录（需重填重登）；已发分享链接仍在，但本机无法再删除。对话与主机列表保留。此操作不可撤销。",
+  "harmonyCredentialsClearBody": "重试无法恢复，必须清除重来。\n\n将删除本机保存的 API Key、DeepOne Remote 登录、SSH 密码/私钥和论坛登录（需重填重登）；已发分享链接仍在，但本机无法再删除。对话与主机列表保留。此操作不可撤销。",
   "harmonyCredentialsClearAction": "清除密钥",
   "harmonyCredentialsCleared": "已清除，请重新填写或登录",
   "harmonyCredentialsClearFailed": "没能清除，再试一次",
@@ -6408,7 +6408,6 @@
   "harmonyLaunchEmbedded": "应用内启动",
   "harmonyLaunchNodeExited": "引擎已退出",
   "harmonyKwAccent": "颜色,主题色,强调色",
-  "harmonyKwPets": "宠物,小鲸,桌宠,鲸鱼",
   "harmonyKwVoice": "语音识别,麦克风,听写,说话,语音",
   "harmonyBackgroundSubtitleLong": "应用离开屏幕后，正在跑的对话会尽量继续",
   "harmonyBackgroundLocalLong": "支持申请系统长时任务，让对话在后台继续跑（通知栏会有提示）。\n\n若被系统拒绝或收回，对话会暂停，切回 App 后尽量续跑",
@@ -6423,7 +6422,7 @@
   "harmonySafeEnterBody": "以随包默认配置启动，暂不加载自装插件；对话和原配置均不受影响。",
   "harmonySafeReopenNote": "进行中的回复会中断，App 会重新打开。",
   "harmonyRestoredReopening": "已恢复上次正常的配置，App 正在重新打开",
-  "harmonySafeRepairPrompt": "我的 DSH 正常模式出了问题（{what}）。现在是安全模式，用的是随包的默认配置，我原来的配置没有动。请帮我找原因，动手改之前先告诉我要改什么。",
+  "harmonySafeRepairPrompt": "我的 DeepOne 正常模式出了问题（{what}）。现在是安全模式，用的是随包的默认配置，我原来的配置没有动。请帮我找原因，动手改之前先告诉我要改什么。",
   "@harmonySafeRepairPrompt": {
     "placeholders": {
       "what": {
@@ -6438,6 +6437,7 @@
   "harmonyReminderSet": "已设提醒",
   "harmonyReminderRefused": "系统未接受提醒，未设置（可能达上限或本版未开通）。",
   "harmonyPluginVoiceUnavailable": "这台设备不能听你开口",
+  "harmonyKwPets": "宠物,小鲸,桌宠,鲸鱼",
   "hostDetailsConnectionType": "连接方式",
   "hostDetailsSshNetworkHint": "通过 SSH 隧道连接。此连接不提供 LAN / P2P 路径检测或延迟测量。",
   "hubSessionDetails": "对话详情",
@@ -6508,12 +6508,12 @@
   "hubSettingsAbout": "关于",
   "hubSettingsCommunity": "社区",
   "hubSettingsLicenses": "开源许可",
-  "hubSettingsAccount": "DeepSeek 账号",
+  "hubSettingsAccount": "DeepOne 账号",
   "hubSettingsSigningIn": "正在登录…",
   "hubSettingsInvalidKey": "Key 无效，查不到余额",
   "hubSettingsNoApiKey": "未设置 API Key",
   "hubSettingsApiKeyHint": "填写 Key 后即可对话",
-  "hubSettingsSignInAccount": "登录 DeepSeek 账号",
+  "hubSettingsSignInAccount": "登录 DeepOne 账号",
   "hubSettingsOrApiKey": "或填写 API Key",
   "hubPluginShare": "分享插件",
   "hubPluginDetails": "插件详情",
@@ -6522,7 +6522,7 @@
   "hubPluginStars": "星标",
   "hubPluginSource": "来源",
   "hubPluginInstalledVersion": "已装版本",
-  "hubPluginRequiresDsh": "需要 DSH",
+  "hubPluginRequiresDsh": "需要 DeepOne",
   "hubPluginPackageName": "包名",
   "hubPluginHomepage": "主页",
   "hubPluginRepository": "代码仓库",
@@ -6534,7 +6534,7 @@
   "hubPluginInstalling": "安装中…",
   "hubPluginAllowBuilds": "允许构建脚本并重试",
   "hubPluginRetryInstall": "重试安装",
-  "hubPluginOfficial": "DSH 官方",
+  "hubPluginOfficial": "DeepOne 官方",
   "hubPluginNotLoaded": "没有正常加载",
   "hubPluginComponents": "组件",
   "hubPluginSafeModeRemove": "安全模式下不能卸载",
@@ -6675,7 +6675,7 @@
       }
     }
   },
-  "hubSettingsApiKey": "DeepSeek API Key",
+  "hubSettingsApiKey": "DeepOne API Key",
   "hubPluginBrowserFailed": "没能打开浏览器，请手动访问 {address}",
   "@hubPluginBrowserFailed": {
     "placeholders": {
@@ -6732,7 +6732,7 @@
   "hubPrivacy": "隐私与分享",
   "hubPrivacySharing": "分享",
   "hubInterfaceHome": "首页",
-  "hubInterfaceWebHint": "DSH 官方网页版",
+  "hubInterfaceWebHint": "DeepOne 官方网页版",
   "hubInterfaceOpenWeb": "打开网页版",
   "hubInterfacePhoneLayout": "手机布局",
   "hubTableTint": "表格底色",
@@ -6743,11 +6743,7 @@
   "hubTableTintFollowHint": "表头浅底，表身跟随正文",
   "hubTableTintNoneHint": "只剩网格线，最轻",
   "hubAbout": "关于 DeepOne",
-  "hubAboutAuthor": "DSH Go 原作者",
-  "hubAboutBilibili": "B站主页",
-  "hubAboutX": "X 主页",
-  "hubAboutGithub": "GitHub 主页",
-  "hubAboutNewVersion": "有新版本",
+  "hubAboutUpstream": "基于 dsh-Go v1.6.1 构建 · AGPL-3.0 开源协议",
   "hubValueSet": "已设置",
   "hubValueOff": "未开启",
   "hubValueOneStep": "还差一步",
@@ -6782,15 +6778,15 @@
   "hubQuickPanelItems": "显示的入口",
   "hubQuickPanelItemsNone": "没有选择，左滑不会打开",
   "iosSaveToFiles": "存到「文件」",
-  "iosFilesFolderHint": "文件 App 的 DSH Go 文件夹",
+  "iosFilesFolderHint": "文件 App 的 DeepOne 文件夹",
   "iosSavingToFiles": "正在存到「文件」…",
   "iosCommandExportDescription": "把这个对话的完整记录打包成 ZIP，分享或存到「文件」",
   "iosEnableBanners": "横幅不弹时，到系统设置打开「横幅」",
   "iosNotificationSettingsFailed": "没能打开系统设置。到「设置 → DeepOne → 通知」里开启",
   "iosVoiceSystemHint": "使用系统的语音识别",
   "iosVoiceAllowSystem": "请在系统设置里允许语音识别",
-  "iosPluginsPermissionLocalThirdParty": "插件与 DSH 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n第三方提供，未经 DSH 官方审核。",
-  "iosPluginsPermissionLocalTrusted": "插件与 DSH 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n请只装你信任的插件。",
+  "iosPluginsPermissionLocalThirdParty": "插件与 DeepOne 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n第三方提供，未经 DeepOne 官方审核。",
+  "iosPluginsPermissionLocalTrusted": "插件与 DeepOne 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n请只装你信任的插件。",
   "iosIconChanged": "桌面图标已更换",
   "iosPhotosDenied": "没有相册权限，未能保存",
   "iosRelocationOriginUnavailable": "检测到旧对话，但原路径已找不到。数据完好，这些对话暂无法继续。",
@@ -6877,8 +6873,8 @@
   "iosPhoneLinkErrorStorage": "保存失败：「记住在这台手机上」需设手机锁屏密码。",
   "iosPhoneLinkErrorPairingRequired": "先导入配对凭据。",
   "iosPhoneLinkErrorTunnel": "连不上本机服务。请确认 LocalDevVPN 已接通且开发者模式已开启，再重新检查。",
-  "iosSpeechCallEndNoRecognizer": "尚无可用的语音识别方式：请登录 DeepSeek 账号、填 API Key 或配置其他云端识别。\n\niOS 暂不支持下载本地语音模型。",
-  "iosSpeechCallEndNoRecognizerSignedIn": "当前连接无法用已登录账号识别录音（如经 DSH Remote 中继）。\n\n请填 DeepSeek API Key 或配置其他云端识别（iOS 暂不支持本地语音模型）。",
+  "iosSpeechCallEndNoRecognizer": "尚无可用的语音识别方式：请登录 DeepOne 账号、填 API Key 或配置其他云端识别。\n\niOS 暂不支持下载本地语音模型。",
+  "iosSpeechCallEndNoRecognizerSignedIn": "当前连接无法用已登录账号识别录音（如经 DeepOne Remote 中继）。\n\n请填 DeepOne API Key 或配置其他云端识别（iOS 暂不支持本地语音模型）。",
   "iosPhoneLinkErrorPairingRejected": "手机不认这份配对凭据。重新生成一份再导入。",
   "iosPhoneLinkErrorDdiNeeded": "需要先准备开发者镜像。",
   "iosPhoneLinkErrorDdiDownload": "镜像下载没成功。检查网络后再试。",
@@ -7058,10 +7054,10 @@
   "liveChipQuestion": "待回答",
   "liveChipDone": "完成",
   "liveChipFailed": "出错",
-  "livePublicRunning": "DSH 正在干活",
-  "livePublicWaiting": "DSH 在等你处理",
-  "livePublicDone": "DSH 做完了",
-  "livePublicFailed": "DSH 出错了",
+  "livePublicRunning": "DeepOne 正在干活",
+  "livePublicWaiting": "DeepOne 在等你处理",
+  "livePublicDone": "DeepOne 做完了",
+  "livePublicFailed": "DeepOne 出错了",
   "liveSettingsTitle": "实时活动",
   "liveSettingsSwitch": "显示实时活动",
   "liveSettingsSubtitle": "干活、等你确认或操控手机时，把进度挂在状态栏、锁屏或灵动岛上",
@@ -7079,7 +7075,7 @@
   "localeSystem": "跟随系统",
   "localeZh": "简体中文",
   "localeEn": "English",
-  "localEnvChooseTitle": "DSH 在哪里运行？",
+  "localEnvChooseTitle": "DeepOne 在哪里运行？",
   "localEnvChooseMessage": "之后可以在设置里更改",
   "localEnvThisPhoneDetail": "存储约 {storage} MB · 内存约 {memory} MB",
   "@localEnvThisPhoneDetail": {
@@ -7108,12 +7104,12 @@
       }
     }
   },
-  "localEnvRemoteDetail": "连接电脑或服务器上的 DSH",
-  "localEnvUnavailable": "这台设备暂时不能在本机运行 DSH",
+  "localEnvRemoteDetail": "连接电脑或服务器上的 DeepOne",
+  "localEnvUnavailable": "这台设备暂时不能在本机运行 DeepOne",
   "localEnvUnsupported": "暂不支持",
   "localEnvRecommended": "推荐",
   "localEnvInstallTitle": "安装本机运行环境",
-  "localEnvInstallMessage": "在这台手机上运行 DSH",
+  "localEnvInstallMessage": "在这台手机上运行 DeepOne",
   "localEnvFactStorage": "约 {storage} MB 存储空间",
   "@localEnvFactStorage": {
     "placeholders": {
@@ -7161,7 +7157,7 @@
   "engineCapYes": "可以",
   "engineCapNone": "不可用",
   "marketInstallRefused": "这个引擎不能安装市场插件",
-  "localEnvChooseUseTitle": "想怎么用 dsh-Go？",
+  "localEnvChooseUseTitle": "想怎么用 DeepOne？",
   "localEnvTavernTitle": "和角色聊天",
   "localEnvTavernDetail": "接回 DeepSeek 的对话也在这里 · 不用安装",
   "marketDisclaimerTitle": "插件市场风险提示与免责声明",
@@ -7587,7 +7583,7 @@
   "modeSheetTitle": "模式",
   "modeKeyTooltip": "切换模式",
   "modeWork": "工作",
-  "modeWorkSubtitle": "和 DSH 一起干活",
+  "modeWorkSubtitle": "和 DeepOne 一起干活",
   "modeCompanionShort": "伙伴",
   "modeTavernSubtitle": "导入角色卡，开始一段故事",
   "modeStartup": "启动时进入",
@@ -7653,7 +7649,7 @@
   "phoneDiagnosticsShare": "分享诊断包",
   "phoneDiagnosticsShareHint": "附在问题反馈里",
   "phoneDiagnosticsSave": "存到「下载」",
-  "phoneDiagnosticsSaveHint": "存进 下载/DSH-Go",
+  "phoneDiagnosticsSaveHint": "存进 下载/DeepOne",
   "phoneDiagnosticsNote": "含版本、设备、日志和最近一次崩溃，不含 Key 和令牌",
   "phoneDiagnosticsExport": "导出诊断包",
   "phoneSafeMode": "安全模式",
@@ -7706,7 +7702,7 @@
   "phoneEngineSafeUnsupported": "这个版本的运行环境不支持安全模式，请更新 App",
   "phoneEngineRuntimeIncomplete": "App 内的运行环境包不完整，请重新安装 App",
   "phoneLogEmpty": "还没有日志",
-  "phoneLogShareTitle": "DSH 引擎日志",
+  "phoneLogShareTitle": "DeepOne 引擎日志",
   "phoneLogCopyAll": "复制全部",
   "phoneBackgroundAllow": "去放行",
   "phoneToolScreen": "看屏幕",
@@ -7736,7 +7732,7 @@
   "phoneActionLogSubtitle": "只记做了什么，不记屏幕内容",
   "phoneActionLogRefresh": "刷新",
   "phoneActionLogEmpty": "还没有记录",
-  "phoneActionLogEmptyHint": "DSH 在手机上的每一步都会记在这里",
+  "phoneActionLogEmptyHint": "DeepOne 在手机上的每一步都会记在这里",
   "phoneAppRuleDeny": "不碰",
   "phoneAppRuleConfirm": "每一步都确认",
   "phoneAppRuleNormal": "照常",
@@ -7766,7 +7762,7 @@
     }
   },
   "phoneAlwaysAllowSwitchHint": "不再询问就把内容发到你选的应用",
-  "phoneAlwaysAllowWarning": "开启后，DSH 会跳过确认直接向这些应用发送内容，且发出无法撤回。",
+  "phoneAlwaysAllowWarning": "开启后，DeepOne 会跳过确认直接向这些应用发送内容，且发出无法撤回。",
   "phoneAlwaysAllowConfirm": "确认开启",
   "phoneAlwaysAllowAdd": "添加应用",
   "phoneAlwaysAllowEmpty": "还没有允许的应用",
@@ -7830,9 +7826,9 @@
   "phoneDndConnected": "已连接",
   "phoneDndDeveloperOptionsStep": "开启开发者选项：在「关于手机」连点「版本号」7 次。\n\n小米在「我的设备 → 全部参数与信息」点「OS 版本」，vivo 点「软件版本号」。",
   "phoneDndWirelessDebuggingStep": "连上 Wi‑Fi，在开发者选项（多在「系统」或「其他设置」里）开启「无线调试」。",
-  "phoneDndStartPairingStep": "回到这里点「开始配对」，DSH 会发一条通知。",
+  "phoneDndStartPairingStep": "回到这里点「开始配对」，DeepOne 会发一条通知。",
   "phoneDndGetPairingCodeStep": "在「无线调试」点「使用配对码配对设备」，记下 6 位配对码。",
-  "phoneDndEnterPairingCodeStep": "下拉通知栏把配对码填进 DSH 通知，配对后点「连接」。",
+  "phoneDndEnterPairingCodeStep": "下拉通知栏把配对码填进 DeepOne 通知，配对后点「连接」。",
   "phoneDndStartPairing": "开始配对",
   "phoneDndPairingNotificationSent": "通知已发出，去「无线调试」里拿配对码",
   "phoneDndManualEntry": "手动填写",
@@ -7858,7 +7854,7 @@
   "phoneDisableFailed": "没能关闭，稍后再试",
   "phoneEnabled": "已开启",
   "phoneDisabled": "已关闭",
-  "phoneOpenAccessibilityFailed": "打不开系统设置，请到「设置 → 无障碍」里找到 DSH",
+  "phoneOpenAccessibilityFailed": "打不开系统设置，请到「设置 → 无障碍」里找到 DeepOne",
   "phoneOpenAppInfoFailed": "打不开应用信息，请到「设置 → 应用」里找到 DeepOne",
   "phoneStopFailed": "没能停止，可以点悬浮条或通知上的「停止」",
   "phoneControlTitle": "手机操控",
@@ -7897,7 +7893,7 @@
   "phoneControlAllowed": "已允许",
   "phoneControlTry": "试一下",
   "phoneControlReadScreen": "读一下当前屏幕",
-  "phoneControlReadScreenHint": "看看 DSH 读到了什么，不发给模型",
+  "phoneControlReadScreenHint": "看看 DeepOne 读到了什么，不发给模型",
   "phoneControlEnableAccessibilityFirst": "先打开无障碍服务",
   "phoneControlLoading": "读取中",
   "phoneControlRules": "规则",
@@ -7926,7 +7922,7 @@
   "phoneDisclosureStopTitle": "你随时能停",
   "phoneDisclosureStopBody": "可通过悬浮条随时暂停、停止或插话；操作时手机需保持亮屏解锁。",
   "phoneDisclosureTitle": "开启手机操控前",
-  "phoneDisclosureIntro": "开启后，DSH 能看屏幕、帮你点按办事，先了解这几点：",
+  "phoneDisclosureIntro": "开启后，DeepOne 能看屏幕、帮你点按办事，先了解这几点：",
   "phoneDisclosureRestartNote": "开启后引擎会重启一次，进行中的回复会中断",
   "phoneDisclosureNotNow": "先不开",
   "phoneDisclosureAgreeEnable": "同意并开启",
@@ -7938,17 +7934,17 @@
   "phoneRestrictedOpenAccessibility": "去开无障碍",
   "phoneRestrictedOverlay": "悬浮窗",
   "phoneRestrictedOpenOverlay": "去开悬浮窗",
-  "phoneRestrictedTryAccessibility": "先在「无障碍」里点一次 DSH 开关，弹出「受限制的设置」后点「确定」——这步做完才会出现下方选项。",
+  "phoneRestrictedTryAccessibility": "先在「无障碍」里点一次 DeepOne 开关，弹出「受限制的设置」后点「确定」——这步做完才会出现下方选项。",
   "phoneRestrictedOpenInfoStep": "回到这里，点「打开应用信息」。",
-  "phoneRestrictedBackAccessibility": "回到「无障碍」，打开 DSH。",
+  "phoneRestrictedBackAccessibility": "回到「无障碍」，打开 DeepOne。",
   "phoneRestrictedMenuStep": "点右上角三个点，选「允许受限制的设置」并验证锁屏密码。",
   "phoneRestrictedTryOverlay": "先在「悬浮窗」里点一次 DeepOne 开关，弹出「受限制的设置」后点「确定」——这步做完才会出现下方选项。",
   "phoneRestrictedBackOverlay": "回到「悬浮窗」设置，打开 DeepOne。",
   "phoneRestrictedHuaweiOverlay": "华为 HarmonyOS 4 及更早版本通常无需此步，直接去「悬浮窗」开启 DeepOne 即可。",
-  "phoneRestrictedHuaweiAccessibility": "华为 HarmonyOS 4 及更早版本通常无需此步，直接去「无障碍」开启 DSH 即可。",
+  "phoneRestrictedHuaweiAccessibility": "华为 HarmonyOS 4 及更早版本通常无需此步，直接去「无障碍」开启 DeepOne 即可。",
   "phoneRestrictedVivoNote": "OriginOS 各版本位置可能不同；右上角没有三个点时，把应用信息页滑到底找找。",
   "phoneRestrictedAdvancedStep": "在「高级设置」里找到「允许受限制的设置」，打开它。",
-  "phoneRestrictedOppoNote": "ColorOS 若找不到该选项，请用自带「文件管理」找到 DSH 安装包覆盖安装一次（无需卸载，数据保留），再去开无障碍。",
+  "phoneRestrictedOppoNote": "ColorOS 若找不到该选项，请用自带「文件管理」找到 DeepOne 安装包覆盖安装一次（无需卸载，数据保留），再去开无障碍。",
   "phoneRestrictedHuaweiNote": "如果在无障碍里看到「受限制的设置」提示，按「原生 / 其他」的步骤做。",
   "phoneRestrictedTitle": "允许受限制的设置",
   "phoneRestrictedSteps": "步骤",
@@ -7984,9 +7980,9 @@
   "phoneFailureTawcHint": "PRoot 启动本机引擎失败，可改用 tawcroot 启动，原有运行环境和数据不受影响。",
   "phoneFailureRetryWithTawcroot": "用 tawcroot 启动",
   "phoneFailureNoSpaceHint": "清理一些空间后重试",
-  "phoneFailureStartup": "DSH 启动失败",
-  "phoneFailureCrashedEarly": "DSH 启动后很快崩溃了",
-  "phoneFailureCrashedLate": "DSH 运行中崩溃了",
+  "phoneFailureStartup": "DeepOne 启动失败",
+  "phoneFailureCrashedEarly": "DeepOne 启动后很快崩溃了",
+  "phoneFailureCrashedLate": "DeepOne 运行中崩溃了",
   "phoneFailureFatal": "引擎报告了致命错误",
   "phoneFailureRestore": "恢复配置",
   "phoneFailureEnterSafe": "进入安全模式",
@@ -8006,7 +8002,7 @@
   "phoneSafeRestoreFailed": "没能恢复",
   "phoneSafeStopIncomplete": "未能确认引擎已停止，配置未改。请查看日志后重试。",
   "phoneSafeRestartIncomplete": "配置已生效，但引擎尚未停止，暂未重启。请等它停稳后再启动。",
-  "phoneSafeRestoreIntro": "DSH 会回到上次正常运行时的配置：",
+  "phoneSafeRestoreIntro": "DeepOne 会回到上次正常运行时的配置：",
   "phoneSafeRestoreSettings": "• 设置恢复到当时的版本（现在的另存为备份）",
   "phoneSafeRestoreNote": "不卸载插件、无需联网，停用的插件随时可再开。",
   "phoneSafeLeaveTitle": "恢复正常模式？",
@@ -8081,7 +8077,7 @@
       }
     }
   },
-  "phoneAppRulesLoosenTitle": "让 DSH 操作「{app}」？",
+  "phoneAppRulesLoosenTitle": "让 DeepOne 操作「{app}」？",
   "@phoneAppRulesLoosenTitle": {
     "placeholders": {
       "app": {
@@ -8167,7 +8163,7 @@
       }
     }
   },
-  "phoneControlRemoteHint": "「{host}」上的 DSH 操作不了这台手机，切回「本机」后可用",
+  "phoneControlRemoteHint": "「{host}」上的 DeepOne 操作不了这台手机，切回「本机」后可用",
   "@phoneControlRemoteHint": {
     "placeholders": {
       "host": {
@@ -8207,7 +8203,7 @@
       }
     }
   },
-  "phoneSafeRestoreAt": "DSH 会回到 {when} 正常运行时的配置：",
+  "phoneSafeRestoreAt": "DeepOne 会回到 {when} 正常运行时的配置：",
   "@phoneSafeRestoreAt": {
     "placeholders": {
       "when": {
@@ -8273,7 +8269,7 @@
       }
     }
   },
-  "phoneAppRulesLoosenBody": "银行、支付类 App 可能检测自动操作并限制登录或冻结账号；DSH 默认不输密码、不付款。",
+  "phoneAppRulesLoosenBody": "银行、支付类 App 可能检测自动操作并限制登录或冻结账号；DeepOne 默认不输密码、不付款。",
   "phoneAppRulesSkipStepsBody": "微信等 App 存在风控，自动操作可能触发强制下线。\n\n改为「照常」后，仅发消息等敏感操作会先问你。",
   "phoneResetDeletesChatsWorkspaces": "对话和工作区",
   "phoneResetBodyChatsWorkspaces": "会删除对话和工作区，然后重新安装运行环境。",
@@ -8408,7 +8404,7 @@
   "phoneSelfCheckRefresh": "刷新状态",
   "phoneSelfCheckSave": "保存脱敏报告",
   "phoneSelfCheckSaving": "保存中…",
-  "phoneSelfCheckSaved": "报告已存入 下载/DSH-Go",
+  "phoneSelfCheckSaved": "报告已存入 下载/DeepOne",
   "phoneSelfCheckSaveFailed": "报告保存失败。",
   "phoneSelfCheckReportHint": "仅在点击保存时导出。报告只含固定结果，不含截图、识别文字、日志、账号数据或运行标识。",
   "phoneSelfCheckRunState": "{state, select, idle{尚未开始} running{部分自检进行中} cleaning{正在清理（取消不撤销已派发输入）} done{检查结束，结果见「技术详情」} cancelled{已取消，已观察到的操作记录保留} other{状态不可用}}",
@@ -8660,9 +8656,9 @@
     }
   },
   "phoneSkillsTabDraftsNone": "待确认",
-  "phoneSkillsEmpty": "还没有学会的技能。手机操控办成一件事后，DSH 会起草一份，等你收下。",
+  "phoneSkillsEmpty": "还没有学会的技能。手机操控办成一件事后，DeepOne 会起草一份，等你收下。",
   "phoneSkillsDraftsEmpty": "没有要确认的草稿",
-  "phoneSkillsFootnote": "技能是给 DSH 看的做事说明：下次做同类的事，它会先读一遍再动手。用得越多，它越熟练。",
+  "phoneSkillsFootnote": "技能是给 DeepOne 看的做事说明：下次做同类的事，它会先读一遍再动手。用得越多，它越熟练。",
   "phoneSkillStateActive": "常用 · 用了 {uses} 次",
   "@phoneSkillStateActive": {
     "placeholders": {
@@ -8674,10 +8670,10 @@
   "phoneSkillStateTrial": "试用中 · 还没用它办成过事",
   "phoneSkillStateSuspended": "已停用",
   "phoneSkillStateSuspendedMisses": "已停用 · 最近不灵",
-  "phoneSkillSourceWritten": "你让 DSH 写的",
+  "phoneSkillSourceWritten": "你让 DeepOne 写的",
   "phoneSkillUse": "使用这项技能",
-  "phoneSkillLearnedTitle": "DSH 学会了一个新做法",
-  "phoneSkillUpdateTitle": "DSH 想改进「{name}」",
+  "phoneSkillLearnedTitle": "DeepOne 学会了一个新做法",
+  "phoneSkillUpdateTitle": "DeepOne 想改进「{name}」",
   "@phoneSkillUpdateTitle": {
     "placeholders": {
       "name": {
@@ -8700,7 +8696,7 @@
   },
   "phoneSkillOpenSource": "看那次对话",
   "phoneSkillLegacyTitle": "早期存下的",
-  "phoneSkillLegacyHint": "旧版存下的模板，DSH 不会用它们，可以删掉",
+  "phoneSkillLegacyHint": "旧版存下的模板，DeepOne 不会用它们，可以删掉",
   "phoneSkillDelete": "删除技能",
   "phoneSkillDeleteTitle": "删除「{name}」？",
   "@phoneSkillDeleteTitle": {
@@ -8710,7 +8706,7 @@
       }
     }
   },
-  "phoneSkillDeleteBody": "删了以后 DSH 不再用它做事。",
+  "phoneSkillDeleteBody": "删了以后 DeepOne 不再用它做事。",
   "phoneSkillRestore": "恢复上一版",
   "phoneSkillRestored": "已恢复上一版",
   "phoneSkillUseInChat": "在对话里用",
@@ -8723,7 +8719,7 @@
   "phoneSkillFieldName": "名字",
   "phoneSkillFieldDescription": "做什么",
   "phoneSkillFieldWhen": "什么时候用",
-  "phoneSkillEditHint": "具体的人名、号码、内容写成 <参数>，DSH 做事时会按这次的要求填进去。",
+  "phoneSkillEditHint": "具体的人名、号码、内容写成 <参数>，DeepOne 做事时会按这次的要求填进去。",
   "phoneSkillRecent": "最近几次",
   "phoneSkillRecentNone": "还没用过",
   "phoneSkillRecentOk": "办成",
@@ -9362,11 +9358,11 @@
   "pluginsGistReadFailed": "没能读取 Gist",
   "pluginsListReadFailed": "没能读取插件列表",
   "pluginsReadingPlugins": "正在读取插件…",
-  "pluginsDshOfficial": "DSH 官方",
+  "pluginsDshOfficial": "DeepOne 官方",
   "pluginsOfficialToggleOnly": "官方组件只能开关、不能卸载，对这台主机所有对话生效",
   "pluginsOfficial": "官方",
   "pluginsNoThirdParty": "还没装第三方插件",
-  "pluginsPluginsDescription": "插件能给 DSH 加工具、记忆和模型",
+  "pluginsPluginsDescription": "插件能给 DeepOne 加工具、记忆和模型",
   "pluginsBrowseMarket": "逛逛插件市场",
   "pluginsLoading": "正在加载",
   "pluginsIslandClosed": "插件界面已关闭",
@@ -9419,7 +9415,7 @@
     }
   },
   "pluginsFeatured": "推荐",
-  "pluginsInstalledRemoteRestart": "已安装「{name}」，重启{host}上的 DSH 后生效",
+  "pluginsInstalledRemoteRestart": "已安装「{name}」，重启{host}上的 DeepOne 后生效",
   "@pluginsInstalledRemoteRestart": {
     "placeholders": {
       "name": {
@@ -9462,7 +9458,7 @@
   "pluginsRestartEngine": "重启引擎",
   "pluginsAllowBuildScripts": "允许构建脚本？",
   "pluginsBuildScriptPackages": "下面这些包要在安装时运行脚本：",
-  "pluginsBuildScriptWarning": "脚本将以 DSH 权限在{host}运行，可读写文件和联网。\n\n仅在你信任此插件时允许。",
+  "pluginsBuildScriptWarning": "脚本将以 DeepOne 权限在{host}运行，可读写文件和联网。\n\n仅在你信任此插件时允许。",
   "@pluginsBuildScriptWarning": {
     "placeholders": {
       "host": {
@@ -9509,7 +9505,7 @@
   "pluginsRestartNow": "立即重启",
   "pluginsUninstallFailed": "没能卸载",
   "pluginsThatComputer": "那台电脑",
-  "pluginsCommandAfterInstall": "装好后重启那台电脑上的 DSH，再回来刷新",
+  "pluginsCommandAfterInstall": "装好后重启那台电脑上的 DeepOne，再回来刷新",
   "pluginsError": "出错",
   "pluginsInventoryTitle": "插件清单",
   "pluginsGlobalPlugins": "全局插件",
@@ -9583,9 +9579,9 @@
   "pluginsCopyCommand": "复制命令",
   "pluginsCommandCopied": "命令已复制",
   "pluginsMissingFiles": "插件文件缺失，重新安装可修复",
-  "pluginsNotDshPlugin": "不是 DSH 插件，无法加载",
-  "pluginsIncompatible": "与当前 DSH 版本不兼容，未加载",
-  "pluginsRequiresDshVersion": "需要 DSH {requiredVersion}，当前 {currentVersion}，未加载",
+  "pluginsNotDshPlugin": "不是 DeepOne 插件，无法加载",
+  "pluginsIncompatible": "与当前 DeepOne 版本不兼容，未加载",
+  "pluginsRequiresDshVersion": "需要 DeepOne {requiredVersion}，当前 {currentVersion}，未加载",
   "@pluginsRequiresDshVersion": {
     "placeholders": {
       "requiredVersion": {
@@ -9862,7 +9858,7 @@
   },
   "pluginsCouldNotInstall": "没能安装",
   "pluginsEngineRestartToApply": "重启引擎后生效",
-  "pluginsRemoteRestartToApply": "重启{host}上的 DSH 后生效",
+  "pluginsRemoteRestartToApply": "重启{host}上的 DeepOne 后生效",
   "@pluginsRemoteRestartToApply": {
     "placeholders": {
       "host": {
@@ -9969,7 +9965,7 @@
       }
     }
   },
-  "pluginsUninstalledRestartRemote": "已卸载「{title}」，重启{host}上的 DSH 后完全移除",
+  "pluginsUninstalledRestartRemote": "已卸载「{title}」，重启{host}上的 DeepOne 后完全移除",
   "@pluginsUninstalledRestartRemote": {
     "placeholders": {
       "title": {
@@ -9983,7 +9979,7 @@
   "pluginsEnableFailed": "没能启用",
   "pluginsDisableFailed": "没能停用",
   "pluginsEnabledRestartLocal": "已启用，重启引擎后生效",
-  "pluginsEnabledRestartRemote": "已启用，重启{host}上的 DSH 后生效",
+  "pluginsEnabledRestartRemote": "已启用，重启{host}上的 DeepOne 后生效",
   "@pluginsEnabledRestartRemote": {
     "placeholders": {
       "host": {
@@ -9992,7 +9988,7 @@
     }
   },
   "pluginsDisabledRestartLocal": "已停用，重启引擎后生效",
-  "pluginsDisabledRestartRemote": "已停用，重启{host}上的 DSH 后生效",
+  "pluginsDisabledRestartRemote": "已停用，重启{host}上的 DeepOne 后生效",
   "@pluginsDisabledRestartRemote": {
     "placeholders": {
       "host": {
@@ -10000,7 +9996,7 @@
       }
     }
   },
-  "pluginsRelayCommandInstruction": "经 DSH Remote 中转时仅支持开关插件，请在{host}终端运行：",
+  "pluginsRelayCommandInstruction": "经 DeepOne Remote 中转时仅支持开关插件，请在{host}终端运行：",
   "@pluginsRelayCommandInstruction": {
     "placeholders": {
       "host": {
@@ -10008,10 +10004,10 @@
       }
     }
   },
-  "pluginsPermissionLocalThirdParty": "插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n由第三方提供，DSH 官方未审核。",
-  "pluginsPermissionLocalTrusted": "插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n请只安装你信任的插件。",
-  "pluginsPermissionRemoteThirdParty": "插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n由第三方提供，DSH 官方未审核。",
-  "pluginsPermissionRemoteTrusted": "插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n请只安装你信任的插件。",
+  "pluginsPermissionLocalThirdParty": "插件以 DeepOne 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n由第三方提供，DeepOne 官方未审核。",
+  "pluginsPermissionLocalTrusted": "插件以 DeepOne 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n请只安装你信任的插件。",
+  "pluginsPermissionRemoteThirdParty": "插件以 DeepOne 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n由第三方提供，DeepOne 官方未审核。",
+  "pluginsPermissionRemoteTrusted": "插件以 DeepOne 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n请只安装你信任的插件。",
   "pluginsSelectedQrCount": "已选 {count} 项 · 可生成二维码",
   "@pluginsSelectedQrCount": {
     "placeholders": {
@@ -10639,25 +10635,25 @@
   "remoteDshMode": "实例管理",
   "remoteManaged": "托管启动",
   "remoteAttachOnly": "只连接",
-  "remoteManagedHelp": "自动启动或复用托管 DSH；若已有实例无法复用，不会自动替换。",
-  "remoteAttachOnlyHelp": "仅转发到远端 127.0.0.1 指定端口，不启停或重启 DSH。",
-  "remoteDshPort": "远端 DSH 端口",
-  "remoteDshToken": "DSH 登录令牌",
+  "remoteManagedHelp": "自动启动或复用托管 DeepOne；若已有实例无法复用，不会自动替换。",
+  "remoteAttachOnlyHelp": "仅转发到远端 127.0.0.1 指定端口，不启停或重启 DeepOne。",
+  "remoteDshPort": "远端 DeepOne 端口",
+  "remoteDshToken": "DeepOne 登录令牌",
   "remoteDshTokenHelp": "填入既有实例启动链接中的 token，仅存于本机安全存储。",
-  "remoteAttachWorkingDirectoryHelp": "既有实例不自动探测目录；请填远端绝对路径，留空则用 DSH 默认目录。",
+  "remoteAttachWorkingDirectoryHelp": "既有实例不自动探测目录；请填远端绝对路径，留空则用 DeepOne 默认目录。",
   "remoteSshCompression": "SSH 压缩",
   "remoteSshCompressionHelp": "默认开启；认证后协商压缩，服务器不支持时自动回退无压缩。",
-  "remoteRestartManaged": "重启托管 DSH",
-  "remoteRestartManagedWarning": "将停止并重启 App 记录的远端 DSH，可能中断其他客户端和进行中的对话。\n\n请确认无人使用后再继续。普通测试连接不会触发此操作。",
-  "remoteErrSharedInstance": "远端托管 DSH 仍在运行，但启动命令不一致或缺少启动日志。\n\n为保护共享实例未自动重启。请核对配置、改用「只连接」，或在「编辑主机」中手动选择「重启托管 DSH」。",
-  "remoteErrAttachSettings": "请填写有效的远端 DSH 端口和登录令牌",
-  "remoteDshAttached": "已连接既有 DSH",
+  "remoteRestartManaged": "重启托管 DeepOne",
+  "remoteRestartManagedWarning": "将停止并重启 App 记录的远端 DeepOne，可能中断其他客户端和进行中的对话。\n\n请确认无人使用后再继续。普通测试连接不会触发此操作。",
+  "remoteErrSharedInstance": "远端托管 DeepOne 仍在运行，但启动命令不一致或缺少启动日志。\n\n为保护共享实例未自动重启。请核对配置、改用「只连接」，或在「编辑主机」中手动选择「重启托管 DeepOne」。",
+  "remoteErrAttachSettings": "请填写有效的远端 DeepOne 端口和登录令牌",
+  "remoteDshAttached": "已连接既有 DeepOne",
   "remoteConnectionSettings": "连接设置",
   "remoteAutoConnectOnStartup": "连接上次使用的主机",
   "remoteAutoConnectOnStartupHint": "关闭后从本机开始",
   "remoteStepConnect": "连接服务器",
   "remoteStepVerifyHostKey": "验证主机指纹",
-  "remoteStepStartDsh": "启动 DSH",
+  "remoteStepStartDsh": "启动 DeepOne",
   "remoteStepTunnel": "建立隧道",
   "remoteConnecting": "正在连接",
   "remoteConnected": "已连接",
@@ -10675,7 +10671,7 @@
   "remoteErrHostNotInAccount": "账号下找不到这台主机",
   "remoteHostFallback": "这台主机",
   "remoteErrHostOffline": "主机现在不在线",
-  "remoteErrHostRemoved": "{name} 已不在你的 DSH Remote 账号下",
+  "remoteErrHostRemoved": "{name} 已不在你的 DeepOne Remote 账号下",
   "@remoteErrHostRemoved": {
     "placeholders": {
       "name": {
@@ -10683,14 +10679,14 @@
       }
     }
   },
-  "remoteErrRelaySignInExpired": "DSH Remote 登录已失效",
+  "remoteErrRelaySignInExpired": "DeepOne Remote 登录已失效",
   "remoteErrIdentityKeyChanged": "主机身份密钥和上次不一致",
   "remoteErrIdentityUnconfirmed": "还没有确认主机身份指纹",
   "remoteErrConnectionReplaced": "远程连接已被替换",
   "remoteErrHostRejected": "主机拒绝了连接",
-  "remoteErrHostNotOwned": "主机不在你的 DSH Remote 账号下",
+  "remoteErrHostNotOwned": "主机不在你的 DeepOne Remote 账号下",
   "remoteErrUpdateNeeded": "版本不匹配，请更新 DeepOne 和主机上的远程插件",
-  "remoteErrVersionIncompatible": "主机上的 DSH 或远程插件需要更新",
+  "remoteErrVersionIncompatible": "主机上的 DeepOne 或远程插件需要更新",
   "remoteErrSignInTimeout": "登录超时",
   "remoteSignInCancelled": "已取消登录",
   "remoteErrBrowserSignInUnsupported": "服务器不支持浏览器登录",
@@ -10702,7 +10698,7 @@
   "remoteUnavailable": "暂不可用",
   "remoteErrHostNotFound": "找不到这台主机",
   "remoteConnectionStopped": "远程连接已停止",
-  "remoteBootstrapReusePort": "复用已在运行的 DSH（端口 {port}）",
+  "remoteBootstrapReusePort": "复用已在运行的 DeepOne（端口 {port}）",
   "@remoteBootstrapReusePort": {
     "placeholders": {
       "port": {
@@ -10710,7 +10706,7 @@
       }
     }
   },
-  "remoteBootstrapStarting": "正在远端启动 DSH…",
+  "remoteBootstrapStarting": "正在远端启动 DeepOne…",
   "remoteErrCommandNotFound": "远端找不到「{command}」",
   "@remoteErrCommandNotFound": {
     "placeholders": {
@@ -10721,9 +10717,9 @@
   },
   "remoteErrDshMissing": "主机未安装 dsh，请安装后重试，或在启动命令填完整路径",
   "remoteStartCommandExample": "启动命令示例：~/.nvm/versions/node/v22.0.0/bin/dsh web",
-  "remoteErrDshStartTimeout": "远端 DSH 启动超时",
-  "remoteErrDshExited": "远端 DSH 启动后立即退出",
-  "remoteErrDshStart": "没能在远端启动 DSH",
+  "remoteErrDshStartTimeout": "远端 DeepOne 启动超时",
+  "remoteErrDshExited": "远端 DeepOne 启动后立即退出",
+  "remoteErrDshStart": "没能在远端启动 DeepOne",
   "remoteExitCode": "退出码 {code}",
   "@remoteExitCode": {
     "placeholders": {
@@ -10736,15 +10732,15 @@
   "remoteErrFingerprintChanged": "主机指纹和上次不一致，已断开",
   "remoteErrFingerprintUnconfirmed": "还没有确认主机指纹",
   "remoteHostTrustCancelled": "已取消信任主机",
-  "remoteCheckingDsh": "检查远端的 DSH…",
-  "remoteErrDshPort": "远端 DSH 端口连不上",
-  "remoteDshReused": "复用了远端已在运行的 DSH",
-  "remoteDshStarted": "已在远端启动 DSH",
-  "remoteErrDshTokenRejected": "远端 DSH 拒绝了登录令牌，未自动重启。请检查令牌，或在「编辑主机」中手动重启托管实例",
-  "remoteErrDshSignIn": "没能登录远端 DSH",
-  "remoteErrDshTunnel": "没能通过隧道连接 DSH",
-  "remoteErrDshSignInExpired": "远端 DSH 登录已失效",
-  "remoteErrDshStopped": "远端 DSH 已停止运行",
+  "remoteCheckingDsh": "检查远端的 DeepOne…",
+  "remoteErrDshPort": "远端 DeepOne 端口连不上",
+  "remoteDshReused": "复用了远端已在运行的 DeepOne",
+  "remoteDshStarted": "已在远端启动 DeepOne",
+  "remoteErrDshTokenRejected": "远端 DeepOne 拒绝了登录令牌，未自动重启。请检查令牌，或在「编辑主机」中手动重启托管实例",
+  "remoteErrDshSignIn": "没能登录远端 DeepOne",
+  "remoteErrDshTunnel": "没能通过隧道连接 DeepOne",
+  "remoteErrDshSignInExpired": "远端 DeepOne 登录已失效",
+  "remoteErrDshStopped": "远端 DeepOne 已停止运行",
   "remoteErrSshDisconnected": "SSH 连接已断开",
   "remoteErrSshUnresponsive": "SSH 连接没有响应",
   "remoteRetryCount": "已重试 {count} 次",
@@ -11204,7 +11200,7 @@
     }
   },
   "remoteSwitchHost": "切换主机",
-  "remoteThisPhoneDsh": "这台手机上的 DSH",
+  "remoteThisPhoneDsh": "这台手机上的 DeepOne",
   "remoteRemoteLabel": "远程",
   "remoteRemotePlatform": "远程 · {platform}",
   "@remoteRemotePlatform": {
@@ -11214,10 +11210,10 @@
       }
     }
   },
-  "remoteRelaySwitchWarning": "DSH Remote 一次只连一台主机，切换会断开上一台",
+  "remoteRelaySwitchWarning": "DeepOne Remote 一次只连一台主机，切换会断开上一台",
   "remoteConnectComputer": "连接电脑或服务器",
   "remoteManageHosts": "管理远程主机",
-  "remoteConnectionMethods": "通过 SSH 或 DSH Remote",
+  "remoteConnectionMethods": "通过 SSH 或 DeepOne Remote",
   "remoteRelayLoginRequired": "填写服务器地址、邮箱和密码",
   "remoteErrSignIn": "没能登录",
   "remoteSelfHostedServer": "自建服务器",
@@ -11228,9 +11224,9 @@
   "remotePassword": "密码",
   "remoteRestoreServer": "改回默认服务器 dsh.r2049.cn",
   "remoteConsole": "远程控制台",
-  "remoteHostsIntro": "在手机上接着用电脑或服务器上的 DSH",
+  "remoteHostsIntro": "在手机上接着用电脑或服务器上的 DeepOne",
   "remoteSshHosts": "SSH 主机",
-  "remoteSshRequirements": "需要那台主机开着 SSH，并装好 DSH",
+  "remoteSshRequirements": "需要那台主机开着 SSH，并装好 DeepOne",
   "remoteAddSshHost": "添加 SSH 主机",
   "remoteSshDirect": "不经过第三方服务器",
   "remoteWebConsole": "网页版远程控制台",
@@ -11278,7 +11274,7 @@
   },
   "remoteErrRefreshHosts": "没能刷新主机列表",
   "remoteSwitchWarning": "一次只连一台主机，切换会断开上一台",
-  "remoteHostOfflineHint": "「{name}」离线中，请在电脑上启动 DSH 后重试",
+  "remoteHostOfflineHint": "「{name}」离线中，请在电脑上启动 DeepOne 后重试",
   "@remoteHostOfflineHint": {
     "placeholders": {
       "name": {
@@ -11290,10 +11286,10 @@
   "remoteSignOut": "退出",
   "remoteErrHostsRetry": "没能获取主机列表 · 轻点重试",
   "remoteNoHosts": "还没有主机",
-  "remoteRelaySetupHelp": "在主机的 DSH 里装好远程插件并登录",
-  "remoteRelaySignOutTitle": "退出 DSH Remote？",
-  "remoteRelaySignOutBody": "将从账号移除这台手机；主机上的 DSH 和对话不受影响，随时可重登。",
-  "remoteRelaySignInTitle": "登录 DSH Remote",
+  "remoteRelaySetupHelp": "在主机的 DeepOne 里装好远程插件并登录",
+  "remoteRelaySignOutTitle": "退出 DeepOne Remote？",
+  "remoteRelaySignOutBody": "将从账号移除这台手机；主机上的 DeepOne 和对话不受影响，随时可重登。",
+  "remoteRelaySignInTitle": "登录 DeepOne Remote",
   "remoteRelaySignInHelp": "无需配置网络，连接端到端加密",
   "remoteBrowserSignIn": "在浏览器中登录",
   "remoteSignInWithProvider": "使用 {provider} 登录",
@@ -11323,7 +11319,7 @@
       }
     }
   },
-  "remoteDeleteHostBody": "将删除这台主机的配置及手机上保存的密码与私钥；主机上的 DSH 和对话不受影响。",
+  "remoteDeleteHostBody": "将删除这台主机的配置及手机上保存的密码与私钥；主机上的 DeepOne 和对话不受影响。",
   "remoteErrReadKey": "没能读取：{error}",
   "@remoteErrReadKey": {
     "placeholders": {
@@ -11335,7 +11331,7 @@
   "remoteErrPublicKeyFile": "这不是私钥文件，请选不带 .pub 的那个（例如 id_ed25519）",
   "remotePrivateKeyImported": "已导入私钥，原文件可以删掉了",
   "remoteEditHost": "编辑主机",
-  "remoteSshHostIntro": "连接你电脑或服务器上的 DSH",
+  "remoteSshHostIntro": "连接你电脑或服务器上的 DeepOne",
   "remoteHostBasicInfo": "基本信息",
   "remoteHostNameHint": "比如：电脑、家里的 Mac",
   "remoteHost": "主机",
@@ -11618,7 +11614,7 @@
       }
     }
   },
-  "remoteSshInstallCommand": "还没装 DSH？在主机上运行 {command}",
+  "remoteSshInstallCommand": "还没装 DeepOne？在主机上运行 {command}",
   "@remoteSshInstallCommand": {
     "placeholders": {
       "command": {
@@ -11713,12 +11709,12 @@
   "remoteCompactHistoryHint": "精简历史消息里的工具详情，实时回复和审批不受影响。\n\n切换主机或重启 App 后生效；旧版主机仍传完整历史。",
   "searchKwRemoteCompactHistory": "精简 简洁 历史 工具 传输 流量 远程 compact slim lite",
   "remotePairEntry": "扫码配对电脑",
-  "remotePairEntryHint": "扫电脑上 Remote 插件的二维码，免注册 Remote 账号（需先登录 DeepSeek）",
+  "remotePairEntryHint": "扫电脑上 Remote 插件的二维码，免注册 Remote 账号（需先登录 DeepOne）",
   "remotePairAddComputer": "扫码添加电脑",
   "remotePairTitle": "扫码配对电脑",
-  "remotePairSubtitle": "免注册 Remote 账号，不传 DeepSeek 密码或登录凭据",
-  "remotePairNeedsDeepSeek": "先登录 DeepSeek 账号",
-  "remotePairNeedsDeepSeekBody": "请先在 DeepOne 登录 DeepSeek 账号。\n\n配对只附带账号 ID 来标记这台手机，不传密码、Cookie 或 Token。",
+  "remotePairSubtitle": "免注册 Remote 账号，不传 DeepOne 密码或登录凭据",
+  "remotePairNeedsDeepSeek": "先登录 DeepOne 账号",
+  "remotePairNeedsDeepSeekBody": "请先登录 DeepOne 账号。\n\n配对只附带账号 ID 来标记这台手机，不传密码、Cookie 或 Token。",
   "remotePairScanHint": "对准电脑 Remote 插件上的配对二维码",
   "remotePairPasteLink": "粘贴配对链接",
   "remotePairPasteEmpty": "剪贴板里没有配对链接",
@@ -11807,13 +11803,13 @@
   "stateRemoteUploadLimit": "主机拒绝了上传，请检查文件大小或稍后重试",
   "stateRemoteUploadUnsupported": "这台主机不支持文件上传，请更新主机上的 Remote 插件后重连",
   "stateRemoteUploadTooLarge": "文件超过远程上传协议的大小上限",
-  "remoteWebTitle": "DSH Web",
-  "remoteWebOpening": "正在打开 DSH Web…",
-  "remoteWebFailed": "没能打开 DSH Web",
+  "remoteWebTitle": "DeepOne Web",
+  "remoteWebOpening": "正在打开 DeepOne Web…",
+  "remoteWebFailed": "没能打开 DeepOne Web",
   "remoteWebRefresh": "刷新首页",
   "remoteWebBusy": "人太多了，请稍后重试",
   "remoteWebPairingRequired": "连接授权失效，请重新连接或配对主机。",
-  "remoteWebHostNotReady": "主机网页版尚未就绪。请启动 DSH Web，并将 Remote 插件更新到 0.6.6 或更新版本。",
+  "remoteWebHostNotReady": "主机网页版尚未就绪。请启动 DeepOne Web，并将 Remote 插件更新到 0.6.6 或更新版本。",
   "remoteWebReconnect": "连接已断开，请重新连接主机后再打开。",
   "remoteWebUnsafeUrl": "网页地址无法验证，已停止打开。请检查主机配置。",
   "remoteWebExchangeRejected": "访问验证没有通过，请重试。",
@@ -11894,7 +11890,6 @@
   "searchNeedsWorkshop": "这个版本没有带创意工坊",
   "searchNeedsChat": "打开对话时可用",
   "searchKwTheme": "外观,配色,颜色,主题色,强调色,图标",
-  "searchKwPets": "宠物,小鲸,桌宠,悬浮,鲸鱼",
   "searchKwPerformance": "省电,流畅,卡顿,发热,轻量,完整",
   "searchKwVoice": "语音识别,麦克风,听写,说话,语音,朗读,语音通话,打电话,TTS,声音",
   "searchKwVoiceReading": "朗读,朗读的声音,TTS,音色,海星,暗潮,声音",
@@ -11904,7 +11899,7 @@
   "searchKwPhone": "无障碍,操作手机,自动点击,代操作,点按",
   "searchKwAppRules": "名单,黑名单,白名单,禁止,应用",
   "searchKwDnd": "免打扰,Shizuku,Sui,root,ADB,后台操作",
-  "searchKwEngine": "引擎,运行环境,启动,停止,重启,DSH",
+  "searchKwEngine": "引擎,运行环境,启动,停止,重启,DeepOne",
   "searchKwBackground": "后台保活,保活,后台,电池优化,自启动,被杀,杀后台,省电",
   "searchKwSystemAccess": "权限一览,授权,悬浮窗,无障碍,后台弹出界面,麦克风,文件访问,通知权限,受限制的设置,补开权限",
   "searchKwDiagnostics": "日志,排障,诊断包,问题反馈,报错",
@@ -11919,7 +11914,7 @@
   "searchKwPlugins": "扩展,市场,安装插件,插件市场",
   "searchKwAllFeatures": "功能,目录,所有功能",
   "searchKwAccount": "账号,余额,充值,登录,退出登录,API Key,用量,DeepSeek",
-  "searchKwRemote": "远程,SSH,电脑,服务器,DSH Remote,连接电脑",
+  "searchKwRemote": "远程,SSH,电脑,服务器,DeepOne Remote,连接电脑",
   "searchKwPermission": "权限,别问我,确认,审批,自动允许,只读,完全权限,自动执行命令",
   "searchKwAgentPresets": "预设,模式,工作方式",
   "searchKwUiMode": "原生,网页,网页模式,界面,切换界面",
@@ -11935,11 +11930,8 @@
   "searchKwOpenWeb": "网页版,网页,浏览器,官方网页版",
   "searchKwSafeMode": "安全模式,恢复正常模式,排障,插件崩溃",
   "searchKwVersion": "版本号,关于",
-  "searchKwUpdate": "更新,升级,新版本",
-  "searchKwUpdateAuto": "自动更新,检查更新",
   "searchKwHelp": "帮助,教程,问 AI,怎么用,说明",
   "searchKwCommunity": "交流群,QQ 群,论坛,反馈",
-  "searchKwStar": "GitHub,星标,点赞",
   "searchKwLicenses": "许可证,开源,License",
   "searchKwDarkMode": "深色,浅色,暗色,夜间,深色模式,跟随系统,外观",
   "searchKwAccent": "颜色,主题色,强调色,壁纸,取色",
@@ -12003,7 +11995,7 @@
   "searchKwPersonalization": "个性化,偏好,风格,习惯",
   "searchKwInterface": "原生,网页,网页模式,网页版,通用设置",
   "searchKwPrivacy": "隐私,数据,日志,分享,统计",
-  "searchKwAbout": "关于,版本,更新,许可,dsh-go",
+  "searchKwAbout": "关于,版本,更新,许可,deepone",
   "searchKwPhoneConfirmEntry": "确认方式,手机操控,免确认",
   "searchKwWebCodingView": "代码视图,工作视图,网页版",
   "searchKwWebCollapse": "工作步骤,收起,折叠,网页版",
@@ -12011,58 +12003,7 @@
   "searchKwPluginsMarket": "插件市场,安装插件,市场,获取插件",
   "searchKwUsageStats": "统计,使用统计,匿名,隐私,数据,改进,遥测,分析",
   "searchKwQuickPanel": "左滑,快捷入口,手势,滑动,目录,自定义目录,快捷,常用入口",
-  "selfUpdateTransport": "安装路线",
-  "selfUpdateSystem": "正常安装（默认）",
-  "selfUpdateShizuku": "Shizuku",
-  "selfUpdateAdb": "本机 ADB",
-  "selfUpdateSecurityNote": "所有方式都受签名和系统安全策略限制，不保证跳过扫描。不支持 root，失败也不会自动换路线。",
-  "selfUpdateNativeConfirm": "仅安装校验通过的本应用更新，仍需系统弹窗确认。授权 Shizuku 不等于直接安装，也无需开手机操控。",
-  "selfUpdateAuthorize": "申请更新用 Shizuku 授权",
-  "selfUpdateRefresh": "刷新通道状态",
-  "selfUpdateShizukuStatus": "Shizuku：{status}",
-  "@selfUpdateShizukuStatus": {
-    "placeholders": {
-      "status": {
-        "type": "String"
-      }
-    }
-  },
-  "selfUpdateReady": "已授权",
-  "selfUpdatePermissionRequired": "请先安装、启动并授权 Shizuku",
-  "selfUpdateUnsupportedIdentity": "仅支持 shell (UID 2000)，不支持 root 或其他身份",
-  "selfUpdateAdbHint": "复用本机无线调试配对，点安装才连接，无需开手机操控或 AI Shell。配对码和端口不保存、不记日志。",
-  "selfUpdatePairing": "打开 Android Shell 配对引导",
-  "selfUpdateAdbPaired": "本机 ADB 已配对",
-  "selfUpdateAdbNotPaired": "本机 ADB 尚未配对",
-  "selfUpdatePendingTitle": "正在核实安装结果",
-  "selfUpdatePendingMessage": "系统可能还在安装，不会自动重试或换路线。看一眼系统提示，再点下方核实状态。",
-  "selfUpdateUnknownTitle": "安装结果未知",
-  "selfUpdateUnknownMessage": "超时或断开不代表安装失败，不会自动重试或换路线。先核实一下实际安装状态。",
-  "selfUpdateReadResult": "读取实际安装状态",
-  "selfUpdateVerifiedTitle": "已核实当前安装版本",
-  "selfUpdateVerifiedVersion": "当前已是 {version}（构建 {code}），原生层核验通过。",
-  "@selfUpdateVerifiedVersion": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      },
-      "code": {
-        "type": "int"
-      }
-    }
-  },
-  "selfUpdateFailedTitle": "安装未完成",
-  "selfUpdateFailedMessage": "本次安装失败。先看系统提示和错误码，再手动选一条安装路线重试。",
-  "selfUpdateErrorCode": "错误码：{code}",
-  "@selfUpdateErrorCode": {
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "selfUpdateEndWaiting": "结束本次等待",
-  "selfUpdateEndWaitingNote": "确认系统已经不在安装再点结束。这只是清掉等待记录，不会取消系统安装或自动重试，重装仍需系统确认。",
+  "searchKwPets": "宠物,小鲸,桌宠,悬浮,鲸鱼",
   "backupRecordFailed": "本地没存下恢复记录。请记好上面的对话 ID，先去目标主机核对，别重复导入。",
   "backupSearchKeywords": "备份,恢复,迁移,复制对话,同步,backup,restore",
   "backupTitle": "对话备份",
@@ -12213,7 +12154,7 @@
   "setupCapsuleFailed": "安装未完成",
   "setupWaitingBody": "完成后自动进入",
   "setupNotifyWhenDone": "完成时会通知你",
-  "setupAwaitSignIn": "就绪后自动打开 DeepSeek 登录",
+  "setupAwaitSignIn": "就绪后自动打开 DeepOne 登录",
   "shellApiKeyPrefixWarning": "DeepSeek Key 通常以 sk- 开头，请确认没复制错",
   "shellApiKeyIncompleteWarning": "Key 似乎不完整，确认复制了整串",
   "shellBrowserUrlCopied": "没能打开浏览器，网址已复制",
@@ -12229,10 +12170,10 @@
   "shellShow": "显示",
   "shellApiKeyEncrypted": "加密保存在本机",
   "shellGetApiKey": "获取 API Key",
-  "shellConnectDeepSeek": "连接 DeepSeek",
-  "shellConnectDeepSeekMessage": "登录 DeepSeek 账号即可开始，无需 API Key",
+  "shellConnectDeepSeek": "连接 DeepOne",
+  "shellConnectDeepSeekMessage": "登录 DeepOne 账号即可开始，无需 API Key",
   "shellAccountSignInUnsupported": "当前引擎不支持账号登录",
-  "shellSignInDeepSeek": "用 DeepSeek 账号登录",
+  "shellSignInDeepSeek": "用 DeepOne 账号登录",
   "shellUseApiKey": "使用 API Key",
   "shellOtherProviders": "其他模型渠道",
   "shellOnboardingStep": "第 {step} 步，共 {steps} 步",
@@ -12665,7 +12606,7 @@
     }
   },
   "shellConfigSlotName": "slot 名格式不对",
-  "shellConfigUnknownSlot": "当前 DSH 没有这个 slot，先保留",
+  "shellConfigUnknownSlot": "当前 DeepOne 没有这个 slot，先保留",
   "shellConfigUnseatableSlot": "这个位置不放插件",
   "shellConfigPackageName": "包名格式不对",
   "shellConfigActionNoun": "动作",
@@ -12853,7 +12794,7 @@
   "speechReadAloud": "朗读",
   "speechReadAloudStop": "停止朗读",
   "speechReadSection": "朗读",
-  "speechReadFooter": "回复下方的朗读键、伙伴小屋和语音通话都用这个声音。",
+  "speechReadFooter": "回复下方的朗读键和语音通话都用这个声音。",
   "speechVoiceTitle": "朗读的声音",
   "speechVoiceHello": "你好，这是朗读的声音。",
   "speechVoiceDeepseek": "DeepSeek",
@@ -12866,11 +12807,11 @@
   "speechVoiceFollow": "跟朗读一样",
   "speechVoiceFollowHint": "同「设置 › 语音」的朗读声音",
   "speechNotSetUp": "还没选朗读声音，去「设置 › 语音」看看",
-  "speechNoCredential": "要先登录 DeepSeek 账号，或在设置里填 API Key",
-  "speechAccountUnusable": "当前 DeepSeek 账号无法直接用语音。\n请在设置里填 API Key。",
-  "speechSignIn": "DeepSeek 账号暂不能用语音（登录过期或需 API Key）。请重登，或在设置填 API Key",
-  "speechUnauthorized": "DeepSeek API Key 无效，请在设置里检查",
-  "speechBalance": "DeepSeek 余额不足",
+  "speechNoCredential": "要先登录 DeepOne 账号，或在设置里填 API Key",
+  "speechAccountUnusable": "当前 DeepOne 账号无法直接用语音。\n请在设置里填 API Key。",
+  "speechSignIn": "DeepOne 账号暂不能用语音（登录过期或需 API Key）。请重登，或在设置填 API Key",
+  "speechUnauthorized": "DeepOne API Key 无效，请在设置里检查",
+  "speechBalance": "DeepOne 余额不足",
   "speechRateLimited": "请求太频繁，稍后再试",
   "speechNothingToRead": "这条回复没有可以朗读的文字",
   "speechNotHeard": "没听清，再说一次",
@@ -12949,7 +12890,7 @@
   "speechCallEnded": "通话已结束",
   "speechCallEndPermission": "没有麦克风权限",
   "speechCallEndMicrophone": "麦克风被占用或打不开",
-  "speechCallEndNoRecognizerSignedIn": "无法识别通话录音：当前连接不支持用已登录账号付 DeepSeek 语音（DSH 版本较旧或正走 DSH Remote）。\n\n请填写 DeepSeek API Key，或在「设置 › 语音」下载语音模型。",
+  "speechCallEndNoRecognizerSignedIn": "无法识别通话录音：当前连接不支持用已登录账号付 DeepSeek 语音（DeepOne 版本较旧或正走 DeepOne Remote）。\n\n请填写 DeepSeek API Key，或在「设置 › 语音」下载语音模型。",
   "speechCallEndNoRecognizer": "通话需要语音识别：登录 DeepSeek 账号、填 API Key 或下载语音模型。",
   "speechCallEndBackground": "切到后台时通话会结束",
   "speechCallEndFailed": "录音出错，通话已结束",
@@ -12988,47 +12929,6 @@
   "speechCallVisualMono": "细线",
   "speechCallVisualGlass": "光球",
   "speechInsecure": "服务地址非 HTTPS，为防泄露不会发送 Key。",
-  "starPromptTitle": "{hours, plural, =0{本鱼已经在 DeepOne 里陪你半个小时啦⁠~} =1{本鱼已经在 DeepOne 里陪你一个小时啦⁠~} other{本鱼已经在 DeepOne 里陪你 {hours} 个小时啦⁠~}}",
-  "@starPromptTitle": {
-    "description": "The star prompt's first line. hours is the whole hours of use so far, rounded down; 0 is half an hour (the first ask comes after 30 minutes). The word joiner keeps the ~ on the line of the word before it.",
-    "placeholders": {
-      "hours": {
-        "type": "int"
-      }
-    }
-  },
-  "starPromptBody": "这是一个免费开源的项目，如果它让你的移动端体验更好了一点，拜托点个 Star 支持一下，这对本鱼是很大的鼓励！",
-  "starPromptPlea": "拜托你啦~ 这真的很重要！！",
-  "starPromptBody2": "看来你挺喜欢这里嘛！点个 Star 只要几秒钟，却能让更多人发现 DeepOne，本鱼也会更有干劲！",
-  "@starPromptBody2": {
-    "description": "The star prompt's second ask (2 hours of use, after 下次再说), in place of starPromptBody."
-  },
-  "starPromptPlea2": "就差你这一颗星星啦~",
-  "starPromptBody3": "DeepOne 不收费、没有广告，全靠大家的 Star 让更多人看到。如果它帮到了你，就送本鱼一颗星星吧！",
-  "@starPromptBody3": {
-    "description": "The third ask (5 hours)."
-  },
-  "starPromptPlea3": "本鱼眼巴巴地等着呢~",
-  "starPromptBody4": "这么久了，本鱼一直都在。如果 DeepOne 已经成了你每天都会打开的 App，点个 Star 就是给作者最好的回礼。",
-  "@starPromptBody4": {
-    "description": "The fourth ask (10 hours)."
-  },
-  "starPromptPlea4": "求求你啦，就点一下下~",
-  "starPromptBody5": "这是本鱼最后一次问你啦。不管点不点，本鱼都会一直陪着你。要是愿意的话，点个 Star 让本鱼开心一下吧！",
-  "@starPromptBody5": {
-    "description": "The fifth and last ask (20 hours): it says so."
-  },
-  "starPromptPlea5": "最后一次，拜托啦！",
-  "starPromptStar": "去 GitHub 点 Star",
-  "starPromptDone": "已经点过啦",
-  "starPromptLater": "下次再说",
-  "starSettingsTitle": "给 DeepOne 点个 star",
-  "starMonthTitle": "DeepOne 满月啦⁠~",
-  "@starMonthTitle": {
-    "description": "The one-month anniversary ask's title (shown once to everyone, the public beta's first month). The word joiner keeps the ~ with the word before it."
-  },
-  "starMonthBody": "公测一个月，DeepOne 发了 20 多个版本、加了超多新功能，而且一直免费开源。Star 越多，就有越多人能发现它——满月这天，能不能点一颗支持一下？",
-  "starMonthPlea": "已经有 3.5 万多位朋友点亮了星星，就差你这一颗啦⁠~ 一起助力 AI 普惠的梦想！",
   "hubStartPage": "起始页",
   "hubChatSuggestions": "聊天建议",
   "hubChatSuggestionsHint": "显示起始页的聊天建议",
@@ -13091,9 +12991,9 @@
   "statePhoneNotReady": "手机操控模块未就绪",
   "stateBackgroundRestricted": "后台联网被系统限制",
   "stateBackgroundFinish": "让对话在后台也能跑完",
-  "stateDeepSeekAccount": "DeepSeek 账号",
-  "stateAccountUnreachable": "连不上 DeepSeek",
-  "stateAccountUnavailable": "DeepSeek 暂时无法登录",
+  "stateDeepSeekAccount": "DeepOne 账号",
+  "stateAccountUnreachable": "连不上 DeepOne",
+  "stateAccountUnavailable": "DeepOne 暂时无法登录",
   "stateSignInIncomplete": "登录没有完成",
   "stateSignInTimeout": "登录超时",
   "stateSignInSaveFailed": "登录信息没能保存",
@@ -13121,7 +13021,7 @@
   "stateIconNight": "夜幕",
   "stateIconFrost": "霜白",
   "stateIconInk": "墨",
-  "stateAppDisclaimer": "基于 DSH Go v1.6.1 开发 · 与 DSH Go 官方和 DeepSeek 官方均无关联",
+  "stateAppDisclaimer": "DeepOne 基于 dsh-Go v1.6.1（DeepSeek Harness）构建，与 DeepSeek 官方无隶属关系",
   "stateWallpaper": "壁纸",
   "stateFileMissing": "找不到这个文件了，可能已被删除或移走",
   "stateFileNoApp": "手机上没有能打开这类文件的应用",
@@ -13138,7 +13038,7 @@
   "stateArtifactText": "文本",
   "stateArtifactFile": "文件",
   "statePrivateKeyTooLarge": "文件太大，不像是私钥",
-  "stateBotTeamBusy": "另一个 DSH 正在使用这个团队",
+  "stateBotTeamBusy": "另一个 DeepOne 正在使用这个团队",
   "stateBotOperationFailed": "没能完成操作，再试一次",
   "stateBotMissing": "这台主机没有 DS Bot",
   "stateHostAuthFailed": "没能通过主机的验证",
@@ -13233,7 +13133,7 @@
   "stateLoading": "加载中",
   "stateInventoryWaiting": "等待依赖",
   "stateInventoryConditional": "条件启用",
-  "stateBundleBuiltIn": "DSH 内置",
+  "stateBundleBuiltIn": "DeepOne 内置",
   "stateBundleHeadless": "无界面运行",
   "stateConfigFile": "配置文件",
   "stateGoalEmpty": "目标不能为空",
@@ -13257,10 +13157,10 @@
   "stateRegistryDefault": "默认安装源",
   "stateRegistryNpm": "npm 官方源",
   "stateRegistryMirror": "npmmirror 镜像",
-  "statePluginIncompatible": "这个插件不支持当前的 DSH 版本。",
+  "statePluginIncompatible": "这个插件不支持当前的 DeepOne 版本。",
   "statePluginInstallCancelled": "已取消安装",
   "statePluginNoChanges": "没有改动任何东西",
-  "statePluginIncompatibleTitle": "和当前 DSH 不兼容",
+  "statePluginIncompatibleTitle": "和当前 DeepOne 不兼容",
   "statePluginNetworkFailed": "网络连不上",
   "statePluginSourceUnreachable": "连不上插件源码所在的网站",
   "statePluginDownloadTimeout": "下载超时",
@@ -13283,7 +13183,7 @@
   "statePluginBuildApproval": "构建脚本等待允许",
   "statePluginAlreadyInstalled": "已经装过了",
   "statePluginUninstallFirst": "换版本需先卸载",
-  "statePluginInvalid": "这不是 DSH 插件",
+  "statePluginInvalid": "这不是 DeepOne 插件",
   "statePluginNoEntry": "这个包没有插件入口，已撤销安装",
   "statePluginInUse": "插件正在被使用",
   "statePluginHasDependents": "有其他插件依赖它",
@@ -13647,7 +13547,7 @@
       }
     }
   },
-  "statePluginRuntimeIncompatible": "这个插件不支持当前的 DSH 版本（{version}）。",
+  "statePluginRuntimeIncompatible": "这个插件不支持当前的 DeepOne 版本（{version}）。",
   "@statePluginRuntimeIncompatible": {
     "placeholders": {
       "version": {
@@ -13655,7 +13555,7 @@
       }
     }
   },
-  "statePluginRequiredVersion": "这个插件要求 DSH {wanted}，当前是 {current}。",
+  "statePluginRequiredVersion": "这个插件要求 DeepOne {wanted}，当前是 {current}。",
   "@statePluginRequiredVersion": {
     "placeholders": {
       "wanted": {
@@ -13744,7 +13644,7 @@
     }
   },
   "stateListSeparator": "、",
-  "stateSafeRepairPrompt": "我的 DSH 正常模式出了问题（{what}）。请按「安全模式」说明排查原因，先用可逆的办法修好 web 配置，修完用 dsh-app-plugins trial 试启动验证，再告诉我改了什么。",
+  "stateSafeRepairPrompt": "我的 DeepOne 正常模式出了问题（{what}）。请按「安全模式」说明排查原因，先用可逆的办法修好 web 配置，修完用 dsh-app-plugins trial 试启动验证，再告诉我改了什么。",
   "@stateSafeRepairPrompt": {
     "placeholders": {
       "what": {
@@ -13975,8 +13875,8 @@
   "tavernDeleteFrom": "删除这条及以后",
   "tavernPrevious": "上一个回答",
   "tavernNext": "下一个回答",
-  "tavernErrorNoKey": "先在设置里填 DeepSeek API Key",
-  "tavernKeyMissing": "还没填 DeepSeek API Key",
+  "tavernErrorNoKey": "先在设置里填 DeepOne API Key",
+  "tavernKeyMissing": "还没填 DeepOne API Key",
   "tavernKeyMissingAction": "去填写",
   "tavernErrorBadKey": "API Key 不对，去设置里检查一下",
   "tavernErrorBusy": "模型现在有点忙，稍后再试",
@@ -13984,7 +13884,7 @@
   "tavernErrorTooLong": "对话太长了，超出了模型的上下文",
   "tavernCutShort": "撞到回复字数上限了。可以直接「接着写」，或在预设里把上限调大。",
   "tavernFiltered": "回复有一部分被内容过滤拦下了。",
-  "tavernErrorBalance": "DeepSeek 账户余额不足，充值后再试",
+  "tavernErrorBalance": "DeepOne 余额不足，充值后再试",
   "tavernErrorParameters": "模型不接受这次请求的参数",
   "tavernErrorParametersDetail": "模型不接受这次请求的参数：{detail}",
   "@tavernErrorParametersDetail": {
@@ -14008,7 +13908,7 @@
   "tavernModelPro": "V4 Pro",
   "tavernThinking": "思考",
   "tavernThinkingSubtitle": "回复前先想一想",
-  "tavernApiKey": "DeepSeek API Key",
+  "tavernApiKey": "DeepOne API Key",
   "tavernApiKeySet": "已填",
   "tavernApiKeyMissing": "未填",
   "tavernDeleteChat": "删除对话",
@@ -16382,170 +16282,6 @@
       }
     }
   },
-  "updateCheck": "检查更新",
-  "updateAutoCheck": "自动检查更新",
-  "updateAutoCheckDaily": "每天检查一次",
-  "updateTileDownloading": "下载中",
-  "updateTileDownloadingPercent": "下载中 {percent}%",
-  "@updateTileDownloadingPercent": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "updateTileVerifying": "校验中",
-  "updateTileReady": "可以安装",
-  "updateTileInstalling": "安装中",
-  "updateTileSkipped": "已跳过 {version}",
-  "@updateTileSkipped": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "updateTileNewVersion": "新版本 {version}",
-  "@updateTileNewVersion": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "updateTileUpToDate": "已是最新",
-  "updateTileUnavailable": "暂时检查不了",
-  "updateUpToDate": "已是最新版本",
-  "updateCheckUnavailable": "暂时检查不了更新，稍后再试",
-  "updateDownloadInterrupted": "下载中断了",
-  "updateDownloadInterruptedMessage": "网络断开或太慢，重试会接着下载。",
-  "updateDownloadUnavailable": "下载地址暂时打不开",
-  "updateDownloadUnavailableMessage": "稍后再试，或去发布页手动下载。",
-  "updateChecksumFailed": "安装包校验没通过",
-  "updateChecksumFailedMessage": "文件和发布时不一致，已删除，请重试。",
-  "updateChecksumMissing": "缺少校验信息",
-  "updateChecksumMissingMessage": "为了安全不在 App 内安装，可以去发布页手动下载。",
-  "updateStorageWriteFailed": "写不进安装包",
-  "updateStorageWriteFailedMessage": "存储可能已满，清理一些空间后重试。",
-  "updateFreeSpaceRetry": "清理一些空间后重试。",
-  "updateSpaceRequired": "需要约 {size} 可用空间，清理后重试。",
-  "@updateSpaceRequired": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
-  "updateSettingsOpenFailed": "没能打开系统设置",
-  "updateSettingsOpenFailedMessage": "到「设置 → 应用 → DeepOne」里允许「安装未知应用」，再回来安装。",
-  "updateInstallCancelled": "已取消安装",
-  "updateInstallCancelledMessage": "安装包还在，随时可以再装。",
-  "updateInstallUnconfirmed": "尚未确认安装结果",
-  "updateInstallUnconfirmedMessage": "安装包已保留。可先检查系统提示，再重试或用系统安装器打开。",
-  "updateSignatureMismatch": "签名不一致，不能直接覆盖",
-  "updateSignatureMismatchMessage": "当前已装版本签名不同（多为测试包），需先卸载旧版再装新版。\n\n注意：卸载会清空所有对话、Linux 环境和设置。",
-  "updateWrongPackage": "不是 DSH 的安装包",
-  "updateWrongPackageMessage": "下载到的文件不对，已删除，请稍后重试。",
-  "updateDowngradeBlocked": "不能降级安装",
-  "updateDowngradeBlockedMessage": "手机上的 DSH 比这个安装包还新。",
-  "updateIncompatible": "和这台手机不兼容",
-  "updateIncompatibleMessage": "安装包要求的系统版本或处理器架构和手机不符。",
-  "updatePackageCorrupt": "安装包已损坏",
-  "updatePackageCorruptMessage": "已删除，请重新下载。",
-  "updateInstallBlocked": "安装被拦截了",
-  "updateInstallBlockedMessage": "请在系统弹窗中允许安装。若被系统直接拦截（小米等机型），可在下方「安装路线」改用 Shizuku 或本机 ADB，无需重签。",
-  "updateInstallIncomplete": "安装没有完成",
-  "updateInstallIncompleteMessage": "可以重试，或去发布页手动下载。",
-  "updateBrowserOpenFailed": "没能打开浏览器，请手动访问 {host}{path}",
-  "@updateBrowserOpenFailed": {
-    "placeholders": {
-      "host": {
-        "type": "String"
-      },
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "updateUpToDateVersion": "已是最新版本 {version}",
-  "@updateUpToDateVersion": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "updateCurrentVersion": "当前 {version}",
-  "@updateCurrentVersion": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "updateNewVersionFound": "发现新版本",
-  "updateReleaseNotes": "更新内容",
-  "updateNoReleaseNotes": "这个版本没有写更新说明。",
-  "updateInstallKeepsData": "安装时 DeepOne 会退出，对话和设置都会保留",
-  "updateNoCompatiblePackage": "没有适合本机的安装包",
-  "updateDownloading": "正在下载",
-  "updateDownloadSource": "经由 {source}",
-  "@updateDownloadSource": {
-    "placeholders": {
-      "source": {
-        "type": "String"
-      }
-    }
-  },
-  "updateDownloadInBackgroundNote": "关掉窗口也会继续下载",
-  "updateVerifyingPackage": "正在校验安装包…",
-  "updateVerifyingPackageNote": "确认文件和发布时一致",
-  "updateInstalling": "正在安装…",
-  "updateConfirmInstallNote": "在系统弹窗里确认安装",
-  "updatePackageDownloaded": "安装包已下载",
-  "updateReadyToInstall": "校验通过，可以安装了。",
-  "updateAllowInstall": "允许 DeepOne 安装应用",
-  "updateAllowInstallMessage": "在系统设置里打开「安装未知应用」，回来后自动继续。",
-  "updateOpenReleasePage": "打开发布页",
-  "updateUpdateNow": "立即更新",
-  "updateSkipVersion": "跳过这个版本",
-  "updateInstallWithSystem": "用系统安装器安装",
-  "updateSystemInstallerFailed": "没能打开系统安装器",
-  "updateExportApk": "导出安装包",
-  "updateExportApkTitle": "导出安装包？",
-  "updateExportApkMessage": "将已校验的安装包复制到「下载/DSH-Go」，供 MT 管理器等工具重签安装。\n\n注意：自签名与官方签名不同，之后 App 内更新都会提示「签名不一致」，每次需手动重签。\n\n若只是系统拦截（小米等机型），建议先试「安装路线」里的 Shizuku 或本机 ADB，无需重签。",
-  "updateExportApkDone": "已存到「下载/{path}」",
-  "@updateExportApkDone": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "updateExportApkFailed": "没能导出安装包",
-  "updateStarProject": "去 Star",
-  "updateCancelDownload": "取消下载",
-  "updateDownloadInBackground": "后台下载",
-  "updateVerifying": "正在校验…",
-  "updateInstallingBusy": "安装中…",
-  "updateOpenPermissionSettings": "去开启",
-  "updateNoAbiPackage": "这个版本还没有 {abi} 安装包，可以去发布页看看。",
-  "@updateNoAbiPackage": {
-    "placeholders": {
-      "abi": {
-        "type": "String"
-      }
-    }
-  },
-  "updateNoPackage": "这个版本还没有安装包，可以去发布页看看。",
-  "updateDownloadingPercent": "正在下载 {percent}%",
-  "@updateDownloadingPercent": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "usageStatsTitle": "发送匿名使用统计",
   "usageStatsSection": "改进 DeepOne",
   "usageStatsFooter": "仅统计功能次数、token 用量和设备/版本信息，不含对话、角色卡、文件和账号。不影响 Google ML Kit SDK 的统计。",
@@ -17253,7 +16989,7 @@
   "viewTipSettingsSearch": "长按侧栏的设置键，可以直接搜索设置项",
   "viewTipQuickPanel": "在对话页向左滑，打开快捷入口",
   "viewTipFolderNewChat": "长按侧栏的文件夹，可以直接在里面开新对话",
-  "viewTipSwitchHost": "点侧栏底部的主机名，可以切到电脑上的 DSH",
+  "viewTipSwitchHost": "点侧栏底部的主机名，可以切到电脑上的 DeepOne",
   "viewTipPasteImage": "输入法里的截图和贴图，可以直接贴进输入框",
   "viewTipLauncher": "长按桌面图标，可以直接语音提问或开新对话",
   "viewTipPetBubble": "宠物冒泡时点一下，就跳到等你的那个对话",
@@ -17266,7 +17002,7 @@
   "viewTipShareSelect": "分享对话时长按再滑动，可以一次选中多条消息",
   "viewTipChartDrag": "回复里的图表可以左右拖动，看每个点的数值",
   "viewTipCopyPath": "改动卡里长按某个文件，可以复制它的路径",
-  "viewTipCompanion": "「伙伴小屋」藏在切换主机的面板里",
+  "viewTipCompanion": "「工坊」在 设置 › 外观 里",
   "viewTipAnswerInline": "AI 向你提问时，直接在输入框里打字就是回答",
   "viewTipWallpaper": "壁纸可以拖动、缩放，还能调模糊和明暗",
   "viewTipModelHere": "这里就能换模型、预设和权限，只对这次对话生效",
@@ -17580,8 +17316,8 @@
   "viewTemplateGlass": "玻璃",
   "viewTemplateCard": "卡片",
   "viewShareProjectQr": "项目主页二维码",
-  "viewShareBrandLine": "手机上的 DSH · 扫码获取",
-  "viewShareBrandLineNoQr": "手机上的 DSH",
+  "viewShareBrandLine": "手机上的 DeepOne · 扫码获取",
+  "viewShareBrandLineNoQr": "手机上的 DeepOne",
   "viewShareSteps": "{count} 步",
   "@viewShareSteps": {
     "placeholders": {
@@ -17601,7 +17337,7 @@
   "viewShareWorkflow": "工作流",
   "viewSharePlugin": "调用插件",
   "viewShareStars": "星标",
-  "viewSharePluginTitle": "DSH 插件「{value}」",
+  "viewSharePluginTitle": "DeepOne 插件「{value}」",
   "@viewSharePluginTitle": {
     "placeholders": {
       "value": {
@@ -18175,9 +17911,9 @@
   "wallpaperSampleNote": "傍晚降温明显，带一件薄外套。",
   "wallpaperSampleTool": "查了 3 个天气来源",
   "searchKwWallpaper": "背景,背景图,聊天背景,自定义背景,换背景,模糊,壁纸图片,动图,动态壁纸,GIF,视频壁纸,MP4,壁纸声音",
-  "webTitle": "DSH 网页版",
+  "webTitle": "DeepOne 网页版",
   "webSshAppOnly": "经 SSH 隧道的地址只能在 App 内打开",
-  "webRelayUnavailable": "经 DSH Remote 中转时打不开网页版，请在那台电脑上打开",
+  "webRelayUnavailable": "经 DeepOne Remote 中转时打不开网页版，请在那台电脑上打开",
   "webSshHost": "SSH 主机",
   "webLocalAppOnly": "本机地址带启动令牌，只能在 App 内打开",
   "webEngineStatus": "引擎状态",
@@ -18224,8 +17960,8 @@
     }
   },
   "workshopTitle": "创意工坊",
-  "workshopSubtitle": "大家做的主题、宠物和伙伴，挑喜欢的装上",
-  "workshopEntrySubtitle": "找别人做的宠物和伙伴",
+  "workshopSubtitle": "大家做的主题，挑喜欢的装上",
+  "workshopEntrySubtitle": "找别人做的主题",
   "workshopTabBrowse": "发现",
   "workshopTabMine": "我的投稿",
   "workshopKindAll": "全部",

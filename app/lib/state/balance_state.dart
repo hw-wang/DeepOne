@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../tavern/tavern_channels.dart';
 import 'account_state.dart';
 import 'settings_state.dart';
 
@@ -107,8 +108,13 @@ BalanceResult balanceResultOf(int status, String body) {
 
 typedef BalanceFetcher = Future<BalanceResult> Function(String apiKey);
 
-const deepSeekBalanceUrl = 'https://api.deepseek.com/user/balance';
 const deepSeekTopUpUrl = 'https://platform.deepseek.com/top_up';
+
+/// Balance query endpoint: use the same base URL as the main API
+String get deepSeekBalanceUrl {
+  final base = tavernDeepSeekBaseUrl.replaceFirst(RegExp(r'/v1$'), '');
+  return '$base/user/balance';
+}
 
 /// Real request with `dart:io`. The key only ever goes into the
 /// Authorization header; nothing here logs or rethrows (an exception string

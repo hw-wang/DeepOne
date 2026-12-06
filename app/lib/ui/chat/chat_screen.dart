@@ -2002,9 +2002,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                                       const EngineFailureCard(padding: EdgeInsets.fromLTRB(16, 0, 16, 20)),
                                     ChatEmptyState(
                                       connected: connected,
-                                      suggestions: ref.watch(settingsProvider.select((s) => s.chatSuggestions))
-                                          ? defaultSuggestions
-                                          : const [],
+                                      // DeepPad: no example cards and no rotating
+                                      // tip line on the start page.
+                                      suggestions: const [],
+                                      tips: const [],
                                       connecting: connAsync.isLoading,
                                       starting: starting,
                                       tidying: tidying,

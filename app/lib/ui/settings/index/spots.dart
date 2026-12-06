@@ -947,7 +947,7 @@ abstract final class Spots {
   );
   static final workshop = SettingSpot(
     'workshop',
-    page: SettingsPageId.pets,
+    page: SettingsPageId.appearance,
     title: (l) => l.workshopTitle,
     keywords: (l) => l.searchKwWorkshop,
     condition: SpotCondition.workshopBuilt,
@@ -1252,30 +1252,12 @@ abstract final class Spots {
     condition: SpotCondition.engineField,
   );
 
-  // 关于 dsh-go.
+  // 关于 DeepOne.
   static final version = SettingSpot(
     'version',
     page: SettingsPageId.about,
     title: (l) => l.commonVersion,
     keywords: (l) => l.searchKwVersion,
-  );
-  static final updateCheck = SettingSpot(
-    'update-check',
-    page: SettingsPageId.about,
-    title: (l) => l.updateCheck,
-    keywords: (l) => l.searchKwUpdate,
-  );
-  static final updateAuto = SettingSpot(
-    'update-auto',
-    page: SettingsPageId.about,
-    title: (l) => l.updateAutoCheck,
-    keywords: (l) => l.searchKwUpdateAuto,
-  );
-  static final star = SettingSpot(
-    'star',
-    page: SettingsPageId.about,
-    title: (l) => l.starSettingsTitle,
-    keywords: (l) => l.searchKwStar,
   );
   static final licenses = SettingSpot(
     'licenses',
@@ -1313,13 +1295,6 @@ final _rows = <SettingSpot>[
   Spots.iconShortcut,
   Spots.launchScreen,
   Spots.wallpaper,
-  Spots.petSize,
-  Spots.petQuiet,
-  Spots.petOutsideApp,
-  Spots.petDisplayWhen,
-  Spots.petOverlayShows,
-  Spots.petOverlayFraming,
-  Spots.petMake,
   Spots.workshop,
   Spots.uiMode,
   Spots.hardwareEnterSends,
@@ -1364,8 +1339,5 @@ final _rows = <SettingSpot>[
   Spots.parallelCalls,
   Spots.commandTimeout,
   Spots.version,
-  Spots.updateCheck,
-  Spots.updateAuto,
-  Spots.star,
   Spots.licenses,
 ];

@@ -82,6 +82,21 @@ android {
         targetSdk = 28
         versionCode = flutter.versionCode.takeIf { it > 1 } ?: buildMinuteVersionCode()
         versionName = flutter.versionName
+        // Relay endpoint for the built-in DeepSeek route, from the same value the
+        // Dart side gets (--dart-define=DEEPONE_API_BASE_URL=...), which
+        // tooling/build-apk.sh writes to app/android/relay-endpoints.properties.
+        // The engine is also auto-started natively before Flutter can pass env,
+        // so DshProcess reads it here and adds DEEPSEEK_BASE_URL to the launch
+        // environment.
+        val relayProps = Properties().apply {
+            rootProject.file("relay-endpoints.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+        }
+        val relayApiBaseUrl = relayProps.getProperty("apiBaseUrl", "").replace("\\", "\\\\").replace("\"", "\\\"")
+        buildConfigField("String", "RELAY_API_BASE_URL", "\"$relayApiBaseUrl\"")
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     flavorDimensions += "abi"

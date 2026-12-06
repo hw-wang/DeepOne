@@ -21,13 +21,11 @@
 #   --beta                           embed the beta channel token (internal builds only)
 #   --side                           test build that installs next to the released app
 #                                    (package ...dsh_app.test, named DSH Go 测试, own data)
-#   --no-star                        release without the star prompt
 #   --dry-run                        print what would run
 #
 # The version name comes from app/pubspec.yaml; its `+N` is only a placeholder.
-# Public release builds ask GitHub only, and ask for a star (DSH_STAR_PROMPT,
-# docs/design/star-prompt.md); --beta, --side and --no-star builds don't. `--beta` embeds the beta channel token
-# (lib/update/update_config.dart) for internal builds; the token file is
+# Public release builds ask GitHub only. `--beta` embeds the beta channel token
+# for internal builds; the token file is
 # ~/keys/dshgo-beta-channel.token (mode 600), DSH_BETA_TOKEN_FILE points
 # elsewhere. Never printed, never part of a public release.
 # Release builds carry the companion pack, which stays out of the repository:
@@ -43,7 +41,7 @@ OUT="$APP/build/app/outputs/flutter-apk"
 usage() { sed -n '2,27p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
 die() { echo "build-apk: $*" >&2; exit 1; }
 
-flavor=arm64 mode=release target='' code='' name='' dry=0 keep_daemon=0 want_beta=0 side=0 companion=1 no_companion=0 star=1
+flavor=arm64 mode=release target='' code='' name='' dry=0 keep_daemon=0 want_beta=0 side=0 companion=1 no_companion=0
 extra=()
 while (($#)); do
   case "$1" in
@@ -59,7 +57,6 @@ while (($#)); do
     --keep-daemon) keep_daemon=1; shift ;;
     --beta) want_beta=1; shift ;;
     --side) side=1; shift ;;
-    --no-star) star=0; shift ;;
     --no-companion) companion=0 no_companion=1; shift ;;
     --dry-run) dry=1; shift ;;
     -h | --help) usage; exit 0 ;;
@@ -81,6 +78,19 @@ for arg in "${extra[@]}"; do
     --no-release | --no-debug | --no-profile)
       die "$arg is set by this script; use its own options" ;;
     --split-per-abi) die "--split-per-abi adds an ABI offset to versionCode; flavors already split by ABI" ;;
+  esac
+done
+
+# The relay endpoints also reach the native side: build.gradle.kts reads this
+# file into BuildConfig so the natively auto-started engine gets
+# DEEPSEEK_BASE_URL at launch (LaunchStart has no Dart env to pass). A file,
+# not an env var: a reused Gradle daemon would keep an older environment.
+relay_props="$APP/android/relay-endpoints.properties"
+rm -f "$relay_props"
+for arg in "${extra[@]}"; do
+  case "$arg" in
+    --dart-define=DEEPONE_API_BASE_URL=*) echo "apiBaseUrl=${arg#--dart-define=DEEPONE_API_BASE_URL=}" >> "$relay_props" ;;
+    --dart-define=DEEPONE_AUTH_BASE_URL=*) echo "authBaseUrl=${arg#--dart-define=DEEPONE_AUTH_BASE_URL=}" >> "$relay_props" ;;
   esac
 done
 
@@ -124,19 +134,12 @@ if ((want_beta)) && [[ $mode == release && -n $beta_file && -s $beta_file ]]; th
   beta=1
 fi
 
-# The star prompt: on in every public release build. Handed to flutter as a file
-# ahead of the extra flags, so a DSH_STAR_PROMPT among them (inline, or in a later
-# file) still wins: flutter merges files in order, then inline defines over them.
-star_on=0
-((star && !want_beta && !side)) && [[ $mode == release ]] && star_on=1
-
 commands=()
 for f in "${flavors[@]}"; do
   cmd=(flutter build apk "--$mode" --flavor "$f" --target-platform "$(platform_of "$f")"
     --build-name "$name" --build-number "$code" "--dart-define=DSH_APP_VERSION=$name+$code")
   [[ -n $target ]] && cmd+=(-t "$target")
   ((beta)) && cmd+=("--dart-define-from-file=$beta_json")
-  ((star_on)) && cmd+=("--dart-define-from-file=../tooling/star-prompt-on.json")
   cmd+=("${extra[@]}")
   commands+=("$(printf '%q ' "${cmd[@]}")")
 done
@@ -149,7 +152,7 @@ if ((side)); then
 else
   unset DSH_SIDE_BUILD
 fi
-echo "dsh-go $name ($code, $when) · $mode · ${flavors[*]}$( ((beta)) && echo ' · beta channel')$( ((side)) && echo ' · side (dsh_app.test)')$( ((star_on)) && echo ' · star prompt')"
+echo "dsh-go $name ($code, $when) · $mode · ${flavors[*]}$( ((beta)) && echo ' · beta channel')$( ((side)) && echo ' · side (dsh_app.test)')"
 if ((dry)); then
   for c in "${commands[@]}"; do echo "(cd app && ${c% })"; done
   ((keep_daemon)) || echo "(cd app/android && ./gradlew --stop)"
@@ -190,7 +193,7 @@ drop_beta() { [[ -f $beta_json ]] && shred -u "$beta_json" 2>/dev/null || rm -f 
 pack_asset="$APP/assets/companion/whale-girl.zip" pack_held="$APP/build/.whale-girl.zip.held"
 pack_moved=0 # only this build's own move is put back, never one a killed build left
 put_back_pack() { ((!pack_moved)) || mv -f "$pack_held" "$pack_asset"; }
-trap 'drop_beta; stop_daemon; put_back_pack' EXIT
+trap 'drop_beta; stop_daemon; put_back_pack; rm -f "$relay_props"' EXIT
 if ((no_companion)) && [[ -f $pack_asset ]]; then
   mkdir -p "$APP/build"
   mv -f "$pack_asset" "$pack_held"

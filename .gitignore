@@ -17,6 +17,8 @@ app/android/build/
 # build outputs never belong in git
 *.apk
 *.aab
+# build-apk.sh regenerates this from --dart-define on every build
+app/android/relay-endpoints.properties
 # golden-test failure dumps (flutter test writes them next to the goldens)
 **/test/**/failures/
 

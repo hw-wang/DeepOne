@@ -106,6 +106,8 @@ class ModeSheet extends ConsumerWidget {
       AppMode.companion => l10n.companionEntrySubtitle,
       AppMode.tavern => l10n.modeTavernSubtitle,
     };
+    // DeepOne ships two modes: 工作 and 酒馆. 伙伴小屋 is not offered.
+    const offered = [AppMode.work, AppMode.tavern];
     return SafeArea(
       top: false,
       child: Column(
@@ -116,7 +118,7 @@ class ModeSheet extends ConsumerWidget {
           SheetGroup(
             margin: const EdgeInsets.fromLTRB(SheetTitleBar.inset, 0, SheetTitleBar.inset, 12),
             children: [
-              for (final mode in AppMode.values)
+              for (final mode in offered)
                 Semantics(
                   key: ValueKey('mode-row-${mode.name}'),
                   selected: mode == current,
@@ -141,7 +143,7 @@ class ModeSheet extends ConsumerWidget {
                 key: const ValueKey('mode-startup'),
                 title: l10n.modeStartup,
                 tinted: false,
-                segments: [for (final mode in AppMode.values) PillSegment(mode, appModeShortLabel(l10n, mode))],
+                segments: [for (final mode in offered) PillSegment(mode, appModeShortLabel(l10n, mode))],
                 selected: startup,
                 onChanged: (mode) => unawaited(ref.read(appModeProvider.notifier).setStartup(mode)),
               ),

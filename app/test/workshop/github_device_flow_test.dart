@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:dsh_app/update/update_http.dart';
+import 'package:dsh_app/net/http.dart';
 import 'package:dsh_app/workshop/github_device_flow.dart';
 import 'package:flutter_test/flutter_test.dart';
 

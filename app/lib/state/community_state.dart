@@ -5,8 +5,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../update/update_config.dart' show updateRepo;
-import '../update/update_http.dart';
+import '../net/http.dart';
 
 /// The 社区 hub's content: picked plugins, prompt ideas, group links and
 /// news, curated by the maintainers in `community.json` at the root of the
@@ -22,6 +21,9 @@ import '../update/update_http.dart';
 /// tries a self-hosted copy first.
 
 const communityAsset = 'assets/community/community.json';
+
+/// Upstream repository the curated feed lives in.
+const _communityRepo = 'ccch1mneyyy/dsh-go';
 const communitySchema = 1;
 
 /// How often the hub asks the network (opening the page more often is free).
@@ -38,9 +40,9 @@ const _feedDefine = String.fromEnvironment('DSH_COMMUNITY_FEED');
 /// reachable where GitHub is not).
 List<CommunitySource> defaultCommunitySources() => [
   if (_feedDefine.isNotEmpty) ?_selfHosted(_feedDefine),
-  CommunitySource('github', Uri.parse('https://raw.githubusercontent.com/$updateRepo/main/community.json')),
-  CommunitySource('jsdelivr', Uri.parse('https://cdn.jsdelivr.net/gh/$updateRepo@main/community.json')),
-  CommunitySource('fastly', Uri.parse('https://fastly.jsdelivr.net/gh/$updateRepo@main/community.json')),
+  CommunitySource('github', Uri.parse('https://raw.githubusercontent.com/$_communityRepo/main/community.json')),
+  CommunitySource('jsdelivr', Uri.parse('https://cdn.jsdelivr.net/gh/$_communityRepo@main/community.json')),
+  CommunitySource('fastly', Uri.parse('https://fastly.jsdelivr.net/gh/$_communityRepo@main/community.json')),
 ];
 
 CommunitySource? _selfHosted(String url) => switch (Uri.tryParse(url)) {

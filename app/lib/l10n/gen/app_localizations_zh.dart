@@ -1273,7 +1273,7 @@ class L10nZh extends L10n {
   String get activitySummaryTodo => '更新了待办';
 
   @override
-  String get activityUsageBalance => 'DeepSeek 余额';
+  String get activityUsageBalance => 'DeepOne 余额';
 
   @override
   String get activityUsageContext => '上下文';
@@ -1682,10 +1682,10 @@ class L10nZh extends L10n {
   String get activityTipArchiveRestore => '已归档对话能在搜索里找回';
 
   @override
-  String get activityTipWebMode => '可随时切到完整 DSH 网页模式';
+  String get activityTipWebMode => '可随时切到完整 DeepOne 网页模式';
 
   @override
-  String get activityTipRemoteHosts => '能连电脑 DSH Remote 或 SSH';
+  String get activityTipRemoteHosts => '能连电脑 DeepOne Remote 或 SSH';
 
   @override
   String get activityTipAllFeatures => '对话列表底部圆键直达全部功能';
@@ -1694,7 +1694,7 @@ class L10nZh extends L10n {
   String get activityTipPetDrag => '宠物能左右拖动，长按可换宠';
 
   @override
-  String get activityTipCompanionPat => '去伙伴小屋摸头互动，不花 token';
+  String get activityTipCompanionPat => '去工坊挑一个主题，换个心情';
 
   @override
   String get activityTipTavern => '酒馆可导入角色卡，直接用 Key 聊';
@@ -1736,7 +1736,7 @@ class L10nZh extends L10n {
   String get activityTipOhosLinux => '设置可开 Linux 环境，跑命令行';
 
   @override
-  String get activityTipOhosWidget => '加伙伴小屋桌面卡片，一键进小屋';
+  String get activityTipOhosWidget => '加一个桌面卡片，一键进 DeepOne';
 
   @override
   String get androidShellTitle => 'Android Shell';
@@ -1805,7 +1805,7 @@ class L10nZh extends L10n {
   String get androidShellAuthorize => '申请 Shizuku 授权';
 
   @override
-  String get androidShellAuthorizeHint => '先安装并启动 Shizuku，再点此授权 dsh-Go；打开或刷新本页不会自动弹窗。';
+  String get androidShellAuthorizeHint => '先安装并启动 Shizuku，再点此授权 DeepOne；打开或刷新本页不会自动弹窗。';
 
   @override
   String get androidShellStatus => '执行状态';
@@ -2897,7 +2897,7 @@ class L10nZh extends L10n {
   String get botsForumSubtitle => '提问、分享、找同好';
 
   @override
-  String get botsProjectHome => 'DSH Go 项目主页';
+  String get botsProjectHome => 'DeepOne 项目主页';
 
   @override
   String get botsOpenSource => '开源项目';
@@ -3149,7 +3149,7 @@ class L10nZh extends L10n {
   String get botsPetCodexFps => '帧率换算成毫秒时取了整';
 
   @override
-  String get botsPetCodexOneShot => '只播一次的动作，播完回到哪里由 DSH 决定';
+  String get botsPetCodexOneShot => '只播一次的动作，播完回到哪里由 DeepOne 决定';
 
   @override
   String get botsPetCodexMissingAuthor => '包里没写作者';
@@ -3766,7 +3766,7 @@ class L10nZh extends L10n {
   String get catalogDiagnosticsSummary => '导出诊断包';
 
   @override
-  String get catalogWebSummary => 'DSH 官方界面';
+  String get catalogWebSummary => 'DeepOne 官方界面';
 
   @override
   String get catalogPluginPanel => '插件面板';
@@ -4064,7 +4064,7 @@ class L10nZh extends L10n {
   String get chatGeneratingSteerHint => '生成中 · 可直接插话';
 
   @override
-  String get chatComposerHint => '给 DSH 发消息…';
+  String get chatComposerHint => '给 DeepOne 发消息…';
 
   @override
   String get chatStopGenerating => '停止生成';
@@ -4254,7 +4254,7 @@ class L10nZh extends L10n {
   String get chatImageNotFound => '找不到图片';
 
   @override
-  String get chatImageOffline => '未连接 DSH';
+  String get chatImageOffline => '未连接 DeepOne';
 
   @override
   String get chatImageTooLarge => '图片过大';
@@ -4396,7 +4396,7 @@ class L10nZh extends L10n {
   String get chatOpenInDefaultApp => '用默认应用打开';
 
   @override
-  String get chatDownloadsFolderHint => '下载/DSH-Go 文件夹';
+  String get chatDownloadsFolderHint => '下载/DeepOne 文件夹';
 
   @override
   String chatSavedToDownloadsPath(String path) {
@@ -4695,7 +4695,7 @@ class L10nZh extends L10n {
   String get chatProviderKeyMissing => '该渠道还没填 API Key';
 
   @override
-  String get chatDeepSeekKeyMissing => '还没有 DeepSeek API Key';
+  String get chatDeepSeekKeyMissing => '还没有 DeepOne API Key';
 
   @override
   String get chatOutputLimitReached => '已达单次输出上限';
@@ -5577,7 +5577,7 @@ class L10nZh extends L10n {
   String get companionMemoryUnsupported => '这台主机还不能保存她的记忆';
 
   @override
-  String get companionMemoryUnsupportedHint => 'DSH Remote 中继暂不支持，或这台主机的 dsh-go 桥接太旧。';
+  String get companionMemoryUnsupportedHint => 'DeepOne Remote 中继暂不支持，或这台主机的 dsh-go 桥接太旧。';
 
   @override
   String get companionMemoryLoadFailed => '没读到';
@@ -5643,7 +5643,7 @@ class L10nZh extends L10n {
   String get companionModeFull => '完整';
 
   @override
-  String get companionModeFullHint => '主机上的 DSH 引擎，带工具和手机操控';
+  String get companionModeFullHint => '主机上的 DeepOne 引擎，带工具和手机操控';
 
   @override
   String get companionModelTitle => '她的模型';
@@ -7960,10 +7960,10 @@ class L10nZh extends L10n {
   String get engineModelDefaultSaveFailed => '当前对话已切换模型，但新对话默认未保存，请到「设置 › 模型」重试。';
 
   @override
-  String get engineAccountSignedIn => '已登录 DeepSeek 账号';
+  String get engineAccountSignedIn => '已登录 DeepOne 账号';
 
   @override
-  String get engineAccountSignOutTitle => '退出 DeepSeek 账号？';
+  String get engineAccountSignOutTitle => '退出 DeepOne 账号？';
 
   @override
   String get engineAccountSignOutBusy => '退出会立即中断正在使用账号模型的任务，对话和文件会保留。';
@@ -7984,7 +7984,7 @@ class L10nZh extends L10n {
   String get engineAccountRefresh => '刷新';
 
   @override
-  String get engineAccountDeepSeek => 'DeepSeek 账号';
+  String get engineAccountDeepSeek => 'DeepOne 账号';
 
   @override
   String get engineAccountProfileUnavailable => '资料暂时读不到';
@@ -8020,7 +8020,7 @@ class L10nZh extends L10n {
   String get engineAccountUnsupported => '当前引擎不支持账号登录';
 
   @override
-  String get engineAccountSignInDeepSeek => '用 DeepSeek 账号登录';
+  String get engineAccountSignInDeepSeek => '用 DeepOne 账号登录';
 
   @override
   String get engineAccountAutoStart => '引擎未运行，登录时会自动启动';
@@ -8053,7 +8053,7 @@ class L10nZh extends L10n {
   String get engineAccountPreparingSignIn => '正在准备登录';
 
   @override
-  String get engineAccountOpenDeepSeekNext => '马上打开 DeepSeek 登录页';
+  String get engineAccountOpenDeepSeekNext => '马上打开 DeepOne 登录页';
 
   @override
   String get engineAccountFinishInBrowser => '在浏览器中完成登录';
@@ -8092,7 +8092,7 @@ class L10nZh extends L10n {
   String get engineAccountUsageFact => '用量从账号余额中扣除';
 
   @override
-  String get engineAccountBrowserFact => '在浏览器中登录，密码不经过 DSH';
+  String get engineAccountBrowserFact => '在浏览器中登录，密码不经过 DeepOne';
 
   @override
   String get engineAccountCredentialsFact => '登录凭据只保存在本机';
@@ -8182,7 +8182,7 @@ class L10nZh extends L10n {
   String get engineGeneralMissing => '这台主机没有通用设置';
 
   @override
-  String get engineSettingsVersionRequired => '需要 DSH 0.2.1 或更新版本';
+  String get engineSettingsVersionRequired => '需要 DeepOne 0.2.1 或更新版本';
 
   @override
   String get engineGeneralWebDisplay => '网页版显示';
@@ -8299,16 +8299,16 @@ class L10nZh extends L10n {
   String get engineSearchSendOriginalQuestion => '搜索时附带用户原问题';
 
   @override
-  String get engineChatLogUpload => '向 DeepSeek 上传对话日志';
+  String get engineChatLogUpload => '向 DeepOne 上传对话日志';
 
   @override
   String get engineTranslationProvider => '翻译服务';
 
   @override
-  String get engineTranslationAccountPaid => 'DeepSeek 账号（付费）';
+  String get engineTranslationAccountPaid => 'DeepOne 账号（付费）';
 
   @override
-  String get engineTranslationApiPaid => 'DeepSeek API（付费）';
+  String get engineTranslationApiPaid => 'DeepOne API（付费）';
 
   @override
   String get engineTranslationTargetLanguage => '目标语言';
@@ -9135,7 +9135,7 @@ class L10nZh extends L10n {
   String get featuresCordisUnavailable => '这个连接看不到 Cordis';
 
   @override
-  String get featuresCordisRemoteUnavailable => '经 DSH Remote 中转时不可用';
+  String get featuresCordisRemoteUnavailable => '经 DeepOne Remote 中转时不可用';
 
   @override
   String get featuresCordisReadFailed => '没能读取插件';
@@ -9279,7 +9279,7 @@ class L10nZh extends L10n {
   String get featuresPermissionAutoReviewHint => '由模型逐次审查，拿不准再问你';
 
   @override
-  String get featuresPresetStandard => '标准模式';
+  String get featuresPresetStandard => '研究模式';
 
   @override
   String get featuresPresetPtc => 'PTC 模式';
@@ -9288,10 +9288,10 @@ class L10nZh extends L10n {
   String get featuresPresetMinimal => '极简模式';
 
   @override
-  String get featuresPresetCreator => '创造模式';
+  String get featuresPresetCreator => '开发模式';
 
   @override
-  String get featuresPresetStandardDescription => '代码、文件和资料，适合大多数任务';
+  String get featuresPresetStandardDescription => '查资料、读文件、做研究';
 
   @override
   String get featuresPresetPtcDescription => '批量调用工具，再筛选、统计、汇总';
@@ -9300,7 +9300,7 @@ class L10nZh extends L10n {
   String get featuresPresetMinimalDescription => '只用终端和读图，适合测试对比';
 
   @override
-  String get featuresPresetCreatorDescription => '让 Agent 写插件，定制 DSH 本身';
+  String get featuresPresetCreatorDescription => '写代码、做项目、开发插件';
 
   @override
   String featuresHostUnreachable(String name) {
@@ -9353,7 +9353,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get featuresJobOutputSubject => 'DSH 任务输出';
+  String get featuresJobOutputSubject => 'DeepOne 任务输出';
 
   @override
   String get featuresJobOutputReadFailed => '没能读取输出';
@@ -9502,7 +9502,7 @@ class L10nZh extends L10n {
   String get featuresNameRequired => '填写名称';
 
   @override
-  String get featuresCreatorOpenFailed => '没能打开创造模式';
+  String get featuresCreatorOpenFailed => '没能打开开发模式';
 
   @override
   String get featuresPresetNameHint => '比如：代码审查';
@@ -9532,13 +9532,13 @@ class L10nZh extends L10n {
   String get featuresPresetEditTitle => '编辑 Agent 预设';
 
   @override
-  String get featuresCreatorOpening => '正在打开创造模式';
+  String get featuresCreatorOpening => '正在打开开发模式';
 
   @override
   String get featuresWaitingEngine => '等待引擎连接';
 
   @override
-  String get featuresCreatorUnavailable => '创造模式不可用';
+  String get featuresCreatorUnavailable => '开发模式不可用';
 
   @override
   String get featuresPresetStartUpdate => '开始更新';
@@ -10210,7 +10210,7 @@ class L10nZh extends L10n {
   String get featuresExportUnavailable => '这个连接导不了';
 
   @override
-  String get featuresExportRemoteHint => '经 DSH Remote 中转时拿不到日志，可以在电脑上的网页版导出';
+  String get featuresExportRemoteHint => '经 DeepOne Remote 中转时拿不到日志，可以在电脑上的网页版导出';
 
   @override
   String get featuresExportShareHint => '附在问题反馈里，或发给自己';
@@ -10219,7 +10219,7 @@ class L10nZh extends L10n {
   String get featuresExportSaveDownloads => '存到「下载」';
 
   @override
-  String get featuresExportDownloadsHint => '存进 下载/DSH-Go';
+  String get featuresExportDownloadsHint => '存进 下载/DeepOne';
 
   @override
   String get featuresExportContents => '含这个对话和子代理的全部记录与附件';
@@ -10551,7 +10551,7 @@ class L10nZh extends L10n {
 
   @override
   String get harmonyCredentialsClearBody =>
-      '重试无法恢复，必须清除重来。\n\n将删除本机保存的 API Key、DSH Remote 登录、SSH 密码/私钥和论坛登录（需重填重登）；已发分享链接仍在，但本机无法再删除。对话与主机列表保留。此操作不可撤销。';
+      '重试无法恢复，必须清除重来。\n\n将删除本机保存的 API Key、DeepOne Remote 登录、SSH 密码/私钥和论坛登录（需重填重登）；已发分享链接仍在，但本机无法再删除。对话与主机列表保留。此操作不可撤销。';
 
   @override
   String get harmonyCredentialsClearAction => '清除密钥';
@@ -10734,9 +10734,6 @@ class L10nZh extends L10n {
   String get harmonyKwAccent => '颜色,主题色,强调色';
 
   @override
-  String get harmonyKwPets => '宠物,小鲸,桌宠,鲸鱼';
-
-  @override
   String get harmonyKwVoice => '语音识别,麦克风,听写,说话,语音';
 
   @override
@@ -10780,7 +10777,7 @@ class L10nZh extends L10n {
 
   @override
   String harmonySafeRepairPrompt(String what) {
-    return '我的 DSH 正常模式出了问题（$what）。现在是安全模式，用的是随包的默认配置，我原来的配置没有动。请帮我找原因，动手改之前先告诉我要改什么。';
+    return '我的 DeepOne 正常模式出了问题（$what）。现在是安全模式，用的是随包的默认配置，我原来的配置没有动。请帮我找原因，动手改之前先告诉我要改什么。';
   }
 
   @override
@@ -10803,6 +10800,9 @@ class L10nZh extends L10n {
 
   @override
   String get harmonyPluginVoiceUnavailable => '这台设备不能听你开口';
+
+  @override
+  String get harmonyKwPets => '宠物,小鲸,桌宠,鲸鱼';
 
   @override
   String get hostDetailsConnectionType => '连接方式';
@@ -11015,7 +11015,7 @@ class L10nZh extends L10n {
   String get hubSettingsLicenses => '开源许可';
 
   @override
-  String get hubSettingsAccount => 'DeepSeek 账号';
+  String get hubSettingsAccount => 'DeepOne 账号';
 
   @override
   String get hubSettingsSigningIn => '正在登录…';
@@ -11030,7 +11030,7 @@ class L10nZh extends L10n {
   String get hubSettingsApiKeyHint => '填写 Key 后即可对话';
 
   @override
-  String get hubSettingsSignInAccount => '登录 DeepSeek 账号';
+  String get hubSettingsSignInAccount => '登录 DeepOne 账号';
 
   @override
   String get hubSettingsOrApiKey => '或填写 API Key';
@@ -11057,7 +11057,7 @@ class L10nZh extends L10n {
   String get hubPluginInstalledVersion => '已装版本';
 
   @override
-  String get hubPluginRequiresDsh => '需要 DSH';
+  String get hubPluginRequiresDsh => '需要 DeepOne';
 
   @override
   String get hubPluginPackageName => '包名';
@@ -11093,7 +11093,7 @@ class L10nZh extends L10n {
   String get hubPluginRetryInstall => '重试安装';
 
   @override
-  String get hubPluginOfficial => 'DSH 官方';
+  String get hubPluginOfficial => 'DeepOne 官方';
 
   @override
   String get hubPluginNotLoaded => '没有正常加载';
@@ -11195,7 +11195,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get hubSettingsApiKey => 'DeepSeek API Key';
+  String get hubSettingsApiKey => 'DeepOne API Key';
 
   @override
   String hubPluginBrowserFailed(String address) {
@@ -11262,7 +11262,7 @@ class L10nZh extends L10n {
   String get hubInterfaceHome => '首页';
 
   @override
-  String get hubInterfaceWebHint => 'DSH 官方网页版';
+  String get hubInterfaceWebHint => 'DeepOne 官方网页版';
 
   @override
   String get hubInterfaceOpenWeb => '打开网页版';
@@ -11295,19 +11295,7 @@ class L10nZh extends L10n {
   String get hubAbout => '关于 DeepOne';
 
   @override
-  String get hubAboutAuthor => 'DSH Go 原作者';
-
-  @override
-  String get hubAboutBilibili => 'B站主页';
-
-  @override
-  String get hubAboutX => 'X 主页';
-
-  @override
-  String get hubAboutGithub => 'GitHub 主页';
-
-  @override
-  String get hubAboutNewVersion => '有新版本';
+  String get hubAboutUpstream => '基于 dsh-Go v1.6.1 构建 · AGPL-3.0 开源协议';
 
   @override
   String get hubValueSet => '已设置';
@@ -11374,7 +11362,7 @@ class L10nZh extends L10n {
   String get iosSaveToFiles => '存到「文件」';
 
   @override
-  String get iosFilesFolderHint => '文件 App 的 DSH Go 文件夹';
+  String get iosFilesFolderHint => '文件 App 的 DeepOne 文件夹';
 
   @override
   String get iosSavingToFiles => '正在存到「文件」…';
@@ -11395,10 +11383,11 @@ class L10nZh extends L10n {
   String get iosVoiceAllowSystem => '请在系统设置里允许语音识别';
 
   @override
-  String get iosPluginsPermissionLocalThirdParty => '插件与 DSH 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n第三方提供，未经 DSH 官方审核。';
+  String get iosPluginsPermissionLocalThirdParty =>
+      '插件与 DeepOne 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n第三方提供，未经 DeepOne 官方审核。';
 
   @override
-  String get iosPluginsPermissionLocalTrusted => '插件与 DSH 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n请只装你信任的插件。';
+  String get iosPluginsPermissionLocalTrusted => '插件与 DeepOne 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n请只装你信任的插件。';
 
   @override
   String get iosIconChanged => '桌面图标已更换';
@@ -11633,11 +11622,11 @@ class L10nZh extends L10n {
   String get iosPhoneLinkErrorTunnel => '连不上本机服务。请确认 LocalDevVPN 已接通且开发者模式已开启，再重新检查。';
 
   @override
-  String get iosSpeechCallEndNoRecognizer => '尚无可用的语音识别方式：请登录 DeepSeek 账号、填 API Key 或配置其他云端识别。\n\niOS 暂不支持下载本地语音模型。';
+  String get iosSpeechCallEndNoRecognizer => '尚无可用的语音识别方式：请登录 DeepOne 账号、填 API Key 或配置其他云端识别。\n\niOS 暂不支持下载本地语音模型。';
 
   @override
   String get iosSpeechCallEndNoRecognizerSignedIn =>
-      '当前连接无法用已登录账号识别录音（如经 DSH Remote 中继）。\n\n请填 DeepSeek API Key 或配置其他云端识别（iOS 暂不支持本地语音模型）。';
+      '当前连接无法用已登录账号识别录音（如经 DeepOne Remote 中继）。\n\n请填 DeepOne API Key 或配置其他云端识别（iOS 暂不支持本地语音模型）。';
 
   @override
   String get iosPhoneLinkErrorPairingRejected => '手机不认这份配对凭据。重新生成一份再导入。';
@@ -12045,16 +12034,16 @@ class L10nZh extends L10n {
   String get liveChipFailed => '出错';
 
   @override
-  String get livePublicRunning => 'DSH 正在干活';
+  String get livePublicRunning => 'DeepOne 正在干活';
 
   @override
-  String get livePublicWaiting => 'DSH 在等你处理';
+  String get livePublicWaiting => 'DeepOne 在等你处理';
 
   @override
-  String get livePublicDone => 'DSH 做完了';
+  String get livePublicDone => 'DeepOne 做完了';
 
   @override
-  String get livePublicFailed => 'DSH 出错了';
+  String get livePublicFailed => 'DeepOne 出错了';
 
   @override
   String get liveSettingsTitle => '实时活动';
@@ -12109,7 +12098,7 @@ class L10nZh extends L10n {
   String get localeEn => 'English';
 
   @override
-  String get localEnvChooseTitle => 'DSH 在哪里运行？';
+  String get localEnvChooseTitle => 'DeepOne 在哪里运行？';
 
   @override
   String get localEnvChooseMessage => '之后可以在设置里更改';
@@ -12130,10 +12119,10 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get localEnvRemoteDetail => '连接电脑或服务器上的 DSH';
+  String get localEnvRemoteDetail => '连接电脑或服务器上的 DeepOne';
 
   @override
-  String get localEnvUnavailable => '这台设备暂时不能在本机运行 DSH';
+  String get localEnvUnavailable => '这台设备暂时不能在本机运行 DeepOne';
 
   @override
   String get localEnvUnsupported => '暂不支持';
@@ -12145,7 +12134,7 @@ class L10nZh extends L10n {
   String get localEnvInstallTitle => '安装本机运行环境';
 
   @override
-  String get localEnvInstallMessage => '在这台手机上运行 DSH';
+  String get localEnvInstallMessage => '在这台手机上运行 DeepOne';
 
   @override
   String localEnvFactStorage(int storage) {
@@ -12232,7 +12221,7 @@ class L10nZh extends L10n {
   String get marketInstallRefused => '这个引擎不能安装市场插件';
 
   @override
-  String get localEnvChooseUseTitle => '想怎么用 dsh-Go？';
+  String get localEnvChooseUseTitle => '想怎么用 DeepOne？';
 
   @override
   String get localEnvTavernTitle => '和角色聊天';
@@ -12981,7 +12970,7 @@ class L10nZh extends L10n {
   String get modeWork => '工作';
 
   @override
-  String get modeWorkSubtitle => '和 DSH 一起干活';
+  String get modeWorkSubtitle => '和 DeepOne 一起干活';
 
   @override
   String get modeCompanionShort => '伙伴';
@@ -13141,7 +13130,7 @@ class L10nZh extends L10n {
   String get phoneDiagnosticsSave => '存到「下载」';
 
   @override
-  String get phoneDiagnosticsSaveHint => '存进 下载/DSH-Go';
+  String get phoneDiagnosticsSaveHint => '存进 下载/DeepOne';
 
   @override
   String get phoneDiagnosticsNote => '含版本、设备、日志和最近一次崩溃，不含 Key 和令牌';
@@ -13300,7 +13289,7 @@ class L10nZh extends L10n {
   String get phoneLogEmpty => '还没有日志';
 
   @override
-  String get phoneLogShareTitle => 'DSH 引擎日志';
+  String get phoneLogShareTitle => 'DeepOne 引擎日志';
 
   @override
   String get phoneLogCopyAll => '复制全部';
@@ -13390,7 +13379,7 @@ class L10nZh extends L10n {
   String get phoneActionLogEmpty => '还没有记录';
 
   @override
-  String get phoneActionLogEmptyHint => 'DSH 在手机上的每一步都会记在这里';
+  String get phoneActionLogEmptyHint => 'DeepOne 在手机上的每一步都会记在这里';
 
   @override
   String get phoneAppRuleDeny => '不碰';
@@ -13461,7 +13450,7 @@ class L10nZh extends L10n {
   String get phoneAlwaysAllowSwitchHint => '不再询问就把内容发到你选的应用';
 
   @override
-  String get phoneAlwaysAllowWarning => '开启后，DSH 会跳过确认直接向这些应用发送内容，且发出无法撤回。';
+  String get phoneAlwaysAllowWarning => '开启后，DeepOne 会跳过确认直接向这些应用发送内容，且发出无法撤回。';
 
   @override
   String get phoneAlwaysAllowConfirm => '确认开启';
@@ -13653,13 +13642,13 @@ class L10nZh extends L10n {
   String get phoneDndWirelessDebuggingStep => '连上 Wi‑Fi，在开发者选项（多在「系统」或「其他设置」里）开启「无线调试」。';
 
   @override
-  String get phoneDndStartPairingStep => '回到这里点「开始配对」，DSH 会发一条通知。';
+  String get phoneDndStartPairingStep => '回到这里点「开始配对」，DeepOne 会发一条通知。';
 
   @override
   String get phoneDndGetPairingCodeStep => '在「无线调试」点「使用配对码配对设备」，记下 6 位配对码。';
 
   @override
-  String get phoneDndEnterPairingCodeStep => '下拉通知栏把配对码填进 DSH 通知，配对后点「连接」。';
+  String get phoneDndEnterPairingCodeStep => '下拉通知栏把配对码填进 DeepOne 通知，配对后点「连接」。';
 
   @override
   String get phoneDndStartPairing => '开始配对';
@@ -13737,7 +13726,7 @@ class L10nZh extends L10n {
   String get phoneDisabled => '已关闭';
 
   @override
-  String get phoneOpenAccessibilityFailed => '打不开系统设置，请到「设置 → 无障碍」里找到 DSH';
+  String get phoneOpenAccessibilityFailed => '打不开系统设置，请到「设置 → 无障碍」里找到 DeepOne';
 
   @override
   String get phoneOpenAppInfoFailed => '打不开应用信息，请到「设置 → 应用」里找到 DeepOne';
@@ -13854,7 +13843,7 @@ class L10nZh extends L10n {
   String get phoneControlReadScreen => '读一下当前屏幕';
 
   @override
-  String get phoneControlReadScreenHint => '看看 DSH 读到了什么，不发给模型';
+  String get phoneControlReadScreenHint => '看看 DeepOne 读到了什么，不发给模型';
 
   @override
   String get phoneControlEnableAccessibilityFirst => '先打开无障碍服务';
@@ -13941,7 +13930,7 @@ class L10nZh extends L10n {
   String get phoneDisclosureTitle => '开启手机操控前';
 
   @override
-  String get phoneDisclosureIntro => '开启后，DSH 能看屏幕、帮你点按办事，先了解这几点：';
+  String get phoneDisclosureIntro => '开启后，DeepOne 能看屏幕、帮你点按办事，先了解这几点：';
 
   @override
   String get phoneDisclosureRestartNote => '开启后引擎会重启一次，进行中的回复会中断';
@@ -13977,13 +13966,13 @@ class L10nZh extends L10n {
   String get phoneRestrictedOpenOverlay => '去开悬浮窗';
 
   @override
-  String get phoneRestrictedTryAccessibility => '先在「无障碍」里点一次 DSH 开关，弹出「受限制的设置」后点「确定」——这步做完才会出现下方选项。';
+  String get phoneRestrictedTryAccessibility => '先在「无障碍」里点一次 DeepOne 开关，弹出「受限制的设置」后点「确定」——这步做完才会出现下方选项。';
 
   @override
   String get phoneRestrictedOpenInfoStep => '回到这里，点「打开应用信息」。';
 
   @override
-  String get phoneRestrictedBackAccessibility => '回到「无障碍」，打开 DSH。';
+  String get phoneRestrictedBackAccessibility => '回到「无障碍」，打开 DeepOne。';
 
   @override
   String get phoneRestrictedMenuStep => '点右上角三个点，选「允许受限制的设置」并验证锁屏密码。';
@@ -13998,7 +13987,7 @@ class L10nZh extends L10n {
   String get phoneRestrictedHuaweiOverlay => '华为 HarmonyOS 4 及更早版本通常无需此步，直接去「悬浮窗」开启 DeepOne 即可。';
 
   @override
-  String get phoneRestrictedHuaweiAccessibility => '华为 HarmonyOS 4 及更早版本通常无需此步，直接去「无障碍」开启 DSH 即可。';
+  String get phoneRestrictedHuaweiAccessibility => '华为 HarmonyOS 4 及更早版本通常无需此步，直接去「无障碍」开启 DeepOne 即可。';
 
   @override
   String get phoneRestrictedVivoNote => 'OriginOS 各版本位置可能不同；右上角没有三个点时，把应用信息页滑到底找找。';
@@ -14007,7 +13996,7 @@ class L10nZh extends L10n {
   String get phoneRestrictedAdvancedStep => '在「高级设置」里找到「允许受限制的设置」，打开它。';
 
   @override
-  String get phoneRestrictedOppoNote => 'ColorOS 若找不到该选项，请用自带「文件管理」找到 DSH 安装包覆盖安装一次（无需卸载，数据保留），再去开无障碍。';
+  String get phoneRestrictedOppoNote => 'ColorOS 若找不到该选项，请用自带「文件管理」找到 DeepOne 安装包覆盖安装一次（无需卸载，数据保留），再去开无障碍。';
 
   @override
   String get phoneRestrictedHuaweiNote => '如果在无障碍里看到「受限制的设置」提示，按「原生 / 其他」的步骤做。';
@@ -14115,13 +14104,13 @@ class L10nZh extends L10n {
   String get phoneFailureNoSpaceHint => '清理一些空间后重试';
 
   @override
-  String get phoneFailureStartup => 'DSH 启动失败';
+  String get phoneFailureStartup => 'DeepOne 启动失败';
 
   @override
-  String get phoneFailureCrashedEarly => 'DSH 启动后很快崩溃了';
+  String get phoneFailureCrashedEarly => 'DeepOne 启动后很快崩溃了';
 
   @override
-  String get phoneFailureCrashedLate => 'DSH 运行中崩溃了';
+  String get phoneFailureCrashedLate => 'DeepOne 运行中崩溃了';
 
   @override
   String get phoneFailureFatal => '引擎报告了致命错误';
@@ -14181,7 +14170,7 @@ class L10nZh extends L10n {
   String get phoneSafeRestartIncomplete => '配置已生效，但引擎尚未停止，暂未重启。请等它停稳后再启动。';
 
   @override
-  String get phoneSafeRestoreIntro => 'DSH 会回到上次正常运行时的配置：';
+  String get phoneSafeRestoreIntro => 'DeepOne 会回到上次正常运行时的配置：';
 
   @override
   String get phoneSafeRestoreSettings => '• 设置恢复到当时的版本（现在的另存为备份）';
@@ -14303,7 +14292,7 @@ class L10nZh extends L10n {
 
   @override
   String phoneAppRulesLoosenTitle(String app) {
-    return '让 DSH 操作「$app」？';
+    return '让 DeepOne 操作「$app」？';
   }
 
   @override
@@ -14367,7 +14356,7 @@ class L10nZh extends L10n {
 
   @override
   String phoneControlRemoteHint(String host) {
-    return '「$host」上的 DSH 操作不了这台手机，切回「本机」后可用';
+    return '「$host」上的 DeepOne 操作不了这台手机，切回「本机」后可用';
   }
 
   @override
@@ -14392,7 +14381,7 @@ class L10nZh extends L10n {
 
   @override
   String phoneSafeRestoreAt(String when) {
-    return 'DSH 会回到 $when 正常运行时的配置：';
+    return 'DeepOne 会回到 $when 正常运行时的配置：';
   }
 
   @override
@@ -14437,7 +14426,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get phoneAppRulesLoosenBody => '银行、支付类 App 可能检测自动操作并限制登录或冻结账号；DSH 默认不输密码、不付款。';
+  String get phoneAppRulesLoosenBody => '银行、支付类 App 可能检测自动操作并限制登录或冻结账号；DeepOne 默认不输密码、不付款。';
 
   @override
   String get phoneAppRulesSkipStepsBody => '微信等 App 存在风控，自动操作可能触发强制下线。\n\n改为「照常」后，仅发消息等敏感操作会先问你。';
@@ -14739,7 +14728,7 @@ class L10nZh extends L10n {
   String get phoneSelfCheckSaving => '保存中…';
 
   @override
-  String get phoneSelfCheckSaved => '报告已存入 下载/DSH-Go';
+  String get phoneSelfCheckSaved => '报告已存入 下载/DeepOne';
 
   @override
   String get phoneSelfCheckSaveFailed => '报告保存失败。';
@@ -15179,13 +15168,13 @@ class L10nZh extends L10n {
   String get phoneSkillsTabDraftsNone => '待确认';
 
   @override
-  String get phoneSkillsEmpty => '还没有学会的技能。手机操控办成一件事后，DSH 会起草一份，等你收下。';
+  String get phoneSkillsEmpty => '还没有学会的技能。手机操控办成一件事后，DeepOne 会起草一份，等你收下。';
 
   @override
   String get phoneSkillsDraftsEmpty => '没有要确认的草稿';
 
   @override
-  String get phoneSkillsFootnote => '技能是给 DSH 看的做事说明：下次做同类的事，它会先读一遍再动手。用得越多，它越熟练。';
+  String get phoneSkillsFootnote => '技能是给 DeepOne 看的做事说明：下次做同类的事，它会先读一遍再动手。用得越多，它越熟练。';
 
   @override
   String phoneSkillStateActive(int uses) {
@@ -15202,17 +15191,17 @@ class L10nZh extends L10n {
   String get phoneSkillStateSuspendedMisses => '已停用 · 最近不灵';
 
   @override
-  String get phoneSkillSourceWritten => '你让 DSH 写的';
+  String get phoneSkillSourceWritten => '你让 DeepOne 写的';
 
   @override
   String get phoneSkillUse => '使用这项技能';
 
   @override
-  String get phoneSkillLearnedTitle => 'DSH 学会了一个新做法';
+  String get phoneSkillLearnedTitle => 'DeepOne 学会了一个新做法';
 
   @override
   String phoneSkillUpdateTitle(String name) {
-    return 'DSH 想改进「$name」';
+    return 'DeepOne 想改进「$name」';
   }
 
   @override
@@ -15242,7 +15231,7 @@ class L10nZh extends L10n {
   String get phoneSkillLegacyTitle => '早期存下的';
 
   @override
-  String get phoneSkillLegacyHint => '旧版存下的模板，DSH 不会用它们，可以删掉';
+  String get phoneSkillLegacyHint => '旧版存下的模板，DeepOne 不会用它们，可以删掉';
 
   @override
   String get phoneSkillDelete => '删除技能';
@@ -15253,7 +15242,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get phoneSkillDeleteBody => '删了以后 DSH 不再用它做事。';
+  String get phoneSkillDeleteBody => '删了以后 DeepOne 不再用它做事。';
 
   @override
   String get phoneSkillRestore => '恢复上一版';
@@ -15292,7 +15281,7 @@ class L10nZh extends L10n {
   String get phoneSkillFieldWhen => '什么时候用';
 
   @override
-  String get phoneSkillEditHint => '具体的人名、号码、内容写成 <参数>，DSH 做事时会按这次的要求填进去。';
+  String get phoneSkillEditHint => '具体的人名、号码、内容写成 <参数>，DeepOne 做事时会按这次的要求填进去。';
 
   @override
   String get phoneSkillRecent => '最近几次';
@@ -16285,7 +16274,7 @@ class L10nZh extends L10n {
   String get pluginsReadingPlugins => '正在读取插件…';
 
   @override
-  String get pluginsDshOfficial => 'DSH 官方';
+  String get pluginsDshOfficial => 'DeepOne 官方';
 
   @override
   String get pluginsOfficialToggleOnly => '官方组件只能开关、不能卸载，对这台主机所有对话生效';
@@ -16297,7 +16286,7 @@ class L10nZh extends L10n {
   String get pluginsNoThirdParty => '还没装第三方插件';
 
   @override
-  String get pluginsPluginsDescription => '插件能给 DSH 加工具、记忆和模型';
+  String get pluginsPluginsDescription => '插件能给 DeepOne 加工具、记忆和模型';
 
   @override
   String get pluginsBrowseMarket => '逛逛插件市场';
@@ -16362,7 +16351,7 @@ class L10nZh extends L10n {
 
   @override
   String pluginsInstalledRemoteRestart(String name, String host) {
-    return '已安装「$name」，重启$host上的 DSH 后生效';
+    return '已安装「$name」，重启$host上的 DeepOne 后生效';
   }
 
   @override
@@ -16397,7 +16386,7 @@ class L10nZh extends L10n {
 
   @override
   String pluginsBuildScriptWarning(String host) {
-    return '脚本将以 DSH 权限在$host运行，可读写文件和联网。\n\n仅在你信任此插件时允许。';
+    return '脚本将以 DeepOne 权限在$host运行，可读写文件和联网。\n\n仅在你信任此插件时允许。';
   }
 
   @override
@@ -16442,7 +16431,7 @@ class L10nZh extends L10n {
   String get pluginsThatComputer => '那台电脑';
 
   @override
-  String get pluginsCommandAfterInstall => '装好后重启那台电脑上的 DSH，再回来刷新';
+  String get pluginsCommandAfterInstall => '装好后重启那台电脑上的 DeepOne，再回来刷新';
 
   @override
   String get pluginsError => '出错';
@@ -16550,14 +16539,14 @@ class L10nZh extends L10n {
   String get pluginsMissingFiles => '插件文件缺失，重新安装可修复';
 
   @override
-  String get pluginsNotDshPlugin => '不是 DSH 插件，无法加载';
+  String get pluginsNotDshPlugin => '不是 DeepOne 插件，无法加载';
 
   @override
-  String get pluginsIncompatible => '与当前 DSH 版本不兼容，未加载';
+  String get pluginsIncompatible => '与当前 DeepOne 版本不兼容，未加载';
 
   @override
   String pluginsRequiresDshVersion(String requiredVersion, String currentVersion) {
-    return '需要 DSH $requiredVersion，当前 $currentVersion，未加载';
+    return '需要 DeepOne $requiredVersion，当前 $currentVersion，未加载';
   }
 
   @override
@@ -17018,7 +17007,7 @@ class L10nZh extends L10n {
 
   @override
   String pluginsRemoteRestartToApply(String host) {
-    return '重启$host上的 DSH 后生效';
+    return '重启$host上的 DeepOne 后生效';
   }
 
   @override
@@ -17140,7 +17129,7 @@ class L10nZh extends L10n {
 
   @override
   String pluginsUninstalledRestartRemote(String title, String host) {
-    return '已卸载「$title」，重启$host上的 DSH 后完全移除';
+    return '已卸载「$title」，重启$host上的 DeepOne 后完全移除';
   }
 
   @override
@@ -17154,7 +17143,7 @@ class L10nZh extends L10n {
 
   @override
   String pluginsEnabledRestartRemote(String host) {
-    return '已启用，重启$host上的 DSH 后生效';
+    return '已启用，重启$host上的 DeepOne 后生效';
   }
 
   @override
@@ -17162,26 +17151,27 @@ class L10nZh extends L10n {
 
   @override
   String pluginsDisabledRestartRemote(String host) {
-    return '已停用，重启$host上的 DSH 后生效';
+    return '已停用，重启$host上的 DeepOne 后生效';
   }
 
   @override
   String pluginsRelayCommandInstruction(String host) {
-    return '经 DSH Remote 中转时仅支持开关插件，请在$host终端运行：';
+    return '经 DeepOne Remote 中转时仅支持开关插件，请在$host终端运行：';
   }
 
   @override
   String get pluginsPermissionLocalThirdParty =>
-      '插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n由第三方提供，DSH 官方未审核。';
+      '插件以 DeepOne 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n由第三方提供，DeepOne 官方未审核。';
 
   @override
-  String get pluginsPermissionLocalTrusted => '插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n请只安装你信任的插件。';
+  String get pluginsPermissionLocalTrusted => '插件以 DeepOne 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n请只安装你信任的插件。';
 
   @override
-  String get pluginsPermissionRemoteThirdParty => '插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n由第三方提供，DSH 官方未审核。';
+  String get pluginsPermissionRemoteThirdParty =>
+      '插件以 DeepOne 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n由第三方提供，DeepOne 官方未审核。';
 
   @override
-  String get pluginsPermissionRemoteTrusted => '插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n请只安装你信任的插件。';
+  String get pluginsPermissionRemoteTrusted => '插件以 DeepOne 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n请只安装你信任的插件。';
 
   @override
   String pluginsSelectedQrCount(int count) {
@@ -17893,22 +17883,22 @@ class L10nZh extends L10n {
   String get remoteAttachOnly => '只连接';
 
   @override
-  String get remoteManagedHelp => '自动启动或复用托管 DSH；若已有实例无法复用，不会自动替换。';
+  String get remoteManagedHelp => '自动启动或复用托管 DeepOne；若已有实例无法复用，不会自动替换。';
 
   @override
-  String get remoteAttachOnlyHelp => '仅转发到远端 127.0.0.1 指定端口，不启停或重启 DSH。';
+  String get remoteAttachOnlyHelp => '仅转发到远端 127.0.0.1 指定端口，不启停或重启 DeepOne。';
 
   @override
-  String get remoteDshPort => '远端 DSH 端口';
+  String get remoteDshPort => '远端 DeepOne 端口';
 
   @override
-  String get remoteDshToken => 'DSH 登录令牌';
+  String get remoteDshToken => 'DeepOne 登录令牌';
 
   @override
   String get remoteDshTokenHelp => '填入既有实例启动链接中的 token，仅存于本机安全存储。';
 
   @override
-  String get remoteAttachWorkingDirectoryHelp => '既有实例不自动探测目录；请填远端绝对路径，留空则用 DSH 默认目录。';
+  String get remoteAttachWorkingDirectoryHelp => '既有实例不自动探测目录；请填远端绝对路径，留空则用 DeepOne 默认目录。';
 
   @override
   String get remoteSshCompression => 'SSH 压缩';
@@ -17917,20 +17907,20 @@ class L10nZh extends L10n {
   String get remoteSshCompressionHelp => '默认开启；认证后协商压缩，服务器不支持时自动回退无压缩。';
 
   @override
-  String get remoteRestartManaged => '重启托管 DSH';
+  String get remoteRestartManaged => '重启托管 DeepOne';
 
   @override
-  String get remoteRestartManagedWarning => '将停止并重启 App 记录的远端 DSH，可能中断其他客户端和进行中的对话。\n\n请确认无人使用后再继续。普通测试连接不会触发此操作。';
+  String get remoteRestartManagedWarning => '将停止并重启 App 记录的远端 DeepOne，可能中断其他客户端和进行中的对话。\n\n请确认无人使用后再继续。普通测试连接不会触发此操作。';
 
   @override
   String get remoteErrSharedInstance =>
-      '远端托管 DSH 仍在运行，但启动命令不一致或缺少启动日志。\n\n为保护共享实例未自动重启。请核对配置、改用「只连接」，或在「编辑主机」中手动选择「重启托管 DSH」。';
+      '远端托管 DeepOne 仍在运行，但启动命令不一致或缺少启动日志。\n\n为保护共享实例未自动重启。请核对配置、改用「只连接」，或在「编辑主机」中手动选择「重启托管 DeepOne」。';
 
   @override
-  String get remoteErrAttachSettings => '请填写有效的远端 DSH 端口和登录令牌';
+  String get remoteErrAttachSettings => '请填写有效的远端 DeepOne 端口和登录令牌';
 
   @override
-  String get remoteDshAttached => '已连接既有 DSH';
+  String get remoteDshAttached => '已连接既有 DeepOne';
 
   @override
   String get remoteConnectionSettings => '连接设置';
@@ -17948,7 +17938,7 @@ class L10nZh extends L10n {
   String get remoteStepVerifyHostKey => '验证主机指纹';
 
   @override
-  String get remoteStepStartDsh => '启动 DSH';
+  String get remoteStepStartDsh => '启动 DeepOne';
 
   @override
   String get remoteStepTunnel => '建立隧道';
@@ -17984,11 +17974,11 @@ class L10nZh extends L10n {
 
   @override
   String remoteErrHostRemoved(String name) {
-    return '$name 已不在你的 DSH Remote 账号下';
+    return '$name 已不在你的 DeepOne Remote 账号下';
   }
 
   @override
-  String get remoteErrRelaySignInExpired => 'DSH Remote 登录已失效';
+  String get remoteErrRelaySignInExpired => 'DeepOne Remote 登录已失效';
 
   @override
   String get remoteErrIdentityKeyChanged => '主机身份密钥和上次不一致';
@@ -18003,13 +17993,13 @@ class L10nZh extends L10n {
   String get remoteErrHostRejected => '主机拒绝了连接';
 
   @override
-  String get remoteErrHostNotOwned => '主机不在你的 DSH Remote 账号下';
+  String get remoteErrHostNotOwned => '主机不在你的 DeepOne Remote 账号下';
 
   @override
   String get remoteErrUpdateNeeded => '版本不匹配，请更新 DeepOne 和主机上的远程插件';
 
   @override
-  String get remoteErrVersionIncompatible => '主机上的 DSH 或远程插件需要更新';
+  String get remoteErrVersionIncompatible => '主机上的 DeepOne 或远程插件需要更新';
 
   @override
   String get remoteErrSignInTimeout => '登录超时';
@@ -18046,11 +18036,11 @@ class L10nZh extends L10n {
 
   @override
   String remoteBootstrapReusePort(int port) {
-    return '复用已在运行的 DSH（端口 $port）';
+    return '复用已在运行的 DeepOne（端口 $port）';
   }
 
   @override
-  String get remoteBootstrapStarting => '正在远端启动 DSH…';
+  String get remoteBootstrapStarting => '正在远端启动 DeepOne…';
 
   @override
   String remoteErrCommandNotFound(String command) {
@@ -18064,13 +18054,13 @@ class L10nZh extends L10n {
   String get remoteStartCommandExample => '启动命令示例：~/.nvm/versions/node/v22.0.0/bin/dsh web';
 
   @override
-  String get remoteErrDshStartTimeout => '远端 DSH 启动超时';
+  String get remoteErrDshStartTimeout => '远端 DeepOne 启动超时';
 
   @override
-  String get remoteErrDshExited => '远端 DSH 启动后立即退出';
+  String get remoteErrDshExited => '远端 DeepOne 启动后立即退出';
 
   @override
-  String get remoteErrDshStart => '没能在远端启动 DSH';
+  String get remoteErrDshStart => '没能在远端启动 DeepOne';
 
   @override
   String remoteExitCode(int code) {
@@ -18090,31 +18080,31 @@ class L10nZh extends L10n {
   String get remoteHostTrustCancelled => '已取消信任主机';
 
   @override
-  String get remoteCheckingDsh => '检查远端的 DSH…';
+  String get remoteCheckingDsh => '检查远端的 DeepOne…';
 
   @override
-  String get remoteErrDshPort => '远端 DSH 端口连不上';
+  String get remoteErrDshPort => '远端 DeepOne 端口连不上';
 
   @override
-  String get remoteDshReused => '复用了远端已在运行的 DSH';
+  String get remoteDshReused => '复用了远端已在运行的 DeepOne';
 
   @override
-  String get remoteDshStarted => '已在远端启动 DSH';
+  String get remoteDshStarted => '已在远端启动 DeepOne';
 
   @override
-  String get remoteErrDshTokenRejected => '远端 DSH 拒绝了登录令牌，未自动重启。请检查令牌，或在「编辑主机」中手动重启托管实例';
+  String get remoteErrDshTokenRejected => '远端 DeepOne 拒绝了登录令牌，未自动重启。请检查令牌，或在「编辑主机」中手动重启托管实例';
 
   @override
-  String get remoteErrDshSignIn => '没能登录远端 DSH';
+  String get remoteErrDshSignIn => '没能登录远端 DeepOne';
 
   @override
-  String get remoteErrDshTunnel => '没能通过隧道连接 DSH';
+  String get remoteErrDshTunnel => '没能通过隧道连接 DeepOne';
 
   @override
-  String get remoteErrDshSignInExpired => '远端 DSH 登录已失效';
+  String get remoteErrDshSignInExpired => '远端 DeepOne 登录已失效';
 
   @override
-  String get remoteErrDshStopped => '远端 DSH 已停止运行';
+  String get remoteErrDshStopped => '远端 DeepOne 已停止运行';
 
   @override
   String get remoteErrSshDisconnected => 'SSH 连接已断开';
@@ -18671,7 +18661,7 @@ class L10nZh extends L10n {
   String get remoteSwitchHost => '切换主机';
 
   @override
-  String get remoteThisPhoneDsh => '这台手机上的 DSH';
+  String get remoteThisPhoneDsh => '这台手机上的 DeepOne';
 
   @override
   String get remoteRemoteLabel => '远程';
@@ -18682,7 +18672,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get remoteRelaySwitchWarning => 'DSH Remote 一次只连一台主机，切换会断开上一台';
+  String get remoteRelaySwitchWarning => 'DeepOne Remote 一次只连一台主机，切换会断开上一台';
 
   @override
   String get remoteConnectComputer => '连接电脑或服务器';
@@ -18691,7 +18681,7 @@ class L10nZh extends L10n {
   String get remoteManageHosts => '管理远程主机';
 
   @override
-  String get remoteConnectionMethods => '通过 SSH 或 DSH Remote';
+  String get remoteConnectionMethods => '通过 SSH 或 DeepOne Remote';
 
   @override
   String get remoteRelayLoginRequired => '填写服务器地址、邮箱和密码';
@@ -18724,13 +18714,13 @@ class L10nZh extends L10n {
   String get remoteConsole => '远程控制台';
 
   @override
-  String get remoteHostsIntro => '在手机上接着用电脑或服务器上的 DSH';
+  String get remoteHostsIntro => '在手机上接着用电脑或服务器上的 DeepOne';
 
   @override
   String get remoteSshHosts => 'SSH 主机';
 
   @override
-  String get remoteSshRequirements => '需要那台主机开着 SSH，并装好 DSH';
+  String get remoteSshRequirements => '需要那台主机开着 SSH，并装好 DeepOne';
 
   @override
   String get remoteAddSshHost => '添加 SSH 主机';
@@ -18799,7 +18789,7 @@ class L10nZh extends L10n {
 
   @override
   String remoteHostOfflineHint(String name) {
-    return '「$name」离线中，请在电脑上启动 DSH 后重试';
+    return '「$name」离线中，请在电脑上启动 DeepOne 后重试';
   }
 
   @override
@@ -18815,16 +18805,16 @@ class L10nZh extends L10n {
   String get remoteNoHosts => '还没有主机';
 
   @override
-  String get remoteRelaySetupHelp => '在主机的 DSH 里装好远程插件并登录';
+  String get remoteRelaySetupHelp => '在主机的 DeepOne 里装好远程插件并登录';
 
   @override
-  String get remoteRelaySignOutTitle => '退出 DSH Remote？';
+  String get remoteRelaySignOutTitle => '退出 DeepOne Remote？';
 
   @override
-  String get remoteRelaySignOutBody => '将从账号移除这台手机；主机上的 DSH 和对话不受影响，随时可重登。';
+  String get remoteRelaySignOutBody => '将从账号移除这台手机；主机上的 DeepOne 和对话不受影响，随时可重登。';
 
   @override
-  String get remoteRelaySignInTitle => '登录 DSH Remote';
+  String get remoteRelaySignInTitle => '登录 DeepOne Remote';
 
   @override
   String get remoteRelaySignInHelp => '无需配置网络，连接端到端加密';
@@ -18876,7 +18866,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get remoteDeleteHostBody => '将删除这台主机的配置及手机上保存的密码与私钥；主机上的 DSH 和对话不受影响。';
+  String get remoteDeleteHostBody => '将删除这台主机的配置及手机上保存的密码与私钥；主机上的 DeepOne 和对话不受影响。';
 
   @override
   String remoteErrReadKey(String error) {
@@ -18893,7 +18883,7 @@ class L10nZh extends L10n {
   String get remoteEditHost => '编辑主机';
 
   @override
-  String get remoteSshHostIntro => '连接你电脑或服务器上的 DSH';
+  String get remoteSshHostIntro => '连接你电脑或服务器上的 DeepOne';
 
   @override
   String get remoteHostBasicInfo => '基本信息';
@@ -19275,7 +19265,7 @@ class L10nZh extends L10n {
 
   @override
   String remoteSshInstallCommand(String command) {
-    return '还没装 DSH？在主机上运行 $command';
+    return '还没装 DeepOne？在主机上运行 $command';
   }
 
   @override
@@ -19424,7 +19414,7 @@ class L10nZh extends L10n {
   String get remotePairEntry => '扫码配对电脑';
 
   @override
-  String get remotePairEntryHint => '扫电脑上 Remote 插件的二维码，免注册 Remote 账号（需先登录 DeepSeek）';
+  String get remotePairEntryHint => '扫电脑上 Remote 插件的二维码，免注册 Remote 账号（需先登录 DeepOne）';
 
   @override
   String get remotePairAddComputer => '扫码添加电脑';
@@ -19433,13 +19423,13 @@ class L10nZh extends L10n {
   String get remotePairTitle => '扫码配对电脑';
 
   @override
-  String get remotePairSubtitle => '免注册 Remote 账号，不传 DeepSeek 密码或登录凭据';
+  String get remotePairSubtitle => '免注册 Remote 账号，不传 DeepOne 密码或登录凭据';
 
   @override
-  String get remotePairNeedsDeepSeek => '先登录 DeepSeek 账号';
+  String get remotePairNeedsDeepSeek => '先登录 DeepOne 账号';
 
   @override
-  String get remotePairNeedsDeepSeekBody => '请先在 DeepOne 登录 DeepSeek 账号。\n\n配对只附带账号 ID 来标记这台手机，不传密码、Cookie 或 Token。';
+  String get remotePairNeedsDeepSeekBody => '请先登录 DeepOne 账号。\n\n配对只附带账号 ID 来标记这台手机，不传密码、Cookie 或 Token。';
 
   @override
   String get remotePairScanHint => '对准电脑 Remote 插件上的配对二维码';
@@ -19611,13 +19601,13 @@ class L10nZh extends L10n {
   String get stateRemoteUploadTooLarge => '文件超过远程上传协议的大小上限';
 
   @override
-  String get remoteWebTitle => 'DSH Web';
+  String get remoteWebTitle => 'DeepOne Web';
 
   @override
-  String get remoteWebOpening => '正在打开 DSH Web…';
+  String get remoteWebOpening => '正在打开 DeepOne Web…';
 
   @override
-  String get remoteWebFailed => '没能打开 DSH Web';
+  String get remoteWebFailed => '没能打开 DeepOne Web';
 
   @override
   String get remoteWebRefresh => '刷新首页';
@@ -19629,7 +19619,7 @@ class L10nZh extends L10n {
   String get remoteWebPairingRequired => '连接授权失效，请重新连接或配对主机。';
 
   @override
-  String get remoteWebHostNotReady => '主机网页版尚未就绪。请启动 DSH Web，并将 Remote 插件更新到 0.6.6 或更新版本。';
+  String get remoteWebHostNotReady => '主机网页版尚未就绪。请启动 DeepOne Web，并将 Remote 插件更新到 0.6.6 或更新版本。';
 
   @override
   String get remoteWebReconnect => '连接已断开，请重新连接主机后再打开。';
@@ -19796,9 +19786,6 @@ class L10nZh extends L10n {
   String get searchKwTheme => '外观,配色,颜色,主题色,强调色,图标';
 
   @override
-  String get searchKwPets => '宠物,小鲸,桌宠,悬浮,鲸鱼';
-
-  @override
   String get searchKwPerformance => '省电,流畅,卡顿,发热,轻量,完整';
 
   @override
@@ -19826,7 +19813,7 @@ class L10nZh extends L10n {
   String get searchKwDnd => '免打扰,Shizuku,Sui,root,ADB,后台操作';
 
   @override
-  String get searchKwEngine => '引擎,运行环境,启动,停止,重启,DSH';
+  String get searchKwEngine => '引擎,运行环境,启动,停止,重启,DeepOne';
 
   @override
   String get searchKwBackground => '后台保活,保活,后台,电池优化,自启动,被杀,杀后台,省电';
@@ -19871,7 +19858,7 @@ class L10nZh extends L10n {
   String get searchKwAccount => '账号,余额,充值,登录,退出登录,API Key,用量,DeepSeek';
 
   @override
-  String get searchKwRemote => '远程,SSH,电脑,服务器,DSH Remote,连接电脑';
+  String get searchKwRemote => '远程,SSH,电脑,服务器,DeepOne Remote,连接电脑';
 
   @override
   String get searchKwPermission => '权限,别问我,确认,审批,自动允许,只读,完全权限,自动执行命令';
@@ -19919,19 +19906,10 @@ class L10nZh extends L10n {
   String get searchKwVersion => '版本号,关于';
 
   @override
-  String get searchKwUpdate => '更新,升级,新版本';
-
-  @override
-  String get searchKwUpdateAuto => '自动更新,检查更新';
-
-  @override
   String get searchKwHelp => '帮助,教程,问 AI,怎么用,说明';
 
   @override
   String get searchKwCommunity => '交流群,QQ 群,论坛,反馈';
-
-  @override
-  String get searchKwStar => 'GitHub,星标,点赞';
 
   @override
   String get searchKwLicenses => '许可证,开源,License';
@@ -20104,7 +20082,7 @@ class L10nZh extends L10n {
   String get searchKwPrivacy => '隐私,数据,日志,分享,统计';
 
   @override
-  String get searchKwAbout => '关于,版本,更新,许可,dsh-go';
+  String get searchKwAbout => '关于,版本,更新,许可,deepone';
 
   @override
   String get searchKwPhoneConfirmEntry => '确认方式,手机操控,免确认';
@@ -20128,94 +20106,7 @@ class L10nZh extends L10n {
   String get searchKwQuickPanel => '左滑,快捷入口,手势,滑动,目录,自定义目录,快捷,常用入口';
 
   @override
-  String get selfUpdateTransport => '安装路线';
-
-  @override
-  String get selfUpdateSystem => '正常安装（默认）';
-
-  @override
-  String get selfUpdateShizuku => 'Shizuku';
-
-  @override
-  String get selfUpdateAdb => '本机 ADB';
-
-  @override
-  String get selfUpdateSecurityNote => '所有方式都受签名和系统安全策略限制，不保证跳过扫描。不支持 root，失败也不会自动换路线。';
-
-  @override
-  String get selfUpdateNativeConfirm => '仅安装校验通过的本应用更新，仍需系统弹窗确认。授权 Shizuku 不等于直接安装，也无需开手机操控。';
-
-  @override
-  String get selfUpdateAuthorize => '申请更新用 Shizuku 授权';
-
-  @override
-  String get selfUpdateRefresh => '刷新通道状态';
-
-  @override
-  String selfUpdateShizukuStatus(String status) {
-    return 'Shizuku：$status';
-  }
-
-  @override
-  String get selfUpdateReady => '已授权';
-
-  @override
-  String get selfUpdatePermissionRequired => '请先安装、启动并授权 Shizuku';
-
-  @override
-  String get selfUpdateUnsupportedIdentity => '仅支持 shell (UID 2000)，不支持 root 或其他身份';
-
-  @override
-  String get selfUpdateAdbHint => '复用本机无线调试配对，点安装才连接，无需开手机操控或 AI Shell。配对码和端口不保存、不记日志。';
-
-  @override
-  String get selfUpdatePairing => '打开 Android Shell 配对引导';
-
-  @override
-  String get selfUpdateAdbPaired => '本机 ADB 已配对';
-
-  @override
-  String get selfUpdateAdbNotPaired => '本机 ADB 尚未配对';
-
-  @override
-  String get selfUpdatePendingTitle => '正在核实安装结果';
-
-  @override
-  String get selfUpdatePendingMessage => '系统可能还在安装，不会自动重试或换路线。看一眼系统提示，再点下方核实状态。';
-
-  @override
-  String get selfUpdateUnknownTitle => '安装结果未知';
-
-  @override
-  String get selfUpdateUnknownMessage => '超时或断开不代表安装失败，不会自动重试或换路线。先核实一下实际安装状态。';
-
-  @override
-  String get selfUpdateReadResult => '读取实际安装状态';
-
-  @override
-  String get selfUpdateVerifiedTitle => '已核实当前安装版本';
-
-  @override
-  String selfUpdateVerifiedVersion(String version, int code) {
-    return '当前已是 $version（构建 $code），原生层核验通过。';
-  }
-
-  @override
-  String get selfUpdateFailedTitle => '安装未完成';
-
-  @override
-  String get selfUpdateFailedMessage => '本次安装失败。先看系统提示和错误码，再手动选一条安装路线重试。';
-
-  @override
-  String selfUpdateErrorCode(String code) {
-    return '错误码：$code';
-  }
-
-  @override
-  String get selfUpdateEndWaiting => '结束本次等待';
-
-  @override
-  String get selfUpdateEndWaitingNote => '确认系统已经不在安装再点结束。这只是清掉等待记录，不会取消系统安装或自动重试，重装仍需系统确认。';
+  String get searchKwPets => '宠物,小鲸,桌宠,悬浮,鲸鱼';
 
   @override
   String get backupRecordFailed => '本地没存下恢复记录。请记好上面的对话 ID，先去目标主机核对，别重复导入。';
@@ -20422,7 +20313,7 @@ class L10nZh extends L10n {
   String get setupNotifyWhenDone => '完成时会通知你';
 
   @override
-  String get setupAwaitSignIn => '就绪后自动打开 DeepSeek 登录';
+  String get setupAwaitSignIn => '就绪后自动打开 DeepOne 登录';
 
   @override
   String get shellApiKeyPrefixWarning => 'DeepSeek Key 通常以 sk- 开头，请确认没复制错';
@@ -20470,16 +20361,16 @@ class L10nZh extends L10n {
   String get shellGetApiKey => '获取 API Key';
 
   @override
-  String get shellConnectDeepSeek => '连接 DeepSeek';
+  String get shellConnectDeepSeek => '连接 DeepOne';
 
   @override
-  String get shellConnectDeepSeekMessage => '登录 DeepSeek 账号即可开始，无需 API Key';
+  String get shellConnectDeepSeekMessage => '登录 DeepOne 账号即可开始，无需 API Key';
 
   @override
   String get shellAccountSignInUnsupported => '当前引擎不支持账号登录';
 
   @override
-  String get shellSignInDeepSeek => '用 DeepSeek 账号登录';
+  String get shellSignInDeepSeek => '用 DeepOne 账号登录';
 
   @override
   String get shellUseApiKey => '使用 API Key';
@@ -21135,7 +21026,7 @@ class L10nZh extends L10n {
   String get shellConfigSlotName => 'slot 名格式不对';
 
   @override
-  String get shellConfigUnknownSlot => '当前 DSH 没有这个 slot，先保留';
+  String get shellConfigUnknownSlot => '当前 DeepOne 没有这个 slot，先保留';
 
   @override
   String get shellConfigUnseatableSlot => '这个位置不放插件';
@@ -21369,7 +21260,7 @@ class L10nZh extends L10n {
   String get speechReadSection => '朗读';
 
   @override
-  String get speechReadFooter => '回复下方的朗读键、伙伴小屋和语音通话都用这个声音。';
+  String get speechReadFooter => '回复下方的朗读键和语音通话都用这个声音。';
 
   @override
   String get speechVoiceTitle => '朗读的声音';
@@ -21408,19 +21299,19 @@ class L10nZh extends L10n {
   String get speechNotSetUp => '还没选朗读声音，去「设置 › 语音」看看';
 
   @override
-  String get speechNoCredential => '要先登录 DeepSeek 账号，或在设置里填 API Key';
+  String get speechNoCredential => '要先登录 DeepOne 账号，或在设置里填 API Key';
 
   @override
-  String get speechAccountUnusable => '当前 DeepSeek 账号无法直接用语音。\n请在设置里填 API Key。';
+  String get speechAccountUnusable => '当前 DeepOne 账号无法直接用语音。\n请在设置里填 API Key。';
 
   @override
-  String get speechSignIn => 'DeepSeek 账号暂不能用语音（登录过期或需 API Key）。请重登，或在设置填 API Key';
+  String get speechSignIn => 'DeepOne 账号暂不能用语音（登录过期或需 API Key）。请重登，或在设置填 API Key';
 
   @override
-  String get speechUnauthorized => 'DeepSeek API Key 无效，请在设置里检查';
+  String get speechUnauthorized => 'DeepOne API Key 无效，请在设置里检查';
 
   @override
-  String get speechBalance => 'DeepSeek 余额不足';
+  String get speechBalance => 'DeepOne 余额不足';
 
   @override
   String get speechRateLimited => '请求太频繁，稍后再试';
@@ -21582,7 +21473,7 @@ class L10nZh extends L10n {
 
   @override
   String get speechCallEndNoRecognizerSignedIn =>
-      '无法识别通话录音：当前连接不支持用已登录账号付 DeepSeek 语音（DSH 版本较旧或正走 DSH Remote）。\n\n请填写 DeepSeek API Key，或在「设置 › 语音」下载语音模型。';
+      '无法识别通话录音：当前连接不支持用已登录账号付 DeepSeek 语音（DeepOne 版本较旧或正走 DeepOne Remote）。\n\n请填写 DeepSeek API Key，或在「设置 › 语音」下载语音模型。';
 
   @override
   String get speechCallEndNoRecognizer => '通话需要语音识别：登录 DeepSeek 账号、填 API Key 或下载语音模型。';
@@ -21697,69 +21588,6 @@ class L10nZh extends L10n {
 
   @override
   String get speechInsecure => '服务地址非 HTTPS，为防泄露不会发送 Key。';
-
-  @override
-  String starPromptTitle(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other: '本鱼已经在 DeepOne 里陪你 $hours 个小时啦⁠~',
-      one: '本鱼已经在 DeepOne 里陪你一个小时啦⁠~',
-      zero: '本鱼已经在 DeepOne 里陪你半个小时啦⁠~',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get starPromptBody => '这是一个免费开源的项目，如果它让你的移动端体验更好了一点，拜托点个 Star 支持一下，这对本鱼是很大的鼓励！';
-
-  @override
-  String get starPromptPlea => '拜托你啦~ 这真的很重要！！';
-
-  @override
-  String get starPromptBody2 => '看来你挺喜欢这里嘛！点个 Star 只要几秒钟，却能让更多人发现 DeepOne，本鱼也会更有干劲！';
-
-  @override
-  String get starPromptPlea2 => '就差你这一颗星星啦~';
-
-  @override
-  String get starPromptBody3 => 'DeepOne 不收费、没有广告，全靠大家的 Star 让更多人看到。如果它帮到了你，就送本鱼一颗星星吧！';
-
-  @override
-  String get starPromptPlea3 => '本鱼眼巴巴地等着呢~';
-
-  @override
-  String get starPromptBody4 => '这么久了，本鱼一直都在。如果 DeepOne 已经成了你每天都会打开的 App，点个 Star 就是给作者最好的回礼。';
-
-  @override
-  String get starPromptPlea4 => '求求你啦，就点一下下~';
-
-  @override
-  String get starPromptBody5 => '这是本鱼最后一次问你啦。不管点不点，本鱼都会一直陪着你。要是愿意的话，点个 Star 让本鱼开心一下吧！';
-
-  @override
-  String get starPromptPlea5 => '最后一次，拜托啦！';
-
-  @override
-  String get starPromptStar => '去 GitHub 点 Star';
-
-  @override
-  String get starPromptDone => '已经点过啦';
-
-  @override
-  String get starPromptLater => '下次再说';
-
-  @override
-  String get starSettingsTitle => '给 DeepOne 点个 star';
-
-  @override
-  String get starMonthTitle => 'DeepOne 满月啦⁠~';
-
-  @override
-  String get starMonthBody => '公测一个月，DeepOne 发了 20 多个版本、加了超多新功能，而且一直免费开源。Star 越多，就有越多人能发现它——满月这天，能不能点一颗支持一下？';
-
-  @override
-  String get starMonthPlea => '已经有 3.5 万多位朋友点亮了星星，就差你这一颗啦⁠~ 一起助力 AI 普惠的梦想！';
 
   @override
   String get hubStartPage => '起始页';
@@ -21929,13 +21757,13 @@ class L10nZh extends L10n {
   String get stateBackgroundFinish => '让对话在后台也能跑完';
 
   @override
-  String get stateDeepSeekAccount => 'DeepSeek 账号';
+  String get stateDeepSeekAccount => 'DeepOne 账号';
 
   @override
-  String get stateAccountUnreachable => '连不上 DeepSeek';
+  String get stateAccountUnreachable => '连不上 DeepOne';
 
   @override
-  String get stateAccountUnavailable => 'DeepSeek 暂时无法登录';
+  String get stateAccountUnavailable => 'DeepOne 暂时无法登录';
 
   @override
   String get stateSignInIncomplete => '登录没有完成';
@@ -22019,7 +21847,7 @@ class L10nZh extends L10n {
   String get stateIconInk => '墨';
 
   @override
-  String get stateAppDisclaimer => '基于 DeepSeek Harness 构建 · 非 DeepSeek 官方应用';
+  String get stateAppDisclaimer => 'DeepOne 基于 dsh-Go v1.6.1（DeepSeek Harness）构建，与 DeepSeek 官方无隶属关系';
 
   @override
   String get stateWallpaper => '壁纸';
@@ -22070,7 +21898,7 @@ class L10nZh extends L10n {
   String get statePrivateKeyTooLarge => '文件太大，不像是私钥';
 
   @override
-  String get stateBotTeamBusy => '另一个 DSH 正在使用这个团队';
+  String get stateBotTeamBusy => '另一个 DeepOne 正在使用这个团队';
 
   @override
   String get stateBotOperationFailed => '没能完成操作，再试一次';
@@ -22355,7 +22183,7 @@ class L10nZh extends L10n {
   String get stateInventoryConditional => '条件启用';
 
   @override
-  String get stateBundleBuiltIn => 'DSH 内置';
+  String get stateBundleBuiltIn => 'DeepOne 内置';
 
   @override
   String get stateBundleHeadless => '无界面运行';
@@ -22427,7 +22255,7 @@ class L10nZh extends L10n {
   String get stateRegistryMirror => 'npmmirror 镜像';
 
   @override
-  String get statePluginIncompatible => '这个插件不支持当前的 DSH 版本。';
+  String get statePluginIncompatible => '这个插件不支持当前的 DeepOne 版本。';
 
   @override
   String get statePluginInstallCancelled => '已取消安装';
@@ -22436,7 +22264,7 @@ class L10nZh extends L10n {
   String get statePluginNoChanges => '没有改动任何东西';
 
   @override
-  String get statePluginIncompatibleTitle => '和当前 DSH 不兼容';
+  String get statePluginIncompatibleTitle => '和当前 DeepOne 不兼容';
 
   @override
   String get statePluginNetworkFailed => '网络连不上';
@@ -22505,7 +22333,7 @@ class L10nZh extends L10n {
   String get statePluginUninstallFirst => '换版本需先卸载';
 
   @override
-  String get statePluginInvalid => '这不是 DSH 插件';
+  String get statePluginInvalid => '这不是 DeepOne 插件';
 
   @override
   String get statePluginNoEntry => '这个包没有插件入口，已撤销安装';
@@ -22916,12 +22744,12 @@ class L10nZh extends L10n {
 
   @override
   String statePluginRuntimeIncompatible(String version) {
-    return '这个插件不支持当前的 DSH 版本（$version）。';
+    return '这个插件不支持当前的 DeepOne 版本（$version）。';
   }
 
   @override
   String statePluginRequiredVersion(String wanted, String current) {
-    return '这个插件要求 DSH $wanted，当前是 $current。';
+    return '这个插件要求 DeepOne $wanted，当前是 $current。';
   }
 
   @override
@@ -22972,7 +22800,7 @@ class L10nZh extends L10n {
 
   @override
   String stateSafeRepairPrompt(String what) {
-    return '我的 DSH 正常模式出了问题（$what）。请按「安全模式」说明排查原因，先用可逆的办法修好 web 配置，修完用 dsh-app-plugins trial 试启动验证，再告诉我改了什么。';
+    return '我的 DeepOne 正常模式出了问题（$what）。请按「安全模式」说明排查原因，先用可逆的办法修好 web 配置，修完用 dsh-app-plugins trial 试启动验证，再告诉我改了什么。';
   }
 
   @override
@@ -23353,10 +23181,10 @@ class L10nZh extends L10n {
   String get tavernNext => '下一个回答';
 
   @override
-  String get tavernErrorNoKey => '先在设置里填 DeepSeek API Key';
+  String get tavernErrorNoKey => '先在设置里填 DeepOne API Key';
 
   @override
-  String get tavernKeyMissing => '还没填 DeepSeek API Key';
+  String get tavernKeyMissing => '还没填 DeepOne API Key';
 
   @override
   String get tavernKeyMissingAction => '去填写';
@@ -23380,7 +23208,7 @@ class L10nZh extends L10n {
   String get tavernFiltered => '回复有一部分被内容过滤拦下了。';
 
   @override
-  String get tavernErrorBalance => 'DeepSeek 账户余额不足，充值后再试';
+  String get tavernErrorBalance => 'DeepOne 余额不足，充值后再试';
 
   @override
   String get tavernErrorParameters => '模型不接受这次请求的参数';
@@ -23414,7 +23242,7 @@ class L10nZh extends L10n {
   String get tavernThinkingSubtitle => '回复前先想一想';
 
   @override
-  String get tavernApiKey => 'DeepSeek API Key';
+  String get tavernApiKey => 'DeepOne API Key';
 
   @override
   String get tavernApiKeySet => '已填';
@@ -27083,281 +26911,6 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get updateCheck => '检查更新';
-
-  @override
-  String get updateAutoCheck => '自动检查更新';
-
-  @override
-  String get updateAutoCheckDaily => '每天检查一次';
-
-  @override
-  String get updateTileDownloading => '下载中';
-
-  @override
-  String updateTileDownloadingPercent(int percent) {
-    return '下载中 $percent%';
-  }
-
-  @override
-  String get updateTileVerifying => '校验中';
-
-  @override
-  String get updateTileReady => '可以安装';
-
-  @override
-  String get updateTileInstalling => '安装中';
-
-  @override
-  String updateTileSkipped(String version) {
-    return '已跳过 $version';
-  }
-
-  @override
-  String updateTileNewVersion(String version) {
-    return '新版本 $version';
-  }
-
-  @override
-  String get updateTileUpToDate => '已是最新';
-
-  @override
-  String get updateTileUnavailable => '暂时检查不了';
-
-  @override
-  String get updateUpToDate => '已是最新版本';
-
-  @override
-  String get updateCheckUnavailable => '暂时检查不了更新，稍后再试';
-
-  @override
-  String get updateDownloadInterrupted => '下载中断了';
-
-  @override
-  String get updateDownloadInterruptedMessage => '网络断开或太慢，重试会接着下载。';
-
-  @override
-  String get updateDownloadUnavailable => '下载地址暂时打不开';
-
-  @override
-  String get updateDownloadUnavailableMessage => '稍后再试，或去发布页手动下载。';
-
-  @override
-  String get updateChecksumFailed => '安装包校验没通过';
-
-  @override
-  String get updateChecksumFailedMessage => '文件和发布时不一致，已删除，请重试。';
-
-  @override
-  String get updateChecksumMissing => '缺少校验信息';
-
-  @override
-  String get updateChecksumMissingMessage => '为了安全不在 App 内安装，可以去发布页手动下载。';
-
-  @override
-  String get updateStorageWriteFailed => '写不进安装包';
-
-  @override
-  String get updateStorageWriteFailedMessage => '存储可能已满，清理一些空间后重试。';
-
-  @override
-  String get updateFreeSpaceRetry => '清理一些空间后重试。';
-
-  @override
-  String updateSpaceRequired(String size) {
-    return '需要约 $size 可用空间，清理后重试。';
-  }
-
-  @override
-  String get updateSettingsOpenFailed => '没能打开系统设置';
-
-  @override
-  String get updateSettingsOpenFailedMessage => '到「设置 → 应用 → DeepOne」里允许「安装未知应用」，再回来安装。';
-
-  @override
-  String get updateInstallCancelled => '已取消安装';
-
-  @override
-  String get updateInstallCancelledMessage => '安装包还在，随时可以再装。';
-
-  @override
-  String get updateInstallUnconfirmed => '尚未确认安装结果';
-
-  @override
-  String get updateInstallUnconfirmedMessage => '安装包已保留。可先检查系统提示，再重试或用系统安装器打开。';
-
-  @override
-  String get updateSignatureMismatch => '签名不一致，不能直接覆盖';
-
-  @override
-  String get updateSignatureMismatchMessage => '当前已装版本签名不同（多为测试包），需先卸载旧版再装新版。\n\n注意：卸载会清空所有对话、Linux 环境和设置。';
-
-  @override
-  String get updateWrongPackage => '不是 DSH 的安装包';
-
-  @override
-  String get updateWrongPackageMessage => '下载到的文件不对，已删除，请稍后重试。';
-
-  @override
-  String get updateDowngradeBlocked => '不能降级安装';
-
-  @override
-  String get updateDowngradeBlockedMessage => '手机上的 DSH 比这个安装包还新。';
-
-  @override
-  String get updateIncompatible => '和这台手机不兼容';
-
-  @override
-  String get updateIncompatibleMessage => '安装包要求的系统版本或处理器架构和手机不符。';
-
-  @override
-  String get updatePackageCorrupt => '安装包已损坏';
-
-  @override
-  String get updatePackageCorruptMessage => '已删除，请重新下载。';
-
-  @override
-  String get updateInstallBlocked => '安装被拦截了';
-
-  @override
-  String get updateInstallBlockedMessage => '请在系统弹窗中允许安装。若被系统直接拦截（小米等机型），可在下方「安装路线」改用 Shizuku 或本机 ADB，无需重签。';
-
-  @override
-  String get updateInstallIncomplete => '安装没有完成';
-
-  @override
-  String get updateInstallIncompleteMessage => '可以重试，或去发布页手动下载。';
-
-  @override
-  String updateBrowserOpenFailed(String host, String path) {
-    return '没能打开浏览器，请手动访问 $host$path';
-  }
-
-  @override
-  String updateUpToDateVersion(String version) {
-    return '已是最新版本 $version';
-  }
-
-  @override
-  String updateCurrentVersion(String version) {
-    return '当前 $version';
-  }
-
-  @override
-  String get updateNewVersionFound => '发现新版本';
-
-  @override
-  String get updateReleaseNotes => '更新内容';
-
-  @override
-  String get updateNoReleaseNotes => '这个版本没有写更新说明。';
-
-  @override
-  String get updateInstallKeepsData => '安装时 DeepOne 会退出，对话和设置都会保留';
-
-  @override
-  String get updateNoCompatiblePackage => '没有适合本机的安装包';
-
-  @override
-  String get updateDownloading => '正在下载';
-
-  @override
-  String updateDownloadSource(String source) {
-    return '经由 $source';
-  }
-
-  @override
-  String get updateDownloadInBackgroundNote => '关掉窗口也会继续下载';
-
-  @override
-  String get updateVerifyingPackage => '正在校验安装包…';
-
-  @override
-  String get updateVerifyingPackageNote => '确认文件和发布时一致';
-
-  @override
-  String get updateInstalling => '正在安装…';
-
-  @override
-  String get updateConfirmInstallNote => '在系统弹窗里确认安装';
-
-  @override
-  String get updatePackageDownloaded => '安装包已下载';
-
-  @override
-  String get updateReadyToInstall => '校验通过，可以安装了。';
-
-  @override
-  String get updateAllowInstall => '允许 DeepOne 安装应用';
-
-  @override
-  String get updateAllowInstallMessage => '在系统设置里打开「安装未知应用」，回来后自动继续。';
-
-  @override
-  String get updateOpenReleasePage => '打开发布页';
-
-  @override
-  String get updateUpdateNow => '立即更新';
-
-  @override
-  String get updateSkipVersion => '跳过这个版本';
-
-  @override
-  String get updateInstallWithSystem => '用系统安装器安装';
-
-  @override
-  String get updateSystemInstallerFailed => '没能打开系统安装器';
-
-  @override
-  String get updateExportApk => '导出安装包';
-
-  @override
-  String get updateExportApkTitle => '导出安装包？';
-
-  @override
-  String get updateExportApkMessage =>
-      '将已校验的安装包复制到「下载/DSH-Go」，供 MT 管理器等工具重签安装。\n\n注意：自签名与官方签名不同，之后 App 内更新都会提示「签名不一致」，每次需手动重签。\n\n若只是系统拦截（小米等机型），建议先试「安装路线」里的 Shizuku 或本机 ADB，无需重签。';
-
-  @override
-  String updateExportApkDone(String path) {
-    return '已存到「下载/$path」';
-  }
-
-  @override
-  String get updateExportApkFailed => '没能导出安装包';
-
-  @override
-  String get updateStarProject => '去 Star';
-
-  @override
-  String get updateCancelDownload => '取消下载';
-
-  @override
-  String get updateDownloadInBackground => '后台下载';
-
-  @override
-  String get updateVerifying => '正在校验…';
-
-  @override
-  String get updateInstallingBusy => '安装中…';
-
-  @override
-  String get updateOpenPermissionSettings => '去开启';
-
-  @override
-  String updateNoAbiPackage(String abi) {
-    return '这个版本还没有 $abi 安装包，可以去发布页看看。';
-  }
-
-  @override
-  String get updateNoPackage => '这个版本还没有安装包，可以去发布页看看。';
-
-  @override
-  String updateDownloadingPercent(int percent) {
-    return '正在下载 $percent%';
-  }
-
-  @override
   String get usageStatsTitle => '发送匿名使用统计';
 
   @override
@@ -28034,7 +27587,7 @@ class L10nZh extends L10n {
   String get viewTipFolderNewChat => '长按侧栏的文件夹，可以直接在里面开新对话';
 
   @override
-  String get viewTipSwitchHost => '点侧栏底部的主机名，可以切到电脑上的 DSH';
+  String get viewTipSwitchHost => '点侧栏底部的主机名，可以切到电脑上的 DeepOne';
 
   @override
   String get viewTipPasteImage => '输入法里的截图和贴图，可以直接贴进输入框';
@@ -28073,7 +27626,7 @@ class L10nZh extends L10n {
   String get viewTipCopyPath => '改动卡里长按某个文件，可以复制它的路径';
 
   @override
-  String get viewTipCompanion => '「伙伴小屋」藏在切换主机的面板里';
+  String get viewTipCompanion => '「工坊」在 设置 › 外观 里';
 
   @override
   String get viewTipAnswerInline => 'AI 向你提问时，直接在输入框里打字就是回答';
@@ -28495,10 +28048,10 @@ class L10nZh extends L10n {
   String get viewShareProjectQr => '项目主页二维码';
 
   @override
-  String get viewShareBrandLine => '手机上的 DSH · 扫码获取';
+  String get viewShareBrandLine => '手机上的 DeepOne · 扫码获取';
 
   @override
-  String get viewShareBrandLineNoQr => '手机上的 DSH';
+  String get viewShareBrandLineNoQr => '手机上的 DeepOne';
 
   @override
   String viewShareSteps(int count) {
@@ -28540,7 +28093,7 @@ class L10nZh extends L10n {
 
   @override
   String viewSharePluginTitle(String value) {
-    return 'DSH 插件「$value」';
+    return 'DeepOne 插件「$value」';
   }
 
   @override
@@ -29273,13 +28826,13 @@ class L10nZh extends L10n {
   String get searchKwWallpaper => '背景,背景图,聊天背景,自定义背景,换背景,模糊,壁纸图片,动图,动态壁纸,GIF,视频壁纸,MP4,壁纸声音';
 
   @override
-  String get webTitle => 'DSH 网页版';
+  String get webTitle => 'DeepOne 网页版';
 
   @override
   String get webSshAppOnly => '经 SSH 隧道的地址只能在 App 内打开';
 
   @override
-  String get webRelayUnavailable => '经 DSH Remote 中转时打不开网页版，请在那台电脑上打开';
+  String get webRelayUnavailable => '经 DeepOne Remote 中转时打不开网页版，请在那台电脑上打开';
 
   @override
   String get webSshHost => 'SSH 主机';
@@ -29401,10 +28954,10 @@ class L10nZh extends L10n {
   String get workshopTitle => '创意工坊';
 
   @override
-  String get workshopSubtitle => '大家做的主题、宠物和伙伴，挑喜欢的装上';
+  String get workshopSubtitle => '大家做的主题，挑喜欢的装上';
 
   @override
-  String get workshopEntrySubtitle => '找别人做的宠物和伙伴';
+  String get workshopEntrySubtitle => '找别人做的主题';
 
   @override
   String get workshopTabBrowse => '发现';

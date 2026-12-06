@@ -239,8 +239,12 @@ class AgentPresetsPage extends ConsumerWidget {
           ListPageCard(
             children: [
               for (final (i, preset) in list.indexed)
-                FadeSlideIn(
-                  index: i,
+                // DeepPad keeps two modes: 研究模式 (standard) and 开发模式
+                // (cordis). PTC and minimal stay with the Host but are not
+                // offered here.
+                if (preset.id != 'ptc' && preset.id != 'minimal')
+                  FadeSlideIn(
+                    index: i,
                   child: ListPageRow(
                     icon: switch (preset.id) {
                       'standard' => AppIcons.presetStandard,

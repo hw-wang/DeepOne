@@ -46,7 +46,8 @@ class PhoneModeSheet extends StatefulWidget {
 }
 
 class _PhoneModeSheetState extends State<PhoneModeSheet> {
-  PhoneConfirmMode? _picked;
+  /// DeepPad: 全程自动 is the default, so the sheet opens with it chosen.
+  PhoneConfirmMode? _picked = PhoneConfirmMode.always;
 
   @override
   Widget build(BuildContext context) {

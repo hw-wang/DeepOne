@@ -15,8 +15,14 @@ import 'package:http/http.dart' as http;
 
 import '../secrets/secure_storage.dart';
 
-/// DeepSeek's own API, the built-in channel.
-const tavernDeepSeekBaseUrl = 'https://api.deepseek.com';
+/// The built-in channel (the DeepPad new-api relay, reached over HTTPS).
+/// Override at build time:
+///   --dart-define=DEEPONE_API_BASE_URL=https://api.example.com/v1
+const tavernDefaultDeepSeekBaseUrl = 'https://api.dshtui.com/v1';
+const tavernDeepSeekBaseUrl = String.fromEnvironment(
+  'DEEPONE_API_BASE_URL',
+  defaultValue: tavernDefaultDeepSeekBaseUrl,
+);
 
 /// One endpoint the person added.
 class TavernChannel {

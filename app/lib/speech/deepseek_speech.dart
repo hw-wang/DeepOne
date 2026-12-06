@@ -20,6 +20,7 @@ import 'package:http/http.dart' as http;
 import '../state/account_state.dart';
 import '../state/connection_state.dart';
 import '../state/settings_state.dart';
+import '../tavern/tavern_channels.dart';
 
 part 'ohos_deepseek_speech.dart';
 
@@ -33,7 +34,11 @@ const deepSeekVoices = ['stella', 'tide'];
 const deepSeekAsrMaxSeconds = 118;
 const deepSeekAsrMaxBytes = 8 * 1024 * 1024;
 
-const _api = 'https://api.deepseek.com';
+/// Speech API endpoint: use the same base URL as the main API, without /v1 suffix
+String get _api {
+  return tavernDeepSeekBaseUrl.replaceFirst(RegExp(r'/v1$'), '');
+}
+
 const _bridge = '/dsh-go/v1/speech';
 
 enum DeepSeekSpeechFailure {
@@ -181,8 +186,9 @@ String _ttsBody(String text, String voice) => jsonEncode({
 /// Straight to api.deepseek.com with the key from 设置. TTS audio streams in
 /// as it is made.
 class DirectDeepSeekSpeech implements DeepSeekSpeech {
-  DirectDeepSeekSpeech(this._key, {http.Client Function()? client, this.base = _api})
-    : _client = (client ?? http.Client.new)();
+  DirectDeepSeekSpeech(this._key, {http.Client Function()? client, String? base})
+    : _client = (client ?? http.Client.new)(),
+      base = base ?? _api;
 
   final String _key;
   final http.Client _client;

@@ -7,10 +7,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/l10n.dart';
 import '../state/settings_state.dart';
 import '../state/read_list_epoch.dart';
+import '../tavern/tavern_channels.dart';
 import 'background_protection.dart';
 import 'runtime_bridge.dart';
 
 final runtimeBridgeProvider = Provider<RuntimeBridge>((ref) => RuntimeBridge());
+
+/// Launch environment the engine needs from this build.
+///
+/// DSH's built-in DeepSeek route reads its endpoint from `DEEPSEEK_BASE_URL`
+/// (the `llm-deepseek` config `baseURL` is volatile, so the settings push in
+/// connection_state.dart can't be the only source). A relay build that didn't
+/// set it at launch sends the first turn to https://api.deepseek.com, which
+/// answers a relay token with 401 — the app shows 「API Key 无效或已过期」.
+Map<String, String> get engineRelayEnv => tavernDeepSeekBaseUrl == tavernDefaultDeepSeekBaseUrl
+    ? const <String, String>{}
+    : const {'DEEPSEEK_BASE_URL': tavernDeepSeekBaseUrl};
 
 /// [RuntimeBridge.batteryExempt]; invalidate to read it again.
 final batteryExemptProvider = FutureProvider<bool?>((ref) => ref.watch(runtimeBridgeProvider).batteryExempt());
@@ -192,7 +204,11 @@ class LocalRuntimeController extends Notifier<LocalRuntimeState> {
   Future<void> start() {
     final settings = ref.read(settingsProvider);
     return _startOrReopen(
-      () => _bridge.start(phoneStorage: settings.phoneStorage, visualReplies: settings.visualReplies),
+      () => _bridge.start(
+        env: engineRelayEnv,
+        phoneStorage: settings.phoneStorage,
+        visualReplies: settings.visualReplies,
+      ),
     );
   }
 
@@ -200,7 +216,12 @@ class LocalRuntimeController extends Notifier<LocalRuntimeState> {
   Future<void> startIn(EngineMode mode) {
     final settings = ref.read(settingsProvider);
     return _startOrReopen(
-      () => _bridge.start(phoneStorage: settings.phoneStorage, visualReplies: settings.visualReplies, mode: mode),
+      () => _bridge.start(
+        env: engineRelayEnv,
+        phoneStorage: settings.phoneStorage,
+        visualReplies: settings.visualReplies,
+        mode: mode,
+      ),
     );
   }
 

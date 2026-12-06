@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Cleartext only for the local DSH server on loopback; everything else stays HTTPS-only. -->
+<!-- Cleartext only for the local DSH server on loopback. The phone sign-up
+     and the new-api relay are reached over HTTPS through the public gateway. -->
 <network-security-config>
+    <!-- Test stage: the IP+443 gateway uses a self-signed CA. System roots
+         stay trusted; this anchor only adds the DeepOne test CA. -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/deepone_test_ca" />
+        </trust-anchors>
+    </base-config>
     <domain-config cleartextTrafficPermitted="true">
         <domain includeSubdomains="false">127.0.0.1</domain>
         <domain includeSubdomains="false">localhost</domain>

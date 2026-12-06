@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../l10n/l10n.dart';
 import '../../launch/launch_state.dart';
 import '../../launch/startup_trace.dart';
+import '../../build_flags.dart';
 import '../../runtime/local_footprint.dart';
 import '../../diagnostics/diagnostics_publish.dart';
 import '../../diagnostics/automatic_diagnostics.dart';
@@ -15,16 +16,19 @@ import '../../runtime/runtime_bridge.dart';
 import '../../runtime/runtime_state.dart';
 import '../../share_code/guest_fs.dart';
 import '../../state/android_features.dart';
+import '../../state/access_state.dart';
 import '../../state/app_mode_state.dart';
 import '../../state/engine_control.dart';
 import '../../state/hosts_state.dart';
 import '../../state/notify_state.dart';
 import '../../state/ohos_linux_state.dart';
 import '../../state/onboarding_state.dart';
+import '../../state/preinstalled_key.dart';
 import '../../state/settings_state.dart';
 import '../../ui_config/ui_skill.dart';
 import '../../usage/usage_stats.dart';
 import '../common/usage_privacy_notice.dart';
+import '../onboarding/connect_page.dart';
 import '../onboarding/onboarding_flow.dart';
 import '../onboarding/setup_progress.dart';
 import '../remote/remote_screen.dart';
@@ -43,7 +47,7 @@ import 'usage_upgrade_notice.dart';
 /// - The app runs without the runtime ([OnboardingPrefs.localDeclined]: a
 ///   remote host instead, or uninstalled) → home.
 /// - Runtime outdated → setup, which upgrades it.
-/// - Runtime missing → setup, which first asks 本机 or 远程主机 (welcome
+/// - Runtime missing → setup, which installs on this phone at once (welcome
 ///   first on a truly fresh install).
 /// - Runtime ready but nothing to talk to (no DeepSeek key, no custom provider
 ///   on the local engine), and the user never chose "稍后设置" → key entry.
@@ -54,6 +58,10 @@ OnboardingStep? initialOnboardingStep({
   required OnboardingPrefs prefs,
   bool hasCustomProvider = false,
 }) {
+  // DeepPad: the image ships set up. No welcome, no runtime page, no
+  // permissions walk, no connection page; the runtime unpacks behind the
+  // home screen if the image left it out.
+  if (deeponePreinstalled) return null;
   final installedCurrent = status.installedVersion != null && status.installedVersion == status.bundledVersion;
   final needsRuntime = switch (status.phase) {
     RuntimePhase.notInstalled || RuntimePhase.installing => true,
@@ -66,7 +74,9 @@ OnboardingStep? initialOnboardingStep({
       when !prefs.localDeclined && (installedCurrent || status.installedVersion == null)) {
     final connected = hasApiKey || hasCustomProvider || prefs.keySkipped;
     return switch (resume) {
-      SetupStep.appearance => OnboardingStep.appearance,
+      // 外观 is no longer a step: an older install that stopped on it goes
+      // on to what DSH Go should do.
+      SetupStep.appearance => OnboardingStep.access,
       SetupStep.access => OnboardingStep.access,
       SetupStep.connect when !connected => OnboardingStep.apiKey,
       _ => needsRuntime ? OnboardingStep.finishing : null,
@@ -77,7 +87,7 @@ OnboardingStep? initialOnboardingStep({
     if (status.phase == RuntimePhase.installing) return OnboardingStep.runtime;
     // Runs without it (also after leaving a failed upgrade for a remote host).
     if (prefs.localDeclined) return null;
-    // An upgrade (an older rootfs exists) skips the welcome and the choice.
+    // An upgrade (an older rootfs exists) skips the welcome.
     if (!runtimeStepAsks(status)) return OnboardingStep.runtime;
     return prefs.welcomeSeen ? OnboardingStep.runtime : OnboardingStep.welcome;
   }
@@ -85,8 +95,9 @@ OnboardingStep? initialOnboardingStep({
   return null;
 }
 
-/// Whether the setup step asks 本机 or 远程主机 first: nothing to upgrade and
-/// no install underway.
+/// Whether this is a first install on this phone (nothing to upgrade and no
+/// install underway). The runtime step no longer asks 本机 or 远程主机; this
+/// still marks a first run.
 bool runtimeStepAsks(RuntimeStatus status) =>
     status.installedVersion == null && status.phase != RuntimePhase.installing;
 
@@ -112,6 +123,9 @@ class _RootGateState extends ConsumerState<RootGate> {
   bool _launchReady = false;
   OnboardingStep? _step;
   bool _autoStartDone = false;
+
+  /// DeepPad: the silent first-run defaults were started once this launch.
+  bool _preinstalledStarted = false;
   void Function(UsageOutcome, {UsageOperation? actual})? _setupUsage;
 
   void _observeSetup(UsageOperation kind) {
@@ -119,7 +133,9 @@ class _RootGateState extends ConsumerState<RootGate> {
     _setupUsage = ref.read(usageStatsProvider.notifier).beginOperation(kind);
   }
 
-  /// The setup step asks 本机 or 远程主机 first ([runtimeStepAsks]).
+  /// This is a first install on this phone (no choice page any more): it
+  /// decides the step bar and where the runtime step goes on to
+  /// ([runtimeStepAsks]).
   bool _chooseRuntime = false;
 
   /// The host list is open over the setup step.
@@ -149,6 +165,13 @@ class _RootGateState extends ConsumerState<RootGate> {
     unawaited(EngineControl.ensureStarted(_container));
     final settings = ref.read(settingsProvider);
     final prefs = ref.read(onboardingPrefsProvider);
+    // First run on this phone: what DSH Go should do comes after the unpack
+    // (外观 is no longer a step). An upgrade or reset goes straight to the key.
+    if (_chooseRuntime) {
+      unawaited(_prefs.setSetupStep(SetupStep.access));
+      _goTo(OnboardingStep.access);
+      return;
+    }
     _goTo(settings.hasModelAccess || prefs.keySkipped ? null : OnboardingStep.apiKey);
   }
 
@@ -315,6 +338,32 @@ class _RootGateState extends ConsumerState<RootGate> {
     });
   }
 
+  /// DeepPad's first run without any page: the access defaults are picked and
+  /// applied, a factory-provisioned model key is taken, and a runtime the image
+  /// left out unpacks behind the home screen. Everything here is idempotent.
+  void _startPreinstalled() {
+    if (_preinstalledStarted) return;
+    _preinstalledStarted = true;
+    unawaited(_prefs.setLocalDeclined(false));
+    unawaited(ref.read(accessSetupProvider.notifier).ensurePadDefaults());
+    unawaited(_seedPreinstalledKey());
+    // Missing or older than this build: unpack the bundled runtime quietly.
+    // An unpack already underway carries on.
+    final status = ref.read(localRuntimeProvider).status;
+    final installedCurrent = status.installedVersion != null && status.installedVersion == status.bundledVersion;
+    if (!installedCurrent && status.phase != RuntimePhase.installing) _startUnpack();
+  }
+
+  /// The device's factory-bound key, when one was provisioned. A key already
+  /// saved (typed or from an earlier image) wins.
+  Future<void> _seedPreinstalledKey() async {
+    if (ref.read(settingsProvider).hasApiKey) return;
+    final key = await readPreinstalledApiKey();
+    if (key == null || !mounted) return;
+    await ref.read(settingsProvider.notifier).setApiKey(key);
+    await _prefs.setKeySkipped(false);
+  }
+
   @override
   Widget build(BuildContext context) {
     ref.watch(automaticDiagnosticsProvider);
@@ -333,15 +382,21 @@ class _RootGateState extends ConsumerState<RootGate> {
           next == RuntimePhase.notInstalled &&
           prev != RuntimePhase.notInstalled &&
           !ref.read(onboardingPrefsProvider).localDeclined) {
-        _chooseRuntime = false;
-        _goTo(OnboardingStep.runtime);
+        if (deeponePreinstalled) {
+          // The Pad has no setup page to send the user back to: unpack again
+          // behind the home screen.
+          _startUnpack();
+        } else {
+          _chooseRuntime = false;
+          _goTo(OnboardingStep.runtime);
+        }
       }
     });
     // Setting up beside the unpack: the engine starts the moment the runtime
     // is there (the waiting page goes on by itself and starts it then).
     ref.listen(setupRuntimeProvider, (prev, next) {
-      if (_beside && next == SetupRuntime.ready && prev != SetupRuntime.ready && _step != OnboardingStep.finishing) {
-        _startEngineBeside();
+      if (next == SetupRuntime.ready && prev != SetupRuntime.ready && _step != OnboardingStep.finishing) {
+        if (_beside || deeponePreinstalled) _startEngineBeside();
       }
     });
     // Each start of the on-device engine writes the bundled skills (dsh-go-ui,
@@ -378,11 +433,35 @@ class _RootGateState extends ConsumerState<RootGate> {
           prefs: prefs,
         );
         _chooseRuntime = runtimeStepAsks(runtime.status);
-        // The choice shows what installing costs: read it before it opens.
+        // The runtime page shows what installing costs: read it before it opens.
         if (_chooseRuntime && _step != null) ref.read(localFootprintProvider);
         _resumeBeside(prefs.setupStep, runtime.status);
+        if (deeponePreinstalled) {
+          // Provider writes (declined flag, access defaults, install) must not
+          // happen while this build is running.
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) _startPreinstalled();
+          });
+        }
       }
-      if (_step case final step?) {
+      // A truly fresh install starts with phone registration: the token it
+      // receives becomes the app's model key, and the runtime unpack follows
+      // the sign-up. Upgrades and a device that already has a key skip it.
+      final bool needsPhoneSignup = !deeponePreinstalled &&
+          runtime.status.installedVersion == null &&
+          !settings.hasApiKey &&
+          settings.customProviderIds.isEmpty &&
+          !prefs.keySkipped &&
+          !prefs.localDeclined;
+      if (needsPhoneSignup) {
+        child = ConnectPage(
+          onDone: () => setState(() {
+            // The key is saved: show the normal first-run flow (welcome, then
+            // the unpack). If it was already skipped, _step stays as it was.
+            _step = OnboardingStep.welcome;
+          }),
+        );
+      } else if (_step case final step?) {
         child = OnboardingFlow(
           step: step,
           chooseRuntime: _chooseRuntime,

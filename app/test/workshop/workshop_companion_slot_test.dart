@@ -13,7 +13,7 @@ import 'package:dsh_app/workshop/workshop_repository.dart';
 import 'package:flutter/services.dart' show StandardMessageCodec, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 
-import '../update/support.dart' show fileRoute;
+import '../support/file_route.dart' show fileRoute;
 import 'support.dart';
 
 class _ObservedPackages extends LocalWorkshopPackages {

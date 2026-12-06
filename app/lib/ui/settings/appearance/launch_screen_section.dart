@@ -24,7 +24,7 @@ import '../../../l10n/l10n.dart';
 import '../../../launch/custom_launch.dart';
 import '../../../launch/launch_import.dart';
 import '../../../launch/launch_media.dart';
-import '../../../launch/launch_motion.dart';
+import '../../../state/app_info.dart';
 import '../../../state/launch_screen_state.dart';
 import '../../common/brief_notice.dart';
 import '../../common/expand_reveal.dart';
@@ -32,7 +32,6 @@ import '../../common/pressable.dart';
 import '../../launch/launch_editor_page.dart';
 import '../../launch/launch_overlay.dart';
 import '../../launch/launch_preview_page.dart';
-import '../../launch/whale_painter.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../settings_widgets.dart';
@@ -349,46 +348,30 @@ class _Screen extends StatelessWidget {
   }
 }
 
-/// The default launch screen at rest (the whale's last frame: the mark above the wordmark), in
-/// the system's mode (the launch window follows the system, not the app's own setting).
-class _DefaultMini extends StatefulWidget {
+/// The default launch screen at rest: the DeepOne wordmark above its upstream credit, in the
+/// system's mode (the launch window follows the system, not the app's own setting).
+class _DefaultMini extends StatelessWidget {
   const _DefaultMini();
-
-  @override
-  State<_DefaultMini> createState() => _DefaultMiniState();
-}
-
-class _DefaultMiniState extends State<_DefaultMini> {
-  WhaleScene? _scene;
-
-  @override
-  void dispose() {
-    _scene?.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     final dark = MediaQuery.platformBrightnessOf(context) == Brightness.dark;
-    if (_scene?.dark != dark) {
-      _scene?.dispose();
-      _scene = WhaleScene(dark: dark, text: Theme.of(context).textTheme.bodyMedium);
-    }
+    final ink = dark ? LaunchColors.paper : LaunchColors.ink;
     return _Screen(
       child: ColoredBox(
         color: dark ? LaunchColors.nightTop : LaunchColors.mistTop,
-        child: LayoutBuilder(
-          builder: (context, constraints) => CustomPaint(
-            size: constraints.biggest,
-            painter: WhalePainter(
-              scene: _scene!,
-              cover: Rect.fromCenter(
-                center: constraints.biggest.center(Offset.zero),
-                width: LaunchMotion.iconSize,
-                height: LaunchMotion.iconSize,
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(AppInfo.name, style: AppType.wordmark(size: 22, color: ink)),
+              const SizedBox(height: 6),
+              Text(
+                appL10n.hubAboutUpstream,
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 9, color: ink.withValues(alpha: 0.72)),
               ),
-              progress: const AlwaysStoppedAnimation(1),
-            ),
+            ],
           ),
         ),
       ),

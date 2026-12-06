@@ -2585,7 +2585,7 @@ abstract class L10n {
   /// No description provided for @activityUsageBalance.
   ///
   /// In zh, this message translates to:
-  /// **'DeepSeek 余额'**
+  /// **'DeepOne 余额'**
   String get activityUsageBalance;
 
   /// No description provided for @activityUsageContext.
@@ -3191,13 +3191,13 @@ abstract class L10n {
   /// No description provided for @activityTipWebMode.
   ///
   /// In zh, this message translates to:
-  /// **'可随时切到完整 DSH 网页模式'**
+  /// **'可随时切到完整 DeepOne 网页模式'**
   String get activityTipWebMode;
 
   /// No description provided for @activityTipRemoteHosts.
   ///
   /// In zh, this message translates to:
-  /// **'能连电脑 DSH Remote 或 SSH'**
+  /// **'能连电脑 DeepOne Remote 或 SSH'**
   String get activityTipRemoteHosts;
 
   /// No description provided for @activityTipAllFeatures.
@@ -3215,7 +3215,7 @@ abstract class L10n {
   /// No description provided for @activityTipCompanionPat.
   ///
   /// In zh, this message translates to:
-  /// **'去伙伴小屋摸头互动，不花 token'**
+  /// **'去工坊挑一个主题，换个心情'**
   String get activityTipCompanionPat;
 
   /// No description provided for @activityTipTavern.
@@ -3299,7 +3299,7 @@ abstract class L10n {
   /// No description provided for @activityTipOhosWidget.
   ///
   /// In zh, this message translates to:
-  /// **'加伙伴小屋桌面卡片，一键进小屋'**
+  /// **'加一个桌面卡片，一键进 DeepOne'**
   String get activityTipOhosWidget;
 
   /// No description provided for @androidShellTitle.
@@ -3437,7 +3437,7 @@ abstract class L10n {
   /// No description provided for @androidShellAuthorizeHint.
   ///
   /// In zh, this message translates to:
-  /// **'先安装并启动 Shizuku，再点此授权 dsh-Go；打开或刷新本页不会自动弹窗。'**
+  /// **'先安装并启动 Shizuku，再点此授权 DeepOne；打开或刷新本页不会自动弹窗。'**
   String get androidShellAuthorizeHint;
 
   /// No description provided for @androidShellStatus.
@@ -5405,7 +5405,7 @@ abstract class L10n {
   /// No description provided for @botsProjectHome.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 项目主页'**
+  /// **'DeepOne 项目主页'**
   String get botsProjectHome;
 
   /// No description provided for @botsOpenSource.
@@ -5873,7 +5873,7 @@ abstract class L10n {
   /// No description provided for @botsPetCodexOneShot.
   ///
   /// In zh, this message translates to:
-  /// **'只播一次的动作，播完回到哪里由 DSH 决定'**
+  /// **'只播一次的动作，播完回到哪里由 DeepOne 决定'**
   String get botsPetCodexOneShot;
 
   /// No description provided for @botsPetCodexMissingAuthor.
@@ -7007,7 +7007,7 @@ abstract class L10n {
   /// No description provided for @catalogWebSummary.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 官方界面'**
+  /// **'DeepOne 官方界面'**
   String get catalogWebSummary;
 
   /// No description provided for @catalogPluginPanel.
@@ -7571,7 +7571,7 @@ abstract class L10n {
   /// No description provided for @chatComposerHint.
   ///
   /// In zh, this message translates to:
-  /// **'给 DSH 发消息…'**
+  /// **'给 DeepOne 发消息…'**
   String get chatComposerHint;
 
   /// No description provided for @chatStopGenerating.
@@ -7907,7 +7907,7 @@ abstract class L10n {
   /// No description provided for @chatImageOffline.
   ///
   /// In zh, this message translates to:
-  /// **'未连接 DSH'**
+  /// **'未连接 DeepOne'**
   String get chatImageOffline;
 
   /// No description provided for @chatImageTooLarge.
@@ -8171,7 +8171,7 @@ abstract class L10n {
   /// No description provided for @chatDownloadsFolderHint.
   ///
   /// In zh, this message translates to:
-  /// **'下载/DSH-Go 文件夹'**
+  /// **'下载/DeepOne 文件夹'**
   String get chatDownloadsFolderHint;
 
   /// No description provided for @chatSavedToDownloadsPath.
@@ -8693,7 +8693,7 @@ abstract class L10n {
   /// No description provided for @chatDeepSeekKeyMissing.
   ///
   /// In zh, this message translates to:
-  /// **'还没有 DeepSeek API Key'**
+  /// **'还没有 DeepOne API Key'**
   String get chatDeepSeekKeyMissing;
 
   /// No description provided for @chatOutputLimitReached.
@@ -10349,7 +10349,7 @@ abstract class L10n {
   /// No description provided for @companionMemoryUnsupportedHint.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Remote 中继暂不支持，或这台主机的 dsh-go 桥接太旧。'**
+  /// **'DeepOne Remote 中继暂不支持，或这台主机的 dsh-go 桥接太旧。'**
   String get companionMemoryUnsupportedHint;
 
   /// No description provided for @companionMemoryLoadFailed.
@@ -10481,7 +10481,7 @@ abstract class L10n {
   /// No description provided for @companionModeFullHint.
   ///
   /// In zh, this message translates to:
-  /// **'主机上的 DSH 引擎，带工具和手机操控'**
+  /// **'主机上的 DeepOne 引擎，带工具和手机操控'**
   String get companionModeFullHint;
 
   /// No description provided for @companionModelTitle.
@@ -14841,13 +14841,13 @@ abstract class L10n {
   /// No description provided for @engineAccountSignedIn.
   ///
   /// In zh, this message translates to:
-  /// **'已登录 DeepSeek 账号'**
+  /// **'已登录 DeepOne 账号'**
   String get engineAccountSignedIn;
 
   /// No description provided for @engineAccountSignOutTitle.
   ///
   /// In zh, this message translates to:
-  /// **'退出 DeepSeek 账号？'**
+  /// **'退出 DeepOne 账号？'**
   String get engineAccountSignOutTitle;
 
   /// No description provided for @engineAccountSignOutBusy.
@@ -14889,7 +14889,7 @@ abstract class L10n {
   /// No description provided for @engineAccountDeepSeek.
   ///
   /// In zh, this message translates to:
-  /// **'DeepSeek 账号'**
+  /// **'DeepOne 账号'**
   String get engineAccountDeepSeek;
 
   /// No description provided for @engineAccountProfileUnavailable.
@@ -14961,7 +14961,7 @@ abstract class L10n {
   /// No description provided for @engineAccountSignInDeepSeek.
   ///
   /// In zh, this message translates to:
-  /// **'用 DeepSeek 账号登录'**
+  /// **'用 DeepOne 账号登录'**
   String get engineAccountSignInDeepSeek;
 
   /// No description provided for @engineAccountAutoStart.
@@ -15027,7 +15027,7 @@ abstract class L10n {
   /// No description provided for @engineAccountOpenDeepSeekNext.
   ///
   /// In zh, this message translates to:
-  /// **'马上打开 DeepSeek 登录页'**
+  /// **'马上打开 DeepOne 登录页'**
   String get engineAccountOpenDeepSeekNext;
 
   /// No description provided for @engineAccountFinishInBrowser.
@@ -15105,7 +15105,7 @@ abstract class L10n {
   /// No description provided for @engineAccountBrowserFact.
   ///
   /// In zh, this message translates to:
-  /// **'在浏览器中登录，密码不经过 DSH'**
+  /// **'在浏览器中登录，密码不经过 DeepOne'**
   String get engineAccountBrowserFact;
 
   /// No description provided for @engineAccountCredentialsFact.
@@ -15285,7 +15285,7 @@ abstract class L10n {
   /// No description provided for @engineSettingsVersionRequired.
   ///
   /// In zh, this message translates to:
-  /// **'需要 DSH 0.2.1 或更新版本'**
+  /// **'需要 DeepOne 0.2.1 或更新版本'**
   String get engineSettingsVersionRequired;
 
   /// No description provided for @engineGeneralWebDisplay.
@@ -15519,7 +15519,7 @@ abstract class L10n {
   /// No description provided for @engineChatLogUpload.
   ///
   /// In zh, this message translates to:
-  /// **'向 DeepSeek 上传对话日志'**
+  /// **'向 DeepOne 上传对话日志'**
   String get engineChatLogUpload;
 
   /// No description provided for @engineTranslationProvider.
@@ -15531,13 +15531,13 @@ abstract class L10n {
   /// No description provided for @engineTranslationAccountPaid.
   ///
   /// In zh, this message translates to:
-  /// **'DeepSeek 账号（付费）'**
+  /// **'DeepOne 账号（付费）'**
   String get engineTranslationAccountPaid;
 
   /// No description provided for @engineTranslationApiPaid.
   ///
   /// In zh, this message translates to:
-  /// **'DeepSeek API（付费）'**
+  /// **'DeepOne API（付费）'**
   String get engineTranslationApiPaid;
 
   /// No description provided for @engineTranslationTargetLanguage.
@@ -16995,7 +16995,7 @@ abstract class L10n {
   /// No description provided for @featuresCordisRemoteUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'经 DSH Remote 中转时不可用'**
+  /// **'经 DeepOne Remote 中转时不可用'**
   String get featuresCordisRemoteUnavailable;
 
   /// No description provided for @featuresCordisReadFailed.
@@ -17247,7 +17247,7 @@ abstract class L10n {
   /// No description provided for @featuresPresetStandard.
   ///
   /// In zh, this message translates to:
-  /// **'标准模式'**
+  /// **'研究模式'**
   String get featuresPresetStandard;
 
   /// No description provided for @featuresPresetPtc.
@@ -17265,13 +17265,13 @@ abstract class L10n {
   /// No description provided for @featuresPresetCreator.
   ///
   /// In zh, this message translates to:
-  /// **'创造模式'**
+  /// **'开发模式'**
   String get featuresPresetCreator;
 
   /// No description provided for @featuresPresetStandardDescription.
   ///
   /// In zh, this message translates to:
-  /// **'代码、文件和资料，适合大多数任务'**
+  /// **'查资料、读文件、做研究'**
   String get featuresPresetStandardDescription;
 
   /// No description provided for @featuresPresetPtcDescription.
@@ -17289,7 +17289,7 @@ abstract class L10n {
   /// No description provided for @featuresPresetCreatorDescription.
   ///
   /// In zh, this message translates to:
-  /// **'让 Agent 写插件，定制 DSH 本身'**
+  /// **'写代码、做项目、开发插件'**
   String get featuresPresetCreatorDescription;
 
   /// No description provided for @featuresHostUnreachable.
@@ -17379,7 +17379,7 @@ abstract class L10n {
   /// No description provided for @featuresJobOutputSubject.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 任务输出'**
+  /// **'DeepOne 任务输出'**
   String get featuresJobOutputSubject;
 
   /// No description provided for @featuresJobOutputReadFailed.
@@ -17673,7 +17673,7 @@ abstract class L10n {
   /// No description provided for @featuresCreatorOpenFailed.
   ///
   /// In zh, this message translates to:
-  /// **'没能打开创造模式'**
+  /// **'没能打开开发模式'**
   String get featuresCreatorOpenFailed;
 
   /// No description provided for @featuresPresetNameHint.
@@ -17733,7 +17733,7 @@ abstract class L10n {
   /// No description provided for @featuresCreatorOpening.
   ///
   /// In zh, this message translates to:
-  /// **'正在打开创造模式'**
+  /// **'正在打开开发模式'**
   String get featuresCreatorOpening;
 
   /// No description provided for @featuresWaitingEngine.
@@ -17745,7 +17745,7 @@ abstract class L10n {
   /// No description provided for @featuresCreatorUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'创造模式不可用'**
+  /// **'开发模式不可用'**
   String get featuresCreatorUnavailable;
 
   /// No description provided for @featuresPresetStartUpdate.
@@ -18981,7 +18981,7 @@ abstract class L10n {
   /// No description provided for @featuresExportRemoteHint.
   ///
   /// In zh, this message translates to:
-  /// **'经 DSH Remote 中转时拿不到日志，可以在电脑上的网页版导出'**
+  /// **'经 DeepOne Remote 中转时拿不到日志，可以在电脑上的网页版导出'**
   String get featuresExportRemoteHint;
 
   /// No description provided for @featuresExportShareHint.
@@ -18999,7 +18999,7 @@ abstract class L10n {
   /// No description provided for @featuresExportDownloadsHint.
   ///
   /// In zh, this message translates to:
-  /// **'存进 下载/DSH-Go'**
+  /// **'存进 下载/DeepOne'**
   String get featuresExportDownloadsHint;
 
   /// No description provided for @featuresExportContents.
@@ -19557,7 +19557,7 @@ abstract class L10n {
   /// No description provided for @harmonyCredentialsClearBody.
   ///
   /// In zh, this message translates to:
-  /// **'重试无法恢复，必须清除重来。\n\n将删除本机保存的 API Key、DSH Remote 登录、SSH 密码/私钥和论坛登录（需重填重登）；已发分享链接仍在，但本机无法再删除。对话与主机列表保留。此操作不可撤销。'**
+  /// **'重试无法恢复，必须清除重来。\n\n将删除本机保存的 API Key、DeepOne Remote 登录、SSH 密码/私钥和论坛登录（需重填重登）；已发分享链接仍在，但本机无法再删除。对话与主机列表保留。此操作不可撤销。'**
   String get harmonyCredentialsClearBody;
 
   /// No description provided for @harmonyCredentialsClearAction.
@@ -19920,12 +19920,6 @@ abstract class L10n {
   /// **'颜色,主题色,强调色'**
   String get harmonyKwAccent;
 
-  /// No description provided for @harmonyKwPets.
-  ///
-  /// In zh, this message translates to:
-  /// **'宠物,小鲸,桌宠,鲸鱼'**
-  String get harmonyKwPets;
-
   /// No description provided for @harmonyKwVoice.
   ///
   /// In zh, this message translates to:
@@ -20013,7 +20007,7 @@ abstract class L10n {
   /// No description provided for @harmonySafeRepairPrompt.
   ///
   /// In zh, this message translates to:
-  /// **'我的 DSH 正常模式出了问题（{what}）。现在是安全模式，用的是随包的默认配置，我原来的配置没有动。请帮我找原因，动手改之前先告诉我要改什么。'**
+  /// **'我的 DeepOne 正常模式出了问题（{what}）。现在是安全模式，用的是随包的默认配置，我原来的配置没有动。请帮我找原因，动手改之前先告诉我要改什么。'**
   String harmonySafeRepairPrompt(String what);
 
   /// No description provided for @harmonyRemindersTitle.
@@ -20057,6 +20051,12 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'这台设备不能听你开口'**
   String get harmonyPluginVoiceUnavailable;
+
+  /// No description provided for @harmonyKwPets.
+  ///
+  /// In zh, this message translates to:
+  /// **'宠物,小鲸,桌宠,鲸鱼'**
+  String get harmonyKwPets;
 
   /// No description provided for @hostDetailsConnectionType.
   ///
@@ -20481,7 +20481,7 @@ abstract class L10n {
   /// No description provided for @hubSettingsAccount.
   ///
   /// In zh, this message translates to:
-  /// **'DeepSeek 账号'**
+  /// **'DeepOne 账号'**
   String get hubSettingsAccount;
 
   /// No description provided for @hubSettingsSigningIn.
@@ -20511,7 +20511,7 @@ abstract class L10n {
   /// No description provided for @hubSettingsSignInAccount.
   ///
   /// In zh, this message translates to:
-  /// **'登录 DeepSeek 账号'**
+  /// **'登录 DeepOne 账号'**
   String get hubSettingsSignInAccount;
 
   /// No description provided for @hubSettingsOrApiKey.
@@ -20565,7 +20565,7 @@ abstract class L10n {
   /// No description provided for @hubPluginRequiresDsh.
   ///
   /// In zh, this message translates to:
-  /// **'需要 DSH'**
+  /// **'需要 DeepOne'**
   String get hubPluginRequiresDsh;
 
   /// No description provided for @hubPluginPackageName.
@@ -20637,7 +20637,7 @@ abstract class L10n {
   /// No description provided for @hubPluginOfficial.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 官方'**
+  /// **'DeepOne 官方'**
   String get hubPluginOfficial;
 
   /// No description provided for @hubPluginNotLoaded.
@@ -20781,7 +20781,7 @@ abstract class L10n {
   /// No description provided for @hubSettingsApiKey.
   ///
   /// In zh, this message translates to:
-  /// **'DeepSeek API Key'**
+  /// **'DeepOne API Key'**
   String get hubSettingsApiKey;
 
   /// No description provided for @hubPluginBrowserFailed.
@@ -20895,7 +20895,7 @@ abstract class L10n {
   /// No description provided for @hubInterfaceWebHint.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 官方网页版'**
+  /// **'DeepOne 官方网页版'**
   String get hubInterfaceWebHint;
 
   /// No description provided for @hubInterfaceOpenWeb.
@@ -20958,35 +20958,11 @@ abstract class L10n {
   /// **'关于 DeepOne'**
   String get hubAbout;
 
-  /// No description provided for @hubAboutAuthor.
+  /// No description provided for @hubAboutUpstream.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 原作者'**
-  String get hubAboutAuthor;
-
-  /// No description provided for @hubAboutBilibili.
-  ///
-  /// In zh, this message translates to:
-  /// **'B站主页'**
-  String get hubAboutBilibili;
-
-  /// No description provided for @hubAboutX.
-  ///
-  /// In zh, this message translates to:
-  /// **'X 主页'**
-  String get hubAboutX;
-
-  /// No description provided for @hubAboutGithub.
-  ///
-  /// In zh, this message translates to:
-  /// **'GitHub 主页'**
-  String get hubAboutGithub;
-
-  /// No description provided for @hubAboutNewVersion.
-  ///
-  /// In zh, this message translates to:
-  /// **'有新版本'**
-  String get hubAboutNewVersion;
+  /// **'基于 dsh-Go v1.6.1 构建 · AGPL-3.0 开源协议'**
+  String get hubAboutUpstream;
 
   /// No description provided for @hubValueSet.
   ///
@@ -21111,7 +21087,7 @@ abstract class L10n {
   /// No description provided for @iosFilesFolderHint.
   ///
   /// In zh, this message translates to:
-  /// **'文件 App 的 DSH Go 文件夹'**
+  /// **'文件 App 的 DeepOne 文件夹'**
   String get iosFilesFolderHint;
 
   /// No description provided for @iosSavingToFiles.
@@ -21153,13 +21129,13 @@ abstract class L10n {
   /// No description provided for @iosPluginsPermissionLocalThirdParty.
   ///
   /// In zh, this message translates to:
-  /// **'插件与 DSH 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n第三方提供，未经 DSH 官方审核。'**
+  /// **'插件与 DeepOne 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n第三方提供，未经 DeepOne 官方审核。'**
   String get iosPluginsPermissionLocalThirdParty;
 
   /// No description provided for @iosPluginsPermissionLocalTrusted.
   ///
   /// In zh, this message translates to:
-  /// **'插件与 DSH 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n请只装你信任的插件。'**
+  /// **'插件与 DeepOne 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n请只装你信任的插件。'**
   String get iosPluginsPermissionLocalTrusted;
 
   /// No description provided for @iosIconChanged.
@@ -21621,13 +21597,13 @@ abstract class L10n {
   /// No description provided for @iosSpeechCallEndNoRecognizer.
   ///
   /// In zh, this message translates to:
-  /// **'尚无可用的语音识别方式：请登录 DeepSeek 账号、填 API Key 或配置其他云端识别。\n\niOS 暂不支持下载本地语音模型。'**
+  /// **'尚无可用的语音识别方式：请登录 DeepOne 账号、填 API Key 或配置其他云端识别。\n\niOS 暂不支持下载本地语音模型。'**
   String get iosSpeechCallEndNoRecognizer;
 
   /// No description provided for @iosSpeechCallEndNoRecognizerSignedIn.
   ///
   /// In zh, this message translates to:
-  /// **'当前连接无法用已登录账号识别录音（如经 DSH Remote 中继）。\n\n请填 DeepSeek API Key 或配置其他云端识别（iOS 暂不支持本地语音模型）。'**
+  /// **'当前连接无法用已登录账号识别录音（如经 DeepOne Remote 中继）。\n\n请填 DeepOne API Key 或配置其他云端识别（iOS 暂不支持本地语音模型）。'**
   String get iosSpeechCallEndNoRecognizerSignedIn;
 
   /// No description provided for @iosPhoneLinkErrorPairingRejected.
@@ -22413,25 +22389,25 @@ abstract class L10n {
   /// No description provided for @livePublicRunning.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 正在干活'**
+  /// **'DeepOne 正在干活'**
   String get livePublicRunning;
 
   /// No description provided for @livePublicWaiting.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 在等你处理'**
+  /// **'DeepOne 在等你处理'**
   String get livePublicWaiting;
 
   /// No description provided for @livePublicDone.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 做完了'**
+  /// **'DeepOne 做完了'**
   String get livePublicDone;
 
   /// No description provided for @livePublicFailed.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 出错了'**
+  /// **'DeepOne 出错了'**
   String get livePublicFailed;
 
   /// No description provided for @liveSettingsTitle.
@@ -22539,7 +22515,7 @@ abstract class L10n {
   /// No description provided for @localEnvChooseTitle.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 在哪里运行？'**
+  /// **'DeepOne 在哪里运行？'**
   String get localEnvChooseTitle;
 
   /// No description provided for @localEnvChooseMessage.
@@ -22569,13 +22545,13 @@ abstract class L10n {
   /// No description provided for @localEnvRemoteDetail.
   ///
   /// In zh, this message translates to:
-  /// **'连接电脑或服务器上的 DSH'**
+  /// **'连接电脑或服务器上的 DeepOne'**
   String get localEnvRemoteDetail;
 
   /// No description provided for @localEnvUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'这台设备暂时不能在本机运行 DSH'**
+  /// **'这台设备暂时不能在本机运行 DeepOne'**
   String get localEnvUnavailable;
 
   /// No description provided for @localEnvUnsupported.
@@ -22599,7 +22575,7 @@ abstract class L10n {
   /// No description provided for @localEnvInstallMessage.
   ///
   /// In zh, this message translates to:
-  /// **'在这台手机上运行 DSH'**
+  /// **'在这台手机上运行 DeepOne'**
   String get localEnvInstallMessage;
 
   /// No description provided for @localEnvFactStorage.
@@ -22761,7 +22737,7 @@ abstract class L10n {
   /// No description provided for @localEnvChooseUseTitle.
   ///
   /// In zh, this message translates to:
-  /// **'想怎么用 dsh-Go？'**
+  /// **'想怎么用 DeepOne？'**
   String get localEnvChooseUseTitle;
 
   /// No description provided for @localEnvTavernTitle.
@@ -24153,7 +24129,7 @@ abstract class L10n {
   /// No description provided for @modeWorkSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'和 DSH 一起干活'**
+  /// **'和 DeepOne 一起干活'**
   String get modeWorkSubtitle;
 
   /// No description provided for @modeCompanionShort.
@@ -24465,7 +24441,7 @@ abstract class L10n {
   /// No description provided for @phoneDiagnosticsSaveHint.
   ///
   /// In zh, this message translates to:
-  /// **'存进 下载/DSH-Go'**
+  /// **'存进 下载/DeepOne'**
   String get phoneDiagnosticsSaveHint;
 
   /// No description provided for @phoneDiagnosticsNote.
@@ -24783,7 +24759,7 @@ abstract class L10n {
   /// No description provided for @phoneLogShareTitle.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 引擎日志'**
+  /// **'DeepOne 引擎日志'**
   String get phoneLogShareTitle;
 
   /// No description provided for @phoneLogCopyAll.
@@ -24963,7 +24939,7 @@ abstract class L10n {
   /// No description provided for @phoneActionLogEmptyHint.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 在手机上的每一步都会记在这里'**
+  /// **'DeepOne 在手机上的每一步都会记在这里'**
   String get phoneActionLogEmptyHint;
 
   /// No description provided for @phoneAppRuleDeny.
@@ -25101,7 +25077,7 @@ abstract class L10n {
   /// No description provided for @phoneAlwaysAllowWarning.
   ///
   /// In zh, this message translates to:
-  /// **'开启后，DSH 会跳过确认直接向这些应用发送内容，且发出无法撤回。'**
+  /// **'开启后，DeepOne 会跳过确认直接向这些应用发送内容，且发出无法撤回。'**
   String get phoneAlwaysAllowWarning;
 
   /// No description provided for @phoneAlwaysAllowConfirm.
@@ -25485,7 +25461,7 @@ abstract class L10n {
   /// No description provided for @phoneDndStartPairingStep.
   ///
   /// In zh, this message translates to:
-  /// **'回到这里点「开始配对」，DSH 会发一条通知。'**
+  /// **'回到这里点「开始配对」，DeepOne 会发一条通知。'**
   String get phoneDndStartPairingStep;
 
   /// No description provided for @phoneDndGetPairingCodeStep.
@@ -25497,7 +25473,7 @@ abstract class L10n {
   /// No description provided for @phoneDndEnterPairingCodeStep.
   ///
   /// In zh, this message translates to:
-  /// **'下拉通知栏把配对码填进 DSH 通知，配对后点「连接」。'**
+  /// **'下拉通知栏把配对码填进 DeepOne 通知，配对后点「连接」。'**
   String get phoneDndEnterPairingCodeStep;
 
   /// No description provided for @phoneDndStartPairing.
@@ -25653,7 +25629,7 @@ abstract class L10n {
   /// No description provided for @phoneOpenAccessibilityFailed.
   ///
   /// In zh, this message translates to:
-  /// **'打不开系统设置，请到「设置 → 无障碍」里找到 DSH'**
+  /// **'打不开系统设置，请到「设置 → 无障碍」里找到 DeepOne'**
   String get phoneOpenAccessibilityFailed;
 
   /// No description provided for @phoneOpenAppInfoFailed.
@@ -25887,7 +25863,7 @@ abstract class L10n {
   /// No description provided for @phoneControlReadScreenHint.
   ///
   /// In zh, this message translates to:
-  /// **'看看 DSH 读到了什么，不发给模型'**
+  /// **'看看 DeepOne 读到了什么，不发给模型'**
   String get phoneControlReadScreenHint;
 
   /// No description provided for @phoneControlEnableAccessibilityFirst.
@@ -26061,7 +26037,7 @@ abstract class L10n {
   /// No description provided for @phoneDisclosureIntro.
   ///
   /// In zh, this message translates to:
-  /// **'开启后，DSH 能看屏幕、帮你点按办事，先了解这几点：'**
+  /// **'开启后，DeepOne 能看屏幕、帮你点按办事，先了解这几点：'**
   String get phoneDisclosureIntro;
 
   /// No description provided for @phoneDisclosureRestartNote.
@@ -26133,7 +26109,7 @@ abstract class L10n {
   /// No description provided for @phoneRestrictedTryAccessibility.
   ///
   /// In zh, this message translates to:
-  /// **'先在「无障碍」里点一次 DSH 开关，弹出「受限制的设置」后点「确定」——这步做完才会出现下方选项。'**
+  /// **'先在「无障碍」里点一次 DeepOne 开关，弹出「受限制的设置」后点「确定」——这步做完才会出现下方选项。'**
   String get phoneRestrictedTryAccessibility;
 
   /// No description provided for @phoneRestrictedOpenInfoStep.
@@ -26145,7 +26121,7 @@ abstract class L10n {
   /// No description provided for @phoneRestrictedBackAccessibility.
   ///
   /// In zh, this message translates to:
-  /// **'回到「无障碍」，打开 DSH。'**
+  /// **'回到「无障碍」，打开 DeepOne。'**
   String get phoneRestrictedBackAccessibility;
 
   /// No description provided for @phoneRestrictedMenuStep.
@@ -26175,7 +26151,7 @@ abstract class L10n {
   /// No description provided for @phoneRestrictedHuaweiAccessibility.
   ///
   /// In zh, this message translates to:
-  /// **'华为 HarmonyOS 4 及更早版本通常无需此步，直接去「无障碍」开启 DSH 即可。'**
+  /// **'华为 HarmonyOS 4 及更早版本通常无需此步，直接去「无障碍」开启 DeepOne 即可。'**
   String get phoneRestrictedHuaweiAccessibility;
 
   /// No description provided for @phoneRestrictedVivoNote.
@@ -26193,7 +26169,7 @@ abstract class L10n {
   /// No description provided for @phoneRestrictedOppoNote.
   ///
   /// In zh, this message translates to:
-  /// **'ColorOS 若找不到该选项，请用自带「文件管理」找到 DSH 安装包覆盖安装一次（无需卸载，数据保留），再去开无障碍。'**
+  /// **'ColorOS 若找不到该选项，请用自带「文件管理」找到 DeepOne 安装包覆盖安装一次（无需卸载，数据保留），再去开无障碍。'**
   String get phoneRestrictedOppoNote;
 
   /// No description provided for @phoneRestrictedHuaweiNote.
@@ -26409,19 +26385,19 @@ abstract class L10n {
   /// No description provided for @phoneFailureStartup.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 启动失败'**
+  /// **'DeepOne 启动失败'**
   String get phoneFailureStartup;
 
   /// No description provided for @phoneFailureCrashedEarly.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 启动后很快崩溃了'**
+  /// **'DeepOne 启动后很快崩溃了'**
   String get phoneFailureCrashedEarly;
 
   /// No description provided for @phoneFailureCrashedLate.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 运行中崩溃了'**
+  /// **'DeepOne 运行中崩溃了'**
   String get phoneFailureCrashedLate;
 
   /// No description provided for @phoneFailureFatal.
@@ -26541,7 +26517,7 @@ abstract class L10n {
   /// No description provided for @phoneSafeRestoreIntro.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 会回到上次正常运行时的配置：'**
+  /// **'DeepOne 会回到上次正常运行时的配置：'**
   String get phoneSafeRestoreIntro;
 
   /// No description provided for @phoneSafeRestoreSettings.
@@ -26763,7 +26739,7 @@ abstract class L10n {
   /// No description provided for @phoneAppRulesLoosenTitle.
   ///
   /// In zh, this message translates to:
-  /// **'让 DSH 操作「{app}」？'**
+  /// **'让 DeepOne 操作「{app}」？'**
   String phoneAppRulesLoosenTitle(String app);
 
   /// No description provided for @phoneAppRulesSkipStepsTitle.
@@ -26823,7 +26799,7 @@ abstract class L10n {
   /// No description provided for @phoneControlRemoteHint.
   ///
   /// In zh, this message translates to:
-  /// **'「{host}」上的 DSH 操作不了这台手机，切回「本机」后可用'**
+  /// **'「{host}」上的 DeepOne 操作不了这台手机，切回「本机」后可用'**
   String phoneControlRemoteHint(String host);
 
   /// No description provided for @phoneRestrictedSubtitle.
@@ -26853,7 +26829,7 @@ abstract class L10n {
   /// No description provided for @phoneSafeRestoreAt.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 会回到 {when} 正常运行时的配置：'**
+  /// **'DeepOne 会回到 {when} 正常运行时的配置：'**
   String phoneSafeRestoreAt(String when);
 
   /// No description provided for @phoneSafeRestoreDisable.
@@ -26913,7 +26889,7 @@ abstract class L10n {
   /// No description provided for @phoneAppRulesLoosenBody.
   ///
   /// In zh, this message translates to:
-  /// **'银行、支付类 App 可能检测自动操作并限制登录或冻结账号；DSH 默认不输密码、不付款。'**
+  /// **'银行、支付类 App 可能检测自动操作并限制登录或冻结账号；DeepOne 默认不输密码、不付款。'**
   String get phoneAppRulesLoosenBody;
 
   /// No description provided for @phoneAppRulesSkipStepsBody.
@@ -27495,7 +27471,7 @@ abstract class L10n {
   /// No description provided for @phoneSelfCheckSaved.
   ///
   /// In zh, this message translates to:
-  /// **'报告已存入 下载/DSH-Go'**
+  /// **'报告已存入 下载/DeepOne'**
   String get phoneSelfCheckSaved;
 
   /// No description provided for @phoneSelfCheckSaveFailed.
@@ -28119,7 +28095,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillsEmpty.
   ///
   /// In zh, this message translates to:
-  /// **'还没有学会的技能。手机操控办成一件事后，DSH 会起草一份，等你收下。'**
+  /// **'还没有学会的技能。手机操控办成一件事后，DeepOne 会起草一份，等你收下。'**
   String get phoneSkillsEmpty;
 
   /// No description provided for @phoneSkillsDraftsEmpty.
@@ -28131,7 +28107,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillsFootnote.
   ///
   /// In zh, this message translates to:
-  /// **'技能是给 DSH 看的做事说明：下次做同类的事，它会先读一遍再动手。用得越多，它越熟练。'**
+  /// **'技能是给 DeepOne 看的做事说明：下次做同类的事，它会先读一遍再动手。用得越多，它越熟练。'**
   String get phoneSkillsFootnote;
 
   /// No description provided for @phoneSkillStateActive.
@@ -28161,7 +28137,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillSourceWritten.
   ///
   /// In zh, this message translates to:
-  /// **'你让 DSH 写的'**
+  /// **'你让 DeepOne 写的'**
   String get phoneSkillSourceWritten;
 
   /// No description provided for @phoneSkillUse.
@@ -28173,13 +28149,13 @@ abstract class L10n {
   /// No description provided for @phoneSkillLearnedTitle.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 学会了一个新做法'**
+  /// **'DeepOne 学会了一个新做法'**
   String get phoneSkillLearnedTitle;
 
   /// No description provided for @phoneSkillUpdateTitle.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 想改进「{name}」'**
+  /// **'DeepOne 想改进「{name}」'**
   String phoneSkillUpdateTitle(String name);
 
   /// No description provided for @phoneSkillAccept.
@@ -28233,7 +28209,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillLegacyHint.
   ///
   /// In zh, this message translates to:
-  /// **'旧版存下的模板，DSH 不会用它们，可以删掉'**
+  /// **'旧版存下的模板，DeepOne 不会用它们，可以删掉'**
   String get phoneSkillLegacyHint;
 
   /// No description provided for @phoneSkillDelete.
@@ -28251,7 +28227,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillDeleteBody.
   ///
   /// In zh, this message translates to:
-  /// **'删了以后 DSH 不再用它做事。'**
+  /// **'删了以后 DeepOne 不再用它做事。'**
   String get phoneSkillDeleteBody;
 
   /// No description provided for @phoneSkillRestore.
@@ -28329,7 +28305,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillEditHint.
   ///
   /// In zh, this message translates to:
-  /// **'具体的人名、号码、内容写成 <参数>，DSH 做事时会按这次的要求填进去。'**
+  /// **'具体的人名、号码、内容写成 <参数>，DeepOne 做事时会按这次的要求填进去。'**
   String get phoneSkillEditHint;
 
   /// No description provided for @phoneSkillRecent.
@@ -30141,7 +30117,7 @@ abstract class L10n {
   /// No description provided for @pluginsDshOfficial.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 官方'**
+  /// **'DeepOne 官方'**
   String get pluginsDshOfficial;
 
   /// No description provided for @pluginsOfficialToggleOnly.
@@ -30165,7 +30141,7 @@ abstract class L10n {
   /// No description provided for @pluginsPluginsDescription.
   ///
   /// In zh, this message translates to:
-  /// **'插件能给 DSH 加工具、记忆和模型'**
+  /// **'插件能给 DeepOne 加工具、记忆和模型'**
   String get pluginsPluginsDescription;
 
   /// No description provided for @pluginsBrowseMarket.
@@ -30273,7 +30249,7 @@ abstract class L10n {
   /// No description provided for @pluginsInstalledRemoteRestart.
   ///
   /// In zh, this message translates to:
-  /// **'已安装「{name}」，重启{host}上的 DSH 后生效'**
+  /// **'已安装「{name}」，重启{host}上的 DeepOne 后生效'**
   String pluginsInstalledRemoteRestart(String name, String host);
 
   /// No description provided for @pluginsInstalledNamed.
@@ -30327,7 +30303,7 @@ abstract class L10n {
   /// No description provided for @pluginsBuildScriptWarning.
   ///
   /// In zh, this message translates to:
-  /// **'脚本将以 DSH 权限在{host}运行，可读写文件和联网。\n\n仅在你信任此插件时允许。'**
+  /// **'脚本将以 DeepOne 权限在{host}运行，可读写文件和联网。\n\n仅在你信任此插件时允许。'**
   String pluginsBuildScriptWarning(String host);
 
   /// No description provided for @pluginsThisDevice.
@@ -30399,7 +30375,7 @@ abstract class L10n {
   /// No description provided for @pluginsCommandAfterInstall.
   ///
   /// In zh, this message translates to:
-  /// **'装好后重启那台电脑上的 DSH，再回来刷新'**
+  /// **'装好后重启那台电脑上的 DeepOne，再回来刷新'**
   String get pluginsCommandAfterInstall;
 
   /// No description provided for @pluginsError.
@@ -30591,19 +30567,19 @@ abstract class L10n {
   /// No description provided for @pluginsNotDshPlugin.
   ///
   /// In zh, this message translates to:
-  /// **'不是 DSH 插件，无法加载'**
+  /// **'不是 DeepOne 插件，无法加载'**
   String get pluginsNotDshPlugin;
 
   /// No description provided for @pluginsIncompatible.
   ///
   /// In zh, this message translates to:
-  /// **'与当前 DSH 版本不兼容，未加载'**
+  /// **'与当前 DeepOne 版本不兼容，未加载'**
   String get pluginsIncompatible;
 
   /// No description provided for @pluginsRequiresDshVersion.
   ///
   /// In zh, this message translates to:
-  /// **'需要 DSH {requiredVersion}，当前 {currentVersion}，未加载'**
+  /// **'需要 DeepOne {requiredVersion}，当前 {currentVersion}，未加载'**
   String pluginsRequiresDshVersion(String requiredVersion, String currentVersion);
 
   /// No description provided for @pluginsLoadFailure.
@@ -31449,7 +31425,7 @@ abstract class L10n {
   /// No description provided for @pluginsRemoteRestartToApply.
   ///
   /// In zh, this message translates to:
-  /// **'重启{host}上的 DSH 后生效'**
+  /// **'重启{host}上的 DeepOne 后生效'**
   String pluginsRemoteRestartToApply(String host);
 
   /// No description provided for @pluginsImportedCount.
@@ -31653,7 +31629,7 @@ abstract class L10n {
   /// No description provided for @pluginsUninstalledRestartRemote.
   ///
   /// In zh, this message translates to:
-  /// **'已卸载「{title}」，重启{host}上的 DSH 后完全移除'**
+  /// **'已卸载「{title}」，重启{host}上的 DeepOne 后完全移除'**
   String pluginsUninstalledRestartRemote(String title, String host);
 
   /// No description provided for @pluginsEnableFailed.
@@ -31677,7 +31653,7 @@ abstract class L10n {
   /// No description provided for @pluginsEnabledRestartRemote.
   ///
   /// In zh, this message translates to:
-  /// **'已启用，重启{host}上的 DSH 后生效'**
+  /// **'已启用，重启{host}上的 DeepOne 后生效'**
   String pluginsEnabledRestartRemote(String host);
 
   /// No description provided for @pluginsDisabledRestartLocal.
@@ -31689,37 +31665,37 @@ abstract class L10n {
   /// No description provided for @pluginsDisabledRestartRemote.
   ///
   /// In zh, this message translates to:
-  /// **'已停用，重启{host}上的 DSH 后生效'**
+  /// **'已停用，重启{host}上的 DeepOne 后生效'**
   String pluginsDisabledRestartRemote(String host);
 
   /// No description provided for @pluginsRelayCommandInstruction.
   ///
   /// In zh, this message translates to:
-  /// **'经 DSH Remote 中转时仅支持开关插件，请在{host}终端运行：'**
+  /// **'经 DeepOne Remote 中转时仅支持开关插件，请在{host}终端运行：'**
   String pluginsRelayCommandInstruction(String host);
 
   /// No description provided for @pluginsPermissionLocalThirdParty.
   ///
   /// In zh, this message translates to:
-  /// **'插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n由第三方提供，DSH 官方未审核。'**
+  /// **'插件以 DeepOne 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n由第三方提供，DeepOne 官方未审核。'**
   String get pluginsPermissionLocalThirdParty;
 
   /// No description provided for @pluginsPermissionLocalTrusted.
   ///
   /// In zh, this message translates to:
-  /// **'插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n请只安装你信任的插件。'**
+  /// **'插件以 DeepOne 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n请只安装你信任的插件。'**
   String get pluginsPermissionLocalTrusted;
 
   /// No description provided for @pluginsPermissionRemoteThirdParty.
   ///
   /// In zh, this message translates to:
-  /// **'插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n由第三方提供，DSH 官方未审核。'**
+  /// **'插件以 DeepOne 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n由第三方提供，DeepOne 官方未审核。'**
   String get pluginsPermissionRemoteThirdParty;
 
   /// No description provided for @pluginsPermissionRemoteTrusted.
   ///
   /// In zh, this message translates to:
-  /// **'插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n请只安装你信任的插件。'**
+  /// **'插件以 DeepOne 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n请只安装你信任的插件。'**
   String get pluginsPermissionRemoteTrusted;
 
   /// No description provided for @pluginsSelectedQrCount.
@@ -32913,25 +32889,25 @@ abstract class L10n {
   /// No description provided for @remoteManagedHelp.
   ///
   /// In zh, this message translates to:
-  /// **'自动启动或复用托管 DSH；若已有实例无法复用，不会自动替换。'**
+  /// **'自动启动或复用托管 DeepOne；若已有实例无法复用，不会自动替换。'**
   String get remoteManagedHelp;
 
   /// No description provided for @remoteAttachOnlyHelp.
   ///
   /// In zh, this message translates to:
-  /// **'仅转发到远端 127.0.0.1 指定端口，不启停或重启 DSH。'**
+  /// **'仅转发到远端 127.0.0.1 指定端口，不启停或重启 DeepOne。'**
   String get remoteAttachOnlyHelp;
 
   /// No description provided for @remoteDshPort.
   ///
   /// In zh, this message translates to:
-  /// **'远端 DSH 端口'**
+  /// **'远端 DeepOne 端口'**
   String get remoteDshPort;
 
   /// No description provided for @remoteDshToken.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 登录令牌'**
+  /// **'DeepOne 登录令牌'**
   String get remoteDshToken;
 
   /// No description provided for @remoteDshTokenHelp.
@@ -32943,7 +32919,7 @@ abstract class L10n {
   /// No description provided for @remoteAttachWorkingDirectoryHelp.
   ///
   /// In zh, this message translates to:
-  /// **'既有实例不自动探测目录；请填远端绝对路径，留空则用 DSH 默认目录。'**
+  /// **'既有实例不自动探测目录；请填远端绝对路径，留空则用 DeepOne 默认目录。'**
   String get remoteAttachWorkingDirectoryHelp;
 
   /// No description provided for @remoteSshCompression.
@@ -32961,31 +32937,31 @@ abstract class L10n {
   /// No description provided for @remoteRestartManaged.
   ///
   /// In zh, this message translates to:
-  /// **'重启托管 DSH'**
+  /// **'重启托管 DeepOne'**
   String get remoteRestartManaged;
 
   /// No description provided for @remoteRestartManagedWarning.
   ///
   /// In zh, this message translates to:
-  /// **'将停止并重启 App 记录的远端 DSH，可能中断其他客户端和进行中的对话。\n\n请确认无人使用后再继续。普通测试连接不会触发此操作。'**
+  /// **'将停止并重启 App 记录的远端 DeepOne，可能中断其他客户端和进行中的对话。\n\n请确认无人使用后再继续。普通测试连接不会触发此操作。'**
   String get remoteRestartManagedWarning;
 
   /// No description provided for @remoteErrSharedInstance.
   ///
   /// In zh, this message translates to:
-  /// **'远端托管 DSH 仍在运行，但启动命令不一致或缺少启动日志。\n\n为保护共享实例未自动重启。请核对配置、改用「只连接」，或在「编辑主机」中手动选择「重启托管 DSH」。'**
+  /// **'远端托管 DeepOne 仍在运行，但启动命令不一致或缺少启动日志。\n\n为保护共享实例未自动重启。请核对配置、改用「只连接」，或在「编辑主机」中手动选择「重启托管 DeepOne」。'**
   String get remoteErrSharedInstance;
 
   /// No description provided for @remoteErrAttachSettings.
   ///
   /// In zh, this message translates to:
-  /// **'请填写有效的远端 DSH 端口和登录令牌'**
+  /// **'请填写有效的远端 DeepOne 端口和登录令牌'**
   String get remoteErrAttachSettings;
 
   /// No description provided for @remoteDshAttached.
   ///
   /// In zh, this message translates to:
-  /// **'已连接既有 DSH'**
+  /// **'已连接既有 DeepOne'**
   String get remoteDshAttached;
 
   /// No description provided for @remoteConnectionSettings.
@@ -33021,7 +32997,7 @@ abstract class L10n {
   /// No description provided for @remoteStepStartDsh.
   ///
   /// In zh, this message translates to:
-  /// **'启动 DSH'**
+  /// **'启动 DeepOne'**
   String get remoteStepStartDsh;
 
   /// No description provided for @remoteStepTunnel.
@@ -33087,13 +33063,13 @@ abstract class L10n {
   /// No description provided for @remoteErrHostRemoved.
   ///
   /// In zh, this message translates to:
-  /// **'{name} 已不在你的 DSH Remote 账号下'**
+  /// **'{name} 已不在你的 DeepOne Remote 账号下'**
   String remoteErrHostRemoved(String name);
 
   /// No description provided for @remoteErrRelaySignInExpired.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Remote 登录已失效'**
+  /// **'DeepOne Remote 登录已失效'**
   String get remoteErrRelaySignInExpired;
 
   /// No description provided for @remoteErrIdentityKeyChanged.
@@ -33123,7 +33099,7 @@ abstract class L10n {
   /// No description provided for @remoteErrHostNotOwned.
   ///
   /// In zh, this message translates to:
-  /// **'主机不在你的 DSH Remote 账号下'**
+  /// **'主机不在你的 DeepOne Remote 账号下'**
   String get remoteErrHostNotOwned;
 
   /// No description provided for @remoteErrUpdateNeeded.
@@ -33135,7 +33111,7 @@ abstract class L10n {
   /// No description provided for @remoteErrVersionIncompatible.
   ///
   /// In zh, this message translates to:
-  /// **'主机上的 DSH 或远程插件需要更新'**
+  /// **'主机上的 DeepOne 或远程插件需要更新'**
   String get remoteErrVersionIncompatible;
 
   /// No description provided for @remoteErrSignInTimeout.
@@ -33207,13 +33183,13 @@ abstract class L10n {
   /// No description provided for @remoteBootstrapReusePort.
   ///
   /// In zh, this message translates to:
-  /// **'复用已在运行的 DSH（端口 {port}）'**
+  /// **'复用已在运行的 DeepOne（端口 {port}）'**
   String remoteBootstrapReusePort(int port);
 
   /// No description provided for @remoteBootstrapStarting.
   ///
   /// In zh, this message translates to:
-  /// **'正在远端启动 DSH…'**
+  /// **'正在远端启动 DeepOne…'**
   String get remoteBootstrapStarting;
 
   /// No description provided for @remoteErrCommandNotFound.
@@ -33237,19 +33213,19 @@ abstract class L10n {
   /// No description provided for @remoteErrDshStartTimeout.
   ///
   /// In zh, this message translates to:
-  /// **'远端 DSH 启动超时'**
+  /// **'远端 DeepOne 启动超时'**
   String get remoteErrDshStartTimeout;
 
   /// No description provided for @remoteErrDshExited.
   ///
   /// In zh, this message translates to:
-  /// **'远端 DSH 启动后立即退出'**
+  /// **'远端 DeepOne 启动后立即退出'**
   String get remoteErrDshExited;
 
   /// No description provided for @remoteErrDshStart.
   ///
   /// In zh, this message translates to:
-  /// **'没能在远端启动 DSH'**
+  /// **'没能在远端启动 DeepOne'**
   String get remoteErrDshStart;
 
   /// No description provided for @remoteExitCode.
@@ -33285,55 +33261,55 @@ abstract class L10n {
   /// No description provided for @remoteCheckingDsh.
   ///
   /// In zh, this message translates to:
-  /// **'检查远端的 DSH…'**
+  /// **'检查远端的 DeepOne…'**
   String get remoteCheckingDsh;
 
   /// No description provided for @remoteErrDshPort.
   ///
   /// In zh, this message translates to:
-  /// **'远端 DSH 端口连不上'**
+  /// **'远端 DeepOne 端口连不上'**
   String get remoteErrDshPort;
 
   /// No description provided for @remoteDshReused.
   ///
   /// In zh, this message translates to:
-  /// **'复用了远端已在运行的 DSH'**
+  /// **'复用了远端已在运行的 DeepOne'**
   String get remoteDshReused;
 
   /// No description provided for @remoteDshStarted.
   ///
   /// In zh, this message translates to:
-  /// **'已在远端启动 DSH'**
+  /// **'已在远端启动 DeepOne'**
   String get remoteDshStarted;
 
   /// No description provided for @remoteErrDshTokenRejected.
   ///
   /// In zh, this message translates to:
-  /// **'远端 DSH 拒绝了登录令牌，未自动重启。请检查令牌，或在「编辑主机」中手动重启托管实例'**
+  /// **'远端 DeepOne 拒绝了登录令牌，未自动重启。请检查令牌，或在「编辑主机」中手动重启托管实例'**
   String get remoteErrDshTokenRejected;
 
   /// No description provided for @remoteErrDshSignIn.
   ///
   /// In zh, this message translates to:
-  /// **'没能登录远端 DSH'**
+  /// **'没能登录远端 DeepOne'**
   String get remoteErrDshSignIn;
 
   /// No description provided for @remoteErrDshTunnel.
   ///
   /// In zh, this message translates to:
-  /// **'没能通过隧道连接 DSH'**
+  /// **'没能通过隧道连接 DeepOne'**
   String get remoteErrDshTunnel;
 
   /// No description provided for @remoteErrDshSignInExpired.
   ///
   /// In zh, this message translates to:
-  /// **'远端 DSH 登录已失效'**
+  /// **'远端 DeepOne 登录已失效'**
   String get remoteErrDshSignInExpired;
 
   /// No description provided for @remoteErrDshStopped.
   ///
   /// In zh, this message translates to:
-  /// **'远端 DSH 已停止运行'**
+  /// **'远端 DeepOne 已停止运行'**
   String get remoteErrDshStopped;
 
   /// No description provided for @remoteErrSshDisconnected.
@@ -34287,7 +34263,7 @@ abstract class L10n {
   /// No description provided for @remoteThisPhoneDsh.
   ///
   /// In zh, this message translates to:
-  /// **'这台手机上的 DSH'**
+  /// **'这台手机上的 DeepOne'**
   String get remoteThisPhoneDsh;
 
   /// No description provided for @remoteRemoteLabel.
@@ -34305,7 +34281,7 @@ abstract class L10n {
   /// No description provided for @remoteRelaySwitchWarning.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Remote 一次只连一台主机，切换会断开上一台'**
+  /// **'DeepOne Remote 一次只连一台主机，切换会断开上一台'**
   String get remoteRelaySwitchWarning;
 
   /// No description provided for @remoteConnectComputer.
@@ -34323,7 +34299,7 @@ abstract class L10n {
   /// No description provided for @remoteConnectionMethods.
   ///
   /// In zh, this message translates to:
-  /// **'通过 SSH 或 DSH Remote'**
+  /// **'通过 SSH 或 DeepOne Remote'**
   String get remoteConnectionMethods;
 
   /// No description provided for @remoteRelayLoginRequired.
@@ -34389,7 +34365,7 @@ abstract class L10n {
   /// No description provided for @remoteHostsIntro.
   ///
   /// In zh, this message translates to:
-  /// **'在手机上接着用电脑或服务器上的 DSH'**
+  /// **'在手机上接着用电脑或服务器上的 DeepOne'**
   String get remoteHostsIntro;
 
   /// No description provided for @remoteSshHosts.
@@ -34401,7 +34377,7 @@ abstract class L10n {
   /// No description provided for @remoteSshRequirements.
   ///
   /// In zh, this message translates to:
-  /// **'需要那台主机开着 SSH，并装好 DSH'**
+  /// **'需要那台主机开着 SSH，并装好 DeepOne'**
   String get remoteSshRequirements;
 
   /// No description provided for @remoteAddSshHost.
@@ -34521,7 +34497,7 @@ abstract class L10n {
   /// No description provided for @remoteHostOfflineHint.
   ///
   /// In zh, this message translates to:
-  /// **'「{name}」离线中，请在电脑上启动 DSH 后重试'**
+  /// **'「{name}」离线中，请在电脑上启动 DeepOne 后重试'**
   String remoteHostOfflineHint(String name);
 
   /// No description provided for @remoteRefreshHosts.
@@ -34551,25 +34527,25 @@ abstract class L10n {
   /// No description provided for @remoteRelaySetupHelp.
   ///
   /// In zh, this message translates to:
-  /// **'在主机的 DSH 里装好远程插件并登录'**
+  /// **'在主机的 DeepOne 里装好远程插件并登录'**
   String get remoteRelaySetupHelp;
 
   /// No description provided for @remoteRelaySignOutTitle.
   ///
   /// In zh, this message translates to:
-  /// **'退出 DSH Remote？'**
+  /// **'退出 DeepOne Remote？'**
   String get remoteRelaySignOutTitle;
 
   /// No description provided for @remoteRelaySignOutBody.
   ///
   /// In zh, this message translates to:
-  /// **'将从账号移除这台手机；主机上的 DSH 和对话不受影响，随时可重登。'**
+  /// **'将从账号移除这台手机；主机上的 DeepOne 和对话不受影响，随时可重登。'**
   String get remoteRelaySignOutBody;
 
   /// No description provided for @remoteRelaySignInTitle.
   ///
   /// In zh, this message translates to:
-  /// **'登录 DSH Remote'**
+  /// **'登录 DeepOne Remote'**
   String get remoteRelaySignInTitle;
 
   /// No description provided for @remoteRelaySignInHelp.
@@ -34665,7 +34641,7 @@ abstract class L10n {
   /// No description provided for @remoteDeleteHostBody.
   ///
   /// In zh, this message translates to:
-  /// **'将删除这台主机的配置及手机上保存的密码与私钥；主机上的 DSH 和对话不受影响。'**
+  /// **'将删除这台主机的配置及手机上保存的密码与私钥；主机上的 DeepOne 和对话不受影响。'**
   String get remoteDeleteHostBody;
 
   /// No description provided for @remoteErrReadKey.
@@ -34695,7 +34671,7 @@ abstract class L10n {
   /// No description provided for @remoteSshHostIntro.
   ///
   /// In zh, this message translates to:
-  /// **'连接你电脑或服务器上的 DSH'**
+  /// **'连接你电脑或服务器上的 DeepOne'**
   String get remoteSshHostIntro;
 
   /// No description provided for @remoteHostBasicInfo.
@@ -35373,7 +35349,7 @@ abstract class L10n {
   /// No description provided for @remoteSshInstallCommand.
   ///
   /// In zh, this message translates to:
-  /// **'还没装 DSH？在主机上运行 {command}'**
+  /// **'还没装 DeepOne？在主机上运行 {command}'**
   String remoteSshInstallCommand(String command);
 
   /// Under the DSH Remote card; project is the upstream GitHub project (liguobao/ds-harness-remote), drawn as a link.
@@ -35649,7 +35625,7 @@ abstract class L10n {
   /// No description provided for @remotePairEntryHint.
   ///
   /// In zh, this message translates to:
-  /// **'扫电脑上 Remote 插件的二维码，免注册 Remote 账号（需先登录 DeepSeek）'**
+  /// **'扫电脑上 Remote 插件的二维码，免注册 Remote 账号（需先登录 DeepOne）'**
   String get remotePairEntryHint;
 
   /// No description provided for @remotePairAddComputer.
@@ -35667,19 +35643,19 @@ abstract class L10n {
   /// No description provided for @remotePairSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'免注册 Remote 账号，不传 DeepSeek 密码或登录凭据'**
+  /// **'免注册 Remote 账号，不传 DeepOne 密码或登录凭据'**
   String get remotePairSubtitle;
 
   /// No description provided for @remotePairNeedsDeepSeek.
   ///
   /// In zh, this message translates to:
-  /// **'先登录 DeepSeek 账号'**
+  /// **'先登录 DeepOne 账号'**
   String get remotePairNeedsDeepSeek;
 
   /// No description provided for @remotePairNeedsDeepSeekBody.
   ///
   /// In zh, this message translates to:
-  /// **'请先在 DeepOne 登录 DeepSeek 账号。\n\n配对只附带账号 ID 来标记这台手机，不传密码、Cookie 或 Token。'**
+  /// **'请先登录 DeepOne 账号。\n\n配对只附带账号 ID 来标记这台手机，不传密码、Cookie 或 Token。'**
   String get remotePairNeedsDeepSeekBody;
 
   /// No description provided for @remotePairScanHint.
@@ -36003,19 +35979,19 @@ abstract class L10n {
   /// No description provided for @remoteWebTitle.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Web'**
+  /// **'DeepOne Web'**
   String get remoteWebTitle;
 
   /// No description provided for @remoteWebOpening.
   ///
   /// In zh, this message translates to:
-  /// **'正在打开 DSH Web…'**
+  /// **'正在打开 DeepOne Web…'**
   String get remoteWebOpening;
 
   /// No description provided for @remoteWebFailed.
   ///
   /// In zh, this message translates to:
-  /// **'没能打开 DSH Web'**
+  /// **'没能打开 DeepOne Web'**
   String get remoteWebFailed;
 
   /// No description provided for @remoteWebRefresh.
@@ -36039,7 +36015,7 @@ abstract class L10n {
   /// No description provided for @remoteWebHostNotReady.
   ///
   /// In zh, this message translates to:
-  /// **'主机网页版尚未就绪。请启动 DSH Web，并将 Remote 插件更新到 0.6.6 或更新版本。'**
+  /// **'主机网页版尚未就绪。请启动 DeepOne Web，并将 Remote 插件更新到 0.6.6 或更新版本。'**
   String get remoteWebHostNotReady;
 
   /// No description provided for @remoteWebReconnect.
@@ -36354,12 +36330,6 @@ abstract class L10n {
   /// **'外观,配色,颜色,主题色,强调色,图标'**
   String get searchKwTheme;
 
-  /// No description provided for @searchKwPets.
-  ///
-  /// In zh, this message translates to:
-  /// **'宠物,小鲸,桌宠,悬浮,鲸鱼'**
-  String get searchKwPets;
-
   /// No description provided for @searchKwPerformance.
   ///
   /// In zh, this message translates to:
@@ -36417,7 +36387,7 @@ abstract class L10n {
   /// No description provided for @searchKwEngine.
   ///
   /// In zh, this message translates to:
-  /// **'引擎,运行环境,启动,停止,重启,DSH'**
+  /// **'引擎,运行环境,启动,停止,重启,DeepOne'**
   String get searchKwEngine;
 
   /// No description provided for @searchKwBackground.
@@ -36507,7 +36477,7 @@ abstract class L10n {
   /// No description provided for @searchKwRemote.
   ///
   /// In zh, this message translates to:
-  /// **'远程,SSH,电脑,服务器,DSH Remote,连接电脑'**
+  /// **'远程,SSH,电脑,服务器,DeepOne Remote,连接电脑'**
   String get searchKwRemote;
 
   /// No description provided for @searchKwPermission.
@@ -36600,18 +36570,6 @@ abstract class L10n {
   /// **'版本号,关于'**
   String get searchKwVersion;
 
-  /// No description provided for @searchKwUpdate.
-  ///
-  /// In zh, this message translates to:
-  /// **'更新,升级,新版本'**
-  String get searchKwUpdate;
-
-  /// No description provided for @searchKwUpdateAuto.
-  ///
-  /// In zh, this message translates to:
-  /// **'自动更新,检查更新'**
-  String get searchKwUpdateAuto;
-
   /// No description provided for @searchKwHelp.
   ///
   /// In zh, this message translates to:
@@ -36623,12 +36581,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'交流群,QQ 群,论坛,反馈'**
   String get searchKwCommunity;
-
-  /// No description provided for @searchKwStar.
-  ///
-  /// In zh, this message translates to:
-  /// **'GitHub,星标,点赞'**
-  String get searchKwStar;
 
   /// No description provided for @searchKwLicenses.
   ///
@@ -36969,7 +36921,7 @@ abstract class L10n {
   /// No description provided for @searchKwAbout.
   ///
   /// In zh, this message translates to:
-  /// **'关于,版本,更新,许可,dsh-go'**
+  /// **'关于,版本,更新,许可,deepone'**
   String get searchKwAbout;
 
   /// No description provided for @searchKwPhoneConfirmEntry.
@@ -37014,173 +36966,11 @@ abstract class L10n {
   /// **'左滑,快捷入口,手势,滑动,目录,自定义目录,快捷,常用入口'**
   String get searchKwQuickPanel;
 
-  /// No description provided for @selfUpdateTransport.
+  /// No description provided for @searchKwPets.
   ///
   /// In zh, this message translates to:
-  /// **'安装路线'**
-  String get selfUpdateTransport;
-
-  /// No description provided for @selfUpdateSystem.
-  ///
-  /// In zh, this message translates to:
-  /// **'正常安装（默认）'**
-  String get selfUpdateSystem;
-
-  /// No description provided for @selfUpdateShizuku.
-  ///
-  /// In zh, this message translates to:
-  /// **'Shizuku'**
-  String get selfUpdateShizuku;
-
-  /// No description provided for @selfUpdateAdb.
-  ///
-  /// In zh, this message translates to:
-  /// **'本机 ADB'**
-  String get selfUpdateAdb;
-
-  /// No description provided for @selfUpdateSecurityNote.
-  ///
-  /// In zh, this message translates to:
-  /// **'所有方式都受签名和系统安全策略限制，不保证跳过扫描。不支持 root，失败也不会自动换路线。'**
-  String get selfUpdateSecurityNote;
-
-  /// No description provided for @selfUpdateNativeConfirm.
-  ///
-  /// In zh, this message translates to:
-  /// **'仅安装校验通过的本应用更新，仍需系统弹窗确认。授权 Shizuku 不等于直接安装，也无需开手机操控。'**
-  String get selfUpdateNativeConfirm;
-
-  /// No description provided for @selfUpdateAuthorize.
-  ///
-  /// In zh, this message translates to:
-  /// **'申请更新用 Shizuku 授权'**
-  String get selfUpdateAuthorize;
-
-  /// No description provided for @selfUpdateRefresh.
-  ///
-  /// In zh, this message translates to:
-  /// **'刷新通道状态'**
-  String get selfUpdateRefresh;
-
-  /// No description provided for @selfUpdateShizukuStatus.
-  ///
-  /// In zh, this message translates to:
-  /// **'Shizuku：{status}'**
-  String selfUpdateShizukuStatus(String status);
-
-  /// No description provided for @selfUpdateReady.
-  ///
-  /// In zh, this message translates to:
-  /// **'已授权'**
-  String get selfUpdateReady;
-
-  /// No description provided for @selfUpdatePermissionRequired.
-  ///
-  /// In zh, this message translates to:
-  /// **'请先安装、启动并授权 Shizuku'**
-  String get selfUpdatePermissionRequired;
-
-  /// No description provided for @selfUpdateUnsupportedIdentity.
-  ///
-  /// In zh, this message translates to:
-  /// **'仅支持 shell (UID 2000)，不支持 root 或其他身份'**
-  String get selfUpdateUnsupportedIdentity;
-
-  /// No description provided for @selfUpdateAdbHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'复用本机无线调试配对，点安装才连接，无需开手机操控或 AI Shell。配对码和端口不保存、不记日志。'**
-  String get selfUpdateAdbHint;
-
-  /// No description provided for @selfUpdatePairing.
-  ///
-  /// In zh, this message translates to:
-  /// **'打开 Android Shell 配对引导'**
-  String get selfUpdatePairing;
-
-  /// No description provided for @selfUpdateAdbPaired.
-  ///
-  /// In zh, this message translates to:
-  /// **'本机 ADB 已配对'**
-  String get selfUpdateAdbPaired;
-
-  /// No description provided for @selfUpdateAdbNotPaired.
-  ///
-  /// In zh, this message translates to:
-  /// **'本机 ADB 尚未配对'**
-  String get selfUpdateAdbNotPaired;
-
-  /// No description provided for @selfUpdatePendingTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在核实安装结果'**
-  String get selfUpdatePendingTitle;
-
-  /// No description provided for @selfUpdatePendingMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'系统可能还在安装，不会自动重试或换路线。看一眼系统提示，再点下方核实状态。'**
-  String get selfUpdatePendingMessage;
-
-  /// No description provided for @selfUpdateUnknownTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'安装结果未知'**
-  String get selfUpdateUnknownTitle;
-
-  /// No description provided for @selfUpdateUnknownMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'超时或断开不代表安装失败，不会自动重试或换路线。先核实一下实际安装状态。'**
-  String get selfUpdateUnknownMessage;
-
-  /// No description provided for @selfUpdateReadResult.
-  ///
-  /// In zh, this message translates to:
-  /// **'读取实际安装状态'**
-  String get selfUpdateReadResult;
-
-  /// No description provided for @selfUpdateVerifiedTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'已核实当前安装版本'**
-  String get selfUpdateVerifiedTitle;
-
-  /// No description provided for @selfUpdateVerifiedVersion.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前已是 {version}（构建 {code}），原生层核验通过。'**
-  String selfUpdateVerifiedVersion(String version, int code);
-
-  /// No description provided for @selfUpdateFailedTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'安装未完成'**
-  String get selfUpdateFailedTitle;
-
-  /// No description provided for @selfUpdateFailedMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'本次安装失败。先看系统提示和错误码，再手动选一条安装路线重试。'**
-  String get selfUpdateFailedMessage;
-
-  /// No description provided for @selfUpdateErrorCode.
-  ///
-  /// In zh, this message translates to:
-  /// **'错误码：{code}'**
-  String selfUpdateErrorCode(String code);
-
-  /// No description provided for @selfUpdateEndWaiting.
-  ///
-  /// In zh, this message translates to:
-  /// **'结束本次等待'**
-  String get selfUpdateEndWaiting;
-
-  /// No description provided for @selfUpdateEndWaitingNote.
-  ///
-  /// In zh, this message translates to:
-  /// **'确认系统已经不在安装再点结束。这只是清掉等待记录，不会取消系统安装或自动重试，重装仍需系统确认。'**
-  String get selfUpdateEndWaitingNote;
+  /// **'宠物,小鲸,桌宠,悬浮,鲸鱼'**
+  String get searchKwPets;
 
   /// No description provided for @backupRecordFailed.
   ///
@@ -37545,7 +37335,7 @@ abstract class L10n {
   /// No description provided for @setupAwaitSignIn.
   ///
   /// In zh, this message translates to:
-  /// **'就绪后自动打开 DeepSeek 登录'**
+  /// **'就绪后自动打开 DeepOne 登录'**
   String get setupAwaitSignIn;
 
   /// No description provided for @shellApiKeyPrefixWarning.
@@ -37641,13 +37431,13 @@ abstract class L10n {
   /// No description provided for @shellConnectDeepSeek.
   ///
   /// In zh, this message translates to:
-  /// **'连接 DeepSeek'**
+  /// **'连接 DeepOne'**
   String get shellConnectDeepSeek;
 
   /// No description provided for @shellConnectDeepSeekMessage.
   ///
   /// In zh, this message translates to:
-  /// **'登录 DeepSeek 账号即可开始，无需 API Key'**
+  /// **'登录 DeepOne 账号即可开始，无需 API Key'**
   String get shellConnectDeepSeekMessage;
 
   /// No description provided for @shellAccountSignInUnsupported.
@@ -37659,7 +37449,7 @@ abstract class L10n {
   /// No description provided for @shellSignInDeepSeek.
   ///
   /// In zh, this message translates to:
-  /// **'用 DeepSeek 账号登录'**
+  /// **'用 DeepOne 账号登录'**
   String get shellSignInDeepSeek;
 
   /// No description provided for @shellUseApiKey.
@@ -38841,7 +38631,7 @@ abstract class L10n {
   /// No description provided for @shellConfigUnknownSlot.
   ///
   /// In zh, this message translates to:
-  /// **'当前 DSH 没有这个 slot，先保留'**
+  /// **'当前 DeepOne 没有这个 slot，先保留'**
   String get shellConfigUnknownSlot;
 
   /// No description provided for @shellConfigUnseatableSlot.
@@ -39249,7 +39039,7 @@ abstract class L10n {
   /// No description provided for @speechReadFooter.
   ///
   /// In zh, this message translates to:
-  /// **'回复下方的朗读键、伙伴小屋和语音通话都用这个声音。'**
+  /// **'回复下方的朗读键和语音通话都用这个声音。'**
   String get speechReadFooter;
 
   /// No description provided for @speechVoiceTitle.
@@ -39327,31 +39117,31 @@ abstract class L10n {
   /// No description provided for @speechNoCredential.
   ///
   /// In zh, this message translates to:
-  /// **'要先登录 DeepSeek 账号，或在设置里填 API Key'**
+  /// **'要先登录 DeepOne 账号，或在设置里填 API Key'**
   String get speechNoCredential;
 
   /// No description provided for @speechAccountUnusable.
   ///
   /// In zh, this message translates to:
-  /// **'当前 DeepSeek 账号无法直接用语音。\n请在设置里填 API Key。'**
+  /// **'当前 DeepOne 账号无法直接用语音。\n请在设置里填 API Key。'**
   String get speechAccountUnusable;
 
   /// No description provided for @speechSignIn.
   ///
   /// In zh, this message translates to:
-  /// **'DeepSeek 账号暂不能用语音（登录过期或需 API Key）。请重登，或在设置填 API Key'**
+  /// **'DeepOne 账号暂不能用语音（登录过期或需 API Key）。请重登，或在设置填 API Key'**
   String get speechSignIn;
 
   /// No description provided for @speechUnauthorized.
   ///
   /// In zh, this message translates to:
-  /// **'DeepSeek API Key 无效，请在设置里检查'**
+  /// **'DeepOne API Key 无效，请在设置里检查'**
   String get speechUnauthorized;
 
   /// No description provided for @speechBalance.
   ///
   /// In zh, this message translates to:
-  /// **'DeepSeek 余额不足'**
+  /// **'DeepOne 余额不足'**
   String get speechBalance;
 
   /// No description provided for @speechRateLimited.
@@ -39657,7 +39447,7 @@ abstract class L10n {
   /// No description provided for @speechCallEndNoRecognizerSignedIn.
   ///
   /// In zh, this message translates to:
-  /// **'无法识别通话录音：当前连接不支持用已登录账号付 DeepSeek 语音（DSH 版本较旧或正走 DSH Remote）。\n\n请填写 DeepSeek API Key，或在「设置 › 语音」下载语音模型。'**
+  /// **'无法识别通话录音：当前连接不支持用已登录账号付 DeepSeek 语音（DeepOne 版本较旧或正走 DeepOne Remote）。\n\n请填写 DeepSeek API Key，或在「设置 › 语音」下载语音模型。'**
   String get speechCallEndNoRecognizerSignedIn;
 
   /// No description provided for @speechCallEndNoRecognizer.
@@ -39887,114 +39677,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'服务地址非 HTTPS，为防泄露不会发送 Key。'**
   String get speechInsecure;
-
-  /// The star prompt's first line. hours is the whole hours of use so far, rounded down; 0 is half an hour (the first ask comes after 30 minutes). The word joiner keeps the ~ on the line of the word before it.
-  ///
-  /// In zh, this message translates to:
-  /// **'{hours, plural, =0{本鱼已经在 DeepOne 里陪你半个小时啦⁠~} =1{本鱼已经在 DeepOne 里陪你一个小时啦⁠~} other{本鱼已经在 DeepOne 里陪你 {hours} 个小时啦⁠~}}'**
-  String starPromptTitle(int hours);
-
-  /// No description provided for @starPromptBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'这是一个免费开源的项目，如果它让你的移动端体验更好了一点，拜托点个 Star 支持一下，这对本鱼是很大的鼓励！'**
-  String get starPromptBody;
-
-  /// No description provided for @starPromptPlea.
-  ///
-  /// In zh, this message translates to:
-  /// **'拜托你啦~ 这真的很重要！！'**
-  String get starPromptPlea;
-
-  /// The star prompt's second ask (2 hours of use, after 下次再说), in place of starPromptBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'看来你挺喜欢这里嘛！点个 Star 只要几秒钟，却能让更多人发现 DeepOne，本鱼也会更有干劲！'**
-  String get starPromptBody2;
-
-  /// No description provided for @starPromptPlea2.
-  ///
-  /// In zh, this message translates to:
-  /// **'就差你这一颗星星啦~'**
-  String get starPromptPlea2;
-
-  /// The third ask (5 hours).
-  ///
-  /// In zh, this message translates to:
-  /// **'DeepOne 不收费、没有广告，全靠大家的 Star 让更多人看到。如果它帮到了你，就送本鱼一颗星星吧！'**
-  String get starPromptBody3;
-
-  /// No description provided for @starPromptPlea3.
-  ///
-  /// In zh, this message translates to:
-  /// **'本鱼眼巴巴地等着呢~'**
-  String get starPromptPlea3;
-
-  /// The fourth ask (10 hours).
-  ///
-  /// In zh, this message translates to:
-  /// **'这么久了，本鱼一直都在。如果 DeepOne 已经成了你每天都会打开的 App，点个 Star 就是给作者最好的回礼。'**
-  String get starPromptBody4;
-
-  /// No description provided for @starPromptPlea4.
-  ///
-  /// In zh, this message translates to:
-  /// **'求求你啦，就点一下下~'**
-  String get starPromptPlea4;
-
-  /// The fifth and last ask (20 hours): it says so.
-  ///
-  /// In zh, this message translates to:
-  /// **'这是本鱼最后一次问你啦。不管点不点，本鱼都会一直陪着你。要是愿意的话，点个 Star 让本鱼开心一下吧！'**
-  String get starPromptBody5;
-
-  /// No description provided for @starPromptPlea5.
-  ///
-  /// In zh, this message translates to:
-  /// **'最后一次，拜托啦！'**
-  String get starPromptPlea5;
-
-  /// No description provided for @starPromptStar.
-  ///
-  /// In zh, this message translates to:
-  /// **'去 GitHub 点 Star'**
-  String get starPromptStar;
-
-  /// No description provided for @starPromptDone.
-  ///
-  /// In zh, this message translates to:
-  /// **'已经点过啦'**
-  String get starPromptDone;
-
-  /// No description provided for @starPromptLater.
-  ///
-  /// In zh, this message translates to:
-  /// **'下次再说'**
-  String get starPromptLater;
-
-  /// No description provided for @starSettingsTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'给 DeepOne 点个 star'**
-  String get starSettingsTitle;
-
-  /// The one-month anniversary ask's title (shown once to everyone, the public beta's first month). The word joiner keeps the ~ with the word before it.
-  ///
-  /// In zh, this message translates to:
-  /// **'DeepOne 满月啦⁠~'**
-  String get starMonthTitle;
-
-  /// No description provided for @starMonthBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'公测一个月，DeepOne 发了 20 多个版本、加了超多新功能，而且一直免费开源。Star 越多，就有越多人能发现它——满月这天，能不能点一颗支持一下？'**
-  String get starMonthBody;
-
-  /// No description provided for @starMonthPlea.
-  ///
-  /// In zh, this message translates to:
-  /// **'已经有 3.5 万多位朋友点亮了星星，就差你这一颗啦⁠~ 一起助力 AI 普惠的梦想！'**
-  String get starMonthPlea;
 
   /// No description provided for @hubStartPage.
   ///
@@ -40329,19 +40011,19 @@ abstract class L10n {
   /// No description provided for @stateDeepSeekAccount.
   ///
   /// In zh, this message translates to:
-  /// **'DeepSeek 账号'**
+  /// **'DeepOne 账号'**
   String get stateDeepSeekAccount;
 
   /// No description provided for @stateAccountUnreachable.
   ///
   /// In zh, this message translates to:
-  /// **'连不上 DeepSeek'**
+  /// **'连不上 DeepOne'**
   String get stateAccountUnreachable;
 
   /// No description provided for @stateAccountUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'DeepSeek 暂时无法登录'**
+  /// **'DeepOne 暂时无法登录'**
   String get stateAccountUnavailable;
 
   /// No description provided for @stateSignInIncomplete.
@@ -40509,7 +40191,7 @@ abstract class L10n {
   /// No description provided for @stateAppDisclaimer.
   ///
   /// In zh, this message translates to:
-  /// **'基于 DeepSeek Harness 构建 · 非 DeepSeek 官方应用'**
+  /// **'DeepOne 基于 dsh-Go v1.6.1（DeepSeek Harness）构建，与 DeepSeek 官方无隶属关系'**
   String get stateAppDisclaimer;
 
   /// No description provided for @stateWallpaper.
@@ -40611,7 +40293,7 @@ abstract class L10n {
   /// No description provided for @stateBotTeamBusy.
   ///
   /// In zh, this message translates to:
-  /// **'另一个 DSH 正在使用这个团队'**
+  /// **'另一个 DeepOne 正在使用这个团队'**
   String get stateBotTeamBusy;
 
   /// No description provided for @stateBotOperationFailed.
@@ -41181,7 +40863,7 @@ abstract class L10n {
   /// No description provided for @stateBundleBuiltIn.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 内置'**
+  /// **'DeepOne 内置'**
   String get stateBundleBuiltIn;
 
   /// No description provided for @stateBundleHeadless.
@@ -41325,7 +41007,7 @@ abstract class L10n {
   /// No description provided for @statePluginIncompatible.
   ///
   /// In zh, this message translates to:
-  /// **'这个插件不支持当前的 DSH 版本。'**
+  /// **'这个插件不支持当前的 DeepOne 版本。'**
   String get statePluginIncompatible;
 
   /// No description provided for @statePluginInstallCancelled.
@@ -41343,7 +41025,7 @@ abstract class L10n {
   /// No description provided for @statePluginIncompatibleTitle.
   ///
   /// In zh, this message translates to:
-  /// **'和当前 DSH 不兼容'**
+  /// **'和当前 DeepOne 不兼容'**
   String get statePluginIncompatibleTitle;
 
   /// No description provided for @statePluginNetworkFailed.
@@ -41481,7 +41163,7 @@ abstract class L10n {
   /// No description provided for @statePluginInvalid.
   ///
   /// In zh, this message translates to:
-  /// **'这不是 DSH 插件'**
+  /// **'这不是 DeepOne 插件'**
   String get statePluginInvalid;
 
   /// No description provided for @statePluginNoEntry.
@@ -42165,13 +41847,13 @@ abstract class L10n {
   /// No description provided for @statePluginRuntimeIncompatible.
   ///
   /// In zh, this message translates to:
-  /// **'这个插件不支持当前的 DSH 版本（{version}）。'**
+  /// **'这个插件不支持当前的 DeepOne 版本（{version}）。'**
   String statePluginRuntimeIncompatible(String version);
 
   /// No description provided for @statePluginRequiredVersion.
   ///
   /// In zh, this message translates to:
-  /// **'这个插件要求 DSH {wanted}，当前是 {current}。'**
+  /// **'这个插件要求 DeepOne {wanted}，当前是 {current}。'**
   String statePluginRequiredVersion(String wanted, String current);
 
   /// No description provided for @statePluginRegistryUnreachable.
@@ -42237,7 +41919,7 @@ abstract class L10n {
   /// No description provided for @stateSafeRepairPrompt.
   ///
   /// In zh, this message translates to:
-  /// **'我的 DSH 正常模式出了问题（{what}）。请按「安全模式」说明排查原因，先用可逆的办法修好 web 配置，修完用 dsh-app-plugins trial 试启动验证，再告诉我改了什么。'**
+  /// **'我的 DeepOne 正常模式出了问题（{what}）。请按「安全模式」说明排查原因，先用可逆的办法修好 web 配置，修完用 dsh-app-plugins trial 试启动验证，再告诉我改了什么。'**
   String stateSafeRepairPrompt(String what);
 
   /// No description provided for @stateScheduleCreatePrompt.
@@ -42945,13 +42627,13 @@ abstract class L10n {
   /// No description provided for @tavernErrorNoKey.
   ///
   /// In zh, this message translates to:
-  /// **'先在设置里填 DeepSeek API Key'**
+  /// **'先在设置里填 DeepOne API Key'**
   String get tavernErrorNoKey;
 
   /// No description provided for @tavernKeyMissing.
   ///
   /// In zh, this message translates to:
-  /// **'还没填 DeepSeek API Key'**
+  /// **'还没填 DeepOne API Key'**
   String get tavernKeyMissing;
 
   /// No description provided for @tavernKeyMissingAction.
@@ -42999,7 +42681,7 @@ abstract class L10n {
   /// No description provided for @tavernErrorBalance.
   ///
   /// In zh, this message translates to:
-  /// **'DeepSeek 账户余额不足，充值后再试'**
+  /// **'DeepOne 余额不足，充值后再试'**
   String get tavernErrorBalance;
 
   /// No description provided for @tavernErrorParameters.
@@ -43059,7 +42741,7 @@ abstract class L10n {
   /// No description provided for @tavernApiKey.
   ///
   /// In zh, this message translates to:
-  /// **'DeepSeek API Key'**
+  /// **'DeepOne API Key'**
   String get tavernApiKey;
 
   /// No description provided for @tavernApiKeySet.
@@ -49686,510 +49368,6 @@ abstract class L10n {
   /// **'{count} 个脚本没有运行'**
   String tavernChatScriptsSkipped(int count);
 
-  /// No description provided for @updateCheck.
-  ///
-  /// In zh, this message translates to:
-  /// **'检查更新'**
-  String get updateCheck;
-
-  /// No description provided for @updateAutoCheck.
-  ///
-  /// In zh, this message translates to:
-  /// **'自动检查更新'**
-  String get updateAutoCheck;
-
-  /// No description provided for @updateAutoCheckDaily.
-  ///
-  /// In zh, this message translates to:
-  /// **'每天检查一次'**
-  String get updateAutoCheckDaily;
-
-  /// No description provided for @updateTileDownloading.
-  ///
-  /// In zh, this message translates to:
-  /// **'下载中'**
-  String get updateTileDownloading;
-
-  /// No description provided for @updateTileDownloadingPercent.
-  ///
-  /// In zh, this message translates to:
-  /// **'下载中 {percent}%'**
-  String updateTileDownloadingPercent(int percent);
-
-  /// No description provided for @updateTileVerifying.
-  ///
-  /// In zh, this message translates to:
-  /// **'校验中'**
-  String get updateTileVerifying;
-
-  /// No description provided for @updateTileReady.
-  ///
-  /// In zh, this message translates to:
-  /// **'可以安装'**
-  String get updateTileReady;
-
-  /// No description provided for @updateTileInstalling.
-  ///
-  /// In zh, this message translates to:
-  /// **'安装中'**
-  String get updateTileInstalling;
-
-  /// No description provided for @updateTileSkipped.
-  ///
-  /// In zh, this message translates to:
-  /// **'已跳过 {version}'**
-  String updateTileSkipped(String version);
-
-  /// No description provided for @updateTileNewVersion.
-  ///
-  /// In zh, this message translates to:
-  /// **'新版本 {version}'**
-  String updateTileNewVersion(String version);
-
-  /// No description provided for @updateTileUpToDate.
-  ///
-  /// In zh, this message translates to:
-  /// **'已是最新'**
-  String get updateTileUpToDate;
-
-  /// No description provided for @updateTileUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'暂时检查不了'**
-  String get updateTileUnavailable;
-
-  /// No description provided for @updateUpToDate.
-  ///
-  /// In zh, this message translates to:
-  /// **'已是最新版本'**
-  String get updateUpToDate;
-
-  /// No description provided for @updateCheckUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'暂时检查不了更新，稍后再试'**
-  String get updateCheckUnavailable;
-
-  /// No description provided for @updateDownloadInterrupted.
-  ///
-  /// In zh, this message translates to:
-  /// **'下载中断了'**
-  String get updateDownloadInterrupted;
-
-  /// No description provided for @updateDownloadInterruptedMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'网络断开或太慢，重试会接着下载。'**
-  String get updateDownloadInterruptedMessage;
-
-  /// No description provided for @updateDownloadUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'下载地址暂时打不开'**
-  String get updateDownloadUnavailable;
-
-  /// No description provided for @updateDownloadUnavailableMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'稍后再试，或去发布页手动下载。'**
-  String get updateDownloadUnavailableMessage;
-
-  /// No description provided for @updateChecksumFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'安装包校验没通过'**
-  String get updateChecksumFailed;
-
-  /// No description provided for @updateChecksumFailedMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'文件和发布时不一致，已删除，请重试。'**
-  String get updateChecksumFailedMessage;
-
-  /// No description provided for @updateChecksumMissing.
-  ///
-  /// In zh, this message translates to:
-  /// **'缺少校验信息'**
-  String get updateChecksumMissing;
-
-  /// No description provided for @updateChecksumMissingMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'为了安全不在 App 内安装，可以去发布页手动下载。'**
-  String get updateChecksumMissingMessage;
-
-  /// No description provided for @updateStorageWriteFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'写不进安装包'**
-  String get updateStorageWriteFailed;
-
-  /// No description provided for @updateStorageWriteFailedMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'存储可能已满，清理一些空间后重试。'**
-  String get updateStorageWriteFailedMessage;
-
-  /// No description provided for @updateFreeSpaceRetry.
-  ///
-  /// In zh, this message translates to:
-  /// **'清理一些空间后重试。'**
-  String get updateFreeSpaceRetry;
-
-  /// No description provided for @updateSpaceRequired.
-  ///
-  /// In zh, this message translates to:
-  /// **'需要约 {size} 可用空间，清理后重试。'**
-  String updateSpaceRequired(String size);
-
-  /// No description provided for @updateSettingsOpenFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能打开系统设置'**
-  String get updateSettingsOpenFailed;
-
-  /// No description provided for @updateSettingsOpenFailedMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'到「设置 → 应用 → DeepOne」里允许「安装未知应用」，再回来安装。'**
-  String get updateSettingsOpenFailedMessage;
-
-  /// No description provided for @updateInstallCancelled.
-  ///
-  /// In zh, this message translates to:
-  /// **'已取消安装'**
-  String get updateInstallCancelled;
-
-  /// No description provided for @updateInstallCancelledMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'安装包还在，随时可以再装。'**
-  String get updateInstallCancelledMessage;
-
-  /// No description provided for @updateInstallUnconfirmed.
-  ///
-  /// In zh, this message translates to:
-  /// **'尚未确认安装结果'**
-  String get updateInstallUnconfirmed;
-
-  /// No description provided for @updateInstallUnconfirmedMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'安装包已保留。可先检查系统提示，再重试或用系统安装器打开。'**
-  String get updateInstallUnconfirmedMessage;
-
-  /// No description provided for @updateSignatureMismatch.
-  ///
-  /// In zh, this message translates to:
-  /// **'签名不一致，不能直接覆盖'**
-  String get updateSignatureMismatch;
-
-  /// No description provided for @updateSignatureMismatchMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前已装版本签名不同（多为测试包），需先卸载旧版再装新版。\n\n注意：卸载会清空所有对话、Linux 环境和设置。'**
-  String get updateSignatureMismatchMessage;
-
-  /// No description provided for @updateWrongPackage.
-  ///
-  /// In zh, this message translates to:
-  /// **'不是 DSH 的安装包'**
-  String get updateWrongPackage;
-
-  /// No description provided for @updateWrongPackageMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'下载到的文件不对，已删除，请稍后重试。'**
-  String get updateWrongPackageMessage;
-
-  /// No description provided for @updateDowngradeBlocked.
-  ///
-  /// In zh, this message translates to:
-  /// **'不能降级安装'**
-  String get updateDowngradeBlocked;
-
-  /// No description provided for @updateDowngradeBlockedMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'手机上的 DSH 比这个安装包还新。'**
-  String get updateDowngradeBlockedMessage;
-
-  /// No description provided for @updateIncompatible.
-  ///
-  /// In zh, this message translates to:
-  /// **'和这台手机不兼容'**
-  String get updateIncompatible;
-
-  /// No description provided for @updateIncompatibleMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'安装包要求的系统版本或处理器架构和手机不符。'**
-  String get updateIncompatibleMessage;
-
-  /// No description provided for @updatePackageCorrupt.
-  ///
-  /// In zh, this message translates to:
-  /// **'安装包已损坏'**
-  String get updatePackageCorrupt;
-
-  /// No description provided for @updatePackageCorruptMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'已删除，请重新下载。'**
-  String get updatePackageCorruptMessage;
-
-  /// No description provided for @updateInstallBlocked.
-  ///
-  /// In zh, this message translates to:
-  /// **'安装被拦截了'**
-  String get updateInstallBlocked;
-
-  /// No description provided for @updateInstallBlockedMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'请在系统弹窗中允许安装。若被系统直接拦截（小米等机型），可在下方「安装路线」改用 Shizuku 或本机 ADB，无需重签。'**
-  String get updateInstallBlockedMessage;
-
-  /// No description provided for @updateInstallIncomplete.
-  ///
-  /// In zh, this message translates to:
-  /// **'安装没有完成'**
-  String get updateInstallIncomplete;
-
-  /// No description provided for @updateInstallIncompleteMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'可以重试，或去发布页手动下载。'**
-  String get updateInstallIncompleteMessage;
-
-  /// No description provided for @updateBrowserOpenFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能打开浏览器，请手动访问 {host}{path}'**
-  String updateBrowserOpenFailed(String host, String path);
-
-  /// No description provided for @updateUpToDateVersion.
-  ///
-  /// In zh, this message translates to:
-  /// **'已是最新版本 {version}'**
-  String updateUpToDateVersion(String version);
-
-  /// No description provided for @updateCurrentVersion.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前 {version}'**
-  String updateCurrentVersion(String version);
-
-  /// No description provided for @updateNewVersionFound.
-  ///
-  /// In zh, this message translates to:
-  /// **'发现新版本'**
-  String get updateNewVersionFound;
-
-  /// No description provided for @updateReleaseNotes.
-  ///
-  /// In zh, this message translates to:
-  /// **'更新内容'**
-  String get updateReleaseNotes;
-
-  /// No description provided for @updateNoReleaseNotes.
-  ///
-  /// In zh, this message translates to:
-  /// **'这个版本没有写更新说明。'**
-  String get updateNoReleaseNotes;
-
-  /// No description provided for @updateInstallKeepsData.
-  ///
-  /// In zh, this message translates to:
-  /// **'安装时 DeepOne 会退出，对话和设置都会保留'**
-  String get updateInstallKeepsData;
-
-  /// No description provided for @updateNoCompatiblePackage.
-  ///
-  /// In zh, this message translates to:
-  /// **'没有适合本机的安装包'**
-  String get updateNoCompatiblePackage;
-
-  /// No description provided for @updateDownloading.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在下载'**
-  String get updateDownloading;
-
-  /// No description provided for @updateDownloadSource.
-  ///
-  /// In zh, this message translates to:
-  /// **'经由 {source}'**
-  String updateDownloadSource(String source);
-
-  /// No description provided for @updateDownloadInBackgroundNote.
-  ///
-  /// In zh, this message translates to:
-  /// **'关掉窗口也会继续下载'**
-  String get updateDownloadInBackgroundNote;
-
-  /// No description provided for @updateVerifyingPackage.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在校验安装包…'**
-  String get updateVerifyingPackage;
-
-  /// No description provided for @updateVerifyingPackageNote.
-  ///
-  /// In zh, this message translates to:
-  /// **'确认文件和发布时一致'**
-  String get updateVerifyingPackageNote;
-
-  /// No description provided for @updateInstalling.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在安装…'**
-  String get updateInstalling;
-
-  /// No description provided for @updateConfirmInstallNote.
-  ///
-  /// In zh, this message translates to:
-  /// **'在系统弹窗里确认安装'**
-  String get updateConfirmInstallNote;
-
-  /// No description provided for @updatePackageDownloaded.
-  ///
-  /// In zh, this message translates to:
-  /// **'安装包已下载'**
-  String get updatePackageDownloaded;
-
-  /// No description provided for @updateReadyToInstall.
-  ///
-  /// In zh, this message translates to:
-  /// **'校验通过，可以安装了。'**
-  String get updateReadyToInstall;
-
-  /// No description provided for @updateAllowInstall.
-  ///
-  /// In zh, this message translates to:
-  /// **'允许 DeepOne 安装应用'**
-  String get updateAllowInstall;
-
-  /// No description provided for @updateAllowInstallMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'在系统设置里打开「安装未知应用」，回来后自动继续。'**
-  String get updateAllowInstallMessage;
-
-  /// No description provided for @updateOpenReleasePage.
-  ///
-  /// In zh, this message translates to:
-  /// **'打开发布页'**
-  String get updateOpenReleasePage;
-
-  /// No description provided for @updateUpdateNow.
-  ///
-  /// In zh, this message translates to:
-  /// **'立即更新'**
-  String get updateUpdateNow;
-
-  /// No description provided for @updateSkipVersion.
-  ///
-  /// In zh, this message translates to:
-  /// **'跳过这个版本'**
-  String get updateSkipVersion;
-
-  /// No description provided for @updateInstallWithSystem.
-  ///
-  /// In zh, this message translates to:
-  /// **'用系统安装器安装'**
-  String get updateInstallWithSystem;
-
-  /// No description provided for @updateSystemInstallerFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能打开系统安装器'**
-  String get updateSystemInstallerFailed;
-
-  /// No description provided for @updateExportApk.
-  ///
-  /// In zh, this message translates to:
-  /// **'导出安装包'**
-  String get updateExportApk;
-
-  /// No description provided for @updateExportApkTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'导出安装包？'**
-  String get updateExportApkTitle;
-
-  /// No description provided for @updateExportApkMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'将已校验的安装包复制到「下载/DSH-Go」，供 MT 管理器等工具重签安装。\n\n注意：自签名与官方签名不同，之后 App 内更新都会提示「签名不一致」，每次需手动重签。\n\n若只是系统拦截（小米等机型），建议先试「安装路线」里的 Shizuku 或本机 ADB，无需重签。'**
-  String get updateExportApkMessage;
-
-  /// No description provided for @updateExportApkDone.
-  ///
-  /// In zh, this message translates to:
-  /// **'已存到「下载/{path}」'**
-  String updateExportApkDone(String path);
-
-  /// No description provided for @updateExportApkFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能导出安装包'**
-  String get updateExportApkFailed;
-
-  /// No description provided for @updateStarProject.
-  ///
-  /// In zh, this message translates to:
-  /// **'去 Star'**
-  String get updateStarProject;
-
-  /// No description provided for @updateCancelDownload.
-  ///
-  /// In zh, this message translates to:
-  /// **'取消下载'**
-  String get updateCancelDownload;
-
-  /// No description provided for @updateDownloadInBackground.
-  ///
-  /// In zh, this message translates to:
-  /// **'后台下载'**
-  String get updateDownloadInBackground;
-
-  /// No description provided for @updateVerifying.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在校验…'**
-  String get updateVerifying;
-
-  /// No description provided for @updateInstallingBusy.
-  ///
-  /// In zh, this message translates to:
-  /// **'安装中…'**
-  String get updateInstallingBusy;
-
-  /// No description provided for @updateOpenPermissionSettings.
-  ///
-  /// In zh, this message translates to:
-  /// **'去开启'**
-  String get updateOpenPermissionSettings;
-
-  /// No description provided for @updateNoAbiPackage.
-  ///
-  /// In zh, this message translates to:
-  /// **'这个版本还没有 {abi} 安装包，可以去发布页看看。'**
-  String updateNoAbiPackage(String abi);
-
-  /// No description provided for @updateNoPackage.
-  ///
-  /// In zh, this message translates to:
-  /// **'这个版本还没有安装包，可以去发布页看看。'**
-  String get updateNoPackage;
-
-  /// No description provided for @updateDownloadingPercent.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在下载 {percent}%'**
-  String updateDownloadingPercent(int percent);
-
   /// No description provided for @usageStatsTitle.
   ///
   /// In zh, this message translates to:
@@ -51273,7 +50451,7 @@ abstract class L10n {
   /// No description provided for @viewTipSwitchHost.
   ///
   /// In zh, this message translates to:
-  /// **'点侧栏底部的主机名，可以切到电脑上的 DSH'**
+  /// **'点侧栏底部的主机名，可以切到电脑上的 DeepOne'**
   String get viewTipSwitchHost;
 
   /// No description provided for @viewTipPasteImage.
@@ -51351,7 +50529,7 @@ abstract class L10n {
   /// No description provided for @viewTipCompanion.
   ///
   /// In zh, this message translates to:
-  /// **'「伙伴小屋」藏在切换主机的面板里'**
+  /// **'「工坊」在 设置 › 外观 里'**
   String get viewTipCompanion;
 
   /// No description provided for @viewTipAnswerInline.
@@ -52095,13 +51273,13 @@ abstract class L10n {
   /// No description provided for @viewShareBrandLine.
   ///
   /// In zh, this message translates to:
-  /// **'手机上的 DSH · 扫码获取'**
+  /// **'手机上的 DeepOne · 扫码获取'**
   String get viewShareBrandLine;
 
   /// No description provided for @viewShareBrandLineNoQr.
   ///
   /// In zh, this message translates to:
-  /// **'手机上的 DSH'**
+  /// **'手机上的 DeepOne'**
   String get viewShareBrandLineNoQr;
 
   /// No description provided for @viewShareSteps.
@@ -52179,7 +51357,7 @@ abstract class L10n {
   /// No description provided for @viewSharePluginTitle.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 插件「{value}」'**
+  /// **'DeepOne 插件「{value}」'**
   String viewSharePluginTitle(String value);
 
   /// No description provided for @viewShareInstallCommand.
@@ -53451,7 +52629,7 @@ abstract class L10n {
   /// No description provided for @webTitle.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 网页版'**
+  /// **'DeepOne 网页版'**
   String get webTitle;
 
   /// No description provided for @webSshAppOnly.
@@ -53463,7 +52641,7 @@ abstract class L10n {
   /// No description provided for @webRelayUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'经 DSH Remote 中转时打不开网页版，请在那台电脑上打开'**
+  /// **'经 DeepOne Remote 中转时打不开网页版，请在那台电脑上打开'**
   String get webRelayUnavailable;
 
   /// No description provided for @webSshHost.
@@ -53703,13 +52881,13 @@ abstract class L10n {
   /// No description provided for @workshopSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'大家做的主题、宠物和伙伴，挑喜欢的装上'**
+  /// **'大家做的主题，挑喜欢的装上'**
   String get workshopSubtitle;
 
   /// No description provided for @workshopEntrySubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'找别人做的宠物和伙伴'**
+  /// **'找别人做的主题'**
   String get workshopEntrySubtitle;
 
   /// No description provided for @workshopTabBrowse.

@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -26,6 +28,9 @@ Future<void> _startApp() async {
   if (!frameProbeEnabled) SteadyFrameBinding();
   WidgetsFlutterBinding.ensureInitialized();
   appErrorCapture.install();
+  // Test stage: trust the self-signed CA of the IP+443 gateway before any
+  // request leaves the app. Off in normal builds.
+  await _trustTestCertificateIfEnabled();
   // The first frame is already in the chosen language (设置 → 语言), and is the launch
   // window's own picture (启动画面, lib/launch/launch_state.dart).
   await Future.wait([AppLanguageController.load(), LaunchController.begin(), LocalPaths.load()]);
@@ -44,4 +49,25 @@ Future<void> _startApp() async {
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   SystemChrome.setSystemUIOverlayStyle(dshSystemOverlay(PlatformDispatcher.instance.platformBrightness));
   runApp(const ProviderScope(child: DshApp()));
+}
+
+/// Test stage only (`--dart-define=DEEPONE_TRUST_TEST_CA=true`): add the
+/// gateway's self-signed CA to a context that still trusts the system roots.
+/// The certificate is IP-scoped (SAN IP:14.103.26.104), so normal hostname
+/// verification still applies.
+Future<void> _trustTestCertificateIfEnabled() async {
+  if (!const bool.fromEnvironment('DEEPONE_TRUST_TEST_CA')) return;
+  final pem = await rootBundle.loadString('assets/certs/deepone_test_ca.crt');
+  final context = SecurityContext(withTrustedRoots: true)
+    ..setTrustedCertificatesBytes(utf8.encode(pem));
+  HttpOverrides.global = _TrustingHttpOverrides(context);
+}
+
+class _TrustingHttpOverrides extends HttpOverrides {
+  _TrustingHttpOverrides(this.context);
+
+  final SecurityContext context;
+
+  @override
+  HttpClient createHttpClient(SecurityContext? c) => super.createHttpClient(context);
 }

@@ -125,7 +125,7 @@ class _ThemeStudioPreviewState extends State<ThemeStudioPreview> {
                           : ChatEmptyState(
                               connected: true,
                               onSuggestion: (_) {},
-                              suggestions: defaultSuggestions.sublist(0, 2),
+                              suggestions: const [],
                               tips: const [],
                             ),
                     ),

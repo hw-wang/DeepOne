@@ -136,7 +136,7 @@ ShareContent pluginCardContent(BuildContext context, MarketEntry entry, {String?
     // plugin, usually too long to scan at the card's size: the card then goes
     // without a QR code (ShareCard.qrFor); the text shared with it carries the
     // install command and the plugin page.
-    link: webLink ?? marketPluginShareWebLink(plugin) ?? dshGoProjectUrl,
+    link: webLink ?? marketPluginShareWebLink(plugin),
     blocks: [
       SharePlugin(
         name: plugin.name,
@@ -171,6 +171,5 @@ String pluginShareText(MarketEntry entry, {String? webLink}) {
       entry.listing == null ? plugin.name : plugin.latest.installTarget(plugin.name).spec,
     ),
     ?page,
-    appL10n.viewSharePhoneInstall(dshGoProjectUrl),
   ].join('\n');
 }

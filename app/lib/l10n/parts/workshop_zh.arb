@@ -1,7 +1,7 @@
 {
   "workshopTitle": "创意工坊",
-  "workshopSubtitle": "大家做的主题、宠物和伙伴，挑喜欢的装上",
-  "workshopEntrySubtitle": "找别人做的宠物和伙伴",
+  "workshopSubtitle": "大家做的主题，挑喜欢的装上",
+  "workshopEntrySubtitle": "找别人做的主题",
   "workshopTabBrowse": "发现",
   "workshopTabMine": "我的投稿",
   "workshopKindAll": "全部",
@@ -40,7 +40,7 @@
   "workshopAbout": "简介",
   "workshopNoDescription": "作者没有写简介。",
   "workshopSource": "来源",
-  "workshopMinApp": "需要 DSH Go {version} 或更新的版本。",
+  "workshopMinApp": "需要 DeepOne {version} 或更新的版本。",
   "@workshopMinApp": {
     "placeholders": {
       "version": {

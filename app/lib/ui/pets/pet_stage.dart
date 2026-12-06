@@ -195,9 +195,9 @@ class _PetStageState extends ConsumerState<PetStage> {
                 sessionId: widget.sessionId,
                 child: KeyedSubtree(key: _content, child: widget.child),
               ),
-              Positioned.fill(
-                child: PetLayer(registry: _registry, aside: widget.aside, scrolling: _scrolling, onReveal: _reveal),
-              ),
+              // DeepPad: the chat page has no pet. Its layer is not built, so
+              // nothing stands over the composer and no pet bubble appears.
+              // The overlay twin in Kotlin is not started from here either.
             ],
           ),
         ),

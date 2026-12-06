@@ -476,10 +476,11 @@ class AccessSetupController extends Notifier<AccessSetup> {
   static const prefsKey = 'onboarding_access';
 
   Future<void>? _finishing;
+  Future<void>? _loading;
 
   @override
   AccessSetup build() {
-    unawaited(_load());
+    _loading = _load();
     return const AccessSetup();
   }
 
@@ -550,6 +551,36 @@ class AccessSetupController extends Notifier<AccessSetup> {
   Future<void> skip(AccessItem item) async {
     state = AccessSetup(loaded: true, features: state.features, skipped: {...state.skipped, item});
     await _save();
+  }
+
+  /// The Pad's first run without the permissions page: picks 读写文件、手机操控
+  /// (全程自动) and 后台运行, then applies them. An answer saved by an earlier
+  /// run is kept and only applied; nothing is picked over it. Runs once per
+  /// device — a later launch does no permission work at all.
+  Future<void> ensurePadDefaults() async {
+    const appliedKey = 'deepone_pad_access_defaults';
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool(appliedKey) == true) return;
+    } catch (_) {
+      // No preferences backend: apply anyway, once per launch.
+    }
+    await (_loading ?? Future<void>.value());
+    if (!ref.mounted) return;
+    if (state.features == null) {
+      const wanted = {AccessFeature.files, AccessFeature.phone, AccessFeature.background};
+      final os = ref.read(operatingSystemProvider);
+      final picked = {
+        for (final feature in accessFeaturesFor(os))
+          if (wanted.contains(feature)) feature,
+      };
+      await choose(picked, phoneMode: picked.contains(AccessFeature.phone) ? PhoneConfirmMode.always : null);
+    }
+    await finish();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(appliedKey, true);
+    } catch (_) {}
   }
 
   /// The step is over.

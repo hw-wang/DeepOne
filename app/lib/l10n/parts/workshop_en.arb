@@ -1,7 +1,7 @@
 {
   "workshopTitle": "Workshop",
-  "workshopSubtitle": "Themes, pets and companions made by others. Install the ones you like",
-  "workshopEntrySubtitle": "Find pets and companions made by others",
+  "workshopSubtitle": "Themes made by the community, ready to install",
+  "workshopEntrySubtitle": "Find themes made by others",
   "workshopTabBrowse": "Browse",
   "workshopTabMine": "My uploads",
   "workshopKindAll": "All",
@@ -40,7 +40,7 @@
   "workshopAbout": "About",
   "workshopNoDescription": "The author didn't write a description.",
   "workshopSource": "Source",
-  "workshopMinApp": "Needs DSH Go {version} or later.",
+  "workshopMinApp": "Needs DeepOne {version} or later.",
   "@workshopMinApp": {
     "placeholders": {
       "version": {
