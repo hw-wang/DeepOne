@@ -28,6 +28,7 @@ tags: [deepone, changelog, 版本]
 
 - 部署参数集中到 `app/assets/config/server.json`：API 地址、认证地址、测试 CA 信任、预装模式、工坊 / 社区 / 统计端点都从这个文件读；改服务器只改文件，不再传 `--dart-define`。版本号仍由编译时注入。
 - `build-apk.sh` 不再生成 `relay-endpoints.properties`，原生引擎直接读同一份 `server.json` 启动。
+- 预装主题由 Claude 陶土、钴蓝经卷改为 DeepOne 默认（`deep-one-default`）：首次启动复制到用户主题库后即为普通本地主题；该主题不在工坊目录内，不再写工坊回执。
 
 ### 修复
 
