@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../config/server_config.dart';
 import '../net/http.dart';
 
 /// The 社区 hub's content: picked plugins, prompt ideas, group links and
@@ -32,7 +33,7 @@ const communityRefreshInterval = Duration(hours: 6);
 /// The largest feed accepted.
 const communityMaxBytes = 256 * 1024;
 
-const _feedDefine = String.fromEnvironment('DSH_COMMUNITY_FEED');
+String get _feedDefine => ServerConfig.communityFeed;
 
 /// Where `community.json` is fetched from, in order: a self-hosted copy (when
 /// built with one), GitHub raw, then jsDelivr's two CDNs (they serve the

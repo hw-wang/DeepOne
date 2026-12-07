@@ -44,16 +44,9 @@ class UiModeController extends Notifier<UiModeState> {
 
   @override
   UiModeState build() {
-    unawaited(_load());
-    return const UiModeState();
-  }
-
-  Future<void> _load() async {
-    // DeepOne has no web client: the native interface is the only one, even
-    // if an older install left `ui.mode` at web.
-    const mode = UiMode.native;
-    // A switch made while reading back wins over the stored value.
-    if (!state.loaded) state = const UiModeState(mode: mode, loaded: true);
+    // DeepOne has no web client: the native interface is the only one.
+    // No need to read back — it's always native.
+    return const UiModeState(mode: UiMode.native, loaded: true);
   }
 
   /// Switches and remembers it for the next launch.

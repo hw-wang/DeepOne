@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../companion/companion_float.dart' show companionFloatStoreProvider;
+import '../config/server_config.dart';
 import '../pets/overlay_channel.dart' show petOverlayChannelProvider;
 import '../pets/pet_library.dart';
 import '../pets/pet_prefs.dart';
@@ -21,7 +22,7 @@ import 'appearance_state.dart';
 /// Our own deployment unless the build names another; an empty value builds
 /// without a Workshop. Never an implicit third-party host.
 final workshopOriginProvider = Provider<Uri?>((ref) {
-  const configured = String.fromEnvironment('DSH_WORKSHOP_ORIGIN', defaultValue: 'https://go.dshtui.com');
+  final configured = ServerConfig.workshopOrigin;
   if (configured.isEmpty) return null;
   final parsed = Uri.tryParse(configured);
   if (parsed == null) workshopInvalid('workshop_untrusted_origin');

@@ -17,12 +17,11 @@ final runtimeBridgeProvider = Provider<RuntimeBridge>((ref) => RuntimeBridge());
 ///
 /// DSH's built-in DeepSeek route reads its endpoint from `DEEPSEEK_BASE_URL`
 /// (the `llm-deepseek` config `baseURL` is volatile, so the settings push in
-/// connection_state.dart can't be the only source). A relay build that didn't
-/// set it at launch sends the first turn to https://api.deepseek.com, which
-/// answers a relay token with 401 — the app shows 「API Key 无效或已过期」.
-Map<String, String> get engineRelayEnv => tavernDeepSeekBaseUrl == tavernDefaultDeepSeekBaseUrl
-    ? const <String, String>{}
-    : const {'DEEPSEEK_BASE_URL': tavernDeepSeekBaseUrl};
+/// connection_state.dart can't be the only source). Without it the first turn
+/// goes to https://api.deepseek.com, which answers a relay token with 401 —
+/// the app shows 「API Key 无效或已过期」. `assets/config/server.json` always
+/// names the relay, so it is always exported.
+Map<String, String> get engineRelayEnv => {'DEEPSEEK_BASE_URL': tavernDeepSeekBaseUrl};
 
 /// [RuntimeBridge.batteryExempt]; invalidate to read it again.
 final batteryExemptProvider = FutureProvider<bool?>((ref) => ref.watch(runtimeBridgeProvider).batteryExempt());

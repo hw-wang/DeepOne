@@ -9,13 +9,14 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import '../config/server_config.dart';
 import '../state/app_info.dart';
 import 'usage_ledger.dart';
 
-/// `--dart-define=DSH_USAGE_ENDPOINT=https://…` points a build elsewhere
-/// (HTTPS, or plain HTTP on loopback for a test server). It also turns the
-/// statistics on in a debug or profile build.
-const _endpointOverride = String.fromEnvironment('DSH_USAGE_ENDPOINT');
+/// The statistics endpoint from `assets/config/server.json` (HTTPS, or plain
+/// HTTP on loopback for a test server). It also turns the statistics on in a
+/// debug or profile build.
+String get _endpointOverride => ServerConfig.usageEndpoint;
 
 /// The share host's endpoint (services/share-worker), contracts v1 to v3.
 final defaultUsageEndpoint = Uri.parse('https://go.dshtui.com/api/usage/v1');

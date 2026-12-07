@@ -65,7 +65,7 @@ case "$flavor" in
   all) flavors=(arm64 x64) ;;
   *) die "flavor is arm64, x64 or all: $flavor" ;;
 esac
-for arg in "${extra[@]}"; do
+for arg in ${extra[@]+"${extra[@]}"}; do
   case "$arg" in
     # The selected mode also controls the runtime preflight below.
     --build-number* | --build-name* | --flavor* | --target-platform* | \
@@ -73,19 +73,6 @@ for arg in "${extra[@]}"; do
     --no-release | --no-debug | --no-profile)
       die "$arg is set by this script; use its own options" ;;
     --split-per-abi) die "--split-per-abi adds an ABI offset to versionCode; flavors already split by ABI" ;;
-  esac
-done
-
-# The relay endpoints also reach the native side: build.gradle.kts reads this
-# file into BuildConfig so the natively auto-started engine gets
-# DEEPSEEK_BASE_URL at launch (LaunchStart has no Dart env to pass). A file,
-# not an env var: a reused Gradle daemon would keep an older environment.
-relay_props="$APP/android/relay-endpoints.properties"
-rm -f "$relay_props"
-for arg in "${extra[@]}"; do
-  case "$arg" in
-    --dart-define=DEEPONE_API_BASE_URL=*) echo "apiBaseUrl=${arg#--dart-define=DEEPONE_API_BASE_URL=}" >> "$relay_props" ;;
-    --dart-define=DEEPONE_AUTH_BASE_URL=*) echo "authBaseUrl=${arg#--dart-define=DEEPONE_AUTH_BASE_URL=}" >> "$relay_props" ;;
   esac
 done
 
@@ -135,7 +122,7 @@ for f in "${flavors[@]}"; do
     --build-name "$name" --build-number "$code" "--dart-define=DSH_APP_VERSION=$name+$code")
   [[ -n $target ]] && cmd+=(-t "$target")
   ((beta)) && cmd+=("--dart-define-from-file=$beta_json")
-  cmd+=("${extra[@]}")
+  cmd+=(${extra[@]+"${extra[@]}"})
   commands+=("$(printf '%q ' "${cmd[@]}")")
 done
 
@@ -173,7 +160,7 @@ stop_daemon() {
   (cd "$APP/android" && ./gradlew --stop -q >/dev/null 2>&1) || true
 }
 drop_beta() { [[ -f $beta_json ]] && shred -u "$beta_json" 2>/dev/null || rm -f "$beta_json"; }
-trap 'drop_beta; stop_daemon; rm -f "$relay_props"' EXIT
+trap 'drop_beta; stop_daemon' EXIT
 if ((beta)); then
   mkdir -p "$APP/build"
   (umask 077; python3 -c 'import json, sys; print(json.dumps({"DSH_BETA_CHANNEL_TOKEN": open(sys.argv[1]).read().strip()}))' \

@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app.dart';
+import 'config/server_config.dart';
 import 'dev/frame_probe.dart';
 import 'diagnostics/app_error_log.dart';
 import 'feel/feel.dart';
@@ -29,13 +30,16 @@ Future<void> _startApp() async {
   if (!frameProbeEnabled) SteadyFrameBinding();
   WidgetsFlutterBinding.ensureInitialized();
   appErrorCapture.install();
+  // Deployment settings first: endpoints, CA trust and the pre-install mode
+  // come from assets/config/server.json, and nothing may read them before it.
+  await ServerConfig.load();
   // Test stage: trust the self-signed CA of the IP+443 gateway before any
-  // request leaves the app. Off in normal builds.
+  // request leaves the app. Off unless the config file says otherwise.
   await _trustTestCertificateIfEnabled();
   // The first frame is already in the chosen language (设置 → 语言), and is the launch
   // window's own picture (启动画面, lib/launch/launch_state.dart).
   await Future.wait([AppLanguageController.load(), LaunchController.begin(), LocalPaths.load()]);
-  // Claude 陶土 / 钴蓝经卷: shipped in the APK, copied into the theme library
+  // DeepOne 默认: shipped in the APK, copied into the theme library
   // before the first frame so the appearance controller reads the default.
   await seedPreinstalledThemes();
   // MIT / OFL notices must ship with the APK, not just the sources.
@@ -55,12 +59,12 @@ Future<void> _startApp() async {
   runApp(const ProviderScope(child: DshApp()));
 }
 
-/// Test stage only (`--dart-define=DEEPONE_TRUST_TEST_CA=true`): add the
+/// Test stage only (`trustTestCA` in `assets/config/server.json`): add the
 /// gateway's self-signed CA to a context that still trusts the system roots.
 /// The certificate is IP-scoped (SAN IP:14.103.26.104), so normal hostname
 /// verification still applies.
 Future<void> _trustTestCertificateIfEnabled() async {
-  if (!const bool.fromEnvironment('DEEPONE_TRUST_TEST_CA')) return;
+  if (!ServerConfig.trustTestCA) return;
   final pem = await rootBundle.loadString('assets/certs/deepone_test_ca.crt');
   final context = SecurityContext(withTrustedRoots: true)
     ..setTrustedCertificatesBytes(utf8.encode(pem));

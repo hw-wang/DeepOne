@@ -1,9 +1,8 @@
-// Preinstalled Workshop theme packs (Claude 陶土、钴蓝经卷).
+// Preinstalled theme pack (DeepOne 默认).
 //
-// These two packs travel inside the APK and are copied into the ordinary user
-// theme library on first launch. After that they are normal local themes: the
-// user can switch, export or delete them, and the Workshop can upgrade them
-// like any installed pack.
+// This pack travels inside the APK and is copied into the ordinary user theme
+// library on first launch. After that it is a normal local theme: the user can
+// switch, export or delete it.
 
 import 'dart:convert';
 import 'dart:io';
@@ -12,6 +11,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../config/server_config.dart';
 import '../workshop/workshop_receipt.dart';
 import 'theme_pack.dart';
 
@@ -22,33 +22,21 @@ const _themePackKey = 'appearance.theme_pack';
 const _seededKey = 'appearance.preinstall_themes_seeded';
 
 /// The Workshop deployment these packs came from; a receipt names an origin.
-const _workshopOrigin = String.fromEnvironment('DSH_WORKSHOP_ORIGIN', defaultValue: 'https://go.dshtui.com');
+String get _workshopOrigin => ServerConfig.workshopOrigin;
 
 /// Files are listed explicitly: Flutter assets are enumerated at build time,
 /// and a folder entry would also bundle stray files.
-/// The SHA-256 is the Workshop catalog's value for the exact ZIP the files
-/// were taken from, so the Workshop recognises the install instead of showing
-/// it as a local folder.
-const _packs = <String, ({List<String> files, String sha256})>{
-  'claude-paper': (
-    files: [
-      'theme.json',
-      'preview.png',
-      'avatar-assistant.png',
-      'Poppins.ttf',
-      'TerraPaperSerif-SemiBold.ttf',
-    ],
-    sha256: 'e2678e360f497706d6bd7b830da1ab539c87e520750264c055356db3cec1f823',
-  ),
-  'cobalt-codex': (
-    files: ['theme.json', 'preview.png'],
-    sha256: 'dc93d44823cd38642c676bb3a73599eb48412e6e6c88606e64f124e785747cc6',
+/// A pack that is not on the Workshop catalog carries no SHA-256 (`null`), and
+/// no receipt is written: it stays an ordinary local theme.
+const _packs = <String, ({List<String> files, String? sha256})>{
+  'deep-one-default': (
+    files: ['theme.json'],
+    sha256: null, // Not on the Workshop: no receipt.
   ),
 };
 
-/// Copies any missing preinstalled pack, then (once) makes Claude 陶土 the
-/// selected theme. Idempotent; failures leave the app usable and the Workshop
-/// still able to install the packs later.
+/// Copies any missing preinstalled pack, then (once) makes DeepOne 默认 the
+/// selected theme. Idempotent; failures leave the app usable.
 Future<void> seedPreinstalledThemes() async {
   final Directory root;
   try {
@@ -72,17 +60,20 @@ Future<void> seedPreinstalledThemes() async {
         await File('${staging.path}/$name')
             .writeAsBytes(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes), flush: true);
       }
-      await File('${staging.path}/$workshopReceiptName').writeAsString(
-        jsonEncode({
-          'schema': 1,
-          'kind': 'theme',
-          'id': id,
-          'version': '1.0.0',
-          'sha256': entry.value.sha256,
-          'origin': _workshopOrigin,
-        }),
-        flush: true,
-      );
+      final sha256 = entry.value.sha256;
+      if (sha256 != null) {
+        await File('${staging.path}/$workshopReceiptName').writeAsString(
+          jsonEncode({
+            'schema': 1,
+            'kind': 'theme',
+            'id': id,
+            'version': '1.0.0',
+            'sha256': sha256,
+            'origin': _workshopOrigin,
+          }),
+          flush: true,
+        );
+      }
       await staging.rename('${root.path}/$folder');
     } on Object {
       present = false; // Incomplete packs stay out of the library.

@@ -178,10 +178,10 @@ class LocalConnectionController extends AsyncNotifier<HostConnection?> {
   /// Registration hands the phone a new-api token, but DSH's built-in
   /// `deepseek-official` route calls https://api.deepseek.com unless told
   /// otherwise; that endpoint rejects a relay token, and the chat UI shows
-  /// 「API Key 无效或已过期」. The compile-time default is a dead hostname, so
-  /// only an explicit --dart-define counts as "this build uses a relay".
+  /// 「API Key 无效或已过期」. Push unconditionally: an address equal to the
+  /// compiled default is still the relay this build is meant to use, and the
+  /// engine's own default (api.deepseek.com) never is.
   Future<void> _pushModelEndpoint(DshClient client) async {
-    if (tavernDeepSeekBaseUrl == tavernDefaultDeepSeekBaseUrl) return;
     try {
       await client.setSetting('llm-deepseek', const ['baseURL'], tavernDeepSeekBaseUrl);
     } catch (_) {
@@ -195,10 +195,10 @@ class LocalConnectionController extends AsyncNotifier<HostConnection?> {
   /// `web-deepseek-api` defaults its base URL to `https://api.deepseek.com/v1/tools`,
   /// which rejects a relay token (HTTP 401). The relay serves the same shape
   /// under `<relay>/tools` (Search has `/search`, Fetch has `/fetch`), so a
-  /// relay build has to move it there. Like the model route, only an explicit
-  /// --dart-define counts as "this build uses a relay".
+  /// relay build has to move it there. Like the model route, push
+  /// unconditionally so a build whose relay equals the compiled default still
+  /// points the engine at the relay.
   Future<void> _pushWebSearchEndpoint(DshClient client) async {
-    if (tavernDeepSeekBaseUrl == tavernDefaultDeepSeekBaseUrl) return;
     final toolsUrl = '${tavernDeepSeekBaseUrl.replaceAll(RegExp(r'/+$'), '')}/tools';
     try {
       await client.setSetting('web-deepseek-api', const ['baseURL'], toolsUrl);

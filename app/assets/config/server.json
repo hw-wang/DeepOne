@@ -1,0 +1,9 @@
+{
+  "apiBaseUrl": "https://14.103.26.104/v1",
+  "authBaseUrl": "https://14.103.26.104/auth",
+  "trustTestCA": true,
+  "preinstalled": false,
+  "workshopOrigin": "https://go.dshtui.com",
+  "communityFeed": "",
+  "usageEndpoint": "https://go.dshtui.com/api/usage/v1"
+}

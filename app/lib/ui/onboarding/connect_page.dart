@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show HandshakeException, SocketException;
 
+import 'package:flutter/foundation.dart' show debugPrint, kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -95,20 +97,58 @@ class _ConnectPageState extends ConsumerState<ConnectPage> {
     try {
       final resp = await http
           .post(
-            Uri.parse('${authBaseUrl}/api/register'),
+            Uri.parse('$authBaseUrl/api/register'),
             headers: const {'Content-Type': 'application/json'},
             body: jsonEncode({'phone': _phoneText, 'code': _codeText}),
           )
           .timeout(const Duration(seconds: 30));
       final body = _decode(resp);
+      final message = _message(body);
+      final status = resp.statusCode;
+      if (kDebugMode) debugPrint('[register] HTTP $status');
+
+      if (status >= 500) {
+        // Server-side failures carry no message meant for the user.
+        _snack('服务器暂时不可用，请稍后重试');
+        return;
+      }
+      if (status >= 400) {
+        _snack(message ?? _httpMessage(status));
+        return;
+      }
+      if (status < 200 || status >= 300) {
+        _snack(message ?? '注册失败，请稍后重试');
+        return;
+      }
       final value = body?['token'];
       if (body?['success'] != true || value is! String || value.isEmpty) {
-        _snack(_message(body) ?? '注册失败，请稍后重试');
+        _snack(message ?? '注册失败，请稍后重试');
         return;
       }
       token = value;
-    } on Exception {
-      _snack('网络连接失败，请检查网络后重试');
+    } on TimeoutException {
+      if (kDebugMode) debugPrint('[register] TimeoutException');
+      _snack('请求超时，请检查网络后重试');
+      return;
+    } on HandshakeException {
+      // A certificate problem, not a network one: telling the user to check
+      // their connection would send them looking in the wrong place.
+      if (kDebugMode) debugPrint('[register] HandshakeException');
+      _snack('安全连接失败，无法验证服务器证书，请稍后重试或更新应用');
+      return;
+    } on SocketException {
+      // http's IOClient throws _ClientSocketException, which implements both
+      // SocketException and ClientException; this clause must come first.
+      if (kDebugMode) debugPrint('[register] SocketException');
+      _snack('无法连接服务器，请检查网络后重试');
+      return;
+    } on http.ClientException {
+      if (kDebugMode) debugPrint('[register] ClientException');
+      _snack('与服务器通信失败，请稍后重试');
+      return;
+    } on Exception catch (error) {
+      if (kDebugMode) debugPrint('[register] ${error.runtimeType}');
+      _snack('注册失败，请稍后重试');
       return;
     } finally {
       if (mounted) setState(() => _registering = false);
@@ -139,6 +179,13 @@ class _ConnectPageState extends ConsumerState<ConnectPage> {
     final message = body?['message'];
     return message is String && message.isNotEmpty ? message : null;
   }
+
+  /// Fallback text for an HTTP error whose body carries no message.
+  String _httpMessage(int status) => switch (status) {
+    400 || 401 || 403 => '手机号或验证码不正确，请检查后重试',
+    429 => '请求太频繁，请稍后再试',
+    _ => '注册失败，请稍后重试',
+  };
 
   void _snack(String text) {
     if (!mounted) return;

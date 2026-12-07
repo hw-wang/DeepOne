@@ -13,16 +13,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 
+import '../config/server_config.dart';
 import '../secrets/secure_storage.dart';
 
-/// The built-in channel (the DeepPad new-api relay, reached over HTTPS).
-/// Override at build time:
-///   --dart-define=DEEPONE_API_BASE_URL=https://api.example.com/v1
-const tavernDefaultDeepSeekBaseUrl = 'https://api.dshtui.com/v1';
-const tavernDeepSeekBaseUrl = String.fromEnvironment(
-  'DEEPONE_API_BASE_URL',
-  defaultValue: tavernDefaultDeepSeekBaseUrl,
-);
+/// The built-in channel: the relay from `assets/config/server.json`.
+String get tavernDeepSeekBaseUrl => ServerConfig.apiBaseUrl;
 
 /// One endpoint the person added.
 class TavernChannel {
