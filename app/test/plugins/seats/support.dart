@@ -124,7 +124,6 @@ List<Override> seatOverrides({
   seatRenderersProvider.overrideWithValue(renderers ?? testRenderers()),
   installedPluginsProvider.overrideWith(() => FixedInstalled(bundles ?? [probeBundle, petBundle])),
   if (engineSettings) engineSettingsProvider.overrideWith(NoEngineSettings.new),
-  seatWebOpenerProvider.overrideWithValue((context, ref, target) => openedWeb.add(target)),
 ];
 
 /// What a plugin's page might look like once its island is up: a heading,

@@ -15,8 +15,9 @@ import '../config/server_config.dart';
 import '../workshop/workshop_receipt.dart';
 import 'theme_pack.dart';
 
-/// Folder ID of the pack the first launch after this build selects.
-const preinstalledDefaultTheme = 'user-deep-one-default';
+/// Folder ID of the pack the first launch after this build selects, from
+/// `assets/config/server.json` (`defaultTheme`).
+String get preinstalledDefaultTheme => ServerConfig.defaultTheme;
 
 const _themePackKey = 'appearance.theme_pack';
 const _seededKey = 'appearance.preinstall_themes_seeded';
@@ -85,8 +86,10 @@ Future<void> seedPreinstalledThemes() async {
     // The default is chosen once per install, not on every launch: a theme
     // the user picks afterwards must survive an update.
     if (!present || (prefs.getBool(_seededKey) ?? false)) return;
-    if (!await Directory('${root.path}/$preinstalledDefaultTheme').exists()) return;
-    await prefs.setString(_themePackKey, preinstalledDefaultTheme);
+    final defaultTheme = preinstalledDefaultTheme;
+    if (defaultTheme.isEmpty) return;
+    if (!await Directory('${root.path}/$defaultTheme').exists()) return;
+    await prefs.setString(_themePackKey, defaultTheme);
     await prefs.setBool(_seededKey, true);
   } on Object {
     // Preferences unavailable: keep the library, skip the default.

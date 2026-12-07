@@ -12,6 +12,7 @@ import '../plugins/config/plugin_config_page.dart';
 import '../theme/app_icons.dart';
 import '../settings/media_settings_page.dart';
 import 'general_settings_page.dart';
+import 'memory_settings_page.dart';
 import 'namespace_copy.dart';
 import 'runtime_settings_pages.dart';
 import 'schema_documentation.dart';
@@ -66,6 +67,8 @@ const curatedNamespaces = {
   'web',
   'web-search-deepseek',
   'web-deepseek-api',
+  // 设置 › 引擎参数 › 记忆.
+  'meow-memory',
   'ui-settings',
   'ui-chat',
   'ui-conversation',
@@ -110,6 +113,7 @@ Widget settingsPageFor(String ns, {String? title}) => switch (ns) {
   'web' || 'web-search-deepseek' || 'web-deepseek-api' => const WebSearchSettingsPage(),
   'ui-settings' || 'ui-chat' || 'ui-conversation' || 'session-log-deepseek' => const GeneralSettingsPage(),
   'dsh-media' || 'media' => const MediaSettingsPage(),
+  'meow-memory' => const MemorySettingsPage(),
   _ => PluginConfigPage(ns: ns, title: title),
 };
 

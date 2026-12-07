@@ -12,6 +12,68 @@
     - id: deepone-core-skill-on-demand
       name: /opt/dsh-app/skill-on-demand.mjs
       disabled: !!js "typeof process.getBuiltinModule !== 'function' || !process.getBuiltinModule('fs').existsSync('/opt/dsh-app/skill-on-demand.mjs')"
+    # tool-defer (runtime/bridge/deepone-core/tool-defer.mjs): low-frequency
+    # tool schemas stay out of the prompt until `load_tools` asks for one.
+    # DSH already carries `deferLoading` end to end (dsh-tools -> dsh-llm ->
+    # dsh-llm-deepseek); this row is the deployment switch. Everything outside
+    # the `keep` set is deferred; the model reads the names from the catalog
+    # section and loads a schema only when it needs one.
+    #
+    # The keep set is decided by "is this tool named as an immediate next
+    # action by something already in the prompt?", not by guessed frequency.
+    # Sizes below are model-facing definition chars measured from the
+    # 0.2.2-rc.1 packages (name + description + parameters).
+    - id: deepone-core-tool-defer
+      name: /opt/dsh-app/deepone-core/tool-defer.mjs
+      disabled: !!js "typeof process.getBuiltinModule !== 'function' || !process.getBuiltinModule('fs').existsSync('/opt/dsh-app/deepone-core/tool-defer.mjs')"
+      config:
+        defer:
+          - '*'
+        keep:
+          # File and shell core: used on nearly every step. bash 1821,
+          # read 438, write 386, edit 683, glob 750, grep 702; pwsh ~1800
+          # exists only on Windows hosts.
+          - read
+          - write
+          - edit
+          - glob
+          - grep
+          - bash
+          - pwsh
+          # Skill loader: the system prompt advertises skill names, this turns
+          # one into instructions. 332.
+          - skill
+          # Interaction and progress; the app renders both as UI. 1419 + 856.
+          - ask_user_question
+          - todo_write
+          # Web: 242 + 323. Deferring them saves 565 chars but costs a whole
+          # extra model step on the first search/fetch — the wrong trade.
+          - web_search
+          - web_fetch
+          # Context Mode core: 1230 + 1407 + 716. The read guard denies a
+          # whole-file read and tells the model to call ctx_index + ctx_search
+          # next; the result indexer replaces a >4KB result with a
+          # ctx_search pointer. A deferred tool is absent from the prompt
+          # (though still admitted for programmatic calls), so deferring these
+          # makes that instruction unfulfillable without an undocumented
+          # load_tools step. ctx_execute is the tool the server instructions
+          # tell the model to use for large output.
+          - mcp__context__ctx_execute
+          - mcp__context__ctx_search
+          - mcp__context__ctx_index
+          # meow-memory: 6269 total. Its system guide is injected into every
+          # session and lists these eight as "tools you can use"; the
+          # automatic reflection turn instructs memory_remember/memory_update
+          # directly and asks for every call in one output, which a load step
+          # makes impossible. Deferred, reflection either fails or doubles.
+          - memory_remember
+          - memory_update
+          - memory_search
+          - memory_read
+          - memory_project
+          - memory_find_similar
+          - memory_home
+          - memory_dream
     # 伙伴小屋's conversation (app/lib/companion/companion_state.dart, docs/design/companion.md):
     # the persona owns the whole system prompt and there are no tools. Keep the persona in step
     # with companionPersonaCore there, which reaches hosts that don't have this preset yet.

@@ -243,8 +243,12 @@ class SchemaFieldView extends ConsumerWidget {
       await controller.set(field, next, fallback: copy.fallback);
     }
 
-    if (spec.fallbackNode != null || kind == FieldKind.readOnly) {
-      return SchemaUnsupportedField(title: title, ns: spec.ns);
+    // A schema the app cannot render is not a setting row. It used to show
+    // 「当前版本不支持」, a dead line that read as a bug; the field is left out
+    // instead (P27). A read-only value stays visible, without an editor.
+    if (spec.fallbackNode != null) return const SizedBox.shrink();
+    if (kind == FieldKind.readOnly) {
+      return EngineFieldRow(title: title, subtitle: '$value', chevron: false);
     }
 
     switch (kind) {
@@ -729,7 +733,8 @@ bool hasFormFields(SettingsNamespaceView view) =>
 List<Widget> schemaFormGroups(List<SchemaFormSection> sections, {EngineSettings? settings}) {
   bool shown(SchemaFieldSpec f) {
     if (settings == null) return true;
-    if (f.fallbackNode != null) return true;
+    // An unsupported schema is not drawn at all (see SchemaFieldView).
+    if (f.fallbackNode != null) return false;
     final node = settings.nodeOf(f.ref);
     if (node == null) return false;
     final kind = kindOf(node);

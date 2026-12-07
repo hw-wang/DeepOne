@@ -6,8 +6,10 @@
 # path /opt/dsh-app/context-mode) and under the Direct engine, where the spawn
 # adapter maps only the executable to the physical rootfs path, not argv.
 #
-# `--agent codex` is the generic context-mode host profile: it takes the
-# project directory from the process cwd, which dsh-app sets per session.
+# The project directory is passed explicitly. The MCP client spawns this file
+# with the session's working directory (dsh-app sets it per session), so $PWD
+# is that directory; the --workspace-folder flag is the host profile's own
+# "read the project root from here" input, instead of borrowing a host id.
 set -e
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
-exec node "$here/server.mjs" --agent codex
+exec node "$here/server.mjs" --agent vscode --workspace-folder "$PWD"

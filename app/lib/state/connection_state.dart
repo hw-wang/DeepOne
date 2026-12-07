@@ -146,6 +146,7 @@ class LocalConnectionController extends AsyncNotifier<HostConnection?> {
     await ready;
     if (!r.mounted) return null;
     await _pushModelEndpoint(client);
+    await _pushMessagesSearchEndpoint(client);
     await _pushWebSearchEndpoint(client);
     // Free search first, New API last, without asking the person to configure
     // anything. No-op when the plugin is missing or a profile overlay owns it.
@@ -190,14 +191,35 @@ class LocalConnectionController extends AsyncNotifier<HostConnection?> {
     }
   }
 
+  /// Point the built-in Messages search at this build's relay.
+  ///
+  /// `web-search-deepseek` calls an Anthropic-compatible endpoint with the
+  /// `web_search_20250305` server tool; its defaults are api.deepseek.com and
+  /// the model name `deepseek-v4-flash`. A relay build fails both ways: its
+  /// token is a relay token (HTTP 401 at api.deepseek.com) and the relay does
+  /// not serve that model name (HTTP 404). The relay answers the same request
+  /// at `<relay>/v1/messages` on `deepseek-flash` — the chat model this build
+  /// already runs — so the endpoint and its model move there together.
+  Future<void> _pushMessagesSearchEndpoint(DshClient client) async {
+    try {
+      await client.mutateSettings('web-search-deepseek', [
+        SettingsOp.set(const ['baseURL'], tavernDeepSeekBaseUrl),
+        SettingsOp.set(const ['model'], 'deepseek-flash'),
+      ]);
+    } catch (_) {
+      // A read-only engine or a home patch owns this route; the Messages
+      // search then keeps the engine default and fails 401 on a relay token.
+    }
+  }
+
   /// Point the web-search API provider at this build's relay.
   ///
   /// `web-deepseek-api` defaults its base URL to `https://api.deepseek.com/v1/tools`,
-  /// which rejects a relay token (HTTP 401). The relay serves the same shape
-  /// under `<relay>/tools` (Search has `/search`, Fetch has `/fetch`), so a
-  /// relay build has to move it there. Like the model route, push
-  /// unconditionally so a build whose relay equals the compiled default still
-  /// points the engine at the relay.
+  /// which rejects a relay token (HTTP 401). The relay exposes the same path
+  /// under `<relay>/tools` (Search has `/search`, Fetch has `/fetch`), so the
+  /// address follows the relay like the model route. The route only answers
+  /// once the relay serves the `deepseek-search` model; until then the default
+  /// Messages route above is what actually searches on a relay build.
   Future<void> _pushWebSearchEndpoint(DshClient client) async {
     final toolsUrl = '${tavernDeepSeekBaseUrl.replaceAll(RegExp(r'/+$'), '')}/tools';
     try {

@@ -11,6 +11,11 @@
 // Failure is open: no Context Mode tools (server not connected), an unknown or
 // unreadable path, or any internal error lets the read through. A guard must
 // never cost the model its only way to read a file.
+//
+// Two divergences from the source hook are deliberate: a ranged read
+// (`offset`/`limit`) is allowed because it is the documented way through a big
+// file, and the denial's ctx_search example uses 2.2.1's `queries` array — the
+// source's `ctx_search({ query, scope })` is rejected by this server's schema.
 
 import { closeSync, openSync, readSync, statSync } from 'node:fs';
 import { basename, isAbsolute, join } from 'node:path';

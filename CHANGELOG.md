@@ -20,6 +20,25 @@ tags: [deepone, changelog, 版本]
 
 尚未编译的改动见 `omni-dxj/evolutions/DeepPad/product/software/DeepOne需求池.md`。
 
+## [1.1.5] - 2026-12-08
+
+构建号：12080034（2026-12-08 00:34）
+
+### 新增
+
+- Context Mode 以原生插件接入（`runtime/bridge/omni-context/tool-result-index.mjs`）：超过 4KB 的工具结果（web_fetch、bash、grep、read 等）写入本地全文索引，模型看到最相关的一段和 `ctx_search` 指针，不再整份进入上下文；整份 read 的拦截由同一目录的 `read-guard.mjs` 负责。
+- `defer_loading`（`runtime/bridge/deepone-core/tool-defer.mjs`）：低频工具的完整定义不再随每一步请求下发，模型需要时用 `load_tools` 加载；每步只带 23 个常用工具。
+- 设置页新增记忆管理区块：开关、触发时机、存储路径；条目浏览与清空仍是占位。
+
+### 改进
+
+- 记忆反思从「连续 7 个工具步」改为「会话关闭」触发，后台执行，不再出现在对话里，也不占用户可见的 token。
+- Context Mode 的替换摘要上限从 1.2KB 提到 3KB，全文路径改成「`ctx_search` 不够时再看」；真机实测摘要仍受 6 行上限约束（多为 0.8–1.2KB），模型仍会读回 spill 文件补细节，后续需要改进摘要挑选或去掉路径提示。
+
+### 修复
+
+- web_search 401 / 404：连接引擎后把搜索端点与模型切到中转站配置（`deepseek-flash`），不再用默认的 `api.deepseek.com/anthropic/v1` 与 `deepseek-v4-flash`。
+
 ## [1.1.4] - 2026-12-07
 
 构建号：12071441（2026-12-07 14:41）
@@ -45,7 +64,6 @@ tags: [deepone, changelog, 版本]
 
 - DeepOne 默认主题预装（深色调配色，新圆环 mark 作为 hero）
 - 版本管理体系：CHANGELOG.md（Keep a Changelog 格式）+ VERSION-MANAGEMENT.md（版本号规则与发布流程）
-- Agent 个性化说明：设置 › 个性化 › 个人偏好中的「DeepOne 助手」说明文档（`/root/.agents/AGENTS.md`）
 - 7 类免责声明自动追加：投资、医疗、法律、宠物护理、职业规划、心理健康、工程安全相关对话，导出时自动在最终回复后追加免责声明
 - 联网搜索免费优先 + New API 兜底：exa → tavily → keenable → parallel → bing → anysearch → New API Search 链式回退，常态 0 元，全挂才花 ¥0.005/次
 - 本地 Agent 人格段预装：随 APK 写入 App 托管的 `/root/.dsh/AGENTS.md`，无需联网，首次启动即可用
@@ -105,8 +123,8 @@ tags: [deepone, changelog, 版本]
 
 ### 删除
 
-- 应用内版本检查与更新弹窗（编译参数 `DEEPONE_UPDATE_CHECK=false`，预装包强制关闭）；删除更新引擎全部代码。
-- GitHub Star 弹窗（编译参数 `--no-star`，`DSH_STAR_PROMPT` 默认 false）。
+- 应用内版本检查与更新弹窗；删除更新引擎全部代码。
+- GitHub Star 弹窗。
 - 欢迎页（「把 DeepSeek 智能体装进口袋」）。
 - 「准备运行环境」页面。
 - 启动页「本机 / 远程主机 / 和角色聊天」选择界面。

@@ -19,7 +19,6 @@ import 'drawer/drawer_destination.dart';
 /// glyph its other ways in use.
 extension DrawerDestinationLook on DrawerDestination {
   IconData get icon => switch (this) {
-    DrawerDestination.web => AppIcons.webApp,
     DrawerDestination.remote => AppIcons.remoteHosts,
     DrawerDestination.plugins => AppIcons.plugin,
     DrawerDestination.engine => AppIcons.engine,
@@ -29,7 +28,6 @@ extension DrawerDestinationLook on DrawerDestination {
   };
 
   String label(L10n l10n) => switch (this) {
-    DrawerDestination.web => l10n.commonWeb,
     DrawerDestination.remote => l10n.commonRemoteHost,
     DrawerDestination.plugins => l10n.hubPlugins,
     DrawerDestination.engine => l10n.hubSettingsEngine,
@@ -68,7 +66,7 @@ class QuickPanel extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final items = ref.watch(quickPanelProvider).items.where((d) => d != DrawerDestination.web);
+    final items = ref.watch(quickPanelProvider).items;
     final content = Material(
       type: MaterialType.transparency,
       child: SafeArea(

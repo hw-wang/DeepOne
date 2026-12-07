@@ -20,6 +20,7 @@ import '../settings/index/spots.dart';
 import '../settings/settings_widgets.dart' as sw show SettingsSection, SettingsTile;
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
+import 'memory_settings_page.dart';
 import 'namespace_copy.dart';
 import 'runtime_settings_pages.dart';
 import 'schema_fields.dart';
@@ -93,6 +94,14 @@ class EngineSettingsHubPage extends ConsumerWidget {
                   spot: SettingsIndex.entry(id),
                   value: value == null ? null : Text(value),
                   onTap: () => _open(context, page),
+                ),
+              // Only while the plugin is served: its namespace is its page.
+              if (settings.served(memoryNamespace))
+                sw.SettingsTile(
+                  icon: AppIcons.tip,
+                  tinted: false,
+                  spot: SettingsIndex.entry(SettingsPageId.memory),
+                  onTap: () => _open(context, const MemorySettingsPage()),
                 ),
             ],
           ),

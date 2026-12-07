@@ -11,8 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../l10n/l10n.dart';
 import '../../../plugins/seams/seams.dart';
 import '../../../state/plugins_state.dart';
-import '../../engine_settings/engine_settings_page.dart' show openSettingsPage, namespaceTitle;
-import '../../engine_settings/schema_form.dart' show SchemaUnsupportedField;
+import '../../engine_settings/engine_settings_page.dart' show openSettingsPage;
 import '../../settings/settings_widgets.dart';
 import '../../theme/app_icons.dart';
 import 'plugin_seat_page.dart';
@@ -53,10 +52,10 @@ class PluginSettingsTile extends ConsumerWidget {
     final l10n = context.l10n;
     final o = item.occupant;
     final bundle = seatBundleOf(ref.watch(installedPluginsProvider.select((s) => s.value)), o.package);
-    if (item.configNamespace case final ns?) {
-      final title =
-          bundle?.rows.where((row) => row.rowId == ns).firstOrNull?.meta?.title?.resolve() ?? namespaceTitle(ns);
-      return SchemaUnsupportedField(title: title, ns: ns);
+    if (item.configNamespace != null) {
+      // A configuration namespace the app has no form for is not a row: it
+      // used to read 「当前版本不支持」, a dead line (P27).
+      return const SizedBox.shrink();
     }
     final title = seatEntryTitle(o, inventory: ref.watch(seatInventoryProvider), bundle: bundle);
     final bool web;
@@ -80,7 +79,8 @@ class PluginSettingsTile extends ConsumerWidget {
             );
     } else {
       final entry = seatRowEntry(ref, seat, item, title: title);
-      web = entry.web;
+      if (entry == null) return const SizedBox.shrink();
+      web = false;
       open = entry.open;
     }
     return SettingsTile(

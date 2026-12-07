@@ -1,9 +1,12 @@
 // Deterministic disclaimers for replies that touch professional-advice topics
-// (投资 / 医疗 / 宠物医疗 / 法律 / 财务税务 / 安全).
+// (投资 / 医疗 / 宠物医疗 / 法律 / 职业规划 / 心理健康 / 财务税务 / 工程安全).
 //
 // The model does not write these notices: a rule table is matched against the
-// finished reply (plus the prompt it answers), and every hit appends its fixed
-// template. Generation is unreliable; this is not.
+// finished reply, and every hit appends its fixed template. Generation is
+// unreliable; this is not.
+//
+// The reply is what we said. The question is not matched: "问了股票" alone
+// does not earn a stock notice on an answer about something else (P23).
 //
 // One entry point for both places the text has to carry the notice:
 //  * [withDisclaimers] — live chat (through ChatTranscript's final-answer
@@ -58,6 +61,12 @@ const financeDisclaimer =
 const safetyDisclaimer =
     '免责声明：以上内容仅为一般性安全提示参考，具体环境与风险各不相同；执行前请评估现实条件，涉及人身或重大财产安全时请咨询专业人士或相关机构。';
 
+const careerDisclaimer =
+    '免责声明：以上内容仅为一般性职业信息参考，不构成职业规划、就业或薪酬建议，也不能替代持证职业规划师、招聘方或用人单位的正式判断。具体职业决策请结合自身情况并咨询相应专业人士。';
+
+const mentalDisclaimer =
+    '免责声明：以上内容仅供心理健康科普参考，不构成心理诊断或治疗建议，不能替代执业心理师、精神科医师的面诊与评估。如出现自伤、自杀念头或持续情绪困扰，请立即联系专业机构或当地紧急援助热线。';
+
 const generalDisclaimer =
     '免责声明：以上内容仅供一般信息参考，不构成专业意见，也不能替代持证专业人士针对具体情况出具的判断。涉及重大决策请咨询相应专业人士。';
 
@@ -65,12 +74,15 @@ const generalDisclaimer =
 final disclaimerRules = <DisclaimerRule>[
   DisclaimerRule(
     'invest',
-    r'股票|股市|A股|港股|美股|基金|ETF|债券|国债|期货|期权|外汇|汇率|黄金|金价|比特币|加密货币|币圈|数字货币|持仓|买入|卖出|抄底|加仓|减仓|止损|收益率|收益|市盈率|K线|标的|仓位|投资|理财',
+    // `基金会` is not a fund: exclude it from the bare `基金`.
+    r'股票|股市|A股|港股|美股|基金(?!会)|ETF|债券|国债|期货|期权|外汇|汇率|黄金|金价|比特币|加密货币|币圈|数字货币|持仓|买入|卖出|抄底|加仓|减仓|止损|收益率|收益|市盈率|K线|标的|仓位|投资|理财',
     investDisclaimer,
   ),
   DisclaimerRule(
     'medical',
-    r'症状|确诊|诊断|用药|吃药|服药|剂量|副作用|手术|治疗|疾病|发烧|头疼|头痛|头晕|血压|血糖|怀孕|过敏|癌|恶心|呕吐|感冒|咳嗽|腹泻|疼痛|止痛|退烧|处方|药',
+    // `药店`/`药房` are places, not a medical question; the other terms still
+    // catch an actual symptom or prescription.
+    r'症状|确诊|诊断|用药|吃药|服药|剂量|副作用|手术|治疗|疾病|发烧|头疼|头痛|头晕|血压|血糖|怀孕|过敏|癌|恶心|呕吐|感冒|咳嗽|腹泻|疼痛|止痛|退烧|处方|药(?!店|房)',
     medicalDisclaimer,
     // Human-only terms: keep 医疗 when a pet is mentioned too ("我家猫呕吐，我头晕").
     strong: r'头晕|头疼|头痛|血压|血糖|怀孕|过敏|癌|确诊|诊断|处方|手术|病人|患者|人体|医生|医院|副作用|剂量',
@@ -87,6 +99,17 @@ final disclaimerRules = <DisclaimerRule>[
     'legal',
     r'合同|协议|起诉|诉讼|律师|法院|判决|赔偿|违法|犯罪|离婚|继承|劳动仲裁|知识产权|侵权|条款',
     legalDisclaimer,
+  ),
+  DisclaimerRule(
+    'career',
+    r'职业规划|转行|跳槽|简历|面试|求职|择业|升职|加薪|薪资谈判|职业发展|职业选择|试用期|裁员|离职|offer|入职',
+    careerDisclaimer,
+  ),
+  DisclaimerRule(
+    'mental',
+    // Clinical terms only: "今天心情不好" is a conversation, not a diagnosis.
+    r'心理咨询|心理治疗|抑郁症|抑郁|焦虑症|焦虑障碍|情绪障碍|双相|躁郁|强迫症|精神疾病|精神科|自杀|轻生|自残|自伤|创伤|PTSD|恐慌发作|失眠',
+    mentalDisclaimer,
   ),
   DisclaimerRule(
     'finance',
@@ -107,10 +130,10 @@ final disclaimerRules = <DisclaimerRule>[
 
 /// The notices a reply needs, joined with a blank line; empty when none apply.
 ///
-/// Matches the answer and, when given, the prompt it answers: a reply that
-/// refuses to discuss a stock still answered a stock question.
+/// Only [answer] is matched: a notice describes what we said, not what was
+/// asked. The parameter is kept for the call sites that carry the prompt.
 String disclaimersFor(String answer, {String prompt = ''}) {
-  final haystack = prompt.trim().isEmpty ? answer : '$answer\n$prompt';
+  final haystack = answer;
   final hits = <DisclaimerRule>[
     for (final rule in disclaimerRules)
       if (rule.pattern.hasMatch(haystack) && (rule.requires?.hasMatch(haystack) ?? true)) rule,
@@ -158,7 +181,20 @@ Uint8List addDisclaimersToSessionZip(Uint8List zipBytes) {
       final after = addDisclaimersToSessionLog(before);
       if (after != before) {
         final bytes = utf8.encode(after);
-        out.addFile(ArchiveFile(file.name, bytes.length, bytes));
+        // Keep the entry's own metadata: only the JSONL text changed, so the
+        // timestamps, mode, owner and compression method must survive the
+        // re-encode (P28).
+        out.addFile(
+          ArchiveFile(file.name, bytes.length, bytes)
+            ..mode = file.mode
+            ..ownerId = file.ownerId
+            ..groupId = file.groupId
+            ..creationTime = file.creationTime
+            ..lastModTime = file.lastModTime
+            ..lastModDosTime = file.lastModDosTime
+            ..compression = file.compression
+            ..comment = file.comment,
+        );
         changed = true;
         continue;
       }

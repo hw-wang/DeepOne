@@ -1,5 +1,5 @@
-// 界面: which mode the app opens to (工作 / 伙伴 / 酒馆), the native start
-// page, and the interface preferences.
+// 界面: which mode the app opens to (工作 / 酒馆), the native start page, and
+// the interface preferences.
 
 import 'dart:async';
 

@@ -6,7 +6,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../l10n/l10n.dart';
 import '../../../plugins/native/native_state.dart';
 import '../../../plugins/seams/seams.dart';
 import '../../../state/plugins_state.dart';
@@ -46,7 +45,6 @@ class SessionPluginsTab extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
     final plan = ref.watch(sessionPluginPlanProvider(sessionId));
     final items = plan.visible;
     if (items.isEmpty) return const SizedBox.shrink();
@@ -71,7 +69,6 @@ class SessionPluginsTab extends ConsumerWidget {
       return _SingleTab(seat: plan.seat, item: item, name: name(o));
     }
 
-    final seat = plan.seat;
     return ListView(
       padding: EdgeInsets.fromLTRB(0, 4, 0, MediaQuery.paddingOf(context).bottom + 24),
       children: [
@@ -83,23 +80,14 @@ class SessionPluginsTab extends ConsumerWidget {
                 builder: (context) {
                   final o = item.occupant;
                   final title = name(o);
-                  final web = item.mode == SeatMode.webLink;
+                  // A tab that only lives on DSH Web has no page here.
+                  if (item.mode == SeatMode.webLink) return const SizedBox.shrink();
                   return ListPageRow(
                     icon: AppIcons.plugin,
                     title: title,
-                    meta: web ? l10n.commonWeb : null,
                     chevron: true,
                     onTap: () {
-                      if (web) {
-                        final target = seatWebTarget(
-                          o,
-                          sessionId: o.slot == Slots.main ? null : seat.sessionId,
-                          bundle: seatBundleOf(bundles, o.package),
-                        );
-                        ref.read(seatWebOpenerProvider)(context, ref, target);
-                      } else {
-                        Navigator.of(context).push(PluginSeatPage.route(title: title, request: pageOf(o)));
-                      }
+                      Navigator.of(context).push(PluginSeatPage.route(title: title, request: pageOf(o)));
                     },
                   );
                 },

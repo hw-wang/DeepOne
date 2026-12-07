@@ -1117,9 +1117,10 @@ def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridg
         if with_context:
             patch += ("#\n"
                       "# context-mode (omni-context): local MCP server that indexes large tool output into\n"
-                      "# FTS5 and lets the model search it back, plus our read guard. The server is the\n"
-                      "# vendored 2.2.1 bundle in runtime/context-mode (provenance: NOTICE.txt). Only those\n"
-                      "# files ship; the upstream CLI, hooks and installer stay out of the image.\n"
+                      "# FTS5 and lets the model search it back, plus our read guard and result indexer.\n"
+                      "# The server is the vendored 2.2.1 bundle in runtime/context-mode (provenance:\n"
+                      "# NOTICE.txt). Only those files ship; the upstream CLI, hooks and installer stay\n"
+                      "# out of the image.\n"
                       "# The launcher resolves server.mjs beside itself, so the same command works under\n"
                       "# PRoot and under Direct (the spawn adapter maps executables, not argv).\n"
                       "# Storage: CONTEXT_MODE_DATA_DIR keeps context.db under DSH_HOME, which survives\n"
@@ -1128,6 +1129,12 @@ def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridg
                       "# The server exposes its own nine ctx_* tools; DSH has no per-server tool filter, so\n"
                       "# the guard and the server instructions steer the model to ctx_execute / ctx_batch /\n"
                       "# ctx_index / ctx_search (about 2.1K tokens of the nine).\n"
+                      "# read-guard.mjs gates whole-file reads in tools/pre-execute;\n"
+                      "# tool-result-index.mjs ports Context Mode's PostToolUse replacement in\n"
+                      "# tools/post-execute: it indexes a large tool result and hands the model the\n"
+                      "# best-matching part plus a ctx_search pointer. The Claude Code hooks bridge\n"
+                      "# cannot replace a tool result (it ignores updatedToolOutput), so this stays a\n"
+                      "# native plugin.\n"
                       "- insert:\n"
                       "    - id: dsh-app-context-mode\n"
                       "      name: '@deepseek-ai/dsh-mcp-client'\n"
@@ -1141,7 +1148,9 @@ def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridg
                       "        toolCallTimeoutMs: 600000\n"
                       "        failOnStartupError: false\n"
                       "    - id: dsh-app-omni-context-read-guard\n"
-                      "      name: %s/read-guard.mjs\n" % (CONTEXT_MODE, OMNI_CONTEXT))
+                      "      name: %s/read-guard.mjs\n"
+                      "    - id: dsh-app-omni-context-result-index\n"
+                      "      name: %s/tool-result-index.mjs\n" % (CONTEXT_MODE, OMNI_CONTEXT, OMNI_CONTEXT))
         f(DSH_WEB_PATCH.lstrip("/"), patch)
     if with_memory:
         # meow-memory imports its host peers bare (@deepseek-ai/schemastery, /dsh-llm). A plugin

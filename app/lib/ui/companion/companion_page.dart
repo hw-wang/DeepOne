@@ -51,7 +51,6 @@ import '../../pets/pet_state.dart';
 import '../../speech/speech_settings.dart';
 import '../../speech/voice_cloud.dart';
 import '../../state/android_features.dart' show operatingSystemProvider;
-import '../../state/app_mode_state.dart';
 import '../../state/android_features.dart';
 import '../../state/chat_state.dart';
 import '../../state/connection_state.dart';
@@ -80,7 +79,6 @@ import '../common/discard_guard.dart';
 import '../common/empty_view.dart';
 import '../common/fade_in.dart';
 import '../common/sheet_title_bar.dart';
-import '../modes/mode_switch.dart';
 import '../settings/appearance/appearance_page.dart' show AccentDot;
 import '../settings/settings_widgets.dart';
 import '../theme/app_icons.dart';
@@ -3984,15 +3982,6 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
         title: l10n.companionPanelMore,
         margin: groupMargin,
         children: [
-          // 模式: 工作 or 酒馆 from here, and which one a launch opens.
-          SettingsTile(
-            key: const ValueKey('companion-mode'),
-            icon: AppIcons.modes,
-            tint: 6,
-            title: l10n.modeSheetTitle,
-            value: Text(l10n.modeCompanionShort),
-            onTap: () => run(() => unawaited(showModeSheet(context, current: AppMode.companion))),
-          ),
           SettingsTile(
             icon: AppIcons.delete,
             danger: true,

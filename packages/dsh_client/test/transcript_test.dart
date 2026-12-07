@@ -21,7 +21,9 @@ void main() {
         'message': {
           'id': id,
           'role': 'assistant',
-          'content': [{'type': 'text', 'text': '陪你看这一页。'}],
+          'content': [
+            {'type': 'text', 'text': '陪你看这一页。'},
+          ],
           'source': {'kind': 'model', 'provider': 'screen-provider', 'model': 'screen-model'},
         },
       },
@@ -235,6 +237,108 @@ void main() {
       // The turn claims the steering message.
       t.apply(splice(15, 'next-step', 0, 1, []));
       expect(t.inbox.map((q) => q.id), ['q2']);
+    });
+  });
+
+  group('memory plugin background turns', () {
+    SessionLogEvent event(int seq, String type, Map<String, Object?> data) =>
+        SessionLogEvent.fromJson({'seq': seq, 'time': 1760000000000 + seq, 'type': type, 'data': data});
+
+    Map<String, Object?> user(String text, String kind) => {
+      'id': 'u$text',
+      'role': 'user',
+      'content': [
+        {'type': 'text', 'text': text},
+      ],
+      'source': {'kind': kind},
+    };
+
+    Map<String, Object?> reply(int turn, int step, String text, {String callId = ''}) => {
+      'turn': turn,
+      'step': step,
+      'message': {
+        'id': 'm$turn.$step',
+        'role': 'assistant',
+        'content': [
+          {'type': 'text', 'text': text},
+          if (callId.isNotEmpty) {'type': 'tool-call', 'id': callId, 'name': 'memory_remember', 'arguments': '{}'},
+        ],
+        'source': {'kind': 'model', 'provider': 'deepseek', 'model': 'deepseek-flash'},
+      },
+    };
+
+    List<SessionLogEvent> session() => [
+      event(1, 'turn/start', {'turn': 1}),
+      // The first-turn snapshot shares the plugin source but belongs to the
+      // person's turn: it must not hide anything.
+      event(2, 'user/message', user('===== 长期记忆 =====\n...', 'plugin:meow-memory')),
+      event(3, 'user/message', user('总结今天的行情', 'user')),
+      event(4, 'assistant/message', reply(1, 1, '今天的行情是……')),
+      event(5, 'turn/end', {
+        'turn': 1,
+        'reason': {'kind': 'completed'},
+      }),
+      event(6, 'turn/start', {'turn': 2}),
+      event(7, 'user/message', user('[meow-memory-reflect] 记忆反思任务', 'plugin:meow-memory')),
+      event(8, 'assistant/message', reply(2, 1, '', callId: 'call_1')),
+      event(9, 'tool/call', {'turn': 2, 'step': 1, 'callId': 'call_1', 'name': 'memory_remember', 'arguments': '{}'}),
+      event(10, 'tool/result', {
+        'turn': 2,
+        'step': 1,
+        'message': {
+          'id': 'r1',
+          'role': 'tool',
+          'toolCallId': 'call_1',
+          'content': [
+            {'type': 'text', 'text': 'ok'},
+          ],
+          'source': {'kind': 'tool'},
+        },
+      }),
+      event(11, 'assistant/message', reply(2, 2, '已写入 3 条记忆：\n\n- **lesson**：……')),
+      event(12, 'turn/end', {
+        'turn': 2,
+        'reason': {'kind': 'completed'},
+      }),
+      event(13, 'turn/start', {'turn': 3}),
+      event(14, 'user/message', user('继续说', 'user')),
+      event(15, 'assistant/message', reply(3, 1, '好。')),
+      event(16, 'turn/end', {
+        'turn': 3,
+        'reason': {'kind': 'completed'},
+      }),
+    ];
+
+    test('reflection turn is neither text nor tool rows in the conversation', () {
+      final t = ChatTranscript();
+      session().forEach(t.apply);
+      final items = t.items;
+      expect(items.whereType<AssistantChatItem>().map((i) => i.text), ['今天的行情是……', '好。']);
+      expect(items.whereType<ToolChatItem>(), isEmpty);
+      expect(items.whereType<UserChatItem>().map((i) => i.text), ['总结今天的行情', '继续说']);
+    });
+
+    test('a running reflection turn is not reported as the chat running', () {
+      final t = ChatTranscript();
+      final events = session();
+      final beforeTurnEnd = events.take(11); // through the reflection reply
+      beforeTurnEnd.forEach(t.apply);
+      expect(t.running, isTrue);
+      expect(t.backgroundRunning, isTrue);
+      events.skip(11).forEach(t.apply);
+      expect(t.running, isFalse);
+      expect(t.backgroundRunning, isFalse);
+    });
+
+    test('a live draft of the reflection turn stays off screen', () {
+      final t = ChatTranscript();
+      session().take(7).forEach(t.apply);
+      final before = t.items.length;
+      t.apply(AssistantStreamStarted('a1', 1, turn: 2, step: 1, startedAfterSeq: 7));
+      expect(t.backgroundRunning, isTrue);
+      expect(t.items, hasLength(before));
+      expect(t.items.where((i) => i.key.startsWith('m2.')), isEmpty);
+      expect(t.backgroundRunning, isTrue);
     });
   });
 }

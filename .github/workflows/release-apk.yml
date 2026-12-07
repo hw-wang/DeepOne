@@ -121,7 +121,7 @@ jobs:
       - name: Build the debug APK for the beta channel
         env:
           VERSION_NAME: ${{ steps.version.outputs.name }}
-        run: tooling/build-apk.sh --debug --no-star --build-name "$VERSION_NAME"
+        run: tooling/build-apk.sh --debug --build-name "$VERSION_NAME"
 
       - name: Rename to the release asset names
         id: assets

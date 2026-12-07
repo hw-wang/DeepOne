@@ -5,5 +5,13 @@
   "preinstalled": false,
   "workshopOrigin": "https://go.dshtui.com",
   "communityFeed": "",
-  "usageEndpoint": "https://go.dshtui.com/api/usage/v1"
+  "usageEndpoint": "https://go.dshtui.com/api/usage/v1",
+  "padAccessDefaults": [
+    "files",
+    "phone",
+    "background"
+  ],
+  "padPhoneConfirmMode": "always",
+  "defaultTheme": "user-deep-one-default",
+  "uiFont": "HarmonyOS_Sans"
 }

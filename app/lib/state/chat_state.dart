@@ -9,7 +9,6 @@ import '../diagnostics/app_error_log.dart';
 import '../l10n/l10n.dart';
 import '../usage/usage_stats.dart';
 import 'attachments.dart';
-import 'boundary_check.dart';
 import 'chat_error_text.dart';
 import 'connection_state.dart';
 import 'disclaimer.dart';
@@ -75,6 +74,9 @@ const engineNoteSources = {
   // for the next step.
   'tool-goal',
   'ptc-mode',
+  // meow-memory: its automatic reflection / dream turn and first-turn
+  // snapshot — background work, never a message anyone wrote here.
+  'plugin:meow-memory',
 };
 
 /// A prompt the transcript has not echoed yet: sent from this device, or seen
@@ -466,15 +468,9 @@ class ChatController extends Notifier<ChatState> {
   final String sessionId;
   late final ChatTranscript _transcript = ChatTranscript(finalAnswerTransform: _finalAnswerTransform);
 
-  /// A turn's last answer lands here when `turn/end` arrives: the boundary
-  /// check sees it first, then the fixed notices are appended. The check is
-  /// observe-only today — it records hits and returns the text unchanged;
-  /// setting [BoundaryCheck.handler] upgrades it to rewrite or block without
-  /// touching this call site. Must stay idempotent: a rebuild replays events.
-  String _finalAnswerTransform(String answer, String prompt) {
-    final checked = BoundaryCheck.instance.apply(answer, prompt: prompt, sessionId: sessionId);
-    return withDisclaimers(checked, prompt);
-  }
+  /// A turn's last answer lands here when `turn/end` arrives: the fixed
+  /// notices are appended. Must stay idempotent: a rebuild replays events.
+  String _finalAnswerTransform(String answer, String prompt) => withDisclaimers(answer, prompt);
 
   int? _usageTurn;
   String? _usageAttempt;
@@ -1198,7 +1194,9 @@ class ChatController extends Notifier<ChatState> {
     _dirty = false;
     _moving.removeWhere((_, operation) => !_currentOperation(operation));
     final items = _transcript.items;
-    final running = _transcript.running;
+    // A memory plugin turn (auto reflection, dream) runs on its own: the chat
+    // shows no stop button or activity for it, as if idle.
+    final running = _transcript.running && !_transcript.backgroundRunning;
     if (!running) {
       _stopTimeout?.cancel();
       _stoppingOperation = null;
@@ -1372,8 +1370,17 @@ class ChatController extends Notifier<ChatState> {
       return _retireSend(requestId);
     }
 
-    final running = state.running;
-    final effective = running ? (mode == SendMode.now ? SendMode.steer : mode) : SendMode.now;
+    // A background memory turn is not the person's: their prompt waits for
+    // it (queue) instead of steering it; the composer looks idle meanwhile.
+    final busy = _transcript.running;
+    final background = _transcript.backgroundRunning;
+    final effective = !busy
+        ? SendMode.now
+        : background
+        ? SendMode.queue
+        : mode == SendMode.now
+        ? SendMode.steer
+        : mode;
     _pending = List.unmodifiable([
       ..._pending,
       PendingPrompt(

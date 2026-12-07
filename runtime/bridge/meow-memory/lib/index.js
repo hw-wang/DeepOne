@@ -761,6 +761,30 @@ var MemoryDb = class {
     const row = this.p(`SELECT COUNT(*) AS n FROM ${level}`).get();
     return row.n;
   }
+  /** 清空全部记忆条目与整理留痕（设置页「清空记忆库」）。表结构与窗口活动时间保留。 */
+  clearAll() {
+    const byLevel = {};
+    let total = 0;
+    for (const level of LEVELS) {
+      const n = this.count(level);
+      byLevel[level] = n;
+      total += n;
+      if (n > 0) this.p(`DELETE FROM ${level}`).run();
+    }
+    try {
+      this.p("DELETE FROM dream_log").run();
+    } catch {
+    }
+    try {
+      this.p("DELETE FROM dream_meta").run();
+    } catch {
+    }
+    try {
+      this.p("UPDATE windows SET last_dream_time = NULL, dream_owner = NULL, dream_started_at = NULL, dream_progress_at = NULL, dream_group_idx = NULL, dream_T = NULL").run();
+    } catch {
+    }
+    return { total, byLevel };
+  }
   /** 全部出现过（含已过时）的项目名：project/fact/lesson/topic/rules 五表的 project 列并集
    *  （多值逗号分隔展开；全局标记不是项目，projectList 已排除）。供记忆导引列出"用户的所有 project"。 */
   listProjectNames() {
@@ -1058,6 +1082,9 @@ var CONFIG_DEFAULTS = {
   /** #127：上下文压缩落地后是否重新注入记忆块（默认开）。关闭 = 第三方高频压缩插件
    *  的止损旋钮；代价是官方大压缩压掉记忆块后也不再补（设置页 hint 写明）。 */
   reinject: true,
+  /** 反思触发时机：session-close（会话关闭时，默认）/ steps（单个任务内连续工具步
+   *  达到 reflectTurns）/ manual（不自动反思，只由 memory_* 工具与 /dream 维护）。 */
+  reflectTrigger: "session-close",
   reflectTurns: 7,
   autoMigrate: true,
   /** 全局目录选择：''=默认（平台用户主目录）；预设标记或绝对路径见 home-dir.ts。
@@ -4499,7 +4526,10 @@ var config = z.object({
   profileMax: z.number().min(0).max(500).default(0),
   /** 是否在 ReAct 任务结束后自动注入反思。 */
   reflect: z.boolean().default(true),
-  /** 单任务内连续工具 step 达到该值才在结束时触发反思（用户拍板：react ≥7 轮）。 */
+  /** 反思触发时机：'session-close'（默认，会话关闭时后台提取）/ 'steps'（单任务内连续
+   *  工具 step 达到 reflectTurns）/ 'manual'（不自动反思）。三种时机互斥，不会双触发。 */
+  reflectTrigger: z.string().default("session-close"),
+  /** 单任务内连续工具 step 达到该值才在结束时触发反思（仅 reflectTrigger='steps' 生效）。 */
   reflectTurns: z.number().min(1).max(50).default(7),
   /** #127：上下文压缩（compaction）落地后是否重新注入长期记忆块。默认开；关闭 = 压缩
    *  后不再补注入——第三方高频压缩插件（少量多次切刀，每刀都触发一次全量重注入）的
@@ -4581,6 +4611,10 @@ function validateConfigUserLayer(value) {
   reqNum("profileMax");
   reqBool("reflect");
   reqBool("reinject");
+  reqStr("reflectTrigger");
+  if (v.reflectTrigger !== void 0 && v.reflectTrigger !== "session-close" && v.reflectTrigger !== "steps" && v.reflectTrigger !== "manual") {
+    throw new Error("reflectTrigger 必须是 session-close / steps / manual");
+  }
   reqNum("reflectTurns");
   reqBool("autoMigrate");
   reqStr("promptLang");
@@ -4673,6 +4707,7 @@ function resolveConfig(config2) {
     profileMax: typeof c.profileMax === "number" && Number.isFinite(c.profileMax) ? Math.max(0, Math.round(c.profileMax)) : 0,
     reflect: c.reflect ?? true,
     reinject: c.reinject ?? true,
+    reflectTrigger: c.reflectTrigger === "steps" || c.reflectTrigger === "manual" ? c.reflectTrigger : "session-close",
     reflectTurns: c.reflectTurns ?? 7,
     autoMigrate: c.autoMigrate ?? true,
     promptLang: typeof c.promptLang === "string" && c.promptLang.trim() ? c.promptLang.trim() : void 0,
@@ -4827,7 +4862,7 @@ function installSettingsSectionCompat(settingsCtx, ownerCtx, ns, schema, entry, 
   });
 }
 var SETTINGS_SOURCE_WAIT_MS = 250;
-var LIVE_CONFIG_KEYS = ["hitTopK", "hitStopwords", "titleMax", "reflect", "reinject", "reflectTurns", "autoMigrate", "promptLang", "disabledWorkspaces"];
+var LIVE_CONFIG_KEYS = ["hitTopK", "hitStopwords", "titleMax", "reflect", "reinject", "reflectTrigger", "reflectTurns", "autoMigrate", "promptLang", "disabledWorkspaces"];
 var LIVE_DREAM_KEYS = ["enabled", "idleMinutes", "suppressWindows", "suppressLeadMinutes", "checkMinutes", "timeZone", "rulesReviewDays"];
 function workspaceDisabledMatch(list, ws) {
   const n = normalizeWorkspacePath(ws);
@@ -5641,13 +5676,23 @@ ${e.stack ?? ""}` : String(e)}
     const ws = workspaceOfAgent(agent);
     if (!ws) return;
     const { sawToolCall, lastToolName, sawReflect, turnText } = scanTurn(sessionEventsOf(agent.session));
-    if (sawReflect) {
+    if (sawReflect || lastToolName !== void 0 && lastToolName.startsWith("memory_")) {
       reflectQueuedTurn.delete(sidTs);
       return;
     }
+    // Keep the last ordinary turn so `session/disposed` can reflect on it
+    // after this agent is torn down (the session log is no longer readable then).
+    // A task with tools always qualifies; a pure chat qualifies once there is
+    // enough text to be worth an entry (greetings are skipped).
+    if (sidTs !== "unknown" && (sawToolCall || turnText.trim().length >= 120)) {
+      closeReflectSummaries.set(sidTs, { at: Date.now(), ws, turnText });
+      trimCloseReflectMap(closeReflectSummaries);
+    }
+    // Session-close (default) and manual never reflect here: only the close
+    // handler below fires, so the two timings can never double-trigger.
+    if (resolved.reflectTrigger !== "steps") return;
     if (turn !== void 0 && reflectQueuedTurn.get(sidTs) === turn) return;
     if (!sawToolCall) return;
-    if (lastToolName !== void 0 && lastToolName.startsWith("memory_")) return;
     if (consecutiveToolSteps(sessionEventsOf(agent.session)) < resolved.reflectTurns) return;
     const message = buildReflectMessage(ws, turnText, resolved.projectDir);
     if (sendMemoryTurn(agent, message, ws, resolved.projectDir, `reflect sid=${shortSessionId(sidTs)}`)) {
@@ -5665,6 +5710,108 @@ ${e.stack ?? ""}` : String(e)}
     }
     if (Date.now() - t0 > 20) perf(`turn-stopping slow ${Date.now() - t0}ms`);
   };
+  // \u2500\u2500 Session-close reflection \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+  // DSH disposes a Session when the conversation is closed/evicted. The agent
+  // is gone by then, so reflection resumes the session through the host's
+  // session controller and sends the memory turn into that (now background)
+  // session; the app filters plugin turns, and the turn never touches the
+  // user's visible conversation.
+  const MAX_CLOSE_REFLECT_TRACKED = 512;
+  const CLOSE_REFLECT_BACKOFF_MS = 30 * 6e4;
+  const closeReflectSummaries = /* @__PURE__ */ new Map();
+  const closeReflectHandled = /* @__PURE__ */ new Map();
+  const closeReflectInFlight = /* @__PURE__ */ new Set();
+  const closeReflectFailedAt = /* @__PURE__ */ new Map();
+  const trimCloseReflectMap = (map) => {
+    while (map.size > MAX_CLOSE_REFLECT_TRACKED) {
+      const oldest = map.keys().next().value;
+      if (oldest === void 0) break;
+      map.delete(oldest);
+    }
+  };
+  ctx.on("session/disposed", (session) => {
+    try {
+      scheduleCloseReflect(session);
+    } catch (e) {
+      try {
+        ctx.logger.warn(`meow-memory: session-disposed \u5904\u7406\u5931\u8D25\uFF08\u5DF2\u5FFD\u7565\uFF09: ${e instanceof Error ? e.message : String(e)}`);
+      } catch {
+      }
+    }
+  }, { global: true });
+  function scheduleCloseReflect(session) {
+    if (!resolved.reflect || resolved.reflectTrigger !== "session-close") return;
+    const header = session?.header;
+    if (header === void 0 || header === null || header.origin === "subagent") return;
+    const sid = typeof header.id === "string" ? header.id : "";
+    if (sid.length === 0) return;
+    const summary = closeReflectSummaries.get(sid);
+    if (summary === void 0 || summary.at <= (closeReflectHandled.get(sid) ?? 0)) return;
+    const ws = summary.ws;
+    if (workspaceDisabled(ws) || isUntrustedMemoryWorkspace(ws)) return;
+    try {
+      if (existsSync9(memoryDbPath(ws, resolved.projectDir)) && getDb(ws, resolved.projectDir).getMemoryScope(sid).write) return;
+    } catch {
+    }
+    closeReflectHandled.set(sid, summary.at);
+    trimCloseReflectMap(closeReflectHandled);
+    closeReflectSummaries.delete(sid);
+    let attempt = 0;
+    const kick = () => {
+      const delay = attempt === 0 ? 600 : Math.min(8000, 1500 * 2 ** (attempt - 1));
+      const timer = setTimeout(() => {
+        attempt += 1;
+        void reflectAfterClose(sid, ws, summary.turnText, attempt, kick);
+      }, delay);
+      if (typeof timer === "object" && timer !== null && typeof timer.unref === "function") timer.unref();
+    };
+    kick();
+  }
+  async function reflectAfterClose(sid, ws, turnText, attempt, retry) {
+    if (closeReflectInFlight.has(sid)) return;
+    const failedAt = closeReflectFailedAt.get(sid);
+    if (failedAt !== void 0 && Date.now() - failedAt < CLOSE_REFLECT_BACKOFF_MS) return;
+    closeReflectInFlight.add(sid);
+    try {
+      const controller = ctx.get?.("sessionController");
+      let agent;
+      if (controller !== void 0 && typeof controller.resolveAgent === "function") {
+        const r = await controller.resolveAgent(sid);
+        if (r === null || typeof r !== "object") throw new Error("unexpected resolveAgent result");
+        if ("error" in r) throw new Error(String(r.error?.message ?? "resolveAgent error"));
+        agent = r.agent;
+      } else {
+        const agentsSvc = ctx.get?.("agents");
+        if (agentsSvc === void 0 || typeof agentsSvc.resume !== "function") {
+          ctx.logger.warn("meow-memory: session-close reflect skipped (no sessionController/agents service)");
+          return;
+        }
+        const route = resolveResumeRoute(ctx, sid);
+        const resumed = await agentsSvc.resume(ctx, {
+          resumeSessionId: sid,
+          ...route === null ? {} : { agentOptions: { provider: route.provider, model: route.model } }
+        });
+        agent = resumed?.agent ?? resumed;
+      }
+      if (agent === void 0 || agent?.session?.header?.id !== sid) throw new Error("resumed agent identity mismatch");
+      if (isSubagentAgent(agent)) return;
+      const message = buildReflectMessage(ws, turnText, resolved.projectDir);
+      if (!sendMemoryTurn(agent, message, ws, resolved.projectDir, `reflect-on-close sid=${shortSessionId(sid)}`)) throw new Error("memory turn enqueue failed");
+      closeReflectFailedAt.delete(sid);
+      ctx.logger.info(`meow-memory: session-close reflect sent sid=${shortSessionId(sid)} attempt=${attempt}`);
+    } catch (error) {
+      const msg = error instanceof Error ? error.message : String(error);
+      ctx.logger.warn(`meow-memory: session-close reflect failed sid=${shortSessionId(sid)} attempt=${attempt}: ${msg}`);
+      if (attempt < 3) {
+        retry();
+        return;
+      }
+      closeReflectFailedAt.set(sid, Date.now());
+      trimCloseReflectMap(closeReflectFailedAt);
+    } finally {
+      closeReflectInFlight.delete(sid);
+    }
+  }
   const delegateRestore = /* @__PURE__ */ new Map();
   const MAX_DELEGATE_TRACKED = 512;
   const rememberOverride = (sid, main, route) => {
@@ -5874,7 +6021,60 @@ ${e.stack ?? ""}` : String(e)}
           })();
         })
       });
-      ctx.logger.info("meow-memory: dreamed-sessions snapshot + dream-events SSE + skip-dreams routes registered (behind auth gate)");
+      registerOne({
+        kind: "exact",
+        path: "/meow-memory/library",
+        handler: gated((req, res) => {
+          void (async () => {
+            try {
+              const url = new URL(req.url ?? "/", "http://localhost");
+              const sessionId = url.searchParams.get("session") ?? "";
+              const ws = sessionId.length > 0 ? await resolveWorkspaceForSession(ctx, sessionId) : null;
+              if (ws === null) return writeJson(res, 404, { ok: false, error: "unknown session (no workspace)" });
+              if (workspaceDisabled(ws)) return writeJson(res, 403, { ok: false, error: "workspace disabled" });
+              if (isUntrustedMemoryWorkspace(ws)) return writeJson(res, 403, { ok: false, error: "untrusted memory library (run /meow-trust first)" });
+              const dbPath = memoryDbPath(ws, resolved.projectDir);
+              const out = { ok: true, workspace: ws, projectDir: resolved.projectDir, dbPath, homeDir: activeHomeDir(), exists: existsSync9(dbPath), total: 0, byLevel: {} };
+              if (out.exists) {
+                const db = getDb(ws, resolved.projectDir);
+                for (const level of LEVELS) {
+                  const n = db.count(level);
+                  out.byLevel[level] = n;
+                  out.total += n;
+                }
+              }
+              writeJson(res, 200, out);
+            } catch (e) {
+              writeJson(res, 500, { ok: false, error: e instanceof Error ? e.message : String(e) });
+            }
+          })();
+        })
+      });
+      registerOne({
+        kind: "exact",
+        path: "/meow-memory/clear",
+        handler: gated((req, res) => {
+          void (async () => {
+            try {
+              if (req.method !== "POST") return writeJson(res, 405, { ok: false, error: "POST required" });
+              const body = await readJsonBody(req);
+              const sessionId = typeof body.sessionId === "string" ? body.sessionId : "";
+              const ws = sessionId.length > 0 ? await resolveWorkspaceForSession(ctx, sessionId) : null;
+              if (ws === null) return writeJson(res, 404, { ok: false, error: "unknown session (no workspace)" });
+              if (workspaceDisabled(ws)) return writeJson(res, 403, { ok: false, error: "workspace disabled" });
+              if (isUntrustedMemoryWorkspace(ws)) return writeJson(res, 403, { ok: false, error: "untrusted memory library (run /meow-trust first)" });
+              const dbPath = memoryDbPath(ws, resolved.projectDir);
+              if (!existsSync9(dbPath)) return writeJson(res, 200, { ok: true, cleared: false, total: 0, byLevel: {} });
+              const removed = getDb(ws, resolved.projectDir).clearAll();
+              ctx.logger.info(`meow-memory: 记忆库已清空 workspace=${ws} total=${removed.total}`);
+              writeJson(res, 200, { ok: true, cleared: true, ...removed });
+            } catch (e) {
+              writeJson(res, 500, { ok: false, error: e instanceof Error ? e.message : String(e) });
+            }
+          })();
+        })
+      });
+      ctx.logger.info("meow-memory: dreamed-sessions snapshot + dream-events SSE + skip-dreams + library/clear routes registered (behind auth gate)");
       return;
     }
     if (attempt < 20) {
@@ -6136,6 +6336,7 @@ export {
   registerMemoryTools,
   relativeTime,
   releaseSeen,
+  resolveConfig,
   resolveHomeDir,
   resolveSlotText,
   resumeAndDream,

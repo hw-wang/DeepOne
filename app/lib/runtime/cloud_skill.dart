@@ -25,16 +25,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/endpoints.dart';
+import '../config/server_config.dart';
+import '../diagnostics/app_error_log.dart';
 import '../share_code/guest_fs.dart';
 
 /// Skill folder name; also the `name:` its frontmatter must carry.
 const cloudSkillName = 'deepone-core';
-
-/// TEMPORARY: Basic Auth credentials for the skill endpoint. The gateway
-/// answers 401 without them until real device authentication replaces this
-/// hard-coded pair; rotate it together with the Caddy `basicauth` entry.
-const _cloudSkillUser = 'deepone';
-const _cloudSkillPass = '39b8d46e71e233ba3ed7424e8554e87859ddbf9046f6434e';
 
 /// How large the whole Skill file may be, frontmatter included.
 const cloudSkillMaxBytes = 16 * 1024;
@@ -51,12 +47,25 @@ const cloudSkillMaxAge = Duration(hours: 12);
 
 /// The public product-instruction endpoint: `apiBaseUrl`'s origin plus the
 /// fixed path, i.e. `https://14.103.26.104/skills/deepone-core` by default.
-/// TEMPORARY: the URI carries the Basic Auth pair above in its userInfo; the
-/// HTTP client turns it into `Authorization: Basic ...`. Replaced by device
-/// authentication.
-Uri cloudSkillUri() => Uri.parse(apiBaseUrl)
-    .resolve('/skills/$cloudSkillName')
-    .replace(userInfo: '$_cloudSkillUser:$_cloudSkillPass');
+/// No credentials in the URI: the Basic Auth pair from the deployment's
+/// `skill_auth.json` is turned into an `Authorization` header by [_httpFetch].
+Uri cloudSkillUri() => Uri.parse(apiBaseUrl).resolve('/skills/$cloudSkillName');
+
+/// Why the last refresh did not update the cache; null after a success.
+///
+/// The split matters: [offline] and [server] are worth retrying, [tls],
+/// [unauthorized] and [invalidBody] are configuration errors.
+enum CloudSkillFailure { offline, tls, unauthorized, notFound, server, http, invalidBody, write, unknown }
+
+/// A refresh failure carrying its class, for the error log.
+final class CloudSkillException implements Exception {
+  const CloudSkillException(this.failure, [this.cause]);
+  final CloudSkillFailure failure;
+  final Object? cause;
+
+  @override
+  String toString() => 'cloud skill refresh failed: ${failure.name}${cause == null ? '' : ' ($cause)'}';
+}
 
 /// All network phases are bounded by this; the call is not retried.
 const _fetchTimeout = Duration(seconds: 5);
@@ -87,6 +96,10 @@ class CloudSkillStore {
 
   final CloudSkillFetch fetch;
   final DateTime Function() clock;
+
+  /// Why the last refresh failed, or null after a success. The caller can show
+  /// "offline, will retry" apart from "TLS/401, fix the deployment".
+  CloudSkillFailure? lastFailure;
 
   Future<void>? _running;
 
@@ -122,10 +135,22 @@ class CloudSkillStore {
       final response = await fetch(cloudSkillUri(), etag: meta?.etag);
       if (response.status == HttpStatus.notModified) {
         _writeMeta(fs, etag: meta?.etag, sha: meta?.sha, fetchedAt: clock());
+        _failed(null);
         return;
       }
-      if (response.status != HttpStatus.ok) return;
-      if (_validatedBody(response.body) == null) return;
+      if (response.status != HttpStatus.ok) {
+        _failed(switch (response.status) {
+          401 || 403 => CloudSkillFailure.unauthorized,
+          404 => CloudSkillFailure.notFound,
+          >= 500 => CloudSkillFailure.server,
+          _ => CloudSkillFailure.http,
+        }, 'HTTP ${response.status}');
+        return;
+      }
+      if (_validatedBody(response.body) == null) {
+        _failed(CloudSkillFailure.invalidBody, 'body is not a Skill file');
+        return;
+      }
       _writeSkill(fs, response.body);
       _writeMeta(
         fs,
@@ -133,8 +158,26 @@ class CloudSkillStore {
         sha: sha256.convert(response.body).toString(),
         fetchedAt: clock(),
       );
-    } catch (_) {
-      // Offline, TLS, disk full: keep the old cache; the next launch tries again.
+      _failed(null);
+    } on HandshakeException catch (error) {
+      _failed(CloudSkillFailure.tls, error);
+    } on TlsException catch (error) {
+      _failed(CloudSkillFailure.tls, error);
+    } on SocketException catch (error) {
+      _failed(CloudSkillFailure.offline, error);
+    } on FileSystemException catch (error) {
+      _failed(CloudSkillFailure.write, error);
+    } catch (error) {
+      _failed(CloudSkillFailure.unknown, error);
+    }
+  }
+
+  /// Keeps [failure] for the caller and puts configuration errors into the
+  /// diagnostics log. Offline and HTTP 5xx are transient and stay quiet.
+  void _failed(CloudSkillFailure? failure, [Object? error]) {
+    lastFailure = failure;
+    if (failure == CloudSkillFailure.tls || failure == CloudSkillFailure.unauthorized) {
+      appErrorLog.record(AppErrorSource.platform, CloudSkillException(failure!, error), StackTrace.current);
     }
   }
 
@@ -219,6 +262,12 @@ Future<CloudSkillResponse> _httpFetch(Uri uri, {String? etag}) async {
     final request = await client.getUrl(uri).timeout(_fetchTimeout);
     request.headers.set(HttpHeaders.acceptHeader, 'text/markdown');
     request.headers.set(HttpHeaders.userAgentHeader, 'DeepOne/Skill');
+    // Basic Auth until device identity replaces it: credentials live in the
+    // git-ignored skill_auth.json, never in the URI, so logs cannot leak them.
+    if (ServerConfig.skillAuthUser.isNotEmpty) {
+      final pair = '${ServerConfig.skillAuthUser}:${ServerConfig.skillAuthPass}';
+      request.headers.set(HttpHeaders.authorizationHeader, 'Basic ${base64Encode(utf8.encode(pair))}');
+    }
     if (etag != null) request.headers.set(HttpHeaders.ifNoneMatchHeader, etag);
     final response = await request.close().timeout(_fetchTimeout);
     final responseEtag = response.headers.value(HttpHeaders.etagHeader);

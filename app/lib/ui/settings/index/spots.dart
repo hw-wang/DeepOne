@@ -95,6 +95,7 @@ enum SettingsPageId {
   subagent,
   agentLoop,
   shell,
+  memory,
   pluginInventory,
   allFeatures,
   diagnostics,
@@ -633,6 +634,16 @@ final _pages = <SettingsPageMeta>[
     parent: SettingsPageId.engineParams,
     keywords: (l) => l.searchKwShell,
     links: const ['shell-settings'],
+  ),
+  SettingsPageMeta(
+    SettingsPageId.memory,
+    // The meow-memory plugin's page; its title is not in the ARB parts (the
+    // plugin is DeepOne's own overlay), so it says both languages here.
+    title: (l) => l.localeName.startsWith('en') ? 'Memory' : '记忆',
+    parent: SettingsPageId.engineParams,
+    keywords: (l) => l.localeName.startsWith('en') ? 'memory, meow, recall' : '记忆, memory, 回忆, 反思',
+    condition: SpotCondition.engineField,
+    links: const ['memory'],
   ),
   SettingsPageMeta(
     SettingsPageId.pluginInventory,

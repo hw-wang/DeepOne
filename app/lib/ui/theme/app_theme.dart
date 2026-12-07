@@ -172,6 +172,9 @@ ThemeData _build(
     colorScheme: scheme,
     scaffoldBackgroundColor: scheme.surface,
     canvasColor: scheme.surface,
+    // 只引用系统字体(server.json 的 uiFont),不打包字体文件。
+    fontFamily: AppType.sansFamily,
+    fontFamilyFallback: AppType.sansFamilyFallback,
     textTheme: textTheme,
     extensions: [colors, surfaces, themeStyle],
     pageTransitionsTheme: transitions,

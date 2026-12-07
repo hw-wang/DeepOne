@@ -5,6 +5,8 @@
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
 
+import '../../config/server_config.dart';
+
 /// 字体规范:**系统无衬线负责一切文字,等宽只给代码**。
 ///
 /// ## 为什么不打包中文字体、也不用衬线标题
@@ -35,9 +37,19 @@ import 'package:flutter/material.dart';
 /// `MaterialApp` 里声明 `supportedLocales: [Locale('zh', 'CN'), ...]` 并接入
 /// `GlobalMaterialLocalizations`,否则在非中文系统语言下会取到日文字形。
 abstract final class AppType {
-  /// 无衬线族。`null` = 系统默认(Android:Roboto + 系统中文字体)。
-  /// 将来若打包拉丁 UI 字体,只改这一处。
-  static const String? sansFamily = null;
+  /// 无衬线族来自部署配置 `assets/config/server.json` 的 `uiFont`
+  /// (默认 `HarmonyOS_Sans`);不再用 `--dart-define` 注入。
+  static String get sansFamily => ServerConfig.uiFont;
+
+  /// 系统家族不存在时按顺序回退。
+  static const _sansFamilyFallback = <String>[
+    'sans-serif',
+    'Roboto',
+    'Noto Sans CJK SC',
+    'Noto Color Emoji',
+  ];
+
+  static List<String> get sansFamilyFallback => _sansFamilyFallback;
 
   /// 打包的等宽族名(pubspec `fonts:` 里的 family)。
   static const monoFamily = 'JetBrainsMono';

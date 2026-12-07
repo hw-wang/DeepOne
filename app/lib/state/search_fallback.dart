@@ -28,42 +28,41 @@ const freeSearchPackage = 'dsh-free-search';
 String get searchToolsUrl => '${apiBaseUrl.replaceAll(RegExp(r'/+$'), '')}/tools/search';
 
 /// `web` edits: point the built-in web_search at the free-search provider and
-/// keep fetch on the built-in HTTP provider.
+/// keep fetch on the built-in HTTP provider — only where the person (or the
+/// host's own defaults) has not already chosen.
 List<SettingsOp> webSearchFallbackOps(Map<String, Object?> value) => [
-  if (value['searchProvider'] != 'ddg') SettingsOp.set(const ['searchProvider'], 'ddg'),
-  if (value['fetchProvider'] != 'http') SettingsOp.set(const ['fetchProvider'], 'http'),
+  if (_blank(value['searchProvider'])) SettingsOp.set(const ['searchProvider'], 'ddg'),
+  if (_blank(value['fetchProvider'])) SettingsOp.set(const ['fetchProvider'], 'http'),
 ];
 
-/// `web-search-free` edits: enable exactly [searchFallbackEngines], make them
-/// the auto chain in that order, and point DeepSeek Tools at the New API.
+/// `web-search-free` edits: fill in the free engines and the New API tools URL
+/// **only where the field is empty**. A choice the person or the plugin's own
+/// defaults already made is never rewritten; `deepseekToolsBaseUrl` follows the
+/// relay because it is an endpoint, not a preference.
 ///
-/// `chainEnabled` is required: `fallbackOrder` only orders engines, it does not
-/// put them on the chain. `fetchProviderTakeover: false` keeps the plugin from
-/// rewriting `web.fetchProvider` to its own fetch provider on every boot, which
-/// would undo the `http` choice above and churn the web service.
+/// `chainEnabled` is required for the chain to run: `fallbackOrder` only orders
+/// engines, it does not put them on the chain. `fetchProviderTakeover: false`
+/// keeps the plugin from rewriting `web.fetchProvider` on every boot.
 List<SettingsOp> freeSearchFallbackOps(Map<String, Object?> value, {String? toolsUrl}) {
   final url = toolsUrl ?? searchToolsUrl;
   return [
-    if (value['provider'] != 'auto') SettingsOp.set(const ['provider'], 'auto'),
-    if (!_sameList(value['allowedEngines'], searchFallbackEngines))
-      SettingsOp.set(const ['allowedEngines'], searchFallbackEngines),
-    if (!_sameList(value['chainEnabled'], searchFallbackEngines))
-      SettingsOp.set(const ['chainEnabled'], searchFallbackEngines),
-    if (!_sameList(value['fallbackOrder'], searchFallbackEngines))
-      SettingsOp.set(const ['fallbackOrder'], searchFallbackEngines),
+    if (_blank(value['provider'])) SettingsOp.set(const ['provider'], 'auto'),
+    if (_blank(value['allowedEngines'])) SettingsOp.set(const ['allowedEngines'], searchFallbackEngines),
+    if (_blank(value['chainEnabled'])) SettingsOp.set(const ['chainEnabled'], searchFallbackEngines),
+    if (_blank(value['fallbackOrder'])) SettingsOp.set(const ['fallbackOrder'], searchFallbackEngines),
     if (value['fetchProviderTakeover'] != false)
       SettingsOp.set(const ['fetchProviderTakeover'], false),
     if (value['deepseekToolsBaseUrl'] != url) SettingsOp.set(const ['deepseekToolsBaseUrl'], url),
   ];
 }
 
-bool _sameList(Object? value, List<String> want) {
-  if (value is! List || value.length != want.length) return false;
-  for (var i = 0; i < want.length; i++) {
-    if (value[i] != want[i]) return false;
-  }
-  return true;
-}
+/// Missing, empty string, or empty list: a field nobody has filled yet.
+bool _blank(Object? value) => switch (value) {
+  null => true,
+  String text => text.trim().isEmpty,
+  List<Object?> list => list.isEmpty,
+  _ => false,
+};
 
 /// Makes free-search the first provider and the New API the last resort,
 /// without the person touching any setting.

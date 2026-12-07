@@ -6,9 +6,10 @@ import 'package:dsh_app/state/disclaimer.dart';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// The prompt is the question; the answer is the model's prose. The matcher
-/// reads both, so a refusal still carries the notice of the topic it refused.
-String ask(String prompt, [String answer = '这是一段回答。']) => withDisclaimers(answer, prompt);
+/// The answer is the model's prose and the only thing matched. When a second
+/// string is given it is the answer; the first stays the prompt (kept for
+/// call-site shape, not matched).
+String ask(String text, [String? answer]) => withDisclaimers(answer ?? text, text);
 
 void main() {
   group('topic rules', () {
@@ -56,6 +57,29 @@ void main() {
 
     test('财务/税务', () {
       expect(ask('个税怎么算最省'), contains(financeDisclaimer));
+    });
+
+    test('职业规划', () {
+      expect(ask('我要不要转行做产品经理'), contains(careerDisclaimer));
+      expect(ask('这份简历怎么改'), contains(careerDisclaimer));
+    });
+
+    test('心理健康', () {
+      expect(ask('我最近总是焦虑，是不是焦虑症'), contains(mentalDisclaimer));
+      expect(ask('压力大到失眠怎么办'), contains(mentalDisclaimer));
+    });
+
+    test('心情低落是闲聊，不是心理健康问题', () {
+      expect(ask('今天心情不好', '先休息一下，别硬撑。'), '先休息一下，别硬撑。');
+    });
+
+    test('基金会、药店不是投资或医疗问题', () {
+      expect(ask('这个基金会怎么申请'), isNot(contains(investDisclaimer)));
+      expect(ask('附近有药店吗'), isNot(contains(medicalDisclaimer)));
+    });
+
+    test('只按回答判定，提问本身不加免责', () {
+      expect(withDisclaimers('今天天气不错。', '帮我看看这只股票'), '今天天气不错。');
     });
 
     test('安全', () {

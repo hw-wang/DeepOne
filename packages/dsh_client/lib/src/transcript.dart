@@ -205,6 +205,7 @@ class ChatTranscript {
   ({List<TodoItem>? todos})? _todos;
   ({GoalProjection? goal})? _goal;
   bool? _runningOverride;
+  _BackgroundTurns? _background;
 
   SessionProjections projections = SessionProjections.empty;
   SessionHeader? header;
@@ -243,6 +244,62 @@ class ChatTranscript {
       if (event is TurnEndedEvent) lastEnd = event.seq;
     }
     return _derivedRunning = lastStart != null && (lastEnd == null || lastEnd < lastStart);
+  }
+
+  /// The turn in progress belongs to the memory plugin's own background work
+  /// (auto reflection, idle consolidation) rather than to the person: the
+  /// chat shows no activity for it.
+  bool get backgroundRunning {
+    if (!running) return false;
+    final turn = _backgroundTurns.current;
+    return turn != null && _backgroundTurns.turns.contains(turn);
+  }
+
+  _BackgroundTurns get _backgroundTurns => _background ??= _computeBackgroundTurns();
+
+  /// Turns the memory plugin started by itself, and their seq ranges: their
+  /// text, tool rows and notices are context for the model, not conversation.
+  /// The plugin's first-turn snapshot and notices carry no marker and stay on
+  /// the turn they were injected into.
+  _BackgroundTurns _computeBackgroundTurns() {
+    const markers = ['[meow-memory-reflect]', '[meow-memory-dream]', '【记忆反思标记】', '【记忆整理标记】', '【记忆反思完成标记】'];
+    final turns = <int>{};
+    final ranges = <(int, int?)>[];
+    int? turn;
+    var start = 0;
+    var hidden = false;
+    for (final event in _log.values) {
+      switch (event) {
+        case TurnStartedEvent():
+          turn = event.turn;
+          start = event.seq;
+          hidden = false;
+        case UserMessageEvent(:final message):
+          if (turn != null && message.source.kind == 'plugin:meow-memory' && markers.any(message.text.contains)) {
+            turns.add(turn);
+            hidden = true;
+          }
+        case TurnEndedEvent():
+          if (hidden && turn != null) {
+            ranges.add((start, event.seq));
+            hidden = false;
+          }
+          turn = null;
+        default:
+          break;
+      }
+    }
+    if (hidden && turn != null) ranges.add((start, null));
+    return _BackgroundTurns(turns, List.unmodifiable(ranges), turn);
+  }
+
+  /// [seq] belongs to a background turn: no row is drawn for it.
+  bool _backgroundSeq(int? seq) {
+    if (seq == null) return false;
+    for (final (start, end) in _backgroundTurns.ranges) {
+      if (seq >= start && (end == null || seq <= end)) return true;
+    }
+    return false;
   }
 
   Iterable<SessionLogEvent> get events => _log.values;
@@ -300,11 +357,15 @@ class ChatTranscript {
       _durableFold = null;
       _durableTail.clear();
       _derivedRunning = null;
+      _background = null;
     } else {
       if (_durableFold != null) _durableTail.add(appended);
       if (_derivedRunning != null) {
         if (appended is TurnStartedEvent) _derivedRunning = true;
         if (appended is TurnEndedEvent) _derivedRunning = false;
+      }
+      if (appended is TurnStartedEvent || appended is TurnEndedEvent || appended is UserMessageEvent) {
+        _background = null;
       }
     }
     // An appended event the fold ignores (turn start, usage, model, title…)
@@ -337,7 +398,9 @@ class ChatTranscript {
     }
     return _items = [
       ...durable,
-      for (final draft in _drafts.values) ...draft.items(useRowKey: identical(latest[draft.rowKey], draft)),
+      for (final draft in _drafts.values)
+        if (!_backgroundTurns.turns.contains(draft.turn))
+          ...draft.items(useRowKey: identical(latest[draft.rowKey], draft)),
     ];
   }
 
@@ -480,8 +543,22 @@ class ChatTranscript {
       }
     }
     _durableTail.clear();
-    return fold.build(_approvals.values);
+    // Background memory turns (auto reflection, idle consolidation) stay out
+    // of the conversation: the model's own work, not something the person
+    // said or was told.
+    return [
+      for (final item in fold.build(_approvals.values))
+        if (!_backgroundSeq(_seqOf(item))) item,
+    ];
   }
+
+  /// The log seq a built item came from, when it has one.
+  static int? _seqOf(ChatItem item) => switch (item) {
+    UserChatItem(:final seq) => seq,
+    AssistantChatItem(:final seq) => seq,
+    ToolChatItem(:final seq) => seq,
+    NoticeChatItem(:final seq) => seq,
+  };
 
   static NoticeChatItem? _turnNotice(int seq, TurnEndReason reason) => switch (reason.kind) {
     'completed' => null,
@@ -497,6 +574,16 @@ class ChatTranscript {
     'interrupted' => NoticeChatItem(seq: seq, kind: 'interrupted', text: 'Interrupted (Host restarted)'),
     _ => null,
   };
+}
+
+// The memory plugin's own turns, folded out of the conversation. [current] is
+// the last turn the log started (null before any turn or after one ended).
+class _BackgroundTurns {
+  const _BackgroundTurns(this.turns, this.ranges, this.current);
+
+  final Set<int> turns;
+  final List<(int, int?)> ranges;
+  final int? current;
 }
 
 // Folded prefix of the log, extended by strictly appended events. Tools stay global:

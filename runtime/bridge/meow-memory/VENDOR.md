@@ -44,3 +44,13 @@ npm install --registry=https://registry.npmmirror.com   # prepare 调 build.mjs
 
 - `node:sqlite`（宿主 Node 24.22.1 提供，无原生模块）
 - peer：`@deepseek-ai/schemastery`、`@deepseek-ai/dsh-llm`，由 `/opt/dsh` 里的宿主解析（锁文件 `runtime/locks/dsh-0.2.2-rc.1` 中版本分别为 3.19.0 / 0.2.2-rc.1）
+
+## 本地修改（升级重建后必须重新应用）
+
+`lib/index.js` 不是纯上游产物，DeepOne 在 0.33.6 上做了如下改动；按上面步骤重建会覆盖它们，需要逐条重做（改动位置可用 `grep -n` 定位）：
+
+1. **反思触发时机** `reflectTrigger: "session-close" | "steps" | "manual"`，默认 `session-close`；`reflectTurns` 只在 `steps` 生效。配置默认值、schema、`LIVE_CONFIG_KEYS`、`validateConfigUserLayer`、`resolveConfig` 五处同步。
+2. **会话关闭触发**：`session/disposed`（`{ global: true }`）→ 用 `sessionController.resolveAgent` 恢复会话 → `sendMemoryTurn` 发反思轮；`agent/turn-stopping` 只在 `steps` 模式下按阈值触发，两种时机互斥。
+3. **记忆库管理**：`MemoryDb.clearAll()`；`GET /meow-memory/library` 与 `POST /meow-memory/clear` 两条受 auth gate 保护的路由（供 App 设置页读取条目数与清空）。
+4. `resolveConfig` 加入导出，供仓库测试引用。
+

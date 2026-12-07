@@ -24,6 +24,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/l10n.dart';
 import '../runtime/runtime_bridge.dart';
 import '../runtime/runtime_state.dart';
+import '../share_code/guest_fs.dart' show GuestFs;
 import '../state/hosts_state.dart';
 import 'ui_config_state.dart';
 
@@ -161,7 +162,7 @@ const retiredSkillNames = ['dsh-go-guide', 'companion-adapt', 'pet-theme'];
 /// Only call this while the engine is stopped: the running engine watches that
 /// root, and its live skill transactions belong to the native installer.
 void removeRetiredUiSkills(Directory rootfs) {
-  final skills = Directory('${rootfs.path}/root/.dsh/skills');
+  final skills = GuestFs(rootfs).dir(GuestFs.skillsRoot);
   for (final name in retiredSkillNames) {
     final dir = Directory('${skills.path}/$name');
     String text;

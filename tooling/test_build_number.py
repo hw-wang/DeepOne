@@ -8,6 +8,7 @@ import os
 import pathlib
 import re
 import subprocess
+import sys
 import unittest
 
 from build_number import MAX_VERSION_CODE, UTC_OFFSET, build_number, check, decode
@@ -23,12 +24,18 @@ def at(text: str) -> datetime.datetime:
 class BuildNumberTest(unittest.TestCase):
     def test_app_version_fallback_matches_pubspec(self):
         pubspec = (ROOT / "app" / "pubspec.yaml").read_text(encoding="utf-8")
-        app_info = (ROOT / "app" / "lib" / "state" / "app_info.dart").read_text(encoding="utf-8")
+        generated = (ROOT / "app" / "lib" / "state" / "app_version.dart").read_text(encoding="utf-8")
         version = re.search(r"^version:\s*(\S+)", pubspec, re.MULTILINE)
-        fallback = re.search(r"String\.fromEnvironment\('DSH_APP_VERSION', defaultValue: '([^']+)'\)", app_info)
+        fallback = re.search(r"const appVersionFromPubspec = '([^']+)'", generated)
         self.assertIsNotNone(version)
         self.assertIsNotNone(fallback)
         self.assertEqual(fallback.group(1), version.group(1))
+        # The checked-in file must be exactly what the generator writes.
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "tooling" / "sync_app_version.py"), "--check"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_reads_as_the_build_minute(self):
         self.assertEqual(build_number(at("2026-10-25T12:34+08:00")), 10251234)

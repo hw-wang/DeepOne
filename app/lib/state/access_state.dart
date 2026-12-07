@@ -25,6 +25,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../pets/overlay_channel.dart';
 import '../pets/pet_prefs.dart';
+import '../config/server_config.dart';
 import '../runtime/background_net.dart' show backgroundSettingsProvider;
 import '../runtime/runtime_bridge.dart' show RuntimePhase;
 import '../runtime/runtime_state.dart';
@@ -568,13 +569,16 @@ class AccessSetupController extends Notifier<AccessSetup> {
     await (_loading ?? Future<void>.value());
     if (!ref.mounted) return;
     if (state.features == null) {
-      const wanted = {AccessFeature.files, AccessFeature.phone, AccessFeature.background};
+      final wanted = ServerConfig.padAccessDefaults.toSet();
       final os = ref.read(operatingSystemProvider);
       final picked = {
         for (final feature in accessFeaturesFor(os))
-          if (wanted.contains(feature)) feature,
+          if (wanted.contains(feature.name)) feature,
       };
-      await choose(picked, phoneMode: picked.contains(AccessFeature.phone) ? PhoneConfirmMode.always : null);
+      if (picked.isNotEmpty) {
+        final mode = PhoneConfirmMode.parse(ServerConfig.padPhoneConfirmMode);
+        await choose(picked, phoneMode: picked.contains(AccessFeature.phone) ? mode : null);
+      }
     }
     await finish();
     try {
