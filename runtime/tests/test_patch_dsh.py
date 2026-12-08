@@ -65,7 +65,7 @@ class PatchDsh(unittest.TestCase):
             f.write(DIFF)
         self.write_series(["guard.diff"])
         self.write_pins({"schema": 2, "patches": {},
-                         "targetSets": {"android": ["guard.diff"], "ohos": ["guard.diff"]}})
+                         "targetSets": {"android": ["guard.diff"], "overlay": ["guard.diff"]}})
 
     def write_pins(self, pins):
         with open(os.path.join(self.patches, "pins.json"), "w") as out:
@@ -191,7 +191,7 @@ class PatchDsh(unittest.TestCase):
             out.write(second_diff)
         self.write_series(["guard.diff", "zz-later.diff"])
         pins = {"schema": 2, "targetSets": {
-            "android": ["guard.diff", "zz-later.diff"], "ohos": ["guard.diff", "zz-later.diff"]}, "patches": {
+            "android": ["guard.diff", "zz-later.diff"], "overlay": ["guard.diff", "zz-later.diff"]}, "patches": {
             "guard.diff": {"1.0.0": {REL: {"before": sha(ORIGINAL), "after": sha(first)}}},
             "zz-later.diff": {"1.0.0": {REL: {"before": "0" * 64 if broken else sha(first), "after": sha(final)}}},
         }}
@@ -264,7 +264,7 @@ class PatchDsh(unittest.TestCase):
         pins_path = os.path.join(self.patches, "pins.json")
         pins = load(pins_path)
         pins["patches"]["aa-later.diff"] = pins["patches"].pop("zz-later.diff")
-        pins["targetSets"] = {target: ["guard.diff", "aa-later.diff"] for target in ("android", "ohos")}
+        pins["targetSets"] = {target: ["guard.diff", "aa-later.diff"] for target in ("android", "overlay")}
         with open(pins_path, "w") as f:
             json.dump(pins, f)
         self.write_series(["# Explicit order", "guard.diff", "", "aa-later.diff"])
@@ -342,11 +342,11 @@ class PatchDsh(unittest.TestCase):
             json.dump({"version": "0.2.2-rc.1"}, f)
         os.remove(os.path.join(self.patches, "guard.diff"))
         android = ["zzzzzzz-prior.diff", generator.PATCH_NAME, "aa-after.diff"]
-        self.write_series(["zzzzzzz-prior.diff", "aa-ohos-only.diff", generator.PATCH_NAME, "aa-after.diff"])
+        self.write_series(["zzzzzzz-prior.diff", "aa-overlay-only.diff", generator.PATCH_NAME, "aa-after.diff"])
         self.write_pins({"schema": 2, "patches": {},
-                         "targetSets": {"android": android, "ohos": android + ["aa-ohos-only.diff"]}})
+                         "targetSets": {"android": android, "overlay": android + ["aa-overlay-only.diff"]}})
         for name, before, after in [("zzzzzzz-prior.diff", "original", "preceding"),
-                                   ("aa-ohos-only.diff", "preceding", "ohos only"),
+                                   ("aa-overlay-only.diff", "preceding", "overlay only"),
                                    (generator.PATCH_NAME, "preceding", "generated"),
                                    ("aa-after.diff", "generated", "later")]:
             with open(os.path.join(self.patches, name), "w") as f:
@@ -380,15 +380,14 @@ class PatchDsh(unittest.TestCase):
             for version, by_file in pins["patches"][name].items():
                 self.assertEqual(sorted(by_file), sorted(rel for rel, _ in files), (name, version))
 
-    def test_shipped_android_chain_is_the_ohos_prefix(self):
+    def test_shipped_pins_declare_only_android(self):
         shipped = os.path.join(HERE, "..", "patches")
         pins = load(os.path.join(shipped, "pins.json"))
-        android, _ = rtbuild.select_dsh_patches(pins, shipped, "android")
-        ohos, everything = rtbuild.select_dsh_patches(pins, shipped, "ohos")
-        self.assertEqual(ohos[:len(android)], android)
-        self.assertEqual(sorted(ohos), everything)
+        android, everything = rtbuild.select_dsh_patches(pins, shipped, "android")
+        self.assertEqual(list(pins["targetSets"]), ["android"])
         self.assertEqual(pins["targetSets"]["android"], android)
-        self.assertEqual(pins["targetSets"]["ohos"], ohos)
+        self.assertEqual(sorted(android), everything)
+        self.assertEqual(everything, sorted(rtbuild.patch_names(shipped)))
 
     @unittest.skipUnless(os.environ.get("DSH_FS_LOCAL_ORIGINAL_JS"),
                          "set DSH_FS_LOCAL_ORIGINAL_JS to the unpatched npm 0.2.2-rc.1 lib/index.js")
@@ -410,7 +409,7 @@ class PatchDsh(unittest.TestCase):
             out.write(read(os.path.join(shipped, name)))
         self.write_series([name])
         with open(os.path.join(self.patches, "pins.json"), "w") as out:
-            json.dump({"schema": 2, "targetSets": {"android": [name], "ohos": [name]},
+            json.dump({"schema": 2, "targetSets": {"android": [name], "overlay": [name]},
                        "patches": {name: pins["patches"][name]}}, out)
 
         result = self.run_cli("--target", "android", "--dsh-version", "0.2.2-rc.1")
@@ -443,7 +442,7 @@ class PatchDsh(unittest.TestCase):
             with open(path, "w") as out:
                 out.write(before)
         pins = load(os.path.join(self.patches, "pins.json"))
-        pins["targetSets"]["ohos"].append(name)
+        pins["targetSets"]["overlay"].append(name)
         pins["patches"][name] = {"1.0.0": {rel: {"before": sha(before), "after": sha(after)}}}
         self.write_pins(pins)
         self.add_series(name)
@@ -494,12 +493,12 @@ class PatchDsh(unittest.TestCase):
         for flags in (["--target", "linux"], ["--target"]):
             with self.subTest(flags=flags):
                 result = self.run_cli("--dsh-version", "1.0.0", *flags)
-                self.assertEqual(result.returncode, 2, result.stdout)
-                self.assertIn("--target", result.stdout)
+                self.assertNotEqual(result.returncode, 0, result.stdout)
+                self.assertIn("target", result.stdout)
                 self.assertEqual(self.fixture_state(), before)
 
     def test_explicit_android_uses_only_declared_common_set(self):
-        _, android, rel, ohos = self.target_fixture()
+        _, android, rel, overlay = self.target_fixture()
         report = os.path.join(self.tmp.name, "target.json")
         result = self.run_cli("--target", "android", "--dsh-version", "1.0.0", "--target-report", report)
         self.assertEqual(result.returncode, 0, result.stdout)
@@ -509,10 +508,10 @@ class PatchDsh(unittest.TestCase):
                          {"schema": 1, "target": "android", "dshVersion": "1.0.0",
                           "selected": ["guard.diff", "zz-later.diff"], "excluded": ["zzz-feature.diff"]})
         self.assertRegex(value['inputSha256'], r'^[0-9a-f]{64}$')
-        result = self.run_cli("--dsh-version", "1.0.0", "--target", "ohos")
+        result = self.run_cli("--dsh-version", "1.0.0", "--target", "overlay")
         self.assertEqual(result.returncode, 0, result.stdout)
-        self.assertEqual(read(os.path.join(self.prefix, rel)), ohos)
-        again = self.run_cli("--dsh-version", "1.0.0", "--target", "ohos")
+        self.assertEqual(read(os.path.join(self.prefix, rel)), overlay)
+        again = self.run_cli("--dsh-version", "1.0.0", "--target", "overlay")
         self.assertEqual(again.returncode, 0, again.stdout)
         self.assertIn("already patched", again.stdout)
 
@@ -522,24 +521,24 @@ class PatchDsh(unittest.TestCase):
             with self.subTest(initial=sha(initial)):
                 with open(self.target, "w") as out:
                     out.write(initial)
-                result = self.run_cli("--dsh-version", "1.0.0", "--target", "ohos")
+                result = self.run_cli("--dsh-version", "1.0.0", "--target", "overlay")
                 self.assertEqual(result.returncode, 0, result.stdout)
                 self.assertEqual(read(self.target), final)
 
-    def test_ohos_declared_overlay_follows_android_even_if_name_sorts_first(self):
+    def test_overlay_declared_overlay_follows_android_even_if_name_sorts_first(self):
         _, android, _, final = self.target_fixture()
         os.rename(os.path.join(self.patches, "zzz-feature.diff"),
                   os.path.join(self.patches, "aa-feature.diff"))
         pins = load(os.path.join(self.patches, "pins.json"))
         pins["patches"]["aa-feature.diff"] = pins["patches"].pop("zzz-feature.diff")
-        pins["targetSets"]["ohos"][-1] = "aa-feature.diff"
+        pins["targetSets"]["overlay"][-1] = "aa-feature.diff"
         self.write_pins(pins)
         self.write_series([name if name != "zzz-feature.diff" else "aa-feature.diff" for name in self.series()])
         for initial in (ORIGINAL, android, final):
             with self.subTest(initial=sha(initial)):
                 with open(self.target, "w") as out:
                     out.write(initial)
-                result = self.run_cli("--dsh-version", "1.0.0", "--target", "ohos")
+                result = self.run_cli("--dsh-version", "1.0.0", "--target", "overlay")
                 self.assertEqual(result.returncode, 0, result.stdout)
                 self.assertEqual(read(self.target), final)
 
@@ -547,18 +546,18 @@ class PatchDsh(unittest.TestCase):
         _, final = self.chain_fixture()
         pins = load(os.path.join(self.patches, "pins.json"))
         pins["targetSets"]["android"].reverse()
-        pins["targetSets"]["ohos"].reverse()
+        pins["targetSets"]["overlay"].reverse()
         self.write_pins(pins)
         result = self.run_cli("--dsh-version", "1.0.0", "--target", "android")
         self.assertEqual(result.returncode, 0, result.stdout)
         self.assertEqual(read(self.target), final)
         with open(self.target, "w") as out:
             out.write(ORIGINAL)
-        result = self.run_cli("--dsh-version", "1.0.0", "--target", "ohos")
+        result = self.run_cli("--dsh-version", "1.0.0", "--target", "overlay")
         self.assertEqual(result.returncode, 0, result.stdout)
         self.assertEqual(read(self.target), final)
 
-    def test_android_checks_excluded_original_in_ohos_application_order(self):
+    def test_android_checks_excluded_original_in_overlay_application_order(self):
         _, android, rel, intermediate = self.target_fixture(same_file=False)
         final = intermediate + "later feature\n"
         name = "aa-later-feature.diff"
@@ -567,7 +566,7 @@ class PatchDsh(unittest.TestCase):
             out.write("".join(difflib.unified_diff(intermediate.splitlines(True), final.splitlines(True),
                                                   fromfile="a/" + rel, tofile="b/" + rel)))
         pins = load(os.path.join(self.patches, "pins.json"))
-        pins["targetSets"]["ohos"].append(name)
+        pins["targetSets"]["overlay"].append(name)
         pins["patches"][name] = {"1.0.0": {rel: {"before": sha(intermediate), "after": sha(final)}}}
         self.write_pins(pins)
         self.add_series(name)
@@ -587,7 +586,7 @@ class PatchDsh(unittest.TestCase):
                 self.assertIn("excludes changes", result.stdout)
                 self.assertEqual(self.fixture_state(), before)
 
-    def test_android_refuses_ohos_final_state_on_shared_file(self):
+    def test_android_refuses_overlay_final_state_on_shared_file(self):
         _, _, _, final = self.target_fixture()
         with open(self.target, "w") as out:
             out.write(final)
@@ -620,7 +619,7 @@ class PatchDsh(unittest.TestCase):
         initial = load(os.path.join(self.patches, "pins.json"))
         for name in ("missing.diff", "guard.diff"):
             pins = json.loads(json.dumps(initial))
-            pins["targetSets"]["ohos"].append(name)
+            pins["targetSets"]["overlay"].append(name)
             self.write_pins(pins)
             result = self.run_cli("--target", "android", "--dsh-version", "1.0.0", "--record")
             self.assertNotEqual(result.returncode, 0)
@@ -655,7 +654,7 @@ class PatchDsh(unittest.TestCase):
         original = fingerprint()
         feature = os.path.join(self.patches, "zzz-feature.diff")
         with open(feature, "a") as out:
-            out.write("# OHOS-only patch note changes; Android input fingerprint stays stable.\n")
+            out.write("# overlay-only patch note changes; Android input fingerprint stays stable.\n")
         self.assertEqual(fingerprint(), original)
         common = os.path.join(self.patches, "guard.diff")
         with open(common, "a") as out:

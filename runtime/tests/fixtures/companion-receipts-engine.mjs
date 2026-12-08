@@ -29,7 +29,7 @@ export async function ownerPrerequisites() {
   const filesystem = await statfs(parent, { bigint: true });
   if (!supported.has(filesystem.type)) return { blocked: `Unsupported real filesystem 0x${filesystem.type.toString(16)}; no statfs override is permitted` };
   const target = process.env.COMPANION_TASK_TARGET ?? 'android';
-  assert(['android', 'ohos'].includes(target), 'known prefix target');
+  assert(target === 'android', 'known prefix target');
   const pins = JSON.parse(await readFile(join(runtime, 'patches/pins.json'), 'utf8'));
   const lock = JSON.parse(await readFile(join(runtime, 'locks/dsh-0.2.2-rc.1/package-lock.json'), 'utf8'));
   const finals = new Map();

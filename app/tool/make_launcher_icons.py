@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rasterises the DeepOne mark into the launcher icons and the iOS app icons.
+"""Rasterises the DeepOne mark into the launcher icons.
 
 Run from app/:
 
@@ -9,13 +9,11 @@ The mark is the ring and the centre dot of `assets/brand/glyph-*.svg` (the same
 geometry `tool/make_brand_mark.py` writes into `brand_glyph.g.dart`). Android's
 adaptive icons take the mark alone on a transparent foreground, over the
 gradient background in `res/drawable/ic_launcher[_<name>]_background.xml`; the
-legacy and iOS icons take the gradient and the mark together.
+legacy icons take the gradient and the mark together.
 
 Written:
 
     android/app/src/main/res/mipmap-<density>/ic_launcher[_<name>][_round][_foreground].png
-    ios/Runner/Assets.xcassets/AppIcon{,_<Name>}.appiconset/AppIcon{,_<Name>}-1024.png
-    ios/Runner/Assets.xcassets/LaunchIcon{,_<Name>}.imageset/LaunchIcon{,_<Name>}.png
 
 Python with Pillow and numpy, no other dependencies.
 """
@@ -27,7 +25,6 @@ from PIL import Image, ImageDraw
 
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(APP, 'android', 'app', 'src', 'main', 'res')
-XC = os.path.join(APP, 'ios', 'Runner', 'Assets.xcassets')
 
 # The mark, in its own 200 grid (see assets/brand/glyph-*.svg).
 GRID = 200.0
@@ -48,8 +45,6 @@ VARIANTS = {
     'frost': ((0xFC, 0xFD, 0xFF), (0xDD, 0xE5, 0xF8), (0x2C, 0x2C, 0x2C)),
     'ink':   ((0x29, 0x2B, 0x30), (0x0D, 0x0E, 0x11), (0xF5, 0xF7, 0xFB)),
 }
-IOS_NAMES = {'': '', 'night': 'Night', 'frost': 'Frost', 'ink': 'Ink'}
-LAUNCH_NAMES = {'': 'Mist', 'night': 'Night', 'frost': 'Frost', 'ink': 'Ink'}
 
 # The background gradient's direction, in the 108 grid.
 GRAD_START = np.array([7.57, -5.87])
@@ -109,11 +104,10 @@ def foreground(size_dp, ink):
 
 
 def legacy(size_dp, top, bottom, ink, shape, art_ratio=5 / 6):
-    """A legacy or iOS icon: the gradient art, the mark on it, cut to [shape].
+    """A legacy icon: the gradient art, the mark on it, cut to [shape].
 
     [art_ratio] is the share of the canvas the art takes on an Android legacy
-    icon (which the launcher draws a little smaller than an adaptive one); iOS
-    icons are full-bleed.
+    icon (which the launcher draws a little smaller than an adaptive one).
     """
     side = round(size_dp)
     art = round(side * art_ratio)
@@ -202,15 +196,6 @@ def main():
             save(legacy(LEGACY * scale, top, bottom, ink, 'circle'),
                  os.path.join(folder, f'ic_launcher{suffix}_round.png'))
             written += 3
-
-    for name, (top, bottom, ink) in VARIANTS.items():
-        ios_name = f'AppIcon{IOS_NAMES[name]}'
-        save(legacy(1024, top, bottom, ink, 'square', art_ratio=1).convert('RGB'),
-             os.path.join(XC, f'{ios_name}.appiconset', f'{ios_name}-1024.png'))
-        launch_name = f'LaunchIcon{LAUNCH_NAMES[name]}'
-        save(legacy(512, top, bottom, ink, 'square', art_ratio=1),
-             os.path.join(XC, f'{launch_name}.imageset', f'{launch_name}.png'))
-        written += 2
 
     print(f'wrote {written} images')
 

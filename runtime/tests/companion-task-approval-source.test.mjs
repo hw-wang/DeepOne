@@ -12,7 +12,7 @@ const root = process.env.COMPANION_TASK_SOURCE_ROOT
 if (!root) throw new Error('Set COMPANION_TASK_SOURCE_ROOT or DSH_PREFIX; this test must not silently skip');
 const pins = JSON.parse(await readFile(new URL('../patches/pins.json', import.meta.url), 'utf8'));
 const target = process.env.COMPANION_TASK_TARGET ?? 'android';
-assert.ok(['android', 'ohos'].includes(target), 'explicit supported source target');
+assert.equal(target, 'android', 'explicit supported source target');
 function finalHash(name, fallback) {
   let expected = fallback;
   for (const patch of pins.targetSets[target]) {

@@ -568,143 +568,11 @@
         }
       }
     },
-    "ohos-attachment-diagnostic.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js": {
-          "after": "075492b843bea4eac60d4e8db13864a10223fb3579f0b2bbcca8470face12295",
-          "before": "b7e849023dcc8a6c278e5de11fcc18cdfc570d4d1f0585eb3aa4c25c27772fd9"
-        }
-      }
-    },
-    "ohos-attachment-publication.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js": {
-          "after": "80933656125dec9d255a4b6a71514736bfc4f80b6cca67d2bfd09d062db3690b",
-          "before": "3c17ef1ee80f8e1c9dc9229df4dd680e63387af750a4d26c3d9d056841e2911d"
-        }
-      }
-    },
     "ohos-client-hmr-idle.diff": {
       "0.2.2-rc.1": {
         "node_modules/@deepseek-ai/dsh-client-hmr/lib/index.js": {
           "after": "93a6da0f44cbd32926f3cdf8cbcd99bbafdf8e4f70e80bb8ed8da80800ccea18",
           "before": "b5abcec230011f25b6ab8eab9c1da41eddc9e050ce4ca57d8bda5715982edd30"
-        }
-      }
-    },
-    "ohos-forge-github-unavailable.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-experimental-forge-github/lib/index.js": {
-          "after": "f7a25e4e939900cb452f359396a7b76ff480a0eb540ed80c719c5852cc769140",
-          "before": "7043e0656aa2d23e62ee7aa9d1dae94bff775fafb3f4dd19363f0f10336b51d4"
-        }
-      }
-    },
-    "ohos-hap-native-libraries.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/node-addon-system/lib/flock.js": {
-          "after": "44f6c73890025ef7fe2e450da636f4ee257b32ec5d595ac7707d7cfeb266f516",
-          "before": "e42af00c298d56322c073bf7cc66485096028318ab645a2e69dc2aa7481ba646"
-        },
-        "node_modules/node-addon-native-custom-loader/lib/index.js": {
-          "after": "00bfe83989700049796ea03dc1cd9ab6e2789167bc038deed2f9d698eec9a55b",
-          "before": "6d83f4e5426895d40820acf507146226a893c5aefba00a08bf0884446160049e"
-        }
-      }
-    },
-    "ohos-image-codec.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js": {
-          "after": "fe0d80a1badf6b1faf26f6a2cf908b011c02ca5a3247ab081aabab3b8511a60a",
-          "before": "dd15efce9b5bbd0d896728f22bb3e9dd4643176555174f5bfcb39adfc75074df"
-        }
-      }
-    },
-    "ohos-inspector-unavailable.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-experimental-inspector/lib/index.js": {
-          "after": "a2b652a9afa99a914aa091ce3e634aaf75323da399c2624c15f63dd7ae4be243",
-          "before": "9cd7d04adf9c02caf5bb5d0d645d8f0ff409df6f32dc55b9131547511b1067c2"
-        }
-      }
-    },
-    "ohos-jobs-active.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-jobs-local/lib/index.js": {
-          "after": "4b9af1409a81c9324c5109ca5a542d6a6b3e2d5de4d2f351a40fd892896ef86c",
-          "before": "57fb0fa47e25fee6e87e6952138d2899c0cc4f12b27e4d16433fba5ae8ea69fd"
-        }
-      }
-    },
-    "ohos-liveshare-owner-unavailable.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-experimental-liveshare/lib/index.js": {
-          "after": "39da13d5442ff559544954ea91b6bad005a18a91d8895ef2e79ff2e88f3a812c",
-          "before": "f023a7ef1f254c6e10fed1ac21b133e49951974e796f6a975938e7b67ef4f795"
-        }
-      }
-    },
-    "ohos-market-git-unavailable.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-plugin-market/lib/index.js": {
-          "after": "b1db85d1fe34de0feb5e48401e798eaf668769afafdd605d5bff6fef5788bb5d",
-          "before": "28ea59098d0d46f2732f80c70dd361177b4dc79f9b5f7ff95b6d9aa80ddc9697"
-        }
-      }
-    },
-    "ohos-mcp-command-router.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-mcp-client/lib/index.js": {
-          "after": "04fb41ee85ceabc11948fade57eb70f66c6dd9182102cd188da0b92d78df1fff",
-          "before": "1b279593ef19f7ca2c7b46893bd897424b1fc8a5c0e0644140dbba0e488f9f99"
-        },
-        "node_modules/@modelcontextprotocol/client/dist/stdio.cjs": {
-          "after": "4addd12b80580f18a024a14ee55d9007da6df937c594a07a590f731d6bef8d1d",
-          "before": "a969d41733f483c4b520bd479d70efb0a12908d42d4287f601e16ece74234b19"
-        },
-        "node_modules/@modelcontextprotocol/client/dist/stdio.mjs": {
-          "after": "b04d2db0feb4a733b68bab98abc15ae85d8ba81bd474fd9e30bd5e04b5ba50ea",
-          "before": "26bba09797abb03929888ce234141ab89e5456a8ff3cdf5fadcb522d42f4ba3e"
-        }
-      }
-    },
-    "ohos-mcp-start-close.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@modelcontextprotocol/client/dist/stdio.cjs": {
-          "after": "d6e7cd153e9edc99a852eba3b480eba42bfef2569d03e61e6a16beaf4f7c9f55",
-          "before": "4addd12b80580f18a024a14ee55d9007da6df937c594a07a590f731d6bef8d1d"
-        },
-        "node_modules/@modelcontextprotocol/client/dist/stdio.mjs": {
-          "after": "8a3320ea65d4846346cf714f98ebad70450147c84bf18ea441ab87bfd06cbae6",
-          "before": "b04d2db0feb4a733b68bab98abc15ae85d8ba81bd474fd9e30bd5e04b5ba50ea"
-        }
-      }
-    },
-    "ohos-mcp-stdio-unavailable.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-mcp-client/lib/index.js": {
-          "after": "1b279593ef19f7ca2c7b46893bd897424b1fc8a5c0e0644140dbba0e488f9f99",
-          "before": "00e0f6f5fed9adaeb78000cd0f00ae37037c48a88d441586be936b142178d343"
-        }
-      }
-    },
-    "ohos-network-transport.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-http-proxy/lib/index.js": {
-          "after": "a7fc14bf0adad3d4dedaa391296ecbbaf1075baf3d23dfdc4eb6ff53b7a3f650",
-          "before": "5310861bc89788ea24be82a3b323e34cbd42b9e6214e2a179b2e6f92a8758cd5"
-        },
-        "node_modules/@deepseek-ai/dsh-web-fetch-http/lib/index.js": {
-          "after": "ca1bdfd0bd924c5e5891d14f3d88de87c6153edb97e7c4bc0b9fe97cfe360166",
-          "before": "4d6ebdc8be0404361aad52f75c4f4b3e264ba068dfaa0ba2a40f955d2337c064"
-        }
-      }
-    },
-    "ohos-output-utf8.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-subprocess-local/lib/output.js": {
-          "after": "c3d39c2ea8839667e90dd4abe8688931e9e6ac23176b33b5392682ddebe654cc",
-          "before": "e90e0cb48967f438bba11d8a67ff381ca6adf36f9bf65e5085c52dd13c6ea699"
         }
       }
     },
@@ -716,82 +584,6 @@
         }
       }
     },
-    "ohos-piai-text-preabort.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js": {
-          "after": "b61fbd7c26e68f5b2403e3cd87355e1bcd04b0f3ba09861fab8f0ba842e4f9ff",
-          "before": "075492b843bea4eac60d4e8db13864a10223fb3579f0b2bbcca8470face12295"
-        }
-      }
-    },
-    "ohos-plugin-hmr-transaction.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-app-boot/lib/index.js": {
-          "after": "32fc02f185887a31d204b13ecb1d18cfdaff7d1994e4f7c3d8c24ce758811dba",
-          "before": "9ce2aa14e1ac49d11d85de9f2a35498962c369c144f43e24d1dbf112db7d7280"
-        },
-        "node_modules/@deepseek-ai/dsh-plugin-manager/lib/index.js": {
-          "after": "3ee700fc06ab7f0a357231337f7f33bed885290f26fe7226945a42d189680020",
-          "before": "b3de75959b7c463dc952f00c02a9a08a42ff9417a3439cb99767cb6af653756a"
-        }
-      }
-    },
-    "ohos-plugin-linkless.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-app-boot/lib/index.js": {
-          "after": "2bd43731ce469afca864c72a89374d515dd210d80f1119f7a934b851316977fd",
-          "before": "b9649a098c3aa648f646ff4072f72d398744e45d5a6dd161cd4b217e1278a3e5"
-        },
-        "node_modules/@deepseek-ai/dsh-app-boot/lib/worker/profile-resolution-bootstrap.js": {
-          "after": "82e895216414eaa3a8f29d5d7aad31366272c8a6382e2ab4fe00fe30601e13c4",
-          "before": "4ccdf0cb1177a6fc9442f0392fbba88ea1b80b6738f3cae80d34be8d5b521b7d"
-        }
-      }
-    },
-    "ohos-plugin-locale-bom.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-app-boot/lib/index.js": {
-          "after": "b9649a098c3aa648f646ff4072f72d398744e45d5a6dd161cd4b217e1278a3e5",
-          "before": "77087485b0b82e0c9b549d54e45e9fc04302680d98f69bc089e321ee4b8364d6"
-        }
-      }
-    },
-    "ohos-plugin-manifest-bom.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-app-boot/lib/index.js": {
-          "after": "77087485b0b82e0c9b549d54e45e9fc04302680d98f69bc089e321ee4b8364d6",
-          "before": "32fc02f185887a31d204b13ecb1d18cfdaff7d1994e4f7c3d8c24ce758811dba"
-        }
-      }
-    },
-    "ohos-plugin-remove-rollback.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-plugin-manager/lib/index.js": {
-          "after": "23ee2e3cd534ef2ed45972cf11d1618874be8b23d4959f0bdc1b4bc41159d4d3",
-          "before": "3ee700fc06ab7f0a357231337f7f33bed885290f26fe7226945a42d189680020"
-        }
-      }
-    },
-    "ohos-provider-body-timeout.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@earendil-works/pi-ai/dist/api/openai-completions.js": {
-          "after": "e4603b156b55da42dc273da0e78421036670178a265e7480d44acae4779702f7",
-          "before": "a3e7c0f5ac845fb776d765c0884f5c49184a77f5d9895acdf1608f41a02ad26f"
-        }
-      }
-    },
-    "ohos-provider-stream-body-timeout.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@earendil-works/pi-ai/dist/api/anthropic-messages.js": {
-          "after": "35b5b4ca8a844ff7534ea733a9e105f257548403d3efe26557f2f0da568c4698",
-          "before": "ace2054cd46ed48685302943df1296fe7aa495762d6c4c050cf7ec0311c7ada8"
-        },
-        "node_modules/@earendil-works/pi-ai/dist/api/openai-responses.js": {
-          "after": "d169e03e6f98dbb461d029ec4dd92e18e4e8306a0856e84733559bd61fbf180b",
-          "before": "904b218cb90ab1d2a3ba98ef1f2791660484e8444d358601d33156949b121b2b"
-        }
-      }
-    },
     "ohos-skill-root-events.diff": {
       "0.2.2-rc.1": {
         "node_modules/@deepseek-ai/dsh-skill-filesystem/lib/index.js": {
@@ -800,59 +592,11 @@
         }
       }
     },
-    "ohos-virtual-process.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-tool-bash/lib/index.js": {
-          "after": "1774c13dca648dbffc7449f226de9a2f11a696eae3dbc18aaf729d996438d74d",
-          "before": "7f5a2c438a9b32eb5c7beac97a6e589e1908b3df79b18abebb22ea192300cad1"
-        },
-        "node_modules/@deepseek-ai/dsh-tool-fs-search/lib/index.js": {
-          "after": "dae4bbd4895f2643e91ccd74e6407abeb76f5019d7b4403795a257f157d43b2b",
-          "before": "d9ca49fb96f7f65adef05eee37c75508eddf8ee3a4ddbaa2f72cabe21407730a"
-        }
-      }
-    },
     "ohos-web-converter-lazy.diff": {
       "0.2.2-rc.1": {
         "node_modules/@deepseek-ai/dsh-tool-web/lib/index.js": {
           "after": "e5bfef727988aecc089a6f05b97f42547bcdfe19a77bad9d64289a4ea182c4bf",
           "before": "2d1697b39860bcee2e2cd04629b8526c4d838538f12c9dfc39799e782c3959fc"
-        }
-      }
-    },
-    "ohos-workspace-changes.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-workspace-changes/lib/index.js": {
-          "after": "0640af53762c8b2ebbdc5c38412fcd75badfe36edef12875d8d87969415f04ed",
-          "before": "b73138187c8b251cf1da086fddf959fe3cca46df9c68d3aaca95bad01f3e9a62"
-        }
-      }
-    },
-    "ohos-workspace-edit.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-fs-local/lib/index.js": {
-          "after": "eac93d34db79b3d96554aba5c458386c3f9355a69aca1087005c3b835a5480e3",
-          "before": "2e3e8585762ae5a1ad8fb8c9ff7a9ff56802f1d1f6f386f06052c685f2f4142d"
-        },
-        "node_modules/@deepseek-ai/dsh-fs-sandbox/lib/index.js": {
-          "after": "be457e123f63d9b44c1bb310ebb064d69d9c994310b36f4edb737323457d2482",
-          "before": "162870e0ef6e9c8fd9e94f767bba29e7a1cdebc7f06256eba42ab4384369570c"
-        }
-      }
-    },
-    "ohos-workspace-grant-paths.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-fs-local/lib/index.js": {
-          "after": "2e3e8585762ae5a1ad8fb8c9ff7a9ff56802f1d1f6f386f06052c685f2f4142d",
-          "before": "33871a2abe09c90bc82acf1ffcb0b329e7e3acfa4a6f56a00079fd63be2a5b58"
-        },
-        "node_modules/@deepseek-ai/dsh-working-directory/lib/index.js": {
-          "after": "167c67034bde5de5862e99ddd27a42d6d690fc42d2cc8748ed58cedf06c01b50",
-          "before": "ee0876bbfa11c8d52dcdb663810d6a042c65274f1088bca3f6dd7b8446ed8e09"
-        },
-        "node_modules/@deepseek-ai/dsh-workspace/lib/index.js": {
-          "after": "6413e6c3a6d14a5518e3121ab936b599a2a46f40ab603eab39fd383c4067b72a",
-          "before": "97d891ee0bc2ee8a1867a3c2420cf3ea8787b8000293771244f923de3b362658"
         }
       }
     },
@@ -1938,14 +1682,6 @@
         }
       }
     },
-    "zzzzzzz-ohos-session-publication.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/index.js": {
-          "after": "ac3511a72c5225555c32995187f924246f8b51fd63f7681acaadc14a00d67ab9",
-          "before": "8714888700f1508ffa212c5cdcd5650bf8c1ccb07014703120dc3fb0a825c7f2"
-        }
-      }
-    },
     "zzzzzzz-piai-developer-tools.diff": {
       "0.2.1-rc.4": {
         "node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js": {
@@ -2178,18 +1914,6 @@
         }
       }
     },
-    "zzzzzzzz-ohos-atomic-publication.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js": {
-          "after": "3f08d6bb69885e33024923fb66fc13213e94783e2dd9c13299be7e1a27e30d41",
-          "before": "80933656125dec9d255a4b6a71514736bfc4f80b6cca67d2bfd09d062db3690b"
-        },
-        "node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/index.js": {
-          "after": "076c80e36815d10434e1aacd05511d6cd5efc81c6b2cc14418151ea52ecd7087",
-          "before": "ac3511a72c5225555c32995187f924246f8b51fd63f7681acaadc14a00d67ab9"
-        }
-      }
-    },
     "zzzzzzzz-schedule-authorization.diff": {
       "0.2.1-rc.4": {
         "node_modules/@deepseek-ai/dsh-schedule/lib/index.js": {
@@ -2273,14 +1997,6 @@
         "node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/index.js": {
           "after": "cc1902a25ff5e1e4c66cef2ee26f97c0543a35687eac0159c4cb9f0bd5d5c25d",
           "before": "0c742ac1ed6b17e46e173af8e56abb2829c1ac66cc30b598c7e5a23f15b11e79"
-        }
-      }
-    },
-    "zzzzzzzzz-ohos-search-confinement.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-tool-fs-search/lib/index.js": {
-          "after": "02585d4274a8ce32dcdbd6018bfee66b56101baaa8f054406b7fae1301fd1ecf",
-          "before": "dae4bbd4895f2643e91ccd74e6407abeb76f5019d7b4403795a257f157d43b2b"
         }
       }
     },
@@ -2462,14 +2178,6 @@
         }
       }
     },
-    "zzzzzzzzzz-ohos-shell-limit-description.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-tool-bash/lib/index.js": {
-          "after": "165a6be735c9268d1918a7345f975e2b47c90f452457388dbeef48dceff9c8a7",
-          "before": "1774c13dca648dbffc7449f226de9a2f11a696eae3dbc18aaf729d996438d74d"
-        }
-      }
-    },
     "zzzzzzzzzz-plugin-manager-log-write-all.diff": {
       "0.2.2-rc.1": {
         "node_modules/@deepseek-ai/dsh-plugin-manager/lib/index.js": {
@@ -2514,14 +2222,6 @@
         }
       }
     },
-    "zzzzzzzzzzz-ohos-search-ignore-description.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-tool-fs-search/lib/index.js": {
-          "after": "0ddd2b2fe82241455fefbf7ab61d6305d5553997433277de9e22a1b08b60595e",
-          "before": "02585d4274a8ce32dcdbd6018bfee66b56101baaa8f054406b7fae1301fd1ecf"
-        }
-      }
-    },
     "zzzzzzzzzzz-plugin-operations-log-utf8.diff": {
       "0.2.2-rc.1": {
         "node_modules/@deepseek-ai/dsh-plugin-manager/lib/types/operations.js": {
@@ -2535,34 +2235,6 @@
         "node_modules/@deepseek-ai/dsh-plugin-manager/lib/index.js": {
           "after": "be7a7d95482424bd9edacf5d057e203672651e0f4647e422c9b10fb5264fb1e3",
           "before": "b06115d4be25870377f887dcad715f388414d3284198a51ad58e7d96bdc189f1"
-        }
-      }
-    },
-    "zzzzzzzzzzzz-ohos-composition.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js": {
-          "after": "dd15efce9b5bbd0d896728f22bb3e9dd4643176555174f5bfcb39adfc75074df",
-          "before": "3f08d6bb69885e33024923fb66fc13213e94783e2dd9c13299be7e1a27e30d41"
-        },
-        "node_modules/@deepseek-ai/dsh-experimental-speech-to-text-sensevoice/lib/index.js": {
-          "after": "cc5bc09cf6a034694788b04980c4f9fe2c3ceaf532d7d7179ded47fe417f496e",
-          "before": "286792bd82085586fbb0869aa32b3e3733425b4059a517465abed97dd710a15a"
-        },
-        "node_modules/@deepseek-ai/dsh-office-to-pdf/lib/index.js": {
-          "after": "3cc19074929316c8d511ab757fbfd76eb6019de7e13de8dea0999b371c593f0e",
-          "before": "8e31e10148751a10fd0d750793f01d1514e4cfc0aca901ff5710dc9a0eab27dc"
-        },
-        "node_modules/@deepseek-ai/dsh-skill-office/lib/index.js": {
-          "after": "906e88075e67bdda47d9d5e13686d44dc3a1d332eef2c3df4af1d1be5f15df42",
-          "before": "3fb0b9f3151fc6da8f10d9d2f89b6496234ad302346bc5d28c5feefea572bb14"
-        }
-      }
-    },
-    "zzzzzzzzzzzz-ohos-runtime-capabilities.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/index.js": {
-          "after": "e41aefd237a3dea1a2a0a3c530d6ebdb192d8612e0ab85169b99b514bcd766ea",
-          "before": "076c80e36815d10434e1aacd05511d6cd5efc81c6b2cc14418151ea52ecd7087"
         }
       }
     },
@@ -2582,46 +2254,6 @@
         }
       }
     },
-    "zzzzzzzzzzzzz-ohos-lifecycle.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-agent-loop/lib/index.js": {
-          "after": "4db7fc5b6d6bb5d4b63d7e3694f3b2cbe64fd904b4d8bd3df8856da224f816e5",
-          "before": "fd2b3b3da70e731cd074a21b24f723c00a4b769a7e4691c988eee8cf47ad31f2"
-        },
-        "node_modules/@deepseek-ai/dsh-http-proxy/lib/index.js": {
-          "after": "61254bcefd6a84084c021ca83b69834790347d56ee8f154554cb86b74869ba4d",
-          "before": "a7fc14bf0adad3d4dedaa391296ecbbaf1075baf3d23dfdc4eb6ff53b7a3f650"
-        },
-        "node_modules/@deepseek-ai/dsh-spill-policy/lib/index.js": {
-          "after": "02c489f249c5a8ac4a43f526daa800d0e3a7d49d96d30a33829bc7426e21c1ee",
-          "before": "970dc4c00c488f11d96cd25ad3bbdc4d034ed754506b2c0c46563b75102291ac"
-        },
-        "node_modules/@deepseek-ai/dsh-timeout/lib/index.js": {
-          "after": "5fdd1b252b3df7ba09db2b9f84ac1e8737d3fd094104c7e9a832fdcf42df5e92",
-          "before": "f9a79fd5194bb4d6321e6d2d5b5eb72f99c683452e1defbb75fad52f76aed667"
-        },
-        "node_modules/@deepseek-ai/dsh-tool-fs-search/lib/index.js": {
-          "after": "3c1ae6b6eb3765e21e2fe1197c9bd3bf779d38627473257c6aae0b3a2834d0f6",
-          "before": "0ddd2b2fe82241455fefbf7ab61d6305d5553997433277de9e22a1b08b60595e"
-        },
-        "node_modules/@deepseek-ai/dsh-tools/lib/pipeline.js": {
-          "after": "2f070a0b9849d1ebf6bb40e3fd44963a46941e176a00e4c82a72653b397a0c78",
-          "before": "8dbba90e0272a8e77c3debcceb7bae266a380be60f129ebc5d98b2c0ed59beba"
-        }
-      }
-    },
-    "zzzzzzzzzzzzz-ohos-plugin-install-refusal.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-plugin-manager/lib/index.js": {
-          "after": "804c987ee8dda20a8d3fe86525bb88429be69fa6c3034400669c3a9fbca23ae6",
-          "before": "21443937d2e1116b58ba142dfc27fbad526e3b2006940817d64536b4fec955cf"
-        },
-        "node_modules/@deepseek-ai/dsh-plugin-manager/lib/types/operations.js": {
-          "after": "7cad04583f2f3b68375acf06b6e9cfb5ff746fb5177a4f69c4e5269fdd355650",
-          "before": "c7d72b35b81443a16f6a57f91087ba2f88812d0e5db7b9cdf131d852adcff9c8"
-        }
-      }
-    },
     "zzzzzzzzzzzzz-plan-failed-command-pending.diff": {
       "0.2.2-rc.1": {
         "node_modules/@deepseek-ai/dsh-plan-mode/lib/index.js": {
@@ -2635,38 +2267,6 @@
         "node_modules/@deepseek-ai/dsh-plugin-manager/lib/index.js": {
           "after": "d793a2eee744a2f0e183d2193933bad38425787854a0eaf67a40406ad42ad59a",
           "before": "9ceed37dfa542629510bff823c7da5002ed2981971cae627237bea2268152dac"
-        }
-      }
-    },
-    "zzzzzzzzzzzzzz-ohos-composition-imports.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/openai/providers/bedrock/aws.js": {
-          "after": "25ddac1d081f1e5ea264301f888c96c1950b26eb3be3c063f3a23c3da19b2a66",
-          "before": "1db40e808c3b48a83b159f4237ba21f86f6b328226034e3623b9466a25c52a71"
-        },
-        "node_modules/openai/providers/bedrock/aws.mjs": {
-          "after": "f4334a997fd108e44d0b0281b5a4cbed8fbaba9db748dad4e47e35acc2c41c04",
-          "before": "635cfbbc0fbc24ef9b776bfacbc626089d8e472530aba75a44bf254ba8ac799a"
-        },
-        "node_modules/proxy-agent-negotiate/dist/index.js": {
-          "after": "d5317cfa41996c379958f5fbb9d90a282edc30bf9f8d67981f1b06d37e2131f6",
-          "before": "56f33d231c16933054a0dddc665abdc8514d952c84fa96b245e841875d05f5e5"
-        }
-      }
-    },
-    "zzzzzzzzzzzzzz-ohos-plugin-packages.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-app-boot/lib/index.js": {
-          "after": "9ce2aa14e1ac49d11d85de9f2a35498962c369c144f43e24d1dbf112db7d7280",
-          "before": "81087145219fd2e9a735285d3f81fb30a762db7b7071ed0de387a9b7595b39dc"
-        },
-        "node_modules/@deepseek-ai/dsh-plugin-manager/lib/index.js": {
-          "after": "b3de75959b7c463dc952f00c02a9a08a42ff9417a3439cb99767cb6af653756a",
-          "before": "804c987ee8dda20a8d3fe86525bb88429be69fa6c3034400669c3a9fbca23ae6"
-        },
-        "node_modules/@deepseek-ai/dsh/lib/profile-boot-e2mS45fC.js": {
-          "after": "5554f9d72f9095c627980344cdaddd064a0db9a429483110b1985043bffdf3f3",
-          "before": "25c966fcb5ab8e58e31c2610ccec3360b0cb2069bbef844640d5afdf27aebe5c"
         }
       }
     },
@@ -3341,280 +2941,6 @@
       "phone-task-call-run-id.diff",
       "phone-model-minimum-reasoning.diff",
       "phone-task-dispatch-seq.diff"
-    ],
-    "ohos": [
-      "cordis-effect-dispose-completion.diff",
-      "cordis-effect-setup-retention.diff",
-      "cordis-inspect-catalog-on-query.diff",
-      "cordis-reflect-empty-notify.diff",
-      "credentials-decimal-refs.diff",
-      "fs-create-exclusive.diff",
-      "install-log-redaction.diff",
-      "piai-anthropic-opus55-thinking.diff",
-      "piai-google-openai-store.diff",
-      "piai-mistral-openai-store.diff",
-      "plugin-manager-active-run-guard.diff",
-      "plugin-manager-cancel-tree-confirmation.diff",
-      "preset-legacy-delegation.diff",
-      "route-guard.diff",
-      "client-hmr-closed-response.diff",
-      "client-modules-combo-rebuild.diff",
-      "client-modules-manifest-read.diff",
-      "client-modules-combo-buffer.diff",
-      "client-chunk-empty-path.diff",
-      "schemastery-json-context.diff",
-      "session-title-word-prefix.diff",
-      "str-editor-view-prefix.diff",
-      "web-composer-mobile-newline.diff",
-      "z-plugin-install-log-utf8.diff",
-      "zz-direct-runtime.diff",
-      "zzz-config-editor-path.diff",
-      "zzz-fs-replace-all-count.diff",
-      "zzz-title-cache-refresh.diff",
-      "zzzz-plugin-config-readability.diff",
-      "zzzzz-plugin-config-bundles.diff",
-      "zzzzzz-session-deletion.diff",
-      "zzzzzzz-atomic-claim-write-failure.diff",
-      "zzzzzzz-atomic-lock-write-failure.diff",
-      "zzzzzzz-bundle-membership.diff",
-      "zzzzzzz-domain-owner-dispose.diff",
-      "zzzzzzz-file-query-normalization.diff",
-      "zzzzzzz-file-reference-owner-dispose.diff",
-      "file-reference-hidden-paths.diff",
-      "zzzzzzz-grep-retention-preview.diff",
-      "glob-card-source-retention.diff",
-      "file-reference-basename-match.diff",
-      "file-reference-ranked-page.diff",
-      "file-reference-score-upper-bound.diff",
-      "zzzzzzz-input-recovery.diff",
-      "zzzzzzz-job-follow-removal.diff",
-      "search-card-byte-budget.diff",
-      "zzzzzzz-job-ring-trim.diff",
-      "zzzzzzz-jsonl-root-check-retry.diff",
-      "job-release-producer-cancel.diff",
-      "zzzzzzz-mcp-resource-lookup.diff",
-      "zzzzzzz-piai-developer-tools.diff",
-      "zzzzzzz-plugin-list-index.diff",
-      "zzzzzzz-preset-owner-dispose.diff",
-      "zzzzzzz-prompt-tool-order.diff",
-      "zzzzzzz-query-open-retry.diff",
-      "zzzzzzz-reference-drop-size.diff",
-      "zzzzzzz-reference-encoding.diff",
-      "otel-product-transport-lazy.diff",
-      "otel-log-transformer-imports.diff",
-      "otel-stable-attributes-imports.diff",
-      "zzzzzzz-retainer-decode-copy.diff",
-      "zzzzzzz-settings-local-redaction.diff",
-      "zzzzzzz-skill-watcher-recheck.diff",
-      "skill-catalog-frontmatter-retention.diff",
-      "zzzzzzz-spill-write-cleanup.diff",
-      "zzzzzzz-terminal-byte-length.diff",
-      "zzzzzzz-time-zone-dedup.diff",
-      "zzzzzzz-web-fetch-redirect-cleanup.diff",
-      "zzzzzzz-workspace-observation-queue.diff",
-      "zzzzzzzz-model-defaults.diff",
-      "zzzzzzzz-schedule-authorization.diff",
-      "zzzzzzzzz-credentials-disposal.diff",
-      "zzzzzzzzz-developer-header-lookup.diff",
-      "zzzzzzzzz-job-result-bytes.diff",
-      "zzzzzzzzz-materialize-temp.diff",
-      "zzzzzzzzz-plugin-detail-body-cancel.diff",
-      "zzzzzzzzz-plugin-manager-metadata-inventory.diff",
-      "zzzzzzzzz-prompt-admission.diff",
-      "zzzzzzzzz-schedule-run-cancel.diff",
-      "zzzzzzzzz-session-event-admission.diff",
-      "zzzzzzzzz-session-id-membership.diff",
-      "zzzzzzzzz-session-live-fingerprint.diff",
-      "zzzzzzzzz-stats-attempt-token.diff",
-      "zzzzzzzzz-subprocess-idle-read.diff",
-      "zzzzzzzzz-subprocess-utf8-cursor.diff",
-      "zzzzzzzzz-subprocess-zsingle-read.diff",
-      "zzzzzzzzz-subprocess-zzspill-write-all.diff",
-      "zzzzzzzzz-subprocess-zzzero-tail.diff",
-      "subprocess-latest-chunk.diff",
-      "zzzzzzzzz-terminal-tail.diff",
-      "zzzzzzzzz-tool-history-lookup.diff",
-      "zzzzzzzzz-workspace-domain-close.diff",
-      "zzzzzzzzzz-agent-team-input-recovery.diff",
-      "zzzzzzzzzz-plugin-manager-log-write-all.diff",
-      "zzzzzzzzzz-plugin-update-selection.diff",
-      "zzzzzzzzzz-session-export-descendant-refs.diff",
-      "zzzzzzzzzz-terminal-readiness-clock.diff",
-      "zzzzzzzzzz-workspace-watch-error.diff",
-      "zzzzzzzzzzz-plugin-operations-log-utf8.diff",
-      "zzzzzzzzzzz-plugin-update-precondition.diff",
-      "zzzzzzzzzzzz-plan-pending-restore.diff",
-      "zzzzzzzzzzzz-plugin-update-hmr-selection.diff",
-      "zzzzzzzzzzzzz-plan-failed-command-pending.diff",
-      "zzzzzzzzzzzzz-plugin-update-hmr-precondition.diff",
-      "zzzzzzzzzzzzzz-plugin-manager-lock-lifetime.diff",
-      "plugin-manager-execa-lazy.diff",
-      "zzzzzzzzzzzzzzz-read-line-surrogate.diff",
-      "zzzzzzzzzzzzzzz-workflow-result-unicode.diff",
-      "zzzzzzzzzzzzzzzz-read-line-cr-truncation.diff",
-      "read-window-source-retention.diff",
-      "zzzzzzzzzzzzzzzzz-web-fetch-unicode.diff",
-      "zzzzzzzzzzzzzzzzzz-skill-catalog-unicode.diff",
-      "zzzzzzzzzzzzzzzzzzz-fs-text-bom.diff",
-      "zzzzzzzzzzzzzzzzzzzz-session-list-isolation.diff",
-      "zzzzzzzzzzzzzzzzzzzzz-turn-outline-unicode.diff",
-      "zzzzzzzzzzzzzzzzzzzzzz-context-summary-unicode.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzz-image-display-name-unicode.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzz-ralph-result-unicode.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzz-repeat-json-own-key.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzz-repeat-preview-unicode.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzz-json-equality-own-keys.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzz-workspace-recovery-index.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzz-tool-result-codepoint-count.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzz-attachment-staging-error.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-reference-retention-size.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-search-snippet-window.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-workspace-capture-recovery.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-fs-parent-kind.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-fs-line-style.diff",
-      "fs-create-link-denial.diff",
-      "fs-publication-short-names.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-fs-patch-equal-width.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-instruction-encoding-reuse.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-str-editor-bom.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-sqlite-document-count.diff",
-      "session-cold-unused-fingerprint.diff",
-      "sqlite-highlight-byte-count.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-session-lifecycle-enumeration.diff",
-      "jsonl-materialize-rename.diff",
-      "jsonl-migration-link-fallback.diff",
-      "jsonl-decoder-stream-buffer.diff",
-      "attachment-link-fallback.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-session-cold-hint-stat.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-session-preset-resume-errors.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-loader-entry-lifecycle.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-loader-group-own-key.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-phone-caller-bundle.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-storage-json-postpublish.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-credentials-record-own-key.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-piai-credential-wait-cancel.diff",
-      "piai-discovery-response-cancel.diff",
-      "attachment-direct-boundary.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-companion-recall-gates.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-phone-caller.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-companion-signals.diff",
-      "tool-author-annotation-keys.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-phone-run-end.diff",
-      "tool-schema-keyword-types.diff",
-      "tool-schema-intrinsic-source.diff",
-      "tool-schema-rule-pair-fields.diff",
-      "tool-schema-local-intrinsic-identity.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-phone-run-end-schema.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-phone-run-end-retry.diff",
-      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-phone-run-end-live-retry.diff",
-      "terminal-job-cancel.diff",
-      "provider-discovery-headers.diff",
-      "session-format-error.diff",
-      "session-queue-steer-deletion.diff",
-      "webserver-resource-abort.diff",
-      "jsonl-header-first-read.diff",
-      "rrule-negative-position-range.diff",
-      "rrule-weekly-first-period.diff",
-      "rrule-mixed-byday.diff",
-      "input-trigger-source-recovery.diff",
-      "jsonl-frozen-live-event.diff",
-      "jsonl-identical-cold-read.diff",
-      "web-preset-save-freshness.diff",
-      "web-search-key-write-result.diff",
-      "deepseek-attachment-error.diff",
-      "fork-default-effort.diff",
-      "config-editor-lock-order.diff",
-      "config-editor-empty-layer-copy.diff",
-      "piai-overflow-output-limit.diff",
-      "schedule-authorization-availability.diff",
-      "schedule-task-schema-on-demand.diff",
-      "schedule-private-scope.diff",
-      "deepseek-refusal.diff",
-      "deepseek-unnamed-stream-error.diff",
-      "web-empty-reply-notice.diff",
-      "profile-root-installation-precedence.diff",
-      "plugin-compatibility-exact-version.diff",
-      "profile-sibling-package-lookup.diff",
-      "profile-runtime-version-validation.diff",
-      "profile-runtime-version-preflight.diff",
-      "profile-telemetry-compose-on-opt-out.diff",
-      "messages-usage-evidence.diff",
-      "piai-usage-evidence.diff",
-      "piai-tool-call-id.diff",
-      "piai-bedrock-usage-evidence.diff",
-      "empty-tool-name-replay.diff",
-      "piai-dashscope-system-role.diff",
-      "piai-google-tool-signature.diff",
-      "companion-phone-memory-request.diff",
-      "companion-auxiliary-single-request.diff",
-      "companion-chat-usage-receipts.diff",
-      "companion-task-approval-turn.diff",
-      "companion-task-approval-cause.diff",
-      "companion-notes-files.diff",
-      "companion-task-storage.diff",
-      "companion-public-lookup-observer.diff",
-      "companion-lookup-answer-window.diff",
-      "ohos-api-gateway-idle.diff",
-      "companion-find-drafts-files.diff",
-      "companion-read-file-capacity.diff",
-      "companion-compare-output-window.diff",
-      "companion-screen-image.diff",
-      "companion-screen-piai-image.diff",
-      "companion-agent-model-call.diff",
-      "office-parent-font-import.diff",
-      "companion-receipt-file-bytes.diff",
-      "web-table-pipes.diff",
-      "ohos-web-converter-lazy.diff",
-      "office-converter-lazy.diff",
-      "office-data-buffer-scope.diff",
-      "input-recovery.diff",
-      "ohos-client-hmr-idle.diff",
-      "ohos-skill-root-events.diff",
-      "ohos-piai-empty-models.diff",
-      "projection-current-state.diff",
-      "brotli-packed-dictionary.diff",
-      "companion-screen-lines.diff",
-      "companion-screen-lines-rpc.diff",
-      "phone-task-call-run-id.diff",
-      "phone-model-minimum-reasoning.diff",
-      "phone-task-dispatch-seq.diff",
-      "ohos-attachment-publication.diff",
-      "ohos-attachment-diagnostic.diff",
-      "ohos-hap-native-libraries.diff",
-      "ohos-mcp-stdio-unavailable.diff",
-      "ohos-network-transport.diff",
-      "ohos-output-utf8.diff",
-      "ohos-provider-body-timeout.diff",
-      "ohos-provider-stream-body-timeout.diff",
-      "ohos-virtual-process.diff",
-      "ohos-workspace-changes.diff",
-      "zzzzzzz-ohos-session-publication.diff",
-      "zzzzzzzz-ohos-atomic-publication.diff",
-      "zzzzzzzzz-ohos-search-confinement.diff",
-      "zzzzzzzzzz-ohos-shell-limit-description.diff",
-      "zzzzzzzzzzz-ohos-search-ignore-description.diff",
-      "zzzzzzzzzzzz-ohos-composition.diff",
-      "zzzzzzzzzzzz-ohos-runtime-capabilities.diff",
-      "zzzzzzzzzzzzz-ohos-lifecycle.diff",
-      "zzzzzzzzzzzzz-ohos-plugin-install-refusal.diff",
-      "zzzzzzzzzzzzzz-ohos-composition-imports.diff",
-      "ohos-forge-github-unavailable.diff",
-      "ohos-liveshare-owner-unavailable.diff",
-      "ohos-market-git-unavailable.diff",
-      "zzzzzzzzzzzzzz-ohos-plugin-packages.diff",
-      "ohos-plugin-hmr-transaction.diff",
-      "ohos-plugin-remove-rollback.diff",
-      "ohos-plugin-manifest-bom.diff",
-      "ohos-plugin-locale-bom.diff",
-      "ohos-plugin-linkless.diff",
-      "ohos-mcp-command-router.diff",
-      "ohos-workspace-grant-paths.diff",
-      "ohos-workspace-edit.diff",
-      "ohos-image-codec.diff",
-      "ohos-mcp-start-close.diff",
-      "ohos-jobs-active.diff",
-      "ohos-piai-text-preabort.diff",
-      "ohos-inspector-unavailable.diff"
     ]
   }
 }

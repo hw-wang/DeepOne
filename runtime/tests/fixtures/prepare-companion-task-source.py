@@ -35,7 +35,7 @@ def region(source, name):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--node-modules', required=True, type=Path)
-    parser.add_argument('--target', required=True, choices=['android', 'ohos'])
+    parser.add_argument('--target', required=True, choices=['android'])
     parser.add_argument('--out', required=True, type=Path)
     args = parser.parse_args()
     here = Path(__file__).resolve().parent

@@ -398,10 +398,10 @@ def select_dsh_patches(pins, directory, target):
     of them each target applies, so a target's set is applied in series order."""
     order = patch_names(directory)
     if pins.get("schema") != 2 or not isinstance(pins.get("targetSets"), dict):
-        sys.exit("pins.json schema 2 with explicit targetSets is required; register each diff for android/ohos before applying or recording")
+        sys.exit("pins.json schema 2 with explicit targetSets is required; register each diff for its target before applying or recording")
     sets = pins["targetSets"]
-    if set(sets) != {"android", "ohos"}:
-        sys.exit("targetSets must declare exactly android and ohos")
+    if not sets:
+        sys.exit("targetSets must declare at least one target")
     declared = set()
     for platform, names in sets.items():
         if not isinstance(names, list) or any(not isinstance(name, str) or not name.endswith(".diff")
@@ -418,8 +418,10 @@ def select_dsh_patches(pins, directory, target):
         sys.exit("pins.json patches must be an object")
     if set(pins["patches"]) - present:
         sys.exit("pins.json contains patch entries absent from the declared files")
-    # Android is main's series exactly. OH lists the complete common chain first,
-    # then its overlays, so a later main diff never sees an OH intermediate state.
+    # Android is main's series exactly. Any further declared target lists the complete
+    # common chain first, then its overlays, so a later main diff never sees its intermediate state.
+    if target not in sets:
+        sys.exit("target %s is not declared in pins.json targetSets" % target)
     selected = set(sets[target])
     names = [name for name in order if name in selected]
     if not names:
@@ -488,8 +490,9 @@ def cmd_patch_dsh(args):
     excluded_original = {}
     selected_paths = {rel for diff in parsed.values() for rel, _ in diff}
     # The first excluded pin on a path is its original only in that target's
-    # application order, which need not be lexicographic for OH overlays.
-    other = set(pins["targetSets"]["ohos" if args.target == "android" else "android"])
+    # application order, which need not be lexicographic for overlay patches.
+    excluded_sets = [set(names) for platform, names in pins["targetSets"].items() if platform != args.target]
+    other = set().union(*excluded_sets) if excluded_sets else set()
     excluded_names = [name for name in patch_names(args.patches) if name in other]
     for name in excluded_names:
         if name in names:
@@ -1993,8 +1996,8 @@ def main():
     p = sub.add_parser("patch-dsh")
     p.add_argument("--prefix", required=True, help="npm --prefix tree holding node_modules/@deepseek-ai/...")
     p.add_argument("--dsh-version", required=True)
-    p.add_argument("--target", choices=["android", "ohos"], required=True,
-                   help="required target patch set; no default (also required with --record)")
+    p.add_argument("--target", required=True,
+                   help="required target patch set; must be declared in pins.json targetSets (also required with --record)")
     p.add_argument("--patches", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "patches"))
     p.add_argument("--record", action="store_true", help="write the observed hashes as this version's pins")
     p.add_argument("--out", help="write the applied patch names (JSON list) here")
