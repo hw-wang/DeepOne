@@ -1,6 +1,6 @@
 ---
 title: meow-memory 预装包来源与重建方法
-description: 记录 runtime/bridge/meow-memory 里预编译产物的上游仓库、提交、构建命令与文件清单，供升级时重建
+description: 记录 runtime/plugins/meow-memory 里预编译产物的上游仓库、提交、构建命令与文件清单，供升级时重建
 date: 2026-12-07
 type: doc
 status: active
@@ -11,7 +11,7 @@ tags: [DeepOne, meow-memory, 依赖来源]
 
 # meow-memory 预装包
 
-`runtime/bridge/meow-memory` 是 `meow-memory` 的**预编译产物**，不是源码。设备上不联网安装、不跑 `prepare`，由 `build-runtime.sh` 原样复制进镜像的 `/opt/dsh-go/meow-memory`。
+`runtime/plugins/meow-memory` 是 `meow-memory` 的**预编译产物**，不是源码。设备上不联网安装、不跑 `prepare`，由 `build-runtime.sh` 原样复制进镜像的 `/opt/dsh-go/meow-memory`。
 
 ## 来源
 

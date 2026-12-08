@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { apply, inject, name } from '../bridge/deepone-core/skill-on-demand.mjs';
+import { apply, inject, name } from '../plugins/deepone-core/skill-on-demand.mjs';
 
 // Exercise the rule table without depending on a skill the app ships today.
 const RULES = [

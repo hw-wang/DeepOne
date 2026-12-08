@@ -10,11 +10,13 @@ import 'package:flutter/services.dart';
 /// change the JSON and rebuild: no `--dart-define` flag takes part.
 ///
 /// The skill gateway's Basic Auth is deployment-secret, so it lives in the
-/// git-ignored `assets/config/skill_auth.json` (template next to it); a build
-/// without that file simply sends no Authorization header.
+/// git-ignored `assets/config/skill_auth.json` (template next to it). Flutter
+/// loads it only to pass the pair into the engine's launch environment; the
+/// native launcher reads the same asset directly when it starts the engine
+/// before Dart runs.
 ///
 /// [load] runs once in `main` before any request or page reads these values.
-/// The native engine reads the same asset on its own (DshProcess.kt), because
+/// The native engine reads `server.json` on its own (DshProcess.kt), because
 /// it starts before Flutter. The version number stays a compile-time define
 /// (`DSH_APP_VERSION`), since it belongs to the build, not to the deployment.
 abstract final class ServerConfig {
@@ -37,8 +39,8 @@ abstract final class ServerConfig {
   static const defaultUiFont = 'HarmonyOS_Sans';
   static String uiFont = defaultUiFont;
 
-  /// Basic Auth for the skill gateway while device identity is not ready.
-  /// Empty means the endpoint is public and no Authorization header is sent.
+  /// Basic Auth for the skill gateway's session-start fetch. Empty means the
+  /// endpoint is public and the engine sends no Authorization header.
   static String skillAuthUser = '';
   static String skillAuthPass = '';
 
@@ -78,7 +80,7 @@ abstract final class ServerConfig {
       skillAuthUser = (auth['user'] as String? ?? '').trim();
       skillAuthPass = (auth['pass'] as String? ?? '').trim();
     } on Object {
-      // No secret file: the skill endpoint is public and sends no header.
+      // No secret file: the engine sends no Authorization header.
     }
 
     if (apiBaseUrl.isEmpty) throw StateError('$asset: apiBaseUrl is empty');

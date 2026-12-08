@@ -7,7 +7,7 @@ status: active
 author: 大肥鱼
 originSessionId: unknown
 tags: [DeepOne, security, hook, 移植]
-related: [runtime/bridge/deepone-core/post-tool-use-security.mjs, runtime/bridge/deepone-core/hooks.json, docs/maintenance/2026-12-07-context-mode-hook-port.md]
+related: [runtime/plugins/deepone-core/post-tool-use-security.mjs, docs/maintenance/2026-12-07-context-mode-hook-port.md]
 ---
 
 # 来源与产物
@@ -15,8 +15,8 @@ related: [runtime/bridge/deepone-core/post-tool-use-security.mjs, runtime/bridge
 | 项 | 路径 |
 |---|---|
 | 源 hook（Claude Code） | `omni-dxj/.claude/hooks/auto-security-check.mjs` |
-| 目标 hook（DSH 命令 hook） | `runtime/bridge/deepone-core/post-tool-use-security.mjs` |
-| 目标配置 | `runtime/bridge/deepone-core/hooks.json` |
+| 目标 hook（DSH 命令 hook） | `runtime/plugins/deepone-core/post-tool-use-security.mjs` |
+| 目标配置 | `runtime/plugins/deepone-core/hooks.json` |
 | 事件格式依据 | `@deepseek-ai/dsh-hook-protocol@0.2.2-rc.1`、`@deepseek-ai/dsh-hooks-claude-code@0.2.2-rc.1`（从本机 npm 缓存解包核对，版本与 `runtime/locks/dsh-0.2.2-rc.1` 一致） |
 
 规则本身原样保留：两组正则、每条规则最多 3 行命中、命中行截 120 字、跳过二进制与依赖/回收站目录、任何异常静默放行。差异全部在事件契约、工具名、路径与输出通道上。
@@ -157,10 +157,10 @@ if (output.systemMessage !== void 0) ctx.logger.warn(`hooks-claude-code: ${point
 
 - 没有在真实 DSH 会话或设备上跑过；需要在宿主挂载 `dsh-hooks-claude-code` 并正确配置 `configPath` 与 `pluginRoot`。
 - 桥的 `additionalContext` 在 UI 上如何呈现未实测（从桥源码看是作为 user 消息进入上下文）。
-- `runtime/bridge/deepone-core/` 目前不在 `runtime/build-runtime.sh` 的打包清单里（与 context-mode 移植报告记录的状态相同），所以这组 hook 还不会随 rootfs 上机。
+- `runtime/plugins/deepone-core/` 目前不在 `runtime/build-runtime.sh` 的打包清单里（与 context-mode 移植报告记录的状态相同），所以这组 hook 还不会随 rootfs 上机。
 
 # 待决策（不属于本任务）
 
-1. **命令 hook 还是原生插件**：`runtime/bridge/omni-context/read-guard.mjs` 已示范原生 DSH 插件路径（进打包清单、有单测）。安全扫描若要产品化，同样建议做成原生插件；本份 bridge hook 可留作 Claude Code 配置兼容样例。
+1. **命令 hook 还是原生插件**：`runtime/plugins/omni-context/read-guard.mjs` 已示范原生 DSH 插件路径（进打包清单、有单测）。安全扫描若要产品化，同样建议做成原生插件；本份 bridge hook 可留作 Claude Code 配置兼容样例。
 2. **Dart/Flutter 规则**：源规则只覆盖 go/js/ts/py，DeepOne 主体是 Dart，`tls-disabled` 之类的检测对 Dart 代码无效。是否补 Dart 规则由派单方决定；本次未加，保持移植的保真度。
 3. **`_archives` 跳过**：源 hook 只跳过 `node_modules`、`.git`、`.Trash`；本移植额外沿用了 `pre-tool-use-index.mjs` 的 `_archives` 跳过。若要求与源完全一致，删掉 `_archives` 一项即可。

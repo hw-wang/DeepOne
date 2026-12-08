@@ -1,4 +1,4 @@
-// Unit tests for runtime/bridge/deepone-core/tool-defer.mjs (defer_loading for
+// Unit tests for runtime/plugins/deepone-core/tool-defer.mjs (defer_loading for
 // low-frequency tools without a vendor patch).
 //   node --test runtime/tests/tool-defer.test.mjs
 import { test } from 'node:test';
@@ -12,7 +12,7 @@ import {
   lastRequestPosition,
   matchesAny,
   toolAdditionMessage,
-} from '../bridge/deepone-core/tool-defer.mjs';
+} from '../plugins/deepone-core/tool-defer.mjs';
 
 const tool = (name, description = name) => ({
   name,

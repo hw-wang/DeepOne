@@ -7,7 +7,7 @@ status: active
 author: 大肥鱼
 originSessionId: unknown
 tags: [DeepOne, context-mode, hook, 移植]
-related: [runtime/bridge/deepone-core/pre-tool-use-index.mjs, runtime/bridge/deepone-core/hooks.json]
+related: [runtime/plugins/deepone-core/pre-tool-use-index.mjs]
 ---
 
 # 来源与产物
@@ -15,8 +15,8 @@ related: [runtime/bridge/deepone-core/pre-tool-use-index.mjs, runtime/bridge/dee
 | 项 | 路径 |
 |---|---|
 | 源 hook（Claude Code） | `omni-dxj/.claude/hooks/auto-index-large-files.mjs` |
-| 目标 hook（DSH 命令 hook） | `runtime/bridge/deepone-core/pre-tool-use-index.mjs` |
-| 目标配置 | `runtime/bridge/deepone-core/hooks.json` |
+| 目标 hook（DSH 命令 hook） | `runtime/plugins/deepone-core/pre-tool-use-index.mjs` |
+| 目标配置 | `runtime/plugins/deepone-core/hooks.json` |
 | 事件格式依据 | `@deepseek-ai/dsh-hooks-claude-code@0.2.2-rc.1`（从本机 npm 缓存解包核对） |
 
 源 hook 的判定逻辑原样保留：整份读取一个大文件时拦下，提示先建索引再检索。差异在于输入输出的形状——Claude Code 的 hook 函数返回对象，DSH 的 hooks bridge 用 stdin/stdout 的命令契约。
@@ -124,11 +124,11 @@ stat、读摘要用解析后的真实路径；提示里回给模型的仍是模�
 未做 / 未验证：
 
 - 没有在真实 DSH 会话里跑过（需要在设备或本地 DSH 宿主挂载 `dsh-hooks-claude-code`，设置 `configPath` 与 `pluginRoot`）。
-- `runtime/bridge/deepone-core/` 未出现在 `runtime/build-runtime.sh` 的打包清单里（当前只有 `meow-memory`、`context-mode`、`omni-context`），所以这个 hook 目前不会随 rootfs 上机；`configPath` 的挂载配置也还没有落在仓库里。
+- `runtime/plugins/deepone-core/` 未出现在 `runtime/build-runtime.sh` 的打包清单里（当前只有 `meow-memory`、`context-mode`、`omni-context`），所以这个 hook 目前不会随 rootfs 上机；`configPath` 的挂载配置也还没有落在仓库里。
 
 # 与 omni-context/read-guard.mjs 的关系（需决策）
 
-`runtime/bridge/omni-context/read-guard.mjs` 已经把同一条规则实现成原生 DSH 插件（`tools/pre-execute`，不在 `tools/pre-execute` 挂载配置里重复），并且：
+`runtime/plugins/omni-context/read-guard.mjs` 已经把同一条规则实现成原生 DSH 插件（`tools/pre-execute`，不在 `tools/pre-execute` 挂载配置里重复），并且：
 
 - 已经进了 `build-runtime.sh` 的输入哈希与打包清单；
 - 有 `runtime/tests/omni-context-read-guard.test.mjs` 单测；

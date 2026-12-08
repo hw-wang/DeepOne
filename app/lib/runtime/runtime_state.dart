@@ -4,6 +4,7 @@ import 'dart:collection';
 import 'package:flutter/services.dart' show MissingPluginException, PlatformException;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../config/server_config.dart';
 import '../l10n/l10n.dart';
 import '../state/settings_state.dart';
 import '../state/read_list_epoch.dart';
@@ -20,8 +21,16 @@ final runtimeBridgeProvider = Provider<RuntimeBridge>((ref) => RuntimeBridge());
 /// connection_state.dart can't be the only source). Without it the first turn
 /// goes to https://api.deepseek.com, which answers a relay token with 401 —
 /// the app shows 「API Key 无效或已过期」. `assets/config/server.json` always
-/// names the relay, so it is always exported.
-Map<String, String> get engineRelayEnv => {'DEEPSEEK_BASE_URL': tavernDeepSeekBaseUrl};
+/// names the relay, so it is always exported. SKILL_BASE_URL points the
+/// session-start fetch at the gateway origin, and the optional Basic Auth pair
+/// rides beside it; an empty pair stays absent, so the engine sends no
+/// Authorization header.
+Map<String, String> get engineRelayEnv => {
+  'DEEPSEEK_BASE_URL': tavernDeepSeekBaseUrl,
+  if (ServerConfig.apiBaseUrl.isNotEmpty) 'SKILL_BASE_URL': ServerConfig.apiBaseUrl,
+  if (ServerConfig.skillAuthUser.isNotEmpty) 'SKILL_AUTH_USER': ServerConfig.skillAuthUser,
+  if (ServerConfig.skillAuthUser.isNotEmpty) 'SKILL_AUTH_PASS': ServerConfig.skillAuthPass,
+};
 
 /// [RuntimeBridge.batteryExempt]; invalidate to read it again.
 final batteryExemptProvider = FutureProvider<bool?>((ref) => ref.watch(runtimeBridgeProvider).batteryExempt());

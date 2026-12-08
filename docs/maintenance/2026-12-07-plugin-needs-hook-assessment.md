@@ -7,12 +7,12 @@ status: active
 author: 大肥鱼
 originSessionId: unknown
 tags: [DeepOne, hook, 插件, 移植, 评估]
-related: [docs/maintenance/2026-12-07-context-mode-hook-port.md, runtime/bridge/deepone-core/hooks.json]
+related: [docs/maintenance/2026-12-07-context-mode-hook-port.md]
 ---
 
 # 结论
 
-**不移植。** 没有新增 hook 脚本，`runtime/bridge/deepone-core/hooks.json` 保持原样。
+**不移植。** 没有新增 hook 脚本，`runtime/plugins/deepone-core/hooks.json` 保持原样。
 
 `auto-detect-plugin-needs.mjs` 做的事是：用户消息命中关键词 → 提醒模型「可以启用某个 plugin」并给出 `claude plugin enable <包名>`。它成立的前提是三个：存在一份能按关键词映射的能力插件目录、插件可以按需启用、启用这个动作模型在本轮会话里做得到。DeepOne 这三条都不成立，照搬只会注入一条模型无法执行的指令。
 

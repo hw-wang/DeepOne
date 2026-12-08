@@ -9,7 +9,7 @@ import { createRequire } from 'node:module';
 import { randomUUID } from 'node:crypto';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { lastRequestPosition, toolAdditionMessage } from '../bridge/deepone-core/tool-defer.mjs';
+import { lastRequestPosition, toolAdditionMessage } from '../plugins/deepone-core/tool-defer.mjs';
 
 const require = createRequire(resolve(process.env.DSH_PREFIX, 'package.json'));
 const { Session } = await import(pathToFileURL(require.resolve('@deepseek-ai/dsh-session')));
@@ -32,7 +32,7 @@ function liveSession(headerTools) {
   return session;
 }
 
-/** Exactly what runtime/bridge/deepone-core/tool-defer.mjs appends. */
+/** Exactly what runtime/plugins/deepone-core/tool-defer.mjs appends. */
 function appendLoad(session, toolNames) {
   const { turn, step, headerSeq } = lastRequestPosition(session.snapshotEvents());
   const message = toolAdditionMessage(toolNames, randomUUID());

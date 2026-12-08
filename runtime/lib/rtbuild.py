@@ -29,15 +29,15 @@ NPMJS = "https://registry.npmjs.org/"
 DSH_WEB_PATCH = "/etc/dsh-app/dsh-web.patch.yml"
 # Where runtime/bridge/dsh-go-bridge lands in the rootfs (loaded by absolute path from the overlay).
 DSH_GO_BRIDGE = "/opt/dsh-go/dsh-go-bridge"
-# Where runtime/bridge/meow-memory lands in the rootfs (auto memory, same overlay row scheme).
+# Where runtime/plugins/meow-memory lands in the rootfs (auto memory, same overlay row scheme).
 MEOW_MEMORY = "/opt/dsh-go/meow-memory"
 # Context Mode MCP server (vendored 2.2.1, provenance in its NOTICE.txt).
 CONTEXT_MODE = "/opt/dsh-app/context-mode"
 # Our Context Mode read guard (omni-dxj hook enhancement, ported to a DSH plugin).
 OMNI_CONTEXT = "/opt/dsh-app/omni-context"
-OMNI_CONTEXT_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bridge", "omni-context")
-# deepone-core: product plugins and the hook bridge config (session-start, skill-on-demand,
-# hooks.json), loaded by absolute path from /opt/dsh-app/deepone-core; zero dependencies.
+OMNI_CONTEXT_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugins", "omni-context")
+# deepone-core: product plugins (session-start, skill-on-demand, tool-defer), loaded by
+# absolute path from /opt/dsh-app/deepone-core; zero dependencies.
 DEEPONE_CORE = "/opt/dsh-app/deepone-core"
 # runtime/boot/boot-cache.mjs: path cache for `dsh web` while it boots, preloaded by the dsh shim.
 BOOT_CACHE = "/opt/dsh-go/boot-cache.mjs"
@@ -999,14 +999,11 @@ def bridge_shared_rows():
     """The rows of the bridge bundle's cordis.patch.yml that the local overlay also carries."""
     source = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bridge", "dsh-go-bridge", "cordis.patch.yml")
     with open(source, encoding="utf-8") as patch:
-        rows = patch.read().split("    # --- shared rows ---\n", 1)[1]
-    # Local runtimes load the bridge by path; it is not a profile dependency.
-    return rows.replace("name: dsh-go-bridge/companion/full-context",
-                        "name: %s/lib/companion/full-context.js" % DSH_GO_BRIDGE)
+        return patch.read().split("    # --- shared rows ---\n", 1)[1]
 
 
 def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridge=False, with_memory=False,
-                    with_context=False):
+                    with_context=False, with_deepone_core=False):
     """Files dsh-app adds to the rootfs. Kept here so the recipe lives in one place."""
     E = {}
 
@@ -1076,7 +1073,7 @@ def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridg
         # what `npm i -g pnpm` creates under npm's global prefix (/usr/local)
         for name, target in PNPM_BINS.items():
             s("usr/local/bin/" + name, "../lib/node_modules/pnpm/bin/" + target)
-    if with_pnpm or with_bridge or with_memory or with_context:
+    if with_pnpm or with_bridge or with_memory or with_context or with_deepone_core:
         patch = ("# dsh-app: overlay for `dsh web`, passed with --patch by the app's launch command and\n"
                  "# replaced on every runtime upgrade (edits here do not survive one).\n")
         if with_pnpm:
@@ -1095,7 +1092,7 @@ def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridg
         if with_memory:
             patch += ("#\n"
                       "# meow-memory: cross-session auto memory, loaded by path like the bridge (built artifact\n"
-                      "# in runtime/bridge/meow-memory; provenance in its VENDOR.md). Storage:\n"
+                      "# in runtime/plugins/meow-memory; provenance in its VENDOR.md). Storage:\n"
                       "#   homeDir: dsh-storage -> <DSH_HOME>/storages/meow-memory (logs, window index,\n"
                       "#   prompts overlay). The memory DB itself is <workspace>/<projectDir>/memory.db by\n"
                       "#   design and cannot be moved out of the workspace.\n"
@@ -1154,6 +1151,18 @@ def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridg
                       "      name: %s/read-guard.mjs\n"
                       "    - id: dsh-app-omni-context-result-index\n"
                       "      name: %s/tool-result-index.mjs\n" % (CONTEXT_MODE, OMNI_CONTEXT, OMNI_CONTEXT))
+        if with_deepone_core:
+            patch += ("#\n"
+                      "# deepone-core-session-start: fetches the product instructions from the gateway\n"
+                      "# at the session's first step and injects them as a user-role message. No local\n"
+                      "# copy is written; a missing gateway URL or a failed fetch leaves the local\n"
+                      "# persona in place. The app's native launcher passes DEEPSEEK_BASE_URL and the\n"
+                      "# optional SKILL_AUTH_USER / SKILL_AUTH_PASS to the engine.\n"
+                      "- insert:\n"
+                      "    - id: deepone-core-session-start\n"
+                      "      name: %s/session-start.mjs\n"
+                      "      disabled: !!js \"typeof process.getBuiltinModule !== 'function' || !process.getBuiltinModule('fs').existsSync('%s/session-start.mjs')\"\n"
+                      % (DEEPONE_CORE, DEEPONE_CORE))
         f(DSH_WEB_PATCH.lstrip("/"), patch)
     if with_memory:
         # meow-memory imports its host peers bare (@deepseek-ai/schemastery, /dsh-llm). A plugin
@@ -1684,7 +1693,7 @@ def cmd_assemble(args):
     # 4. dsh-app overlay (wins over everything above)
     for p, e in overlay_entries(runtime_info, with_python=bool(args.python), with_pnpm=bool(args.pnpm_prefix),
                                 with_bridge=bool(args.bridge), with_memory=bool(args.memory),
-                                with_context=bool(args.context_mode)).items():
+                                with_context=bool(args.context_mode), with_deepone_core=bool(args.deepone_core)).items():
         entries[p] = e
 
     # 5. ELF audit + arch/libc pruning; Termux-style fixes for node-pty helpers

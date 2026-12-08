@@ -1,4 +1,4 @@
-// Unit tests for runtime/bridge/omni-context/read-guard.mjs (the port of
+// Unit tests for runtime/plugins/omni-context/read-guard.mjs (the port of
 // omni-dxj's auto-index-large-files hook to DSH's tools/pre-execute gate).
 //   node --test runtime/tests/omni-context-read-guard.test.mjs
 import { test } from 'node:test';
@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { apply } from '../bridge/omni-context/read-guard.mjs';
+import { apply } from '../plugins/omni-context/read-guard.mjs';
 
 /** A root with the files the guard classifies by name/extension. */
 function workspace(context) {

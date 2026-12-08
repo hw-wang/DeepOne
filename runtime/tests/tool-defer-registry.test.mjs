@@ -1,4 +1,4 @@
-// Integration check for runtime/bridge/deepone-core/tool-defer.mjs against the
+// Integration check for runtime/plugins/deepone-core/tool-defer.mjs against the
 // real DSH registry: a scoped shadow must shadow the global of the same name,
 // keep deferLoading, and leave `load_tools` able to append the tool addition.
 //   DSH_PREFIX=/path/to/dsh node --test runtime/tests/tool-defer-registry.test.mjs
@@ -13,7 +13,7 @@ const { Context } = await import(pathToFileURL(require.resolve('@deepseek-ai/cor
 const { SystemPrompt } = await import(pathToFileURL(require.resolve('@deepseek-ai/dsh-system-prompt')));
 const { ToolRuntime } = await import(pathToFileURL(require.resolve('@deepseek-ai/dsh-tools')));
 const { bindScopeParent, createScope, scopeTarget } = await import(pathToFileURL(require.resolve('@deepseek-ai/dsh-scope')));
-const toolDefer = await import(pathToFileURL(resolve(new URL('..', import.meta.url).pathname, 'bridge/deepone-core/tool-defer.mjs')));
+const toolDefer = await import(pathToFileURL(resolve(new URL('..', import.meta.url).pathname, 'plugins/deepone-core/tool-defer.mjs')));
 
 const definition = (name) => ({
   name,

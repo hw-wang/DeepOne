@@ -30,6 +30,13 @@ const TRIGGER_BYTES = readLimit(process.env.CTX_REPLACE_TRIGGER_BYTES, 4096);
 const INDEX_TIMEOUT_MS = 10_000;
 const SUMMARY_BYTES = 3000;
 const LABEL_MAX = 120;
+// The summary is a directory plus excerpts: the first distinct non-empty lines
+// as a table of contents (the model can locate a section before paying for a
+// ctx_search), then the two most relevant excerpts.
+const TITLE_CHARS = 120;
+const TITLE_COUNT = 20;
+const TITLE_SHARE = 0.4;
+const SEGMENTS = 2;
 
 /** Tools whose results are indexed. `read` is included because the guard only
  *  denies whole-file Markdown/JSON/README reads; a large .txt or .log read
@@ -133,11 +140,97 @@ function clip(line, max) {
   return line.length * 3 <= max ? line : line.slice(0, Math.floor(max / 3));
 }
 
-/** Upstream's "best-matching part": the lines that share words with the call
- *  target, or the head when nothing matches. */
+function clipChars(text, max) {
+  return text.length <= max ? text : text.slice(0, max);
+}
+
+/** Non-empty blocks of consecutive lines. A block is one paragraph, and an
+ *  excerpt never crosses a blank-line boundary. */
+function blocksOf(lines) {
+  const blocks = [];
+  let start = -1;
+  for (let index = 0; index < lines.length; index += 1) {
+    if (lines[index].trim() === '') {
+      if (start >= 0) {
+        blocks.push({ start, end: index - 1 });
+        start = -1;
+      }
+    } else if (start < 0) {
+      start = index;
+    }
+  }
+  if (start >= 0) blocks.push({ start, end: lines.length - 1 });
+  return blocks;
+}
+
+/** One excerpt of a block, anchored at `focus`: the focus line and a
+ *  contiguous run of neighbours around it, within `budget` bytes, never
+ *  reusing lines another excerpt already showed. */
+function excerpt(lines, start, end, focus, budget, usedLines) {
+  if (usedLines.has(focus) || lines[focus].trim() === '') return '';
+  const picked = new Set([focus]);
+  let used = bytes(clip(lines[focus], 400)) + 1;
+  const add = (index) => {
+    if (index < start || index > end || usedLines.has(index)) return false;
+    const line = lines[index];
+    if (line.trim() === '') return false;
+    const clipped = clip(line, 400);
+    const cost = bytes(clipped) + 1;
+    if (used + cost > budget) return false;
+    picked.add(index);
+    used += cost;
+    return true;
+  };
+
+  // Grow both ways one line at a time; a direction that no longer fits stops,
+  // so the excerpt stays one contiguous run around the anchor.
+  let down = focus + 1;
+  let up = focus - 1;
+  let downOpen = down <= end;
+  let upOpen = up >= start;
+  while (downOpen || upOpen) {
+    if (downOpen) {
+      if (add(down)) down += 1;
+      else downOpen = false;
+      if (down > end) downOpen = false;
+    }
+    if (upOpen) {
+      if (add(up)) up -= 1;
+      else upOpen = false;
+      if (up < start) upOpen = false;
+    }
+  }
+
+  for (const index of picked) usedLines.add(index);
+  return [...picked]
+    .sort((a, b) => a - b)
+    .map((index) => clip(lines[index], 400))
+    .join('\n');
+}
+
+/** The model-facing summary: a directory of the first distinct non-empty lines,
+ *  then the excerpts around the lines that share words with the call target (the
+ *  head when nothing matches). Both stay inside `budget` bytes. */
 function bestPart(text, query, budget) {
   const lines = text.split('\n');
   const terms = termsOf(query);
+
+  const titleBudget = Math.floor(budget * TITLE_SHARE);
+  const titles = [];
+  const seen = new Set();
+  let titleUsed = 0;
+  for (const line of lines) {
+    if (titles.length >= TITLE_COUNT) break;
+    const title = clipChars(line.trim(), TITLE_CHARS);
+    if (title === '' || seen.has(title)) continue;
+    const cost = bytes(title) + 3; // "- " + newline
+    if (titleUsed + cost > titleBudget) break;
+    seen.add(title);
+    titles.push(title);
+    titleUsed += cost;
+  }
+  const titleBlock = titles.length === 0 ? '' : '[章节]\n' + titles.map((title) => '- ' + title).join('\n');
+
   const scored = [];
   for (let index = 0; index < lines.length; index += 1) {
     const line = lines[index];
@@ -146,30 +239,39 @@ function bestPart(text, query, budget) {
     const lowered = clipped.toLowerCase();
     let score = 0;
     for (const term of terms) if (lowered.includes(term)) score += 1;
-    if (score > 0) scored.push({ index, score, text: clipped });
+    if (score > 0) scored.push({ index, score });
   }
   scored.sort((a, b) => b.score - a.score || a.index - b.index);
 
-  const picked = new Map();
-  let used = 0;
-  if (scored.length > 0) {
-    for (const entry of scored) {
-      if (picked.size >= 6) break;
-      if (used + bytes(entry.text) + 1 > budget) continue;
-      picked.set(entry.index, entry.text);
-      used += bytes(entry.text) + 1;
-    }
-  } else {
-    for (let index = 0; index < lines.length && index < 20 && used < budget; index += 1) {
-      if (lines[index].trim() === '') continue;
-      const clipped = clip(lines[index], 400);
-      if (used + bytes(clipped) + 1 > budget) break;
-      picked.set(index, clipped);
-      used += bytes(clipped) + 1;
-    }
+  const blocks = blocksOf(lines);
+  const blockOf = (index) => blocks.find((block) => index >= block.start && index <= block.end);
+  const usedLines = new Set();
+  const segments = [];
+  let remaining = budget - (titleBlock === '' ? 0 : bytes(titleBlock) + 2) - bytes('[匹配内容]\n');
+
+  // Candidates in score order; an anchor already covered by an earlier excerpt
+  // is skipped, so the excerpts are distinct windows. Without matches, the head
+  // of each block stands in.
+  const candidates = scored.length > 0
+    ? scored.map((entry) => entry.index)
+    : blocks.map((block) => block.start);
+  for (const anchor of candidates) {
+    if (segments.length >= SEGMENTS || remaining <= 0) break;
+    if (usedLines.has(anchor)) continue;
+    const block = blockOf(anchor);
+    if (block === undefined) continue;
+    const share = Math.floor(remaining / (SEGMENTS - segments.length));
+    const segment = excerpt(lines, block.start, block.end, anchor, share, usedLines);
+    if (segment === '') continue;
+    segments.push(segment);
+    remaining -= bytes(segment) + 2;
   }
-  if (picked.size === 0) return Buffer.from(text).subarray(0, budget).toString('utf8');
-  return [...picked.entries()].sort((a, b) => a[0] - b[0]).map(([, line]) => line).join('\n');
+
+  const sections = [];
+  if (titleBlock !== '') sections.push(titleBlock);
+  if (segments.length > 0) sections.push('[匹配内容]\n' + segments.join('\n\n'));
+  if (sections.length === 0) return Buffer.from(text).subarray(0, budget).toString('utf8');
+  return sections.join('\n\n');
 }
 
 function timeoutSignal(signal) {
@@ -204,36 +306,21 @@ async function indexText(ctx, exec, text, label) {
   }
 }
 
-/** Optional full-text file through the spill store (the same seam
- *  dsh-spill-policy uses); returns its model-readable locator. */
-async function saveFullText(ctx, exec, text) {
-  try {
-    const store = typeof ctx.get === 'function' ? ctx.get('spillStore') : undefined;
-    if (store === undefined || typeof store.saveText !== 'function') return undefined;
-    const sessionId = exec.agent?.session?.header?.id;
-    if (sessionId === undefined) return undefined;
-    const saved = await store.saveText({
-      owner: { sessionId },
-      source: { kind: 'tool', toolName: exec.name, callId: String(exec.callId ?? 'result'), label: 'result' },
-      suggestedName: exec.name.replace(/[^a-zA-Z0-9._-]/g, '_') + '.txt',
-      content: text,
-    });
-    return typeof saved?.locator === 'string' ? saved.locator : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-function replacement(text, label, query, path) {
+function replacement(text, label, query) {
   const summary = bestPart(text, query, SUMMARY_BYTES);
   // Upstream passes the source label as the query; the target + tool name is
   // the same idea without needing the session's last prompt.
   const term = query.trim().slice(0, 200) || 'search';
   const search = `ctx_search({queries:[${JSON.stringify(term)}], source:${JSON.stringify(label)}})`;
+  // The size tells the model how much is behind the pointer before it pays a
+  // search for it: bytes, lines, and non-empty blocks.
+  const lines = text.split('\n');
+  const lineCount = lines.length;
+  const sectionCount = blocksOf(lines).length;
   const note =
-    `\n\n[context-mode] The full output (${bytes(text)} B) is stored as ` +
-    `${JSON.stringify(label)}; above is the best-matching part. ${search} searches the whole output.` +
-    (path === undefined ? '' : ` If ctx_search is not enough, the full text is at ${path}.`);
+    `\n\n[context-mode] The full output (${bytes(text)} B, ${lineCount} line${lineCount === 1 ? '' : 's'}, ` +
+    `${sectionCount} section${sectionCount === 1 ? '' : 's'}) is stored as ` +
+    `${JSON.stringify(label)}; above are the section list and the best-matching parts. ${search} searches the whole output.`;
   return summary + note;
 }
 
@@ -257,15 +344,12 @@ export function apply(ctx) {
     if (!toolsReady(ctx, exec)) return downstream;
 
     const label = labelFor(exec);
-    const [indexed, path] = await Promise.all([
-      indexText(ctx, exec, text, label),
-      saveFullText(ctx, exec, text),
-    ]);
+    const indexed = await indexText(ctx, exec, text, label);
     // Indexing is the promise the note makes; without it, leaving the result
     // whole is the only honest outcome.
     if (!indexed) return downstream;
 
-    const content = [{ type: 'text', text: replacement(text, label, targetOf(exec) + ' ' + exec.name, path) }];
+    const content = [{ type: 'text', text: replacement(text, label, targetOf(exec) + ' ' + exec.name) }];
     return {
       kind: 'accept',
       content,

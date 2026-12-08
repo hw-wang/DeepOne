@@ -1,15 +1,14 @@
-// Unit tests for runtime/bridge/omni-context/tool-result-index.mjs (the port of
+// Unit tests for runtime/plugins/omni-context/tool-result-index.mjs (the port of
 // Context Mode's PostToolUse replacement to DSH's tools/post-execute waterfall).
 //   node --test runtime/tests/omni-context-result-index.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { apply } from '../bridge/omni-context/tool-result-index.mjs';
+import { apply } from '../plugins/omni-context/tool-result-index.mjs';
 
 /** The plugin as DSH registers it, with an injectable Context Mode server. */
-function harness({ ready = true, indexOk = true, spill = false } = {}) {
+function harness({ ready = true, indexOk = true } = {}) {
   let handler;
   const indexed = [];
-  const saved = [];
   const ctx = {
     tools: {
       get: () => (ready ? Object.freeze({}) : undefined),
@@ -26,15 +25,6 @@ function harness({ ready = true, indexOk = true, spill = false } = {}) {
         };
       },
     },
-    get(name) {
-      if (name !== 'spillStore' || !spill) return undefined;
-      return {
-        async saveText(input) {
-          saved.push(input);
-          return { locator: '/tmp/dsh-spill-test/result.txt' };
-        },
-      };
-    },
     on(event, fn) {
       if (event === 'tools/post-execute') handler = fn;
     },
@@ -42,7 +32,7 @@ function harness({ ready = true, indexOk = true, spill = false } = {}) {
   apply(ctx);
   assert.equal(typeof handler, 'function', 'the plugin must register tools/post-execute');
   const accept = () => Promise.resolve({ kind: 'accept' });
-  return { indexed, saved, run: (exec, result, next = accept) => handler(exec, result, next) };
+  return { indexed, run: (exec, result, next = accept) => handler(exec, result, next) };
 }
 
 const textResult = (text) => ({ isError: false, content: [{ type: 'text', text }], value: { text } });
@@ -68,7 +58,9 @@ test('a 59KB web_fetch result is indexed and cut to a summary with a ctx_search 
   const shown = decision.content[0].text;
   assert.ok(Buffer.byteLength(shown) < 4096, `the model-facing text must stay small, got ${Buffer.byteLength(shown)}`);
   assert.match(shown, /ctx_search\(\{queries:\[[^\]]+\], source:"web_fetch: https:\/\/zhibo\.sina\.com\.cn\/api\/zhibo\/feed#call-1234567"/);
-  assert.match(shown, /The full output \(\d+ B\)/);
+  assert.match(shown, /The full output \(\d+ B, \d+ lines?, \d+ sections?\)/);
+  assert.match(shown, /\[章节\]\n- /, 'the summary starts with a section list');
+  assert.match(shown, /\[匹配内容\]\n/, 'the excerpts follow under their own heading');
   assert.match(shown, /market item 0/, 'the head of a body with no matching words is the summary');
 
   assert.equal(h.indexed.length, 1, 'the full output must be indexed once');
@@ -78,14 +70,15 @@ test('a 59KB web_fetch result is indexed and cut to a summary with a ctx_search 
   assert.equal(call.args.source, 'web_fetch: https://zhibo.sina.com.cn/api/zhibo/feed#call-1234567');
 });
 
-test('the full text is also saved through the spill store when one is loaded', async () => {
-  const h = harness({ spill: true });
+test('the note points only at ctx_search, never at a spill file path', async () => {
+  const h = harness();
   const decision = await h.run(
     { name: 'bash', callId: 'call-1', arguments: { command: 'cat feed.json' }, agent },
     textResult(feed()),
   );
-  assert.equal(h.saved.length, 1);
-  assert.match(decision.content[0].text, /If ctx_search is not enough, the full text is at \/tmp\/dsh-spill-test\/result\.txt/);
+  const shown = decision.content[0].text;
+  assert.match(shown, /ctx_search\(\{queries:/);
+  assert.doesNotMatch(shown, /full text is at|spill|\/tmp\//);
 });
 
 test('a matching line beyond the head is the part kept for the model', async () => {
@@ -98,7 +91,8 @@ test('a matching line beyond the head is the part kept for the model', async () 
   );
   const shown = decision.content[0].text;
   assert.match(shown, /ERROR FAIL in checkout/, 'the line matching the command should be kept');
-  assert.doesNotMatch(shown, /line 0: filler/, 'matching parts replace the head when words match');
+  const matched = shown.split('[匹配内容]')[1] ?? '';
+  assert.doesNotMatch(matched, /line 0: filler/, 'matching excerpts replace the head when words match');
 });
 
 test('downstream additional context survives the replacement', async () => {

@@ -17,7 +17,7 @@ import 'l10n/l10n.dart';
 import 'performance/performance_state.dart';
 import 'performance/refresh_rate.dart';
 import 'remote/remote_background.dart';
-import 'runtime/cloud_skill.dart' show cloudSkillRefreshProvider;
+import 'runtime/skill_cache_cleanup.dart' show purgeCloudSkillCache;
 import 'state/app_info.dart';
 import 'state/appearance_state.dart';
 import 'state/locale_state.dart';
@@ -91,19 +91,10 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
     // switch as an in-app setting; the app answers frames to run at the fastest rate
     // while it is actually drawing (see RefreshRateService).
     RefreshRateService.instance.start();
-    // 云端 deepone-core Skill: one fetch after the first frame, another when the
-    // app comes back after the cache has aged out. Kept alive for the app's
-    // lifetime; a failed fetch is silent (the local persona stays complete).
-    ref.listenManual(cloudSkillRefreshProvider, (_, _) {});
+    // The product skill now lives only in the gateway. Remove any copy an older
+    // app left in the engine's DSH home; nothing writes it back to disk.
+    unawaited(purgeCloudSkillCache());
     WidgetsBinding.instance.addObserver(this);
-  }
-
-  /// The cloud Skill cache is refreshed on returning to the foreground.
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
-      unawaited(ref.read(cloudSkillRefreshProvider).onForeground());
-    }
   }
 
   @override

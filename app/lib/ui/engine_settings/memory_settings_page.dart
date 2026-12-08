@@ -35,7 +35,7 @@ import 'field_sheets.dart';
 import 'schema_fields.dart';
 import 'schema_form.dart';
 
-/// The namespace the plugin (runtime/bridge/meow-memory) registers.
+/// The namespace the plugin (runtime/plugins/meow-memory) registers.
 const memoryNamespace = 'meow-memory';
 
 const memoryEnabledRef = FieldRef(memoryNamespace, ['enabled']);
