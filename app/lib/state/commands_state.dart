@@ -268,7 +268,7 @@ final Map<HostRef, List<SlashCommand>> _lastHostCommands = {};
 /// `commands/list` for [sessionId] (null = new chat: the last known list).
 ///
 /// Re-fetched when the Host reports `commands/change` (a plugin registered or
-/// dropped a command) or `agent-preset/selected`. Failures are quiet: the
+/// dropped a command). Failures are quiet: the
 /// palette still offers the app commands.
 final hostCommandsProvider = FutureProvider.autoDispose.family<List<SlashCommand>, String?>((ref, sessionId) async {
   final conn = ref.watch(activeConnectionProvider).value;
@@ -277,7 +277,7 @@ final hostCommandsProvider = FutureProvider.autoDispose.family<List<SlashCommand
   if (sessionId == null) return _lastHostCommands[host] ?? const [];
   final sub = conn.client.hostEvents.listen((event) {
     if (event is HostReadyEvent ||
-        (event is UnknownHostEvent && (event.event == 'commands/change' || event.event == 'agent-preset/selected'))) {
+        (event is UnknownHostEvent && event.event == 'commands/change')) {
       ref.invalidateSelf();
     }
   });

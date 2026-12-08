@@ -19,7 +19,6 @@
   "pluginsChat": "对话",
   "pluginsImage": "图片",
   "pluginsNamespaceDefaultModel": "默认模型",
-  "pluginsNamespaceDefaultPreset": "默认预设",
   "pluginsNamespaceAgent": "智能体",
   "pluginsNamespaceSubagent": "子代理",
   "pluginsNamespaceSubagentModels": "子代理模型",
@@ -45,14 +44,6 @@
   "pluginsNamespaceVoiceInput": "语音输入",
   "pluginsOfficialPlugin": "官方插件",
   "pluginsLocalUnshareable": "本地安装，无法分享",
-  "pluginsIncludesPresets": "含预设「{names}」",
-  "@pluginsIncludesPresets": {
-    "placeholders": {
-      "names": {
-        "type": "String"
-      }
-    }
-  },
   "pluginsSecretsUnshareable": "含有密钥，无法分享",
   "pluginsLineCount": "{count} 行",
   "@pluginsLineCount": {
@@ -275,7 +266,6 @@
   "pluginsError": "出错",
   "pluginsInventoryTitle": "插件清单",
   "pluginsGlobalPlugins": "全局插件",
-  "pluginsAgentPresets": "Agent 预设",
   "pluginsInventoryReadFailed": "没能读取插件清单",
   "pluginsComponentCount": "{count} 个组件",
   "@pluginsComponentCount": {
@@ -303,18 +293,6 @@
   },
   "pluginsNoPlugins": "没有插件",
   "pluginsNoMatchingPlugins": "没有匹配的插件",
-  "pluginsPresetLoadFailed": "这个预设没能加载",
-  "pluginsPresetNoPlugins": "这个预设没有插件",
-  "pluginsStandard": "标准",
-  "pluginsMinimal": "精简",
-  "pluginsDefaultPresetName": "{name}（默认）",
-  "@pluginsDefaultPresetName": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "pluginsSystemComponents": "系统组件",
   "pluginsCount": "{count} 个",
   "@pluginsCount": {
@@ -326,7 +304,6 @@
   },
   "pluginsSource": "来源",
   "pluginsDisableCondition": "禁用条件",
-  "pluginsProvidedByPreset": "由预设提供",
   "pluginsDetailsTitle": "插件详情",
   "pluginsPackageInfoError": "包信息有误：{error}",
   "@pluginsPackageInfoError": {
@@ -583,7 +560,6 @@
   "pluginsVerificationMismatch": "校验不一致",
   "pluginsCannotVerify": "无法校验",
   "pluginsVerifying": "校验中",
-  "pluginsPresets": "预设",
   "pluginsSkills": "技能",
   "pluginsAdded": "新增",
   "pluginsModified": "修改",
@@ -652,14 +628,6 @@
   },
   "pluginsSettingsCount": "{count} 项设置",
   "@pluginsSettingsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "pluginsPresetCount": "{count} 个预设",
-  "@pluginsPresetCount": {
     "placeholders": {
       "count": {
         "type": "int"

@@ -27,7 +27,6 @@ Map<String, String> get namespaceTitles => <String, String>{
   'cot-translation': appL10n.engineThinkingTranslationTitle,
   'plugin-market': appL10n.enginePluginIndexesTitle,
   'permission': appL10n.enginePermissionTitle,
-  'agent-preset-registry': appL10n.engineAgentPresetsTitle,
   'agent-default-model': appL10n.engineDefaultModelTitle,
   'ui-theme': appL10n.engineWebAppearanceTitle,
   'ui-chat': appL10n.engineGeneralTitle,
@@ -128,7 +127,6 @@ Map<String, Map<String, FieldCopy>> get namespaceCopy => <String, Map<String, Fi
     ),
   },
   'permission': {'defaultPreset': FieldCopy(label: appL10n.enginePermissionNewChat)},
-  'agent-preset-registry': {'selectedDefault': FieldCopy(label: appL10n.engineAgentDefaultPreset)},
   'agent-default-model': {
     'provider': FieldCopy(label: appL10n.engineProviderTitle),
     'model': FieldCopy(label: appL10n.engineModelTitle),

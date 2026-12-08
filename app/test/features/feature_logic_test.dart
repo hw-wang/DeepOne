@@ -51,7 +51,6 @@ void main() {
       expect(const DshWebTarget().toJson(), isEmpty);
       expect(const DshWebTarget().isHome, isTrue);
       expect(const DshWebTarget(panel: DshWebPanel.schedules).toJson(), {'panel': 'schedules'});
-      expect(const DshWebTarget(settings: DshWebSettings.agentPresets).toJson(), {'settings': 'agent-presets'});
       expect(const DshWebTarget(pluginItem: ['Agent 循环', 'Agent loop']).toJson(), {
         'pluginItem': ['Agent 循环', 'Agent loop'],
       });
@@ -256,12 +255,9 @@ void main() {
       expect(jobSummary(done, now: now), '失败 · 用时 12 秒');
     });
 
-    test('preset names follow the official copy', () {
+    test('permission names follow the official copy', () {
       expect(permissionName('workspace-write'), '工作区内修改');
       expect(permissionName('my-preset', '我的预设'), '我的预设');
-      expect(agentPresetName(const AgentPresetInfo(id: 'cordis')), '创造模式');
-      expect(agentPresetName(const AgentPresetInfo(id: 'mine', name: '我的')), '我的');
-      expect(agentPresetName(const AgentPresetInfo(id: 'mine')), 'mine');
     });
   });
 

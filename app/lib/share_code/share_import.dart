@@ -18,7 +18,7 @@ import 'settings_sanitizer.dart' show isSecretFieldName;
 import 'share_models.dart';
 import 'share_net.dart';
 
-enum ImportSection { plugins, presets, settings, skills, agentsMd }
+enum ImportSection { plugins, settings, skills, agentsMd }
 
 enum ChangeKind {
   /// New on the target.
@@ -73,7 +73,6 @@ class ImportChange {
     this.sensitive = false,
     this.blocked,
     this.monoTitle = false,
-    this.follows,
     this.plugin,
     this.fromVersion,
     this.integrity,
@@ -84,7 +83,7 @@ class ImportChange {
     this.text,
   });
 
-  /// `plugin:<name>`, `preset:<id>`, `settings:<ns>`, `skill:<name>`, `agents-md`.
+  /// `plugin:<name>`, `settings:<ns>`, `skill:<name>`, `agents-md`.
   final String id;
   final ImportSection section;
   final String title;
@@ -98,9 +97,6 @@ class ImportChange {
   final bool sensitive;
   final String? blocked;
   final bool monoTitle;
-
-  /// A preset is applied with its plugin: the plugin change's id.
-  final String? follows;
 
   // Plugins.
   final SharedPlugin? plugin;
@@ -120,7 +116,7 @@ class ImportChange {
 
   /// Has its own switch.
   bool get toggleable =>
-      blocked == null && follows == null && kind != ChangeKind.unchanged && kind != ChangeKind.unavailable;
+      blocked == null && kind != ChangeKind.unchanged && kind != ChangeKind.unavailable;
 
   /// Does something when applied.
   bool get actionable => blocked == null && kind != ChangeKind.unchanged && kind != ChangeKind.unavailable;
@@ -140,10 +136,10 @@ class ImportPlan {
       if (c.toggleable && c.defaultOn) c.id,
   };
 
-  /// Changes that would run for [selected] (presets follow their plugin).
+  /// Changes that would run for [selected].
   List<ImportChange> selected(Set<String> selected) => [
     for (final c in changes)
-      if (c.actionable && (c.follows == null ? selected.contains(c.id) : selected.contains(c.follows))) c,
+      if (c.actionable && selected.contains(c.id)) c,
   ];
 
   bool get isProfile => payload is ProfileShare;
@@ -358,30 +354,6 @@ Future<ImportPlan> planImport(SharePayload payload, ImportTarget target, {requir
   }
 
   if (payload is ProfileShare) {
-    // Presets ride with their plugin.
-    List<AgentPresetInfo> existing = const [];
-    try {
-      existing = await client.listAgentPresets();
-    } on DshException {
-      // Treated as none.
-    }
-    for (final preset in payload.presets) {
-      if (existing.any((e) => e.id == preset.id)) continue;
-      final owner = preset.bundle == null ? null : 'plugin:${preset.bundle}';
-      final ownerChange = changes.where((c) => c.id == owner).firstOrNull;
-      if (ownerChange == null || !ownerChange.actionable) continue;
-      changes.add(
-        ImportChange(
-          id: 'preset:${preset.id}',
-          section: ImportSection.presets,
-          title: preset.displayName,
-          kind: ChangeKind.add,
-          detail: appL10n.pluginsAddedWith(ownerChange.title),
-          follows: owner,
-        ),
-      );
-    }
-
     // Settings.
     Map<String, SettingsNamespaceView> views = const {};
     var settingsWritable = true;
@@ -699,11 +671,6 @@ Future<ImportResult> applyImport(
           : StepStatus(ImportStepState.failed, outcome.error),
     );
   }
-  for (final step in steps.where((s) => s.section == ImportSection.presets)) {
-    final ok = pluginOk[step.follows];
-    set(step.id, ok == true ? StepStatus.done : const StepStatus(ImportStepState.skipped));
-  }
-
   final settingsSteps = steps.where((s) => s.section == ImportSection.settings).toList();
   if (settingsSteps.isNotEmpty && !(cancelled?.call() ?? false)) {
     // Fresh revisions (and namespaces the plugins just added).

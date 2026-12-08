@@ -10,7 +10,7 @@ import 'chat_state.dart';
 
 /// A conversation's preset and plan mode, as its log has them.
 class SessionModes {
-  const SessionModes({this.preset, this.plan = false, this.agentPreset});
+  const SessionModes({this.preset, this.plan = false});
 
   static const unknown = SessionModes();
 
@@ -23,17 +23,16 @@ class SessionModes {
   final bool plan;
 
   /// The agent preset's id, from the snapshot; null until it says.
-  final String? agentPreset;
 
   /// Looser than 工作区内修改: the pill above the composer says so.
   bool get risky => preset == 'danger-full-access' || preset == 'auto';
 
   @override
   bool operator ==(Object other) =>
-      other is SessionModes && other.preset == preset && other.plan == plan && other.agentPreset == agentPreset;
+      other is SessionModes && other.preset == preset && other.plan == plan;
 
   @override
-  int get hashCode => Object.hash(preset, plan, agentPreset);
+  int get hashCode => Object.hash(preset, plan);
 }
 
 /// Folds [projections] and the [events] logged after them.
@@ -52,7 +51,7 @@ SessionModes foldSessionModes(SessionProjections projections, Iterable<SessionLo
         break;
     }
   }
-  return SessionModes(preset: preset, plan: plan, agentPreset: projections.agentPreset);
+  return SessionModes(preset: preset, plan: plan);
 }
 
 /// [SessionModes] of an open conversation; recomputed whenever its log

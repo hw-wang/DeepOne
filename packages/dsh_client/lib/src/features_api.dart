@@ -321,39 +321,6 @@ class SkillInfo {
   final bool modelInvocable;
 }
 
-/// One `agentPresets/list` row.
-class AgentPresetInfo {
-  const AgentPresetInfo({
-    required this.id,
-    this.isDefault = false,
-    this.name,
-    this.description,
-    this.broken,
-    this.order,
-  });
-
-  final String id;
-
-  /// The Host's default for new sessions (after `selectedDefault`).
-  final bool isDefault;
-  final String? name;
-  final String? description;
-
-  /// Why the preset failed to load; it cannot be selected then.
-  final String? broken;
-  final int? order;
-}
-
-/// `agentPresets/read`: the preset's YAML document.
-class AgentPresetDocument {
-  const AgentPresetDocument({required this.id, required this.content, this.name, this.description});
-
-  final String id;
-  final String content;
-  final String? name;
-  final String? description;
-}
-
 /// One namespace of `settings/describe` (a `SettingsNamespaceView`).
 class SettingsSection {
   const SettingsSection({
@@ -580,48 +547,6 @@ extension FeaturesApi on DshClient {
             modelInvocable: skill['modelInvocable'] != false,
           ),
     ];
-  }
-
-  // ── agent presets ────────────────────────────────────────────────────────
-
-  /// `agentPresets/list`, in the Host's order.
-  Future<List<AgentPresetInfo>> listAgentPresets() async {
-    final value = asMapOrEmpty(await rpc.call('agentPresets/list'));
-    final presets = [
-      for (final p in asListOrEmpty(value['presets']))
-        if (asMap(p) case final preset? when asString(preset['id']) != null)
-          AgentPresetInfo(
-            id: asString(preset['id'])!,
-            isDefault: preset['isDefault'] == true,
-            name: asString(preset['name']),
-            description: asString(preset['description']),
-            broken: asString(preset['broken']),
-            order: asInt(preset['order']),
-          ),
-    ];
-    return presets;
-  }
-
-  /// `agentPresets/read`.
-  Future<AgentPresetDocument> readAgentPreset(String id) async {
-    final value = asMapOrEmpty(await rpc.call('agentPresets/read', {'agentPreset': id}));
-    return AgentPresetDocument(
-      id: asString(value['agentPreset']) ?? id,
-      content: asString(value['content']) ?? '',
-      name: asString(value['name']),
-      description: asString(value['description']),
-    );
-  }
-
-  /// Makes [id] the default for new sessions, as the official settings page
-  /// does (`settings/update agent-preset-registry {selectedDefault}`).
-  Future<void> setDefaultAgentPreset(String id) async {
-    final section = await settingsSection('agent-preset-registry');
-    await rpc.call('settings/update', {
-      'ns': 'agent-preset-registry',
-      'patch': {'selectedDefault': id},
-      'expectedRevision': ?section?.revision,
-    });
   }
 
   // ── settings ─────────────────────────────────────────────────────────────

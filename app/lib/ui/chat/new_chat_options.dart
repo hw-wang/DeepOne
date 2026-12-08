@@ -1,13 +1,12 @@
-// The new conversation's options on the empty state: the agent preset it
-// starts with, its permissions and the drawer folder it is filed in. One light
-// row under the workspace chip; each item opens a short sheet. (The model is
-// the header's model chip.) Preset and permission picks are held in
-// pendingNewChatModesProvider and applied when the first message creates the
-// session (chat_screen.dart `_ensureSession`), before the prompt.
+// The new conversation's options on the empty state: its permissions and the
+// drawer folder it is filed in. One light row under the workspace chip; each
+// item opens a short sheet. (The model is the header's model chip.) Permission
+// picks are held in pendingNewChatModesProvider and applied when the first
+// message creates the session (chat_screen.dart `_ensureSession`), before the
+// prompt.
 
 import 'dart:async';
 
-import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -31,50 +30,12 @@ import 'empty_actions.dart';
 /// The longest a single option may grow before its label is cut.
 const _itemMaxWidth = 200.0;
 
-/// Presets a new chat can start with, in the Host's order.
-List<AgentPresetInfo> newChatPresets(List<AgentPresetInfo>? all) => [
-  for (final preset in all ?? const <AgentPresetInfo>[])
-    if (!hiddenNewChatPresets.contains(preset.id)) preset,
-];
-
-/// The Host's default preset among [presets] (the first when none is marked,
-/// or when the marked one is hidden from new chats).
-AgentPresetInfo? defaultPreset(List<AgentPresetInfo> presets) {
-  for (final preset in presets) {
-    if (preset.isDefault) return preset;
-  }
-  return presets.isEmpty ? null : presets.first;
-}
-
-/// The preset to apply to a new session for [picked] (null: the offered
-/// default), given the Host's whole list [all]. A pick the Host no longer
-/// offers falls back to the default, as its chip already shows. When the
-/// Host's own default is a hidden preset, the offered default is applied
-/// explicitly: the session would otherwise start in the hidden one. Null
-/// keeps the Host default.
-String? newChatPresetToApply(List<AgentPresetInfo>? all, String? picked) {
-  if (all == null) return picked;
-  final presets = newChatPresets(all);
-  if (picked != null && presets.any((p) => p.id == picked && p.broken == null)) return picked;
-  final hiddenDefault = all.any((p) => p.isDefault && hiddenNewChatPresets.contains(p.id));
-  final fallback = defaultPreset(presets);
-  return hiddenDefault && fallback != null && fallback.broken == null ? fallback.id : null;
-}
-
 /// The permission to apply to a new session for [picked]: null (keep the
 /// effective default) when nothing is picked or the Host no longer offers it.
 String? newChatPermissionToApply(PermissionState? state, String? picked) {
   if (picked == null || state == null) return picked;
   return state.options.any((o) => o.value == picked) ? picked : null;
 }
-
-IconData presetIcon(String id) => switch (id) {
-  'standard' => AppIcons.presetStandard,
-  'ptc' => AppIcons.presetPtc,
-  'minimal' => AppIcons.presetMinimal,
-  'cordis' => AppIcons.presetCordis,
-  _ => AppIcons.configure,
-};
 
 /// The permission a new session gets without a pick: on this device with
 /// 自动批准命令 on (and outside safe mode) session creation switches to full
@@ -95,10 +56,9 @@ String _readEffectivePermission(WidgetRef ref, PermissionState state) => effecti
   safeMode: ref.read(localRuntimeProvider).status.inSafeMode,
 );
 
-/// The options row: the agent preset, the permissions and (with folders) the
-/// drawer folder this new chat starts with — light items in one centred line.
-/// The preset and permission items appear once the Host has said what it
-/// offers, and only when there is a real choice.
+/// The options row: the permissions and (with folders) the drawer folder this
+/// new chat starts with — light items in one centred line. The permission item
+/// appears once the Host has said what it offers.
 class NewChatOptions extends ConsumerWidget {
   const NewChatOptions({super.key, this.folderLabel, this.onFolder});
 
@@ -110,13 +70,6 @@ class NewChatOptions extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final pending = ref.watch(pendingNewChatModesProvider);
-
-    final presets = newChatPresets(ref.watch(agentPresetsProvider).value);
-    final fallbackPreset = defaultPreset(presets);
-    AgentPresetInfo? shownPreset = fallbackPreset;
-    for (final preset in presets) {
-      if (preset.id == pending.preset && preset.broken == null) shownPreset = preset;
-    }
 
     final permissions = ref.watch(permissionStateProvider(null)).value;
     final hasPermissions = permissions != null && permissions.options.isNotEmpty;
@@ -149,14 +102,6 @@ class NewChatOptions extends ConsumerWidget {
     );
 
     final items = <Widget>[
-      if (presets.length > 1 && shownPreset != null)
-        item(
-          const ValueKey('new-chat-preset'),
-          presetIcon(shownPreset.id),
-          agentPresetName(shownPreset),
-          l10n.featuresAgentPresets,
-          () => unawaited(_pickPreset(context, ref)),
-        ),
       if (permissionLabel != null)
         item(
           const ValueKey('new-chat-permission'),
@@ -179,36 +124,6 @@ class NewChatOptions extends ConsumerWidget {
   static bool Function() _owner(WidgetRef ref) {
     final scope = ref.read(modelSelectionScopeProvider);
     return () => identical(ref.read(modelSelectionScopeProvider), scope) && ref.read(currentSessionProvider) == null;
-  }
-
-  Future<void> _pickPreset(BuildContext context, WidgetRef ref) async {
-    final current = _owner(ref);
-    final presets = newChatPresets(ref.read(agentPresetsProvider).value);
-    final fallback = defaultPreset(presets);
-    if (presets.isEmpty || fallback == null) return;
-    final selected = ref.read(pendingNewChatModesProvider).preset ?? fallback.id;
-    final pick = await showAppSheet<String>(
-      context,
-      isScrollControlled: true,
-      builder: (sheet) => _ChoiceSheet(
-        title: sheet.l10n.viewNewChatPresetTitle,
-        rows: [
-          for (final preset in presets)
-            _Choice(
-              value: preset.id,
-              icon: presetIcon(preset.id),
-              title: agentPresetName(preset),
-              subtitle: preset.broken != null ? sheet.l10n.viewNewChatUnavailable : agentPresetDescription(preset),
-              meta: preset.id == fallback.id ? sheet.l10n.viewNewChatDefault : null,
-              enabled: preset.broken == null,
-            ),
-        ],
-        selected: selected,
-      ),
-    );
-    // The options may be gone by now (a session opened): `ref` with them.
-    if (pick == null || !context.mounted || !current()) return;
-    ref.read(pendingNewChatModesProvider.notifier).selectPreset(pick == fallback.id ? null : pick);
   }
 
   Future<void> _pickPermission(BuildContext context, WidgetRef ref) async {
@@ -252,7 +167,6 @@ class _Choice {
     required this.title,
     this.subtitle,
     this.meta,
-    this.enabled = true,
   });
 
   final String value;
@@ -260,7 +174,6 @@ class _Choice {
   final String title;
   final String? subtitle;
   final String? meta;
-  final bool enabled;
 }
 
 /// One short list to pick from: the rows, a check on the selected one.
@@ -297,7 +210,7 @@ class _ChoiceSheet extends StatelessWidget {
                       trailing: row.value == selected
                           ? Icon(AppIcons.selected, size: 20, color: scheme.primary)
                           : const SizedBox(width: 20),
-                      onTap: row.enabled ? () => Navigator.of(context).pop(row.value) : null,
+                      onTap: () => Navigator.of(context).pop(row.value),
                     ),
                 ],
               ),

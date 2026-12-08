@@ -43,7 +43,6 @@ FakeEngine _sourceEngine() {
       source: 'dsh-notes@^1.4.0',
       title: '读书笔记',
       rows: [
-        {'rowId': 'preset-writer', 'moduleName': agentPresetModule},
         {'rowId': 'notes', 'moduleName': 'dsh-notes'},
       ],
     )
@@ -111,7 +110,6 @@ void main() {
       expect(selected.contains('plugin:my-local'), isFalse);
       final share = source.build({...selected, 'agents-md'}, now: DateTime.utc(2026, 10, 24));
       expect(share.plugins.map((p) => p.spec), ['dsh-notes@1.4.2', 'github:acme/dsh-writer#v2.0.0', null]);
-      expect(share.presets.single.id, 'writer');
       expect(
         share.skills.firstWhere((s) => s.name == 'outline').files.keys,
         unorderedEquals(['SKILL.md', 'scripts/count.sh']),
@@ -121,8 +119,6 @@ void main() {
       final back = decodeShareCode(encodeShareCode(share)) as ProfileShare;
       expect(back.toJson(), share.toJson());
 
-      // Without a plugin, its preset doesn't travel either.
-      expect(source.build(selected.difference({'plugin:dsh-notes'})).presets, isEmpty);
     });
 
     test('a remote engine offers no files', () async {
@@ -174,10 +170,6 @@ void main() {
           source: PluginSourceKind.official,
           title: '对话标题',
         ),
-      ],
-      presets: const [
-        SharedPreset(id: 'writer', name: '写作', bundle: 'dsh-notes'),
-        SharedPreset(id: 'standard', bundle: 'dsh-notes'),
       ],
       skills: const [
         SharedSkill(name: 'outline', files: {'SKILL.md': '新的提纲技能'}),
@@ -238,8 +230,6 @@ void main() {
       expect(byId['plugin:dsh-writer']!.integrity, IntegrityStatus.unverifiable);
       expect(byId['plugin:@deepseek-ai/dsh-experimental-session-titles-bundle']!.kind, ChangeKind.enable);
 
-      expect(byId['preset:writer']!.follows, 'plugin:dsh-notes');
-      expect(byId.containsKey('preset:standard'), isFalse, reason: 'already there');
 
       expect(byId['settings:subagent']!.detail, 'maxDepth 1 → 3');
       expect(byId['settings:subagent']!.kind, ChangeKind.change);

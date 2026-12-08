@@ -79,23 +79,6 @@ final skillsProvider = FutureProvider.autoDispose.family<List<SkillInfo>?, Strin
   return skills..sort((a, b) => a.name.compareTo(b.name));
 });
 
-// ── Agent 预设 ────────────────────────────────────────────────────────────────
-
-/// Agent presets in the Host's order; refreshed when the default changes.
-final agentPresetsProvider = FutureProvider.autoDispose<List<AgentPresetInfo>?>((ref) async {
-  final client = _client(ref);
-  if (client == null) return null;
-  _refreshOn(ref, client, const {'agent-preset/selected', 'settings/document-updated'});
-  return client.listAgentPresets();
-});
-
-/// One preset's YAML.
-final agentPresetDocumentProvider = FutureProvider.autoDispose.family<AgentPresetDocument, String>((ref, id) async {
-  final client = _client(ref);
-  if (client == null) throw const DshClosedException('not connected');
-  return client.readAgentPreset(id);
-});
-
 // ── 权限预设 ──────────────────────────────────────────────────────────────────
 
 /// One selectable permission preset.

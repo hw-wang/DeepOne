@@ -1,30 +1,23 @@
-import 'dart:io' show Platform;
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 /// Registers the licences of the third-party code, assets and libraries that ship in the APK
-/// or HAP with [LicenseRegistry], so `showLicensePage` lists them. Call once in `main()` before
-/// `runApp`; the bundled fonts are registered by `registerFontLicenses()`. [os] is the OS by
-/// Dart's name for it, for tests.
+/// with [LicenseRegistry], so `showLicensePage` lists them. Call once in `main()` before
+/// `runApp`; the bundled fonts are registered by `registerFontLicenses()`.
 ///
 /// MIT, Apache-2.0 and LGPL-3.0 require the notices to travel with every copy, and the APK is
 /// a copy, so the one-line source headers are not enough. Copyright holders and licences match
 /// THIRD_PARTY_NOTICES.md at the repository root; each package appears in exactly one entry.
-void registerThirdPartyLicenses({String? os}) {
-  final harmony = (os ?? Platform.operatingSystem) == 'ohos';
+void registerThirdPartyLicenses() {
   LicenseRegistry.addLicense(
-    () => Stream<LicenseEntry>.fromIterable([..._copiedCode, ...harmony ? _inTheHap : _inTheApk, ..._iconsAndData]),
+    () => Stream<LicenseEntry>.fromIterable([..._copiedCode, ..._inTheApk, ..._iconsAndData]),
   );
   LicenseRegistry.addLicense(() async* {
-    // The HAP carries no WebRTC (flutter_webrtc is Android's).
-    if (!harmony) {
-      // Preserve the complete release-tag bundle verbatim, including all upstream
-      // third-party sections. The embedded top-level notice also supplies PATENTS.
-      // Provenance and the binary/asset hashes are in THIRD_PARTY_NOTICES.md.
-      final bundledNotices = await rootBundle.loadString('assets/licenses/webrtc-150.7871.04.md');
-      yield LicenseEntryWithLineBreaks(<String>['WebRTC'], '$_webrtcBsd\n$bundledNotices');
-    }
+    // Preserve the complete release-tag bundle verbatim, including all upstream
+    // third-party sections. The embedded top-level notice also supplies PATENTS.
+    // Provenance and the binary/asset hashes are in THIRD_PARTY_NOTICES.md.
+    final bundledNotices = await rootBundle.loadString('assets/licenses/webrtc-150.7871.04.md');
+    yield LicenseEntryWithLineBreaks(<String>['WebRTC'], '$_webrtcBsd\n$bundledNotices');
     final unicodeNotice = await rootBundle.loadString('assets/licenses/unicode-15.0.txt');
     yield LicenseEntryWithLineBreaks(<String>['Unicode Character Database (15.0.0)'], unicodeNotice);
     // The libraries a card's scripts find on the tavern's canvas page, as 酒馆助手's pages
@@ -41,13 +34,10 @@ void registerThirdPartyLicenses({String? os}) {
     yield LicenseEntryWithLineBreaks(<String>[
       'YAML (eemeli/yaml)',
     ], await rootBundle.loadString('assets/licenses/yaml-2.9.1-LICENSE.txt'));
-    // The streaming recognizer's model, downloaded on demand (語音 › 实时识别). HarmonyOS
-    // has no streaming recognizer (sherpa-onnx ships Android's libraries only).
-    if (!harmony) {
-      yield LicenseEntryWithLineBreaks(<String>[
-        'Streaming Zipformer zh-en (sherpa-onnx)',
-      ], await rootBundle.loadString('assets/licenses/streaming-asr-model-APACHE-2.0.txt'));
-    }
+    // The streaming recognizer's model, downloaded on demand (語音 › 实时识别).
+    yield LicenseEntryWithLineBreaks(<String>[
+      'Streaming Zipformer zh-en (sherpa-onnx)',
+    ], await rootBundle.loadString('assets/licenses/streaming-asr-model-APACHE-2.0.txt'));
   });
 }
 
@@ -86,26 +76,12 @@ const _inTheApk = <LicenseEntry>[
   LicenseEntryWithLineBreaks(<String>['AudioSwitch'], _audioSwitchNotice + _apache2),
 ];
 
-/// What the HAP carries instead: Node in its native library, and the virtual shell's
-/// packages, whose own licence texts go with the runtime in the package.
-const _inTheHap = <LicenseEntry>[
-  LicenseEntryWithLineBreaks(<String>['Node.js'], _nodeMit),
-  LicenseEntryWithLineBreaks(<String>['HarmonyOS runtime packages'], _harmonyRuntimeNotice),
-];
-
 /// Icons and data.
 const _iconsAndData = <LicenseEntry>[
   LicenseEntryWithLineBreaks(<String>['Phosphor Icons'], _phosphorMit),
   LicenseEntryWithLineBreaks(<String>['Material Icons'], _materialIconsNotice + _apache2),
   LicenseEntryWithLineBreaks(<String>['discourse-emojis'], _discourseEmojisMit),
 ];
-
-const _harmonyRuntimeNotice = '''
-just-bash 3.6.0, isomorphic-git 1.44.9, re2js 1.3.3 and the packages they depend on (91 in all)
-run the on-device engine's shell, search and Git on HarmonyOS. Each one keeps its own licence:
-the texts are in the runtime this app unpacks, under runtime/ohos/licenses/texts, and listed in
-runtime/ohos/licenses/README.md in the source.
-''';
 
 /// The MIT terms; each MIT entry puts its own copyright line above them.
 const _mitTerms = '''
@@ -127,16 +103,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ''';
-const _nodeMit =
-    '''
-Node.js 24.22.1
-Copyright Node.js contributors. All rights reserved.
-
-$_mitTerms
-Node.js bundles third-party components under their own licences, listed in the LICENSE file
-of its source release.
-''';
-
 /// PiPilot: the files headed `Portions derived from PiPilot` (chat screen, common widgets,
 /// drawer shell and theme).
 const _pipilotMit = '''

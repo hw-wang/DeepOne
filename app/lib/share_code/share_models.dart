@@ -228,29 +228,6 @@ class SharedPlugin {
   int get hashCode => Object.hash(name, source, spec);
 }
 
-/// An agent preset a profile's plugins add.
-@immutable
-class SharedPreset {
-  const SharedPreset({required this.id, this.name, this.bundle});
-
-  factory SharedPreset.fromJson(Object? json) {
-    if (json is! Map) throw const ShareFormatException('preset is not an object');
-    final id = _str(json['id']);
-    if (id == null || !RegExp(r'^[A-Za-z0-9._-]{1,64}$').hasMatch(id)) throw const ShareFormatException('bad preset');
-    return SharedPreset(id: id, name: _text(json['name'], 60), bundle: _str(json['bundle']));
-  }
-
-  final String id;
-  final String? name;
-
-  /// The shared plugin that declares it.
-  final String? bundle;
-
-  String get displayName => name ?? id;
-
-  Map<String, Object?> toJson() => {'id': id, 'name': ?name, 'bundle': ?bundle};
-}
-
 /// A user skill: its folder's text files (`SKILL.md` first).
 @immutable
 class SharedSkill {
@@ -333,7 +310,6 @@ final class ProfileShare extends SharePayload {
     this.created,
     this.settings = const {},
     this.plugins = const [],
-    this.presets = const [],
     this.skills = const [],
     this.agentsMd,
   });
@@ -371,7 +347,6 @@ final class ProfileShare extends SharePayload {
       created: created == null ? null : DateTime.tryParse(created),
       settings: settings,
       plugins: list(json['plugins'], SharedPlugin.fromJson, 64),
-      presets: list(json['presets'], SharedPreset.fromJson, 64),
       skills: list(json['skills'], SharedSkill.fromJson, 32),
       agentsMd: agentsMd is String && agentsMd.trim().isNotEmpty ? agentsMd : null,
     );
@@ -383,11 +358,10 @@ final class ProfileShare extends SharePayload {
   /// Namespace → the profile's own (user-layer) values.
   final Map<String, Map<String, Object?>> settings;
   final List<SharedPlugin> plugins;
-  final List<SharedPreset> presets;
   final List<SharedSkill> skills;
   final String? agentsMd;
 
-  bool get isEmpty => settings.isEmpty && plugins.isEmpty && presets.isEmpty && skills.isEmpty && agentsMd == null;
+  bool get isEmpty => settings.isEmpty && plugins.isEmpty && skills.isEmpty && agentsMd == null;
 
   @override
   ShareKind get kind => ShareKind.profile;
@@ -400,7 +374,6 @@ final class ProfileShare extends SharePayload {
     if (created != null) 'created': created!.toUtc().toIso8601String(),
     if (settings.isNotEmpty) 'settings': settings,
     if (plugins.isNotEmpty) 'plugins': [for (final p in plugins) p.toJson()],
-    if (presets.isNotEmpty) 'presets': [for (final p in presets) p.toJson()],
     if (skills.isNotEmpty) 'skills': [for (final s in skills) s.toJson()],
     'agentsMd': ?agentsMd,
   };

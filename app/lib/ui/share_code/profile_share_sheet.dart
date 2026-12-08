@@ -43,7 +43,6 @@ Future<void> showProfileSharePreview(BuildContext context, ProfileShare share) =
 String profileSummary(ProfileShare p) => [
   if (p.plugins.isNotEmpty) appL10n.pluginsPluginCount(p.plugins.length),
   if (p.settings.isNotEmpty) appL10n.pluginsSettingsCount(p.settings.length),
-  if (p.presets.isNotEmpty) appL10n.pluginsPresetCount(p.presets.length),
   if (p.skills.isNotEmpty) appL10n.pluginsSkillCount(p.skills.length),
   if (p.agentsMd != null) 'AGENTS.md',
 ].join(' · ');

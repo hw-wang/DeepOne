@@ -1,7 +1,7 @@
 // Chinese wording for the native mirrors of official DSH Web pages: schedule
-// rules, job states, preset names. Rule wording follows the official
-// `dsh-client-ui-schedule` / `dsh-client-ui-permission-presets` /
-// `dsh-client-ui-agent-preset` copy where it exists.
+// rules and job states. Rule wording follows the official
+// `dsh-client-ui-schedule` / `dsh-client-ui-permission-presets` copy where it
+// exists.
 
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/foundation.dart';
@@ -104,25 +104,3 @@ String? permissionHint(String value, [String? hostDescription]) => switch (value
   'auto' => appL10n.featuresPermissionAutoReviewHint,
   _ => hostDescription,
 };
-
-/// Official names of the built-in agent presets.
-String agentPresetName(AgentPresetInfo preset) =>
-    switch (preset.id) {
-      'standard' => appL10n.featuresPresetStandard,
-      'ptc' => appL10n.featuresPresetPtc,
-      'minimal' => appL10n.featuresPresetMinimal,
-      'cordis' => appL10n.featuresPresetCreator,
-      _ => null,
-    } ??
-    (preset.name?.trim().isNotEmpty ?? false ? preset.name!.trim() : preset.id);
-
-/// Official descriptions of the built-in agent presets.
-String? agentPresetDescription(AgentPresetInfo preset) =>
-    switch (preset.id) {
-      'standard' => appL10n.featuresPresetStandardDescription,
-      'ptc' => appL10n.featuresPresetPtcDescription,
-      'minimal' => appL10n.featuresPresetMinimalDescription,
-      'cordis' => appL10n.featuresPresetCreatorDescription,
-      _ => null,
-    } ??
-    preset.description;

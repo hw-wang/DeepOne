@@ -33,7 +33,6 @@
   "searchKwAccount": "账号,余额,充值,登录,退出登录,API Key,用量,DeepSeek",
   "searchKwRemote": "远程,SSH,电脑,服务器,DeepOne Remote,连接电脑",
   "searchKwPermission": "权限,别问我,确认,审批,自动允许,只读,完全权限,自动执行命令",
-  "searchKwAgentPresets": "预设,模式,工作方式",
   "searchKwLanguage": "中文,英文,简体,English",
   "searchKwAutoCommands": "别问我,不要确认,自动允许,完全权限,免确认",
   "searchKwPhoneFiles": "存储,文件,相册,下载,手机存储",

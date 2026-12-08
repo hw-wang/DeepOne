@@ -6,7 +6,6 @@ import 'package:dsh_app/state/connection_state.dart';
 import 'package:dsh_app/state/features_state.dart';
 import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/state/settings_state.dart';
-import 'package:dsh_app/ui/features/agent_presets_page.dart';
 import 'package:dsh_app/ui/features/feature_format.dart';
 import 'package:dsh_app/ui/features/feature_kit.dart';
 import 'package:dsh_app/ui/features/feature_widgets.dart';
@@ -101,7 +100,6 @@ void main() {
     const SchedulesPage(),
     const JobsPage(sessionId: 's1'),
     const SkillsPage(sessionId: 's1'),
-    const AgentPresetsPage(),
     const PermissionPage(),
   ];
   for (final page in pages) {
@@ -113,11 +111,10 @@ void main() {
         schedulesProvider.overrideWith((ref) async => throw failure),
         jobsProvider.overrideWith((ref, id) => Stream.error(failure)),
         skillsProvider.overrideWith((ref, id) async => throw failure),
-        agentPresetsProvider.overrideWith((ref) async => throw failure),
         permissionStateProvider.overrideWith((ref, id) async => throw failure),
       ]);
       expect(find.text('当前引擎版本不支持'), findsOneWidget);
-      if (page is SchedulesPage || page is AgentPresetsPage) {
+      if (page is SchedulesPage) {
         expect(find.byTooltip('在网页版打开'), findsNothing);
         expect(find.byTooltip('新建'), findsOneWidget);
       }

@@ -84,7 +84,6 @@ const curatedNamespaces = {
 /// the plugin settings page and everything that lists it.
 const internalNamespaces = {
   'permission',
-  'agent-preset-registry',
   'agent-default-model',
   'locale',
   'ui-theme',

@@ -6,7 +6,6 @@ import '../l10n/l10n.dart';
 
 Map<String, String> get _labels => {
   'agent-default-model': appL10n.pluginsNamespaceDefaultModel,
-  'agent-preset-registry': appL10n.pluginsNamespaceDefaultPreset,
   'agent-loop': appL10n.pluginsNamespaceAgent,
   'subagent': appL10n.pluginsNamespaceSubagent,
   'subagent-model-selection-settings': appL10n.pluginsNamespaceSubagentModels,

@@ -137,7 +137,6 @@ abstract final class UiSchema {
     'reference',
     'schedules',
     'permission',
-    'agent-presets',
     'models',
     'subagent-settings',
     'agent-loop',

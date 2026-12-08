@@ -1,7 +1,7 @@
-// The agent preset and permission picked on the new-chat screen before a
-// session exists. Like the pending model (models_state.dart), they belong to
-// one host/connection lifetime and are applied to the session right after it
-// is created, before its first prompt.
+// The permission picked on the new-chat screen before a session exists. Like
+// the pending model (models_state.dart), it belongs to one host/connection
+// lifetime and is applied to the session right after it is created, before
+// its first prompt.
 
 import 'dart:async';
 import 'dart:convert';
@@ -13,31 +13,22 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'hosts_state.dart' show HostRef;
 import 'models_state.dart' show modelSelectionScopeProvider;
 
-/// Presets a new chat never offers: the companion room's own preset is set up
-/// by the room, the diagnostics one is internal and carries no tools, and
-/// DeepPad keeps only two modes — 研究模式 (`standard`) and 开发模式 (`cordis`).
-const hiddenNewChatPresets = {'dsh-go-companion-full', 'dsh-go-diagnostics', 'ptc', 'minimal'};
-
 /// What the new-chat screen asked for. Null fields keep the Host's default.
 class NewChatModes {
-  const NewChatModes({this.preset, this.permission});
-
-  /// Agent preset id (`agentPresets/select`).
-  final String? preset;
+  const NewChatModes({this.permission});
 
   /// Permission preset value (`/permission`).
   final String? permission;
 
-  bool get isEmpty => preset == null && permission == null;
+  bool get isEmpty => permission == null;
 
-  NewChatModes withPreset(String? value) => NewChatModes(preset: value, permission: permission);
-  NewChatModes withPermission(String? value) => NewChatModes(preset: preset, permission: value);
-
-  @override
-  bool operator ==(Object other) => other is NewChatModes && other.preset == preset && other.permission == permission;
+  NewChatModes withPermission(String? value) => NewChatModes(permission: value);
 
   @override
-  int get hashCode => Object.hash(preset, permission);
+  bool operator ==(Object other) => other is NewChatModes && other.permission == permission;
+
+  @override
+  int get hashCode => permission.hashCode;
 }
 
 class PendingNewChatModes extends Notifier<NewChatModes> {
@@ -48,9 +39,6 @@ class PendingNewChatModes extends Notifier<NewChatModes> {
     ref.watch(modelSelectionScopeProvider);
     return const NewChatModes();
   }
-
-  /// Picks [preset]; null (or the Host default) keeps the default.
-  void selectPreset(String? preset) => state = state.withPreset(preset);
 
   /// Picks [permission]; null (or the effective default) keeps the default.
   void selectPermission(String? permission) => state = state.withPermission(permission);
@@ -63,26 +51,22 @@ final pendingNewChatModesProvider = NotifierProvider<PendingNewChatModes, NewCha
 /// What a session made on the new-chat screen still owes before its first
 /// prompt: the picks the Host has not confirmed yet. Null fields are settled.
 class OwedSetup {
-  const OwedSetup({this.preset, this.permission, this.model});
+  const OwedSetup({this.permission, this.model});
 
-  final String? preset;
   final String? permission;
   final ModelSelection? model;
 
-  bool get isEmpty => preset == null && permission == null && model == null;
+  bool get isEmpty => permission == null && model == null;
 
   Map<String, Object?> toJson() => {
-    if (preset != null) 'preset': preset,
     if (permission != null) 'permission': permission,
     if (model case final model?) 'model': model.toJson(),
   };
 
   static OwedSetup fromJson(Object? json) {
     if (json is! Map) return const OwedSetup();
-    final preset = json['preset'];
     final permission = json['permission'];
     return OwedSetup(
-      preset: preset is String ? preset : null,
       permission: permission is String ? permission : null,
       model: ModelSelection.fromJson(json['model']),
     );
@@ -94,8 +78,8 @@ bool _sameModel(ModelSelection? a, ModelSelection b) =>
 
 /// Owed setups by host and session. They outlive the chat screen and a
 /// restart (the session and its draft do too), and each pick leaves only when
-/// the Host confirms it: a kept draft is never sent under a preset, permission
-/// or model the person did not choose.
+/// the Host confirms it: a kept draft is never sent under a permission or
+/// model the person did not choose.
 class OwedSetups extends Notifier<Map<String, OwedSetup>> {
   static const preferenceKey = 'new_chat_owed_setup_v1';
 
@@ -147,14 +131,13 @@ class OwedSetups extends Notifier<Map<String, OwedSetup>> {
   }
 
   /// The Host confirmed these picks: each leaves if it is still what is owed.
-  void settled(HostRef host, String sessionId, {String? preset, String? permission, ModelSelection? model}) {
+  void settled(HostRef host, String sessionId, {String? permission, ModelSelection? model}) {
     final owed = of(host, sessionId);
     if (owed == null) return;
     put(
       host,
       sessionId,
       OwedSetup(
-        preset: preset != null && owed.preset == preset ? null : owed.preset,
         permission: permission != null && owed.permission == permission ? null : owed.permission,
         model: model != null && _sameModel(owed.model, model) ? null : owed.model,
       ),
@@ -165,7 +148,7 @@ class OwedSetups extends Notifier<Map<String, OwedSetup>> {
   void dropModel(HostRef host, String sessionId) {
     final owed = of(host, sessionId);
     if (owed?.model == null) return;
-    put(host, sessionId, OwedSetup(preset: owed!.preset, permission: owed.permission));
+    put(host, sessionId, OwedSetup(permission: owed!.permission));
   }
 
   Future<void> _write() async {

@@ -2775,12 +2775,6 @@ class L10nZh extends L10n {
   String get catalogPermissionSummary => '执行前是否确认';
 
   @override
-  String get catalogAgentPresets => 'Agent 预设';
-
-  @override
-  String get catalogAgentPresetsSummary => '新对话的工作方式';
-
-  @override
   String get catalogModels => '模型';
 
   @override
@@ -7359,9 +7353,6 @@ class L10nZh extends L10n {
   String get enginePermissionTitle => '权限';
 
   @override
-  String get engineAgentPresetsTitle => 'Agent 预设';
-
-  @override
   String get engineDefaultModelTitle => '默认模型';
 
   @override
@@ -7477,9 +7468,6 @@ class L10nZh extends L10n {
 
   @override
   String get enginePermissionNewChat => '新对话默认权限';
-
-  @override
-  String get engineAgentDefaultPreset => '默认 Agent 预设';
 
   @override
   String get engineProviderTitle => '渠道';
@@ -8300,53 +8288,13 @@ class L10nZh extends L10n {
   String get featuresOtherChats => '其他对话';
 
   @override
-  String featuresPresetDefaultSet(String name) {
-    return '新对话将使用「$name」';
-  }
-
-  @override
-  String get featuresPresetDefaultFailed => '没能设为默认';
-
-  @override
-  String featuresPresetDeleteTitle(String name) {
-    return '删除「$name」？';
-  }
-
-  @override
-  String get featuresPresetDeleteHint => '新对话不能再选它，已开始的对话不受影响。';
-
-  @override
   String get featuresDeleted => '已删除';
 
   @override
   String get featuresDeleteFailed => '没能删除';
 
   @override
-  String get featuresPresetAlreadyDefault => '已是新对话默认';
-
-  @override
-  String get featuresPresetSetDefault => '设为新对话默认';
-
-  @override
-  String get featuresPresetViewConfig => '查看配置';
-
-  @override
-  String get featuresPresetDuplicate => '复制为新预设';
-
-  @override
-  String get featuresPresetDefaultDeleteHint => '先把别的预设设为新对话默认';
-
-  @override
-  String get featuresAgentPresets => 'Agent 预设';
-
-  @override
-  String get featuresAgentPresetsSubtitle => '新对话的工具与工作方式';
-
-  @override
   String get featuresNew => '新建';
-
-  @override
-  String get featuresPresetsReadFailed => '没能读取 Agent 预设';
 
   @override
   String get featuresLoadFailed => '加载失败';
@@ -8424,30 +8372,6 @@ class L10nZh extends L10n {
 
   @override
   String get featuresPermissionAutoReviewHint => '由模型逐次审查，拿不准再问你';
-
-  @override
-  String get featuresPresetStandard => '研究模式';
-
-  @override
-  String get featuresPresetPtc => 'PTC 模式';
-
-  @override
-  String get featuresPresetMinimal => '极简模式';
-
-  @override
-  String get featuresPresetCreator => '开发模式';
-
-  @override
-  String get featuresPresetStandardDescription => '查资料、读文件、做研究';
-
-  @override
-  String get featuresPresetPtcDescription => '批量调用工具，再筛选、统计、汇总';
-
-  @override
-  String get featuresPresetMinimalDescription => '只用终端和读图，适合测试对比';
-
-  @override
-  String get featuresPresetCreatorDescription => '写代码、做项目、开发插件';
 
   @override
   String featuresHostUnreachable(String name) {
@@ -8626,90 +8550,13 @@ class L10nZh extends L10n {
   String get featuresGroupTerminal => '持久终端';
 
   @override
-  String get featuresPresetIdRequired => '填写标识';
-
-  @override
-  String get featuresPresetIdLength => '最多 40 个字符';
-
-  @override
-  String get featuresPresetIdFormat => '只用小写字母、数字和连字符';
-
-  @override
-  String get featuresPresetIdTaken => '这个标识已被使用';
-
-  @override
-  String featuresPresetCopyName(String name) {
-    return '$name 副本';
-  }
-
-  @override
-  String get featuresPresetBasedOn => '基于';
-
-  @override
   String get featuresNameRequired => '填写名称';
-
-  @override
-  String get featuresCreatorOpenFailed => '没能打开开发模式';
-
-  @override
-  String get featuresPresetNameHint => '比如：代码审查';
-
-  @override
-  String get featuresPresetId => '标识';
-
-  @override
-  String get featuresPresetIdHint => '小写字母、数字和连字符';
-
-  @override
-  String get featuresPresetDescription => '说明';
-
-  @override
-  String get featuresPresetDescriptionHint => '一句话说明它适合做什么';
-
-  @override
-  String get featuresPresetConfigReadFailed => '没能读取预设配置';
-
-  @override
-  String get featuresPresetCreateTitle => '新建 Agent 预设';
-
-  @override
-  String get featuresPresetDuplicateTitle => '复制 Agent 预设';
-
-  @override
-  String get featuresPresetEditTitle => '编辑 Agent 预设';
-
-  @override
-  String get featuresCreatorOpening => '正在打开开发模式';
 
   @override
   String get featuresWaitingEngine => '等待引擎连接';
 
   @override
-  String get featuresCreatorUnavailable => '开发模式不可用';
-
-  @override
-  String get featuresPresetStartUpdate => '开始更新';
-
-  @override
-  String get featuresPresetStartCreate => '开始创建';
-
-  @override
-  String get featuresPresetSystemPrompt => '系统提示';
-
-  @override
-  String get featuresPresetSystemPromptHint => '你是谁、怎么工作';
-
-  @override
-  String get featuresPresetReplaceSystemPrompt => '完整替换系统提示';
-
-  @override
-  String get featuresPresetTools => '工具';
-
-  @override
   String get featuresSkills => '技能';
-
-  @override
-  String get featuresPresetContextModes => '上下文与模式';
 
   @override
   String get featuresCronMinute => '分钟';
@@ -9508,16 +9355,6 @@ class L10nZh extends L10n {
   @override
   String featuresArtifactsGeneratedTurn(int turn) {
     return '第 $turn 轮 · 生成';
-  }
-
-  @override
-  String featuresPresetCreateRequest(String name, String id, String directory) {
-    return '新建 Agent 预设「$name」（$id）：在工作区写下这两个文件（内容原样），再用 plugin_manager 的 install_bundle 安装 `$directory` 目录。只做这些。\n\n';
-  }
-
-  @override
-  String featuresPresetUpdateRequest(String name, String id, String replacing, String directory) {
-    return '更新 Agent 预设「$name」（$id）：在工作区写下这两个文件（内容原样），用 plugin_manager 先移除组合包 `$replacing`，再用 install_bundle 安装 `$directory` 目录。只做这些。\n\n';
   }
 
   @override
@@ -10386,9 +10223,6 @@ class L10nZh extends L10n {
 
   @override
   String get hubPersonalizationReplies => '回答';
-
-  @override
-  String get hubPersonalizationWorkStyle => '工作方式';
 
   @override
   String get hubPrivacy => '隐私与分享';
@@ -15175,9 +15009,6 @@ class L10nZh extends L10n {
   String get pluginsNamespaceDefaultModel => '默认模型';
 
   @override
-  String get pluginsNamespaceDefaultPreset => '默认预设';
-
-  @override
   String get pluginsNamespaceAgent => '智能体';
 
   @override
@@ -15251,11 +15082,6 @@ class L10nZh extends L10n {
 
   @override
   String get pluginsLocalUnshareable => '本地安装，无法分享';
-
-  @override
-  String pluginsIncludesPresets(String names) {
-    return '含预设「$names」';
-  }
 
   @override
   String get pluginsSecretsUnshareable => '含有密钥，无法分享';
@@ -15555,9 +15381,6 @@ class L10nZh extends L10n {
   String get pluginsGlobalPlugins => '全局插件';
 
   @override
-  String get pluginsAgentPresets => 'Agent 预设';
-
-  @override
   String get pluginsInventoryReadFailed => '没能读取插件清单';
 
   @override
@@ -15582,23 +15405,6 @@ class L10nZh extends L10n {
   String get pluginsNoMatchingPlugins => '没有匹配的插件';
 
   @override
-  String get pluginsPresetLoadFailed => '这个预设没能加载';
-
-  @override
-  String get pluginsPresetNoPlugins => '这个预设没有插件';
-
-  @override
-  String get pluginsStandard => '标准';
-
-  @override
-  String get pluginsMinimal => '精简';
-
-  @override
-  String pluginsDefaultPresetName(String name) {
-    return '$name（默认）';
-  }
-
-  @override
   String get pluginsSystemComponents => '系统组件';
 
   @override
@@ -15611,9 +15417,6 @@ class L10nZh extends L10n {
 
   @override
   String get pluginsDisableCondition => '禁用条件';
-
-  @override
-  String get pluginsProvidedByPreset => '由预设提供';
 
   @override
   String get pluginsDetailsTitle => '插件详情';
@@ -16052,9 +15855,6 @@ class L10nZh extends L10n {
   String get pluginsVerifying => '校验中';
 
   @override
-  String get pluginsPresets => '预设';
-
-  @override
   String get pluginsSkills => '技能';
 
   @override
@@ -16141,11 +15941,6 @@ class L10nZh extends L10n {
   @override
   String pluginsSettingsCount(int count) {
     return '$count 项设置';
-  }
-
-  @override
-  String pluginsPresetCount(int count) {
-    return '$count 个预设';
   }
 
   @override
@@ -18971,9 +18766,6 @@ class L10nZh extends L10n {
 
   @override
   String get searchKwPermission => '权限,别问我,确认,审批,自动允许,只读,完全权限,自动执行命令';
-
-  @override
-  String get searchKwAgentPresets => '预设,模式,工作方式';
 
   @override
   String get searchKwLanguage => '中文,英文,简体,English';
@@ -26730,9 +26522,6 @@ class L10nZh extends L10n {
 
   @override
   String get viewNewChatFolder => '文件夹';
-
-  @override
-  String get viewNewChatPresetTitle => '这次对话的预设';
 
   @override
   String get viewNewChatPermissionTitle => '这次对话的权限';

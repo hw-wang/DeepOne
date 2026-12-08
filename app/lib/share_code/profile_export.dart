@@ -4,8 +4,8 @@
 // Settings: each namespace's user layer, cleaned by settings_sanitizer.dart.
 // Plugins: third-party bundles installed from npm / GitHub at their exact
 // version, plus official bundles switched on; local installs can't travel.
-// Presets ride with the plugin that declares them. Skills and AGENTS.md are
-// read from the on-device engine's files (no remote method reads them).
+// Skills and AGENTS.md are read from the on-device engine's files (no remote
+// method reads them).
 
 import 'dart:async';
 import 'dart:convert';
@@ -62,7 +62,6 @@ class ProfileExportSource {
     required this.items,
     required this.settings,
     required this.plugins,
-    required this.presets,
     required this.skills,
     this.agentsMd,
   });
@@ -77,8 +76,6 @@ class ProfileExportSource {
   /// Shareable plugins by bundle name.
   final Map<String, SharedPlugin> plugins;
 
-  /// Presets each plugin declares.
-  final Map<String, List<SharedPreset>> presets;
   final Map<String, SharedSkill> skills;
   final String? agentsMd;
 
@@ -103,7 +100,6 @@ class ProfileExportSource {
           if (selected.contains('settings:$key')) key: value,
       },
       plugins: chosen,
-      presets: [for (final p in chosen) ...?presets[p.name]],
       skills: [
         for (final MapEntry(:key, :value) in skills.entries)
           if (selected.contains('skill:$key')) value,
@@ -132,7 +128,6 @@ Future<ProfileExportSource> loadProfileExport(
   final items = <ExportItem>[];
   final settings = <String, Map<String, Object?>>{};
   final plugins = <String, SharedPlugin>{};
-  final presets = <String, List<SharedPreset>>{};
   final skills = <String, SharedSkill>{};
 
   // Settings.
@@ -157,13 +152,7 @@ Future<ProfileExportSource> loadProfileExport(
     // A carrier without settings access: nothing from this section.
   }
 
-  // Plugins (and the presets they declare).
-  List<AgentPresetInfo> presetInfo = const [];
-  try {
-    presetInfo = await client.listAgentPresets();
-  } on DshException {
-    // Names fall back to ids.
-  }
+  // Plugins.
   try {
     for (final bundle in await client.listBundles()) {
       SharedPlugin? shared;
@@ -183,33 +172,15 @@ Future<ProfileExportSource> loadProfileExport(
       } else {
         continue; // Installation-provided infrastructure.
       }
-      final declared = [
-        for (final row in bundle.rows)
-          if (row.moduleName == agentPresetModule && row.rowId.startsWith('preset-'))
-            row.rowId.substring('preset-'.length),
-      ];
-      final presetList = [
-        for (final id in declared)
-          SharedPreset(id: id, name: presetInfo.where((p) => p.id == id).firstOrNull?.name, bundle: bundle.name),
-      ];
-      final subtitle = [
-        if (shared != null) _pluginSubtitle(shared),
-        if (presetList.isNotEmpty)
-          appL10n.pluginsIncludesPresets(presetList.map((p) => p.displayName).join(appL10n.pluginsListSeparator)),
-      ].join(' · ');
-      if (shared != null) {
-        plugins[bundle.name] = shared;
-        if (presetList.isNotEmpty) presets[bundle.name] = presetList;
-      }
+      final subtitle = [if (shared != null) _pluginSubtitle(shared)].join(' · ');
+      if (shared != null) plugins[bundle.name] = shared;
       items.add(
         ExportItem(
           id: 'plugin:${bundle.name}',
           section: ExportSection.plugins,
           title: bundle.title(),
           subtitle: unavailable ?? (subtitle.isEmpty ? null : subtitle),
-          bytes: shared == null
-              ? 0
-              : _jsonBytes(shared.toJson()) + _jsonBytes([for (final p in presetList) p.toJson()]),
+          bytes: shared == null ? 0 : _jsonBytes(shared.toJson()),
           unavailable: unavailable,
         ),
       );
@@ -259,7 +230,6 @@ Future<ProfileExportSource> loadProfileExport(
     items: items,
     settings: settings,
     plugins: plugins,
-    presets: presets,
     skills: skills,
     agentsMd: agentsMd,
   );
@@ -275,7 +245,6 @@ Future<ProfileShare> withProfileNpmFacts(ShareNet net, ProfileShare share) async
     created: share.created,
     settings: share.settings,
     plugins: plugins,
-    presets: share.presets,
     skills: share.skills,
     agentsMd: share.agentsMd,
   );

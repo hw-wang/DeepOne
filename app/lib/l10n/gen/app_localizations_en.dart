@@ -2956,12 +2956,6 @@ class L10nEn extends L10n {
   String get catalogPermissionSummary => 'Choose when to ask for approval';
 
   @override
-  String get catalogAgentPresets => 'Agent presets';
-
-  @override
-  String get catalogAgentPresetsSummary => 'How new chats work';
-
-  @override
   String get catalogModels => 'Models';
 
   @override
@@ -7831,9 +7825,6 @@ class L10nEn extends L10n {
   String get enginePermissionTitle => 'Permission';
 
   @override
-  String get engineAgentPresetsTitle => 'Agent presets';
-
-  @override
   String get engineDefaultModelTitle => 'Default model';
 
   @override
@@ -7949,9 +7940,6 @@ class L10nEn extends L10n {
 
   @override
   String get enginePermissionNewChat => 'New chat permissions';
-
-  @override
-  String get engineAgentDefaultPreset => 'Default agent preset';
 
   @override
   String get engineProviderTitle => 'Provider';
@@ -8806,53 +8794,13 @@ class L10nEn extends L10n {
   String get featuresOtherChats => 'Other chats';
 
   @override
-  String featuresPresetDefaultSet(String name) {
-    return 'New chats will use “$name”';
-  }
-
-  @override
-  String get featuresPresetDefaultFailed => 'Couldn’t set as default';
-
-  @override
-  String featuresPresetDeleteTitle(String name) {
-    return 'Delete “$name”?';
-  }
-
-  @override
-  String get featuresPresetDeleteHint => 'It won’t be available for new chats. Existing chats stay as they are.';
-
-  @override
   String get featuresDeleted => 'Deleted';
 
   @override
   String get featuresDeleteFailed => 'Couldn’t delete';
 
   @override
-  String get featuresPresetAlreadyDefault => 'Default for new chats';
-
-  @override
-  String get featuresPresetSetDefault => 'Use for new chats';
-
-  @override
-  String get featuresPresetViewConfig => 'View configuration';
-
-  @override
-  String get featuresPresetDuplicate => 'Duplicate preset';
-
-  @override
-  String get featuresPresetDefaultDeleteHint => 'Set another preset as the default for new chats first';
-
-  @override
-  String get featuresAgentPresets => 'Agent presets';
-
-  @override
-  String get featuresAgentPresetsSubtitle => 'Tools and behavior for new chats';
-
-  @override
   String get featuresNew => 'New';
-
-  @override
-  String get featuresPresetsReadFailed => 'Couldn’t load agent presets';
 
   @override
   String get featuresLoadFailed => 'Couldn’t load';
@@ -8930,30 +8878,6 @@ class L10nEn extends L10n {
 
   @override
   String get featuresPermissionAutoReviewHint => 'The model reviews each action and asks when unsure';
-
-  @override
-  String get featuresPresetStandard => 'Research mode';
-
-  @override
-  String get featuresPresetPtc => 'PTC mode';
-
-  @override
-  String get featuresPresetMinimal => 'Minimal mode';
-
-  @override
-  String get featuresPresetCreator => 'Development mode';
-
-  @override
-  String get featuresPresetStandardDescription => 'Read files and documents, research and analyze';
-
-  @override
-  String get featuresPresetPtcDescription => 'Batch tool calls, then filter, analyze, and summarize';
-
-  @override
-  String get featuresPresetMinimalDescription => 'Terminal and image viewing only, for testing and comparison';
-
-  @override
-  String get featuresPresetCreatorDescription => 'Write code, build projects, develop plugins';
 
   @override
   String featuresHostUnreachable(String name) {
@@ -9134,90 +9058,13 @@ class L10nEn extends L10n {
   String get featuresGroupTerminal => 'Persistent terminal';
 
   @override
-  String get featuresPresetIdRequired => 'Enter an ID';
-
-  @override
-  String get featuresPresetIdLength => 'Up to 40 characters';
-
-  @override
-  String get featuresPresetIdFormat => 'Use lowercase letters, numbers, and hyphens';
-
-  @override
-  String get featuresPresetIdTaken => 'This ID is already in use';
-
-  @override
-  String featuresPresetCopyName(String name) {
-    return '$name copy';
-  }
-
-  @override
-  String get featuresPresetBasedOn => 'Based on';
-
-  @override
   String get featuresNameRequired => 'Enter a name';
-
-  @override
-  String get featuresCreatorOpenFailed => 'Couldn’t open Development mode';
-
-  @override
-  String get featuresPresetNameHint => 'For example: Code review';
-
-  @override
-  String get featuresPresetId => 'ID';
-
-  @override
-  String get featuresPresetIdHint => 'Lowercase letters, numbers, and hyphens';
-
-  @override
-  String get featuresPresetDescription => 'Description';
-
-  @override
-  String get featuresPresetDescriptionHint => 'Describe what it’s for in one sentence';
-
-  @override
-  String get featuresPresetConfigReadFailed => 'Couldn’t load preset configuration';
-
-  @override
-  String get featuresPresetCreateTitle => 'New agent preset';
-
-  @override
-  String get featuresPresetDuplicateTitle => 'Duplicate agent preset';
-
-  @override
-  String get featuresPresetEditTitle => 'Edit agent preset';
-
-  @override
-  String get featuresCreatorOpening => 'Opening Development mode';
 
   @override
   String get featuresWaitingEngine => 'Waiting for the engine';
 
   @override
-  String get featuresCreatorUnavailable => 'Development mode unavailable';
-
-  @override
-  String get featuresPresetStartUpdate => 'Start updating';
-
-  @override
-  String get featuresPresetStartCreate => 'Start creating';
-
-  @override
-  String get featuresPresetSystemPrompt => 'System prompt';
-
-  @override
-  String get featuresPresetSystemPromptHint => 'Who you are and how you work';
-
-  @override
-  String get featuresPresetReplaceSystemPrompt => 'Replace the full system prompt';
-
-  @override
-  String get featuresPresetTools => 'Tools';
-
-  @override
   String get featuresSkills => 'Skills';
-
-  @override
-  String get featuresPresetContextModes => 'Context and modes';
 
   @override
   String get featuresCronMinute => 'Minutes';
@@ -10074,16 +9921,6 @@ class L10nEn extends L10n {
   @override
   String featuresArtifactsGeneratedTurn(int turn) {
     return 'Turn $turn · Generated';
-  }
-
-  @override
-  String featuresPresetCreateRequest(String name, String id, String directory) {
-    return 'Create agent preset “$name” ($id): Write these two files verbatim in the workspace, then use plugin_manager’s install_bundle to install the `$directory` directory. Do only this.\n\n';
-  }
-
-  @override
-  String featuresPresetUpdateRequest(String name, String id, String replacing, String directory) {
-    return 'Update agent preset “$name” ($id): Write these two files verbatim in the workspace. Use plugin_manager to remove bundle `$replacing`, then use install_bundle to install the `$directory` directory. Do only this.\n\n';
   }
 
   @override
@@ -11016,9 +10853,6 @@ class L10nEn extends L10n {
 
   @override
   String get hubPersonalizationReplies => 'Replies';
-
-  @override
-  String get hubPersonalizationWorkStyle => 'Working style';
 
   @override
   String get hubPrivacy => 'Privacy and sharing';
@@ -16013,9 +15847,6 @@ class L10nEn extends L10n {
   String get pluginsNamespaceDefaultModel => 'Default model';
 
   @override
-  String get pluginsNamespaceDefaultPreset => 'Default preset';
-
-  @override
   String get pluginsNamespaceAgent => 'Agent';
 
   @override
@@ -16089,11 +15920,6 @@ class L10nEn extends L10n {
 
   @override
   String get pluginsLocalUnshareable => 'Installed locally, can’t share';
-
-  @override
-  String pluginsIncludesPresets(String names) {
-    return 'Includes presets “$names”';
-  }
 
   @override
   String get pluginsSecretsUnshareable => 'Contains secrets, can’t share';
@@ -16396,9 +16222,6 @@ class L10nEn extends L10n {
   String get pluginsGlobalPlugins => 'Global plugins';
 
   @override
-  String get pluginsAgentPresets => 'Agent presets';
-
-  @override
   String get pluginsInventoryReadFailed => 'Couldn’t read the plugin inventory';
 
   @override
@@ -16426,23 +16249,6 @@ class L10nEn extends L10n {
   String get pluginsNoMatchingPlugins => 'No matching plugins';
 
   @override
-  String get pluginsPresetLoadFailed => 'Couldn’t load this preset';
-
-  @override
-  String get pluginsPresetNoPlugins => 'This preset has no plugins';
-
-  @override
-  String get pluginsStandard => 'Standard';
-
-  @override
-  String get pluginsMinimal => 'Minimal';
-
-  @override
-  String pluginsDefaultPresetName(String name) {
-    return '$name (default)';
-  }
-
-  @override
   String get pluginsSystemComponents => 'System components';
 
   @override
@@ -16456,9 +16262,6 @@ class L10nEn extends L10n {
 
   @override
   String get pluginsDisableCondition => 'Disabled when';
-
-  @override
-  String get pluginsProvidedByPreset => 'Provided by preset';
 
   @override
   String get pluginsDetailsTitle => 'Plugin details';
@@ -16899,9 +16702,6 @@ class L10nEn extends L10n {
   String get pluginsVerifying => 'Verifying';
 
   @override
-  String get pluginsPresets => 'Presets';
-
-  @override
   String get pluginsSkills => 'Skills';
 
   @override
@@ -17007,12 +16807,6 @@ class L10nEn extends L10n {
   @override
   String pluginsSettingsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count settings', one: '1 setting');
-    return '$_temp0';
-  }
-
-  @override
-  String pluginsPresetCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count presets', one: '1 preset');
     return '$_temp0';
   }
 
@@ -19994,9 +19788,6 @@ class L10nEn extends L10n {
 
   @override
   String get searchKwPermission => 'permissions,approval,don\'t ask,read only,full access,auto-run commands';
-
-  @override
-  String get searchKwAgentPresets => 'presets,mode,agent mode';
 
   @override
   String get searchKwLanguage => 'chinese,english,locale';
@@ -28183,9 +27974,6 @@ class L10nEn extends L10n {
 
   @override
   String get viewNewChatFolder => 'Folder';
-
-  @override
-  String get viewNewChatPresetTitle => 'Preset for this chat';
 
   @override
   String get viewNewChatPermissionTitle => 'Permissions for this chat';

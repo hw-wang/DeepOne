@@ -157,7 +157,6 @@ enum DshWebSettings {
   general('general'),
   models('models'),
   plugins('plugins'),
-  agentPresets('agent-presets'),
   account('account');
 
   const DshWebSettings(this.key);

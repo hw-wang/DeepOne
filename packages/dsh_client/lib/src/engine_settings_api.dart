@@ -533,71 +533,9 @@ class PluginInventoryEntry {
   String get rowId => entryId.startsWith('include:') ? entryId.substring('include:'.length) : entryId;
 }
 
-/// One plugin row of an agent preset's composition (`AgentPresetPluginRow`).
-class PresetPluginRow {
-  const PresetPluginRow({
-    required this.moduleName,
-    required this.enabled,
-    this.entryId,
-    this.meta,
-    this.conditional = false,
-    this.condition,
-    this.fiberPhase,
-  });
-
-  factory PresetPluginRow.fromJson(Object? json) {
-    final map = asMapOrEmpty(json);
-    return PresetPluginRow(
-      entryId: asString(map['entryId']),
-      moduleName: asString(map['moduleName']) ?? '',
-      enabled: map['enabled'] == true,
-      conditional: map['enabled'] == 'conditional',
-      condition: asString(map['condition']),
-      meta: PluginDisplayMeta.fromJson(map['meta']),
-      fiberPhase: asString(map['fiberPhase']),
-    );
-  }
-
-  final String? entryId;
-  final String moduleName;
-  final PluginDisplayMeta? meta;
-  final bool enabled;
-
-  /// `enabled: 'conditional'`: a `!!js` expression no live session decided.
-  final bool conditional;
-
-  /// The row's own disabled expression.
-  final String? condition;
-  final String? fiberPhase;
-}
-
-/// One agent preset's composition (`AgentPresetPluginGroup`).
-class PresetPlugins {
-  const PresetPlugins({required this.id, this.name, this.isDefault = false, this.broken, this.rows = const []});
-
-  factory PresetPlugins.fromJson(Object? json) {
-    final map = asMapOrEmpty(json);
-    return PresetPlugins(
-      id: asString(map['id']) ?? '',
-      name: asString(map['name']),
-      isDefault: map['isDefault'] == true,
-      broken: asString(map['broken']),
-      rows: [for (final r in asListOrEmpty(map['rows'])) PresetPluginRow.fromJson(r)],
-    );
-  }
-
-  final String id;
-  final String? name;
-  final bool isDefault;
-
-  /// Why the composition could not be read; [rows] is empty then.
-  final String? broken;
-  final List<PresetPluginRow> rows;
-}
-
 /// `pluginInventory/list` (`PluginInventorySnapshot`).
 class PluginInventory {
-  const PluginInventory({required this.entries, this.presets = const [], this.managementAvailable = false});
+  const PluginInventory({required this.entries, this.managementAvailable = false});
 
   factory PluginInventory.fromJson(Object? json) {
     final map = asMapOrEmpty(json);
@@ -607,15 +545,11 @@ class PluginInventory {
         for (final e in asListOrEmpty(map['entries']))
           if (PluginInventoryEntry.fromJson(e) case final entry when entry.entryId.isNotEmpty) entry,
       ],
-      presets: [
-        for (final p in asListOrEmpty(map['agentPresets']))
-          if (PresetPlugins.fromJson(p) case final preset when preset.id.isNotEmpty) preset,
-      ],
     );
   }
 
   /// Built from `pluginManager/listPlugins` where the inventory Remote is not
-  /// reachable (the relay allow-list): no preset compositions.
+  /// reachable (the relay allow-list).
   factory PluginInventory.fromEntries(List<PluginEntry> entries) => PluginInventory(
     entries: [
       for (final e in entries)
@@ -634,9 +568,6 @@ class PluginInventory {
 
   /// Loader order.
   final List<PluginInventoryEntry> entries;
-
-  /// Present when an agent-preset roster is composed.
-  final List<PresetPlugins> presets;
 }
 
 // -----------------------------------------------------------------------------

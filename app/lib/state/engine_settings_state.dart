@@ -27,8 +27,6 @@ export 'package:dsh_client/dsh_client.dart'
         CredentialStatus,
         PluginInventory,
         PluginInventoryEntry,
-        PresetPluginRow,
-        PresetPlugins,
         SchemaMeta,
         SchemaNode,
         SettingsNamespaceView,
@@ -1044,9 +1042,7 @@ class InventoryItem {
     this.source,
     this.bundle,
     this.version,
-    this.condition,
     this.metaError,
-    this.enabledIn = const [],
     this.system = false,
   });
 
@@ -1064,12 +1060,7 @@ class InventoryItem {
   final String? bundle;
   final String? version;
 
-  /// A preset row's disabled expression.
-  final String? condition;
   final String? metaError;
-
-  /// Presets that compose it (global rows provided per session).
-  final List<String> enabledIn;
 
   /// The package carries no Chinese name: an internal component, listed
   /// under 「系统组件」 by its package id.
@@ -1101,7 +1092,7 @@ String? chineseText(LocalizedText? text) {
 
 /// The inventory joined with the bundle list: titles in Chinese, the bundle
 /// and version each entry comes from. Pure for testing.
-({List<InventoryItem> global, Map<String, List<InventoryItem>> presets}) inventoryItems(
+List<InventoryItem> inventoryItems(
   PluginInventory inventory,
   List<PluginBundle> bundles,
 ) {
@@ -1125,15 +1116,6 @@ String? chineseText(LocalizedText? text) {
 
   String titleOf(PluginDisplayMeta? meta, String moduleName) => chineseText(meta?.title) ?? shortModuleName(moduleName);
 
-  final providedBy = <String, List<String>>{};
-  for (final preset in inventory.presets) {
-    for (final row in preset.rows) {
-      if (row.enabled || row.conditional) {
-        (providedBy[row.moduleName] ??= []).add(preset.name ?? preset.id);
-      }
-    }
-  }
-
   final global = [
     for (final e in inventory.entries)
       () {
@@ -1150,46 +1132,19 @@ String? chineseText(LocalizedText? text) {
           bundle: from.bundle,
           version: from.version,
           metaError: e.meta?.error,
-          enabledIn: e.enabled ? const [] : (providedBy[e.moduleName] ?? const []),
         );
       }(),
   ];
-  final presets = {
-    for (final preset in inventory.presets)
-      preset.id: [
-        for (final row in preset.rows)
-          () {
-            final from = origin(row.entryId == null ? null : 'include:${row.entryId}', row.moduleName);
-            return InventoryItem(
-              entryId: row.entryId ?? row.moduleName,
-              moduleName: row.moduleName,
-              title: titleOf(row.meta, row.moduleName),
-              description: chineseText(row.meta?.description),
-              system: chineseText(row.meta?.title) == null,
-              icon: row.meta?.icon,
-              status: inventoryStatus(enabled: row.enabled, fiberPhase: row.fiberPhase, conditional: row.conditional),
-              source: from.source,
-              bundle: from.bundle,
-              version: from.version,
-              condition: row.condition,
-              metaError: row.meta?.error,
-            );
-          }(),
-      ],
-  };
-  return (global: global, presets: presets);
+  return global;
 }
 
 /// The inventory as the page shows it.
 @immutable
 class InventorySnapshot {
-  const InventorySnapshot({required this.inventory, required this.global, required this.presets});
+  const InventorySnapshot({required this.inventory, required this.global});
 
   final PluginInventory inventory;
   final List<InventoryItem> global;
-
-  /// Rows of each preset's composition, by preset id.
-  final Map<String, List<InventoryItem>> presets;
 }
 
 /// `pluginInventory/list` of the active host (`pluginManager/listPlugins`
@@ -1222,5 +1177,5 @@ final pluginInventoryProvider = FutureProvider.autoDispose<InventorySnapshot?>((
   }
   final bundles = await ref.watch(installedPluginsProvider.future).catchError((Object _) => null) ?? const [];
   final items = inventoryItems(inventory, bundles);
-  return InventorySnapshot(inventory: inventory, global: items.global, presets: items.presets);
+  return InventorySnapshot(inventory: inventory, global: items);
 }, retry: (_, _) => null);

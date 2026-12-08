@@ -1,7 +1,6 @@
 // 插件清单 (page-design.md §1 C, list page, read-only): every Loader entry
-// of the active host with its state, grouped by the bundle that brings it,
-// and — when an agent-preset roster is composed — each preset's own
-// composition. Mirrors `dsh-client-ui-settings-plugin-inventory` over
+// of the active host with its state, grouped by the bundle that brings it.
+// Mirrors `dsh-client-ui-settings-plugin-inventory` over
 // `pluginInventory/list`; switches stay on the 插件 page.
 
 import 'dart:async';
@@ -16,11 +15,9 @@ import '../../state/plugin_config/plugin_config_state.dart';
 import '../../state/plugins_state.dart' show installedPluginsProvider;
 import '../../state/voice_scribe_settings.dart';
 import '../common/app_sheet.dart';
-import '../common/capsule_chip.dart';
 import '../common/expand_reveal.dart';
 import '../common/list_page_row.dart';
 import '../common/row_marks.dart';
-import '../common/segmented_pill.dart';
 import '../common/search_capsule.dart';
 import '../common/status_chip.dart';
 import '../engine_settings/engine_settings_page.dart';
@@ -42,8 +39,6 @@ StatusTone inventoryTone(InventoryStatus status) => switch (status) {
   InventoryStatus.waiting => StatusTone.warn,
   InventoryStatus.off || InventoryStatus.idle || InventoryStatus.conditional => StatusTone.idle,
 };
-
-enum _Scope { global, presets }
 
 /// Rows grouped for the page: problems first, then by bundle (Loader
 /// order), the version beside the bundle's name; components without a
@@ -93,8 +88,6 @@ class _PluginInventoryPageState extends ConsumerState<PluginInventoryPage> {
   final _search = TextEditingController();
   Timer? _debounce;
   String _query = '';
-  _Scope _scope = _Scope.global;
-  String? _preset;
   bool _systemOpen = false;
 
   @override
@@ -126,14 +119,6 @@ class _PluginInventoryPageState extends ConsumerState<PluginInventoryPage> {
     final connected = ref.watch(activeConnectionProvider).value != null;
     final async = ref.watch(pluginInventoryProvider);
     final snapshot = async.value;
-    final presets = snapshot?.inventory.presets ?? const <PresetPlugins>[];
-    final scope = presets.isEmpty ? _Scope.global : _scope;
-    final preset = presets.isEmpty
-        ? null
-        : presets.firstWhere(
-            (p) => p.id == _preset,
-            orElse: () => presets.firstWhere((p) => p.isDefault, orElse: () => presets.first),
-          );
     return AppPage(
       title: l10n.pluginsInventoryTitle,
       subtitle: snapshot == null ? null : Text(_summary(snapshot)),
@@ -145,41 +130,6 @@ class _PluginInventoryPageState extends ConsumerState<PluginInventoryPage> {
               child: SearchCapsule(controller: _search, hint: l10n.pluginsSearch, onChanged: _onQuery, onClear: _clear),
             ),
           ),
-          if (presets.isNotEmpty)
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                child: SegmentedPill<_Scope>(
-                  segments: [
-                    PillSegment(_Scope.global, l10n.pluginsGlobalPlugins),
-                    PillSegment(_Scope.presets, l10n.pluginsAgentPresets),
-                  ],
-                  selected: scope,
-                  onChanged: (s) => setState(() => _scope = s),
-                ),
-              ),
-            ),
-          if (scope == _Scope.presets && presets.length > 1)
-            SliverToBoxAdapter(
-              child: SizedBox(
-                height: 44,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                  children: [
-                    for (final p in presets)
-                      Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: CapsuleChoiceChip(
-                          label: presetLabel(p),
-                          selected: p.id == preset?.id,
-                          onSelected: () => setState(() => _preset = p.id),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ),
         ],
         SliverList.list(
           children: [
@@ -194,10 +144,8 @@ class _PluginInventoryPageState extends ConsumerState<PluginInventoryPage> {
               )
             else if (snapshot == null)
               const FeatureLoading()
-            else if (scope == _Scope.global)
-              ..._groups(snapshot.global)
-            else if (preset != null)
-              ..._presetGroup(snapshot, preset),
+            else
+              ..._groups(snapshot.global),
           ],
         ),
       ],
@@ -256,50 +204,8 @@ class _PluginInventoryPageState extends ConsumerState<PluginInventoryPage> {
     ];
   }
 
-  List<Widget> _presetGroup(InventorySnapshot snapshot, PresetPlugins preset) {
-    if (preset.broken case final reason?) {
-      return [FeatureMessage(icon: AppIcons.error, title: appL10n.pluginsPresetLoadFailed, body: reason)];
-    }
-    final rows = snapshot.presets[preset.id] ?? const <InventoryItem>[];
-    final items = [
-      for (final i in rows)
-        if (i.matches(_terms)) i,
-    ];
-    if (items.isEmpty) {
-      return [
-        FeatureMessage(
-          icon: AppIcons.noResults,
-          title: rows.isEmpty ? appL10n.pluginsPresetNoPlugins : appL10n.pluginsNoMatchingPlugins,
-        ),
-      ];
-    }
-    return [
-      ListPageCard(
-        title: '${presetLabel(preset)} · ${items.length}',
-        children: [
-          for (final (i, item) in items.indexed)
-            FadeSlideIn(
-              index: i,
-              child: InventoryRow(item: item),
-            ),
-        ],
-      ),
-    ];
-  }
 }
 
-/// A preset's name, 「（默认）」 on the default one.
-String presetLabel(PresetPlugins preset) {
-  final name = switch (preset.name) {
-    final n? when n.trim().isNotEmpty => n.trim(),
-    _ => switch (preset.id) {
-      'standard' => appL10n.pluginsStandard,
-      'minimal' => appL10n.pluginsMinimal,
-      _ => preset.id,
-    },
-  };
-  return preset.isDefault ? appL10n.pluginsDefaultPresetName(name) : name;
-}
 
 /// One entry: its Chinese name over its Chinese one-liner (when it has one),
 /// and a dot for its state.
@@ -398,8 +304,6 @@ class InventorySheet extends ConsumerWidget {
     final facts = <(String, String)>[
       if (item.source case final source?) (l10n.pluginsSource, source),
       if (item.version case final version?) (l10n.commonVersion, version),
-      if (item.condition case final condition?) (l10n.pluginsDisableCondition, condition),
-      if (item.enabledIn.isNotEmpty) (l10n.pluginsProvidedByPreset, item.enabledIn.join(l10n.pluginsListSeparator)),
     ];
     return SafeArea(
       top: false,

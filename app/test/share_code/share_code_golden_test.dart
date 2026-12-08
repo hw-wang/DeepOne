@@ -50,7 +50,6 @@ ProfileShare _importProfile() => const ProfileShare(
       title: '对话标题',
     ),
   ],
-  presets: [SharedPreset(id: 'writer', name: '写作', bundle: '@acme/dsh-notes')],
   skills: [
     SharedSkill(name: 'outline', files: {'SKILL.md': '新的提纲技能'}),
     SharedSkill(name: 'weekly', files: {'SKILL.md': '按项目汇总。'}),

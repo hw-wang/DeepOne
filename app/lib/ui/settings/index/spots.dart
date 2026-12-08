@@ -66,7 +66,6 @@ enum SettingsPageId {
   permission,
   personalization,
   replyPrefs,
-  agentPresets,
   phone,
   phoneAppRules,
   phoneAlwaysAllow,
@@ -410,13 +409,6 @@ final _pages = <SettingsPageMeta>[
     parent: SettingsPageId.personalization,
     keywords: (l) => l.searchKwReplyPrefs,
     condition: SpotCondition.localHost,
-  ),
-  SettingsPageMeta(
-    SettingsPageId.agentPresets,
-    title: (l) => l.featuresAgentPresets,
-    parent: SettingsPageId.personalization,
-    keywords: (l) => l.searchKwAgentPresets,
-    links: const ['agent-presets'],
   ),
   // 能力
   SettingsPageMeta(

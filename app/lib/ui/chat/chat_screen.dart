@@ -45,7 +45,7 @@ import '../../state/draft_store.dart';
 import '../../state/drawer_view_state.dart';
 import '../../state/engine_control.dart';
 import '../../state/engine_settings_state.dart' show engineSettingsProvider;
-import '../../state/features_state.dart' show agentPresetsProvider, jobsProvider, permissionStateProvider;
+import '../../state/features_state.dart' show jobsProvider, permissionStateProvider;
 import '../../state/hosts_state.dart' show HostKind, HostRef, activeHostProvider, hostLabel;
 import '../../state/media_generation.dart';
 import '../../state/mention_state.dart';
@@ -665,10 +665,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
       }
       final pendingModes = ref.read(pendingNewChatModesProvider);
       // What the chips show is what the session gets: a pick the Host no
-      // longer offers falls back to the default, a hidden Host default to
-      // the offered one.
+      // longer offers falls back to the effective default.
       final setup = OwedSetup(
-        preset: newChatPresetToApply(ref.read(agentPresetsProvider).value, pendingModes.preset),
         permission: newChatPermissionToApply(ref.read(permissionStateProvider(null)).value, pendingModes.permission),
         model: ref.read(pendingModelProvider),
       );
@@ -699,11 +697,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
   }
 
   /// Applies what [sessionId] still owes from the new-chat screen before its
-  /// first prompt: the preset first (it may bring its own defaults), then the
-  /// permission and model picks on top. Each pick stays owed (owedSetupsProvider,
-  /// across screens and restarts) until the Host confirms it, and is retried
-  /// on the next send: the message must not go out under a setup the person
-  /// did not choose.
+  /// first prompt: the permission and model picks. Each pick stays owed
+  /// (owedSetupsProvider, across screens and restarts) until the Host confirms
+  /// it, and is retried on the next send: the message must not go out under a
+  /// setup the person did not choose.
   Future<bool> _applyOwedSetup(HostRef host, String sessionId, OwedSetup owed, bool Function() isCurrent) async {
     if (_applyingSetup != null) return false;
     final client = ref.read(activeConnectionProvider).value?.client;
@@ -715,11 +712,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     _applyingSetup = attempt;
     bool current() => identical(_applyingSetup, attempt) && mounted && isCurrent();
     try {
-      if (owed.preset case final preset?) {
-        await client.selectAgentPreset(sessionId, preset);
-        setups.settled(host, sessionId, preset: preset);
-        if (!current()) return false;
-      }
       if (owed.permission case final permission?) {
         final CommandResult result;
         try {

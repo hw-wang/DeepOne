@@ -62,9 +62,7 @@ FakeEngine exportEngine() {
       version: '1.4.2',
       source: '@acme/dsh-notes@^1.4.0',
       title: '读书笔记',
-      rows: [
-        {'rowId': 'preset-writer', 'moduleName': agentPresetModule},
-      ],
+      rows: [],
     )
     ..addBundle('dsh-writer', version: '2.0.0', source: 'github:acme/dsh-writer#v2.0.0', title: '长文写作')
     ..addBundle('my-tools', version: '0.0.1', source: '/root/plugins/my-tools', title: '我的工具')

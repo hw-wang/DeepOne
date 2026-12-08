@@ -1934,8 +1934,6 @@
   "catalogAgentModelsSection": "Agent 与模型",
   "catalogPermission": "权限",
   "catalogPermissionSummary": "执行前是否确认",
-  "catalogAgentPresets": "Agent 预设",
-  "catalogAgentPresetsSummary": "新对话的工作方式",
   "catalogModels": "模型",
   "catalogModelsSummary": "订阅与自定义渠道",
   "catalogSubagentSettings": "子代理设置",
@@ -4443,7 +4441,6 @@
   "engineThinkingTranslationTitle": "思考过程翻译",
   "enginePluginIndexesTitle": "插件市场索引",
   "enginePermissionTitle": "权限",
-  "engineAgentPresetsTitle": "Agent 预设",
   "engineDefaultModelTitle": "默认模型",
   "engineWebAppearanceTitle": "界面外观",
   "engineLanguageTitle": "语言",
@@ -4483,7 +4480,6 @@
   "enginePluginIndexUrl": "索引地址",
   "engineFieldHttpUrlHint": "以 http:// 或 https:// 开头的地址",
   "enginePermissionNewChat": "新对话默认权限",
-  "engineAgentDefaultPreset": "默认 Agent 预设",
   "engineProviderTitle": "渠道",
   "engineModelTitle": "模型",
   "engineFieldReasoningEffort": "思考深度",
@@ -5076,35 +5072,9 @@
   "featuresCordisEmptyHint": "插件创建后会出现在这里",
   "featuresCurrentChat": "当前对话",
   "featuresOtherChats": "其他对话",
-  "featuresPresetDefaultSet": "新对话将使用「{name}」",
-  "@featuresPresetDefaultSet": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "featuresPresetDefaultFailed": "没能设为默认",
-  "featuresPresetDeleteTitle": "删除「{name}」？",
-  "@featuresPresetDeleteTitle": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "featuresPresetDeleteHint": "新对话不能再选它，已开始的对话不受影响。",
   "featuresDeleted": "已删除",
   "featuresDeleteFailed": "没能删除",
-  "featuresPresetAlreadyDefault": "已是新对话默认",
-  "featuresPresetSetDefault": "设为新对话默认",
-  "featuresPresetViewConfig": "查看配置",
-  "featuresPresetDuplicate": "复制为新预设",
-  "featuresPresetDefaultDeleteHint": "先把别的预设设为新对话默认",
-  "featuresAgentPresets": "Agent 预设",
-  "featuresAgentPresetsSubtitle": "新对话的工具与工作方式",
   "featuresNew": "新建",
-  "featuresPresetsReadFailed": "没能读取 Agent 预设",
   "featuresLoadFailed": "加载失败",
   "featuresNewChatDefault": "新对话默认",
   "featuresEmptyDocument": "（空）",
@@ -5178,14 +5148,6 @@
   "featuresPermissionWorkspaceWriteHint": "可改工作区内的文件，越界先问你",
   "featuresPermissionFullAccessHint": "不再确认，直接执行",
   "featuresPermissionAutoReviewHint": "由模型逐次审查，拿不准再问你",
-  "featuresPresetStandard": "研究模式",
-  "featuresPresetPtc": "PTC 模式",
-  "featuresPresetMinimal": "极简模式",
-  "featuresPresetCreator": "开发模式",
-  "featuresPresetStandardDescription": "查资料、读文件、做研究",
-  "featuresPresetPtcDescription": "批量调用工具，再筛选、统计、汇总",
-  "featuresPresetMinimalDescription": "只用终端和读图，适合测试对比",
-  "featuresPresetCreatorDescription": "写代码、做项目、开发插件",
   "featuresHostUnreachable": "连不上「{name}」",
   "@featuresHostUnreachable": {
     "placeholders": {
@@ -5270,41 +5232,9 @@
   "featuresModulePersona": "智能体角色设定",
   "featuresGroupDelegation": "子代理委派",
   "featuresGroupTerminal": "持久终端",
-  "featuresPresetIdRequired": "填写标识",
-  "featuresPresetIdLength": "最多 40 个字符",
-  "featuresPresetIdFormat": "只用小写字母、数字和连字符",
-  "featuresPresetIdTaken": "这个标识已被使用",
-  "featuresPresetCopyName": "{name} 副本",
-  "@featuresPresetCopyName": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "featuresPresetBasedOn": "基于",
   "featuresNameRequired": "填写名称",
-  "featuresCreatorOpenFailed": "没能打开开发模式",
-  "featuresPresetNameHint": "比如：代码审查",
-  "featuresPresetId": "标识",
-  "featuresPresetIdHint": "小写字母、数字和连字符",
-  "featuresPresetDescription": "说明",
-  "featuresPresetDescriptionHint": "一句话说明它适合做什么",
-  "featuresPresetConfigReadFailed": "没能读取预设配置",
-  "featuresPresetCreateTitle": "新建 Agent 预设",
-  "featuresPresetDuplicateTitle": "复制 Agent 预设",
-  "featuresPresetEditTitle": "编辑 Agent 预设",
-  "featuresCreatorOpening": "正在打开开发模式",
   "featuresWaitingEngine": "等待引擎连接",
-  "featuresCreatorUnavailable": "开发模式不可用",
-  "featuresPresetStartUpdate": "开始更新",
-  "featuresPresetStartCreate": "开始创建",
-  "featuresPresetSystemPrompt": "系统提示",
-  "featuresPresetSystemPromptHint": "你是谁、怎么工作",
-  "featuresPresetReplaceSystemPrompt": "完整替换系统提示",
-  "featuresPresetTools": "工具",
   "featuresSkills": "技能",
-  "featuresPresetContextModes": "上下文与模式",
   "featuresCronMinute": "分钟",
   "featuresCronHour": "小时",
   "featuresDate": "日期",
@@ -5929,37 +5859,6 @@
       }
     }
   },
-  "featuresPresetCreateRequest": "新建 Agent 预设「{name}」（{id}）：在工作区写下这两个文件（内容原样），再用 plugin_manager 的 install_bundle 安装 `{directory}` 目录。只做这些。\n\n",
-  "@featuresPresetCreateRequest": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "id": {
-        "type": "String"
-      },
-      "directory": {
-        "type": "String"
-      }
-    }
-  },
-  "featuresPresetUpdateRequest": "更新 Agent 预设「{name}」（{id}）：在工作区写下这两个文件（内容原样），用 plugin_manager 先移除组合包 `{replacing}`，再用 install_bundle 安装 `{directory}` 目录。只做这些。\n\n",
-  "@featuresPresetUpdateRequest": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "id": {
-        "type": "String"
-      },
-      "replacing": {
-        "type": "String"
-      },
-      "directory": {
-        "type": "String"
-      }
-    }
-  },
   "featuresZoneThisPhone": "{city} · 本机",
   "@featuresZoneThisPhone": {
     "placeholders": {
@@ -6428,7 +6327,6 @@
   "hubPersonalization": "个性化",
   "hubPersonalizationAboutYou": "关于你",
   "hubPersonalizationReplies": "回答",
-  "hubPersonalizationWorkStyle": "工作方式",
   "hubPrivacy": "隐私与分享",
   "hubPrivacySharing": "分享",
   "hubTableTint": "表格底色",
@@ -8938,7 +8836,6 @@
   "pluginsChat": "对话",
   "pluginsImage": "图片",
   "pluginsNamespaceDefaultModel": "默认模型",
-  "pluginsNamespaceDefaultPreset": "默认预设",
   "pluginsNamespaceAgent": "智能体",
   "pluginsNamespaceSubagent": "子代理",
   "pluginsNamespaceSubagentModels": "子代理模型",
@@ -8964,14 +8861,6 @@
   "pluginsNamespaceVoiceInput": "语音输入",
   "pluginsOfficialPlugin": "官方插件",
   "pluginsLocalUnshareable": "本地安装，无法分享",
-  "pluginsIncludesPresets": "含预设「{names}」",
-  "@pluginsIncludesPresets": {
-    "placeholders": {
-      "names": {
-        "type": "String"
-      }
-    }
-  },
   "pluginsSecretsUnshareable": "含有密钥，无法分享",
   "pluginsLineCount": "{count} 行",
   "@pluginsLineCount": {
@@ -9194,7 +9083,6 @@
   "pluginsError": "出错",
   "pluginsInventoryTitle": "插件清单",
   "pluginsGlobalPlugins": "全局插件",
-  "pluginsAgentPresets": "Agent 预设",
   "pluginsInventoryReadFailed": "没能读取插件清单",
   "pluginsComponentCount": "{count} 个组件",
   "@pluginsComponentCount": {
@@ -9222,18 +9110,6 @@
   },
   "pluginsNoPlugins": "没有插件",
   "pluginsNoMatchingPlugins": "没有匹配的插件",
-  "pluginsPresetLoadFailed": "这个预设没能加载",
-  "pluginsPresetNoPlugins": "这个预设没有插件",
-  "pluginsStandard": "标准",
-  "pluginsMinimal": "精简",
-  "pluginsDefaultPresetName": "{name}（默认）",
-  "@pluginsDefaultPresetName": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "pluginsSystemComponents": "系统组件",
   "pluginsCount": "{count} 个",
   "@pluginsCount": {
@@ -9245,7 +9121,6 @@
   },
   "pluginsSource": "来源",
   "pluginsDisableCondition": "禁用条件",
-  "pluginsProvidedByPreset": "由预设提供",
   "pluginsDetailsTitle": "插件详情",
   "pluginsPackageInfoError": "包信息有误：{error}",
   "@pluginsPackageInfoError": {
@@ -9502,7 +9377,6 @@
   "pluginsVerificationMismatch": "校验不一致",
   "pluginsCannotVerify": "无法校验",
   "pluginsVerifying": "校验中",
-  "pluginsPresets": "预设",
   "pluginsSkills": "技能",
   "pluginsAdded": "新增",
   "pluginsModified": "修改",
@@ -9571,14 +9445,6 @@
   },
   "pluginsSettingsCount": "{count} 项设置",
   "@pluginsSettingsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "pluginsPresetCount": "{count} 个预设",
-  "@pluginsPresetCount": {
     "placeholders": {
       "count": {
         "type": "int"
@@ -11600,7 +11466,6 @@
   "searchKwAccount": "账号,余额,充值,登录,退出登录,API Key,用量,DeepSeek",
   "searchKwRemote": "远程,SSH,电脑,服务器,DeepOne Remote,连接电脑",
   "searchKwPermission": "权限,别问我,确认,审批,自动允许,只读,完全权限,自动执行命令",
-  "searchKwAgentPresets": "预设,模式,工作方式",
   "searchKwLanguage": "中文,英文,简体,English",
   "searchKwAutoCommands": "别问我,不要确认,自动允许,完全权限,免确认",
   "searchKwPhoneFiles": "存储,文件,相册,下载,手机存储",
@@ -16685,7 +16550,6 @@
   "viewTipWallpaper": "壁纸可以拖动、缩放，还能调模糊和明暗",
   "viewTipModelHere": "这里就能换模型、预设和权限，只对这次对话生效",
   "viewNewChatFolder": "文件夹",
-  "viewNewChatPresetTitle": "这次对话的预设",
   "viewNewChatPermissionTitle": "这次对话的权限",
   "viewNewChatDefault": "默认",
   "viewNewChatUnavailable": "不可用",

@@ -281,7 +281,6 @@ class _ShareImportSheetState extends ConsumerState<ShareImportSheet> {
 
   static Map<ImportSection, String> get _sectionTitles => {
     ImportSection.plugins: appL10n.pluginsTitle,
-    ImportSection.presets: appL10n.pluginsPresets,
     ImportSection.settings: appL10n.commonSettings,
     ImportSection.skills: appL10n.pluginsSkills,
     ImportSection.agentsMd: appL10n.pluginsPersonalPreferences,
@@ -315,7 +314,7 @@ class _ShareImportSheetState extends ConsumerState<ShareImportSheet> {
     final theme = Theme.of(context);
     final colors = DshColors.of(context);
     final status = _steps[c.id];
-    final on = c.follows == null ? _selected.contains(c.id) : _selected.contains(c.follows);
+    final on = _selected.contains(c.id);
     String? subtitle;
     Color? subtitleColor;
     if (status?.state == ImportStepState.failed) {

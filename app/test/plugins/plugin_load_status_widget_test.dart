@@ -37,7 +37,7 @@ PluginInventory _inventory({String? panel = 'failed', PluginDisplayMeta? meta}) 
 );
 
 InventorySnapshot _snapshot(PluginInventory inventory) =>
-    InventorySnapshot(inventory: inventory, global: const [], presets: const {});
+    InventorySnapshot(inventory: inventory, global: const []);
 
 Future<void> _pump(
   WidgetTester tester, {

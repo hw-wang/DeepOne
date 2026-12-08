@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:dsh_app/remote/secret_store.dart';
 import 'package:dsh_app/runtime/runtime_state.dart';
@@ -12,11 +11,9 @@ import 'package:dsh_app/ui/shell/home_shell.dart';
 import 'package:dsh_app/ui/theme/theme.dart';
 import 'package:dsh_app/ui/bots/new_bot_page.dart';
 import 'package:dsh_app/ui/common/discard_guard.dart';
-import 'package:dsh_app/ui/features/preset_editor/preset_editor_page.dart';
 import 'package:dsh_app/ui/features/schedule_editor/schedule_editor_page.dart';
 import 'package:dsh_app/ui/providers/provider_form_page.dart';
 import 'package:dsh_app/ui/remote/ssh_host_form.dart';
-import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -25,7 +22,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../bots/support.dart' as bots;
 import '../chat/support/harness.dart';
-import '../plugins/support/fake_plugin_host.dart';
 import '../providers/support.dart' as providers;
 import '../remote/support/fake_ssh.dart';
 import '../shell/golden_harness.dart' as shell;
@@ -56,30 +52,6 @@ void main() {
       tester,
       await open(tester, const ProviderFormPage(), providers.providerOverrides(providers.FakeProviderBackend())),
     );
-  });
-
-  testWidgets('预设异步加载完成后直接返回', (tester) async {
-    final carrier = FakePluginCarrier();
-    carrier.handlers['agentPresets/list'] = (_) => {
-      'presets': [
-        {'id': 'standard', 'order': 1, 'isDefault': true},
-        {'id': 'cordis', 'order': 2, 'isDefault': false},
-      ],
-    };
-    carrier.handlers['agentPresets/read'] = (_) => {
-      'agentPreset': 'standard',
-      'content': File('test/features/fixtures/preset_standard.yaml').readAsStringSync(),
-    };
-    carrier.handlers['pluginManager/listBundles'] = (_) => <Object?>[];
-    final client = DshClient.withCarrier(carrier);
-    addTearDown(client.close);
-    final navigator = await open(tester, const PresetEditorPage(), [
-      activeConnectionProvider.overrideWithValue(AsyncData(fakeHost(client))),
-      localRuntimeProvider.overrideWith(StaticRuntime.new),
-    ]);
-    expect(carrier.argsOf('agentPresets/read'), isNotEmpty);
-    expect(find.widgetWithText(TextField, 'You are a coding agent powered by the {{model}} model.'), findsOneWidget);
-    await leave(tester, navigator);
   });
 
   testWidgets('计划初始化时间后直接返回', (tester) async {

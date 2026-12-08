@@ -29,7 +29,6 @@ import '../agents/agent_widgets.dart';
 import '../chat/header_schedule.dart' show showHeaderSchedules;
 import '../chat/header_schedule_format.dart' show scheduleStamp;
 import '../chat/model_sheet.dart';
-import '../chat/new_chat_options.dart' show presetIcon;
 import '../chat/run_info.dart' show formatClock, speedFigure, tracesTokensPerSecond;
 import '../chat/turn_summary.dart' show sessionChangesOf;
 import '../chat/usage_sheet.dart';
@@ -39,7 +38,7 @@ import '../common/app_sheet.dart' show groupTitleStyle;
 import '../common/list_page_row.dart';
 import '../common/page_hero.dart' show HeroStat;
 import '../common/think_glyph.dart';
-import '../features/feature_format.dart' show agentPresetName, permissionName;
+import '../features/feature_format.dart' show permissionName;
 import '../features/jobs_page.dart' show JobRow, openJobOutput;
 import '../plugins/native/native_taps.dart' show runNativeAction;
 import '../shell/adaptive/adaptive_layout.dart' show DetailPresentation;
@@ -555,15 +554,6 @@ class _Basics extends ConsumerWidget {
     final l10n = context.l10n;
     final effort = effective?.reasoningEffort;
     final modes = ref.watch(sessionModesProvider(sessionId));
-    final presets = ref.watch(agentPresetsProvider).value;
-    final presetId = modes.agentPreset;
-    final preset = switch (presetId) {
-      final id? => switch (presets?.where((p) => p.id == id).firstOrNull) {
-        final known? => agentPresetName(known),
-        null => id,
-      },
-      null => null,
-    };
     final connection = ref.watch(activeConnectionProvider).value;
     final localVersion = ref.watch(localRuntimeProvider.select((r) => r.status.dshVersion));
     final version = (connection?.isLocal ?? true) ? localVersion : connection?.client.carrier.hostVersion;
@@ -623,13 +613,6 @@ class _Basics extends ConsumerWidget {
             onTap: readOnly ? null : () => unawaited(showPermissionSheet(context, sessionId)),
           ),
         if (!readOnly) PlanModeRow(key: const ValueKey('overview-plan'), sessionId: sessionId, icon: AppIcons.planMode),
-        if (preset != null && presetId != null)
-          setting(
-            key: const ValueKey('overview-preset'),
-            icon: presetIcon(presetId),
-            title: l10n.catalogAgentPresets,
-            value: preset,
-          ),
         setting(
           icon: AppIcons.remoteHosts,
           title: l10n.shellPanelHost,

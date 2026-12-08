@@ -26,8 +26,6 @@
   "catalogAgentModelsSection": "Agents and models",
   "catalogPermission": "Permissions",
   "catalogPermissionSummary": "Choose when to ask for approval",
-  "catalogAgentPresets": "Agent presets",
-  "catalogAgentPresetsSummary": "How new chats work",
   "catalogModels": "Models",
   "catalogModelsSummary": "Subscriptions and custom providers",
   "catalogSubagentSettings": "Subagent settings",

@@ -5030,18 +5030,6 @@ abstract class L10n {
   /// **'执行前是否确认'**
   String get catalogPermissionSummary;
 
-  /// No description provided for @catalogAgentPresets.
-  ///
-  /// In zh, this message translates to:
-  /// **'Agent 预设'**
-  String get catalogAgentPresets;
-
-  /// No description provided for @catalogAgentPresetsSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'新对话的工作方式'**
-  String get catalogAgentPresetsSummary;
-
   /// No description provided for @catalogModels.
   ///
   /// In zh, this message translates to:
@@ -13644,12 +13632,6 @@ abstract class L10n {
   /// **'权限'**
   String get enginePermissionTitle;
 
-  /// No description provided for @engineAgentPresetsTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'Agent 预设'**
-  String get engineAgentPresetsTitle;
-
   /// No description provided for @engineDefaultModelTitle.
   ///
   /// In zh, this message translates to:
@@ -13883,12 +13865,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'新对话默认权限'**
   String get enginePermissionNewChat;
-
-  /// No description provided for @engineAgentDefaultPreset.
-  ///
-  /// In zh, this message translates to:
-  /// **'默认 Agent 预设'**
-  String get engineAgentDefaultPreset;
 
   /// No description provided for @engineProviderTitle.
   ///
@@ -15330,30 +15306,6 @@ abstract class L10n {
   /// **'其他对话'**
   String get featuresOtherChats;
 
-  /// No description provided for @featuresPresetDefaultSet.
-  ///
-  /// In zh, this message translates to:
-  /// **'新对话将使用「{name}」'**
-  String featuresPresetDefaultSet(String name);
-
-  /// No description provided for @featuresPresetDefaultFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能设为默认'**
-  String get featuresPresetDefaultFailed;
-
-  /// No description provided for @featuresPresetDeleteTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'删除「{name}」？'**
-  String featuresPresetDeleteTitle(String name);
-
-  /// No description provided for @featuresPresetDeleteHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'新对话不能再选它，已开始的对话不受影响。'**
-  String get featuresPresetDeleteHint;
-
   /// No description provided for @featuresDeleted.
   ///
   /// In zh, this message translates to:
@@ -15366,59 +15318,11 @@ abstract class L10n {
   /// **'没能删除'**
   String get featuresDeleteFailed;
 
-  /// No description provided for @featuresPresetAlreadyDefault.
-  ///
-  /// In zh, this message translates to:
-  /// **'已是新对话默认'**
-  String get featuresPresetAlreadyDefault;
-
-  /// No description provided for @featuresPresetSetDefault.
-  ///
-  /// In zh, this message translates to:
-  /// **'设为新对话默认'**
-  String get featuresPresetSetDefault;
-
-  /// No description provided for @featuresPresetViewConfig.
-  ///
-  /// In zh, this message translates to:
-  /// **'查看配置'**
-  String get featuresPresetViewConfig;
-
-  /// No description provided for @featuresPresetDuplicate.
-  ///
-  /// In zh, this message translates to:
-  /// **'复制为新预设'**
-  String get featuresPresetDuplicate;
-
-  /// No description provided for @featuresPresetDefaultDeleteHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'先把别的预设设为新对话默认'**
-  String get featuresPresetDefaultDeleteHint;
-
-  /// No description provided for @featuresAgentPresets.
-  ///
-  /// In zh, this message translates to:
-  /// **'Agent 预设'**
-  String get featuresAgentPresets;
-
-  /// No description provided for @featuresAgentPresetsSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'新对话的工具与工作方式'**
-  String get featuresAgentPresetsSubtitle;
-
   /// No description provided for @featuresNew.
   ///
   /// In zh, this message translates to:
   /// **'新建'**
   String get featuresNew;
-
-  /// No description provided for @featuresPresetsReadFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能读取 Agent 预设'**
-  String get featuresPresetsReadFailed;
 
   /// No description provided for @featuresLoadFailed.
   ///
@@ -15545,54 +15449,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'由模型逐次审查，拿不准再问你'**
   String get featuresPermissionAutoReviewHint;
-
-  /// No description provided for @featuresPresetStandard.
-  ///
-  /// In zh, this message translates to:
-  /// **'研究模式'**
-  String get featuresPresetStandard;
-
-  /// No description provided for @featuresPresetPtc.
-  ///
-  /// In zh, this message translates to:
-  /// **'PTC 模式'**
-  String get featuresPresetPtc;
-
-  /// No description provided for @featuresPresetMinimal.
-  ///
-  /// In zh, this message translates to:
-  /// **'极简模式'**
-  String get featuresPresetMinimal;
-
-  /// No description provided for @featuresPresetCreator.
-  ///
-  /// In zh, this message translates to:
-  /// **'开发模式'**
-  String get featuresPresetCreator;
-
-  /// No description provided for @featuresPresetStandardDescription.
-  ///
-  /// In zh, this message translates to:
-  /// **'查资料、读文件、做研究'**
-  String get featuresPresetStandardDescription;
-
-  /// No description provided for @featuresPresetPtcDescription.
-  ///
-  /// In zh, this message translates to:
-  /// **'批量调用工具，再筛选、统计、汇总'**
-  String get featuresPresetPtcDescription;
-
-  /// No description provided for @featuresPresetMinimalDescription.
-  ///
-  /// In zh, this message translates to:
-  /// **'只用终端和读图，适合测试对比'**
-  String get featuresPresetMinimalDescription;
-
-  /// No description provided for @featuresPresetCreatorDescription.
-  ///
-  /// In zh, this message translates to:
-  /// **'写代码、做项目、开发插件'**
-  String get featuresPresetCreatorDescription;
 
   /// No description provided for @featuresHostUnreachable.
   ///
@@ -15930,113 +15786,11 @@ abstract class L10n {
   /// **'持久终端'**
   String get featuresGroupTerminal;
 
-  /// No description provided for @featuresPresetIdRequired.
-  ///
-  /// In zh, this message translates to:
-  /// **'填写标识'**
-  String get featuresPresetIdRequired;
-
-  /// No description provided for @featuresPresetIdLength.
-  ///
-  /// In zh, this message translates to:
-  /// **'最多 40 个字符'**
-  String get featuresPresetIdLength;
-
-  /// No description provided for @featuresPresetIdFormat.
-  ///
-  /// In zh, this message translates to:
-  /// **'只用小写字母、数字和连字符'**
-  String get featuresPresetIdFormat;
-
-  /// No description provided for @featuresPresetIdTaken.
-  ///
-  /// In zh, this message translates to:
-  /// **'这个标识已被使用'**
-  String get featuresPresetIdTaken;
-
-  /// No description provided for @featuresPresetCopyName.
-  ///
-  /// In zh, this message translates to:
-  /// **'{name} 副本'**
-  String featuresPresetCopyName(String name);
-
-  /// No description provided for @featuresPresetBasedOn.
-  ///
-  /// In zh, this message translates to:
-  /// **'基于'**
-  String get featuresPresetBasedOn;
-
   /// No description provided for @featuresNameRequired.
   ///
   /// In zh, this message translates to:
   /// **'填写名称'**
   String get featuresNameRequired;
-
-  /// No description provided for @featuresCreatorOpenFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能打开开发模式'**
-  String get featuresCreatorOpenFailed;
-
-  /// No description provided for @featuresPresetNameHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'比如：代码审查'**
-  String get featuresPresetNameHint;
-
-  /// No description provided for @featuresPresetId.
-  ///
-  /// In zh, this message translates to:
-  /// **'标识'**
-  String get featuresPresetId;
-
-  /// No description provided for @featuresPresetIdHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'小写字母、数字和连字符'**
-  String get featuresPresetIdHint;
-
-  /// No description provided for @featuresPresetDescription.
-  ///
-  /// In zh, this message translates to:
-  /// **'说明'**
-  String get featuresPresetDescription;
-
-  /// No description provided for @featuresPresetDescriptionHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'一句话说明它适合做什么'**
-  String get featuresPresetDescriptionHint;
-
-  /// No description provided for @featuresPresetConfigReadFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能读取预设配置'**
-  String get featuresPresetConfigReadFailed;
-
-  /// No description provided for @featuresPresetCreateTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'新建 Agent 预设'**
-  String get featuresPresetCreateTitle;
-
-  /// No description provided for @featuresPresetDuplicateTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'复制 Agent 预设'**
-  String get featuresPresetDuplicateTitle;
-
-  /// No description provided for @featuresPresetEditTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'编辑 Agent 预设'**
-  String get featuresPresetEditTitle;
-
-  /// No description provided for @featuresCreatorOpening.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在打开开发模式'**
-  String get featuresCreatorOpening;
 
   /// No description provided for @featuresWaitingEngine.
   ///
@@ -16044,59 +15798,11 @@ abstract class L10n {
   /// **'等待引擎连接'**
   String get featuresWaitingEngine;
 
-  /// No description provided for @featuresCreatorUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'开发模式不可用'**
-  String get featuresCreatorUnavailable;
-
-  /// No description provided for @featuresPresetStartUpdate.
-  ///
-  /// In zh, this message translates to:
-  /// **'开始更新'**
-  String get featuresPresetStartUpdate;
-
-  /// No description provided for @featuresPresetStartCreate.
-  ///
-  /// In zh, this message translates to:
-  /// **'开始创建'**
-  String get featuresPresetStartCreate;
-
-  /// No description provided for @featuresPresetSystemPrompt.
-  ///
-  /// In zh, this message translates to:
-  /// **'系统提示'**
-  String get featuresPresetSystemPrompt;
-
-  /// No description provided for @featuresPresetSystemPromptHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'你是谁、怎么工作'**
-  String get featuresPresetSystemPromptHint;
-
-  /// No description provided for @featuresPresetReplaceSystemPrompt.
-  ///
-  /// In zh, this message translates to:
-  /// **'完整替换系统提示'**
-  String get featuresPresetReplaceSystemPrompt;
-
-  /// No description provided for @featuresPresetTools.
-  ///
-  /// In zh, this message translates to:
-  /// **'工具'**
-  String get featuresPresetTools;
-
   /// No description provided for @featuresSkills.
   ///
   /// In zh, this message translates to:
   /// **'技能'**
   String get featuresSkills;
-
-  /// No description provided for @featuresPresetContextModes.
-  ///
-  /// In zh, this message translates to:
-  /// **'上下文与模式'**
-  String get featuresPresetContextModes;
 
   /// No description provided for @featuresCronMinute.
   ///
@@ -17507,18 +17213,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'第 {turn} 轮 · 生成'**
   String featuresArtifactsGeneratedTurn(int turn);
-
-  /// No description provided for @featuresPresetCreateRequest.
-  ///
-  /// In zh, this message translates to:
-  /// **'新建 Agent 预设「{name}」（{id}）：在工作区写下这两个文件（内容原样），再用 plugin_manager 的 install_bundle 安装 `{directory}` 目录。只做这些。\n\n'**
-  String featuresPresetCreateRequest(String name, String id, String directory);
-
-  /// No description provided for @featuresPresetUpdateRequest.
-  ///
-  /// In zh, this message translates to:
-  /// **'更新 Agent 预设「{name}」（{id}）：在工作区写下这两个文件（内容原样），用 plugin_manager 先移除组合包 `{replacing}`，再用 install_bundle 安装 `{directory}` 目录。只做这些。\n\n'**
-  String featuresPresetUpdateRequest(String name, String id, String replacing, String directory);
 
   /// No description provided for @featuresZoneThisPhone.
   ///
@@ -19151,12 +18845,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'回答'**
   String get hubPersonalizationReplies;
-
-  /// No description provided for @hubPersonalizationWorkStyle.
-  ///
-  /// In zh, this message translates to:
-  /// **'工作方式'**
-  String get hubPersonalizationWorkStyle;
 
   /// No description provided for @hubPrivacy.
   ///
@@ -27948,12 +27636,6 @@ abstract class L10n {
   /// **'默认模型'**
   String get pluginsNamespaceDefaultModel;
 
-  /// No description provided for @pluginsNamespaceDefaultPreset.
-  ///
-  /// In zh, this message translates to:
-  /// **'默认预设'**
-  String get pluginsNamespaceDefaultPreset;
-
   /// No description provided for @pluginsNamespaceAgent.
   ///
   /// In zh, this message translates to:
@@ -28103,12 +27785,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'本地安装，无法分享'**
   String get pluginsLocalUnshareable;
-
-  /// No description provided for @pluginsIncludesPresets.
-  ///
-  /// In zh, this message translates to:
-  /// **'含预设「{names}」'**
-  String pluginsIncludesPresets(String names);
 
   /// No description provided for @pluginsSecretsUnshareable.
   ///
@@ -28632,12 +28308,6 @@ abstract class L10n {
   /// **'全局插件'**
   String get pluginsGlobalPlugins;
 
-  /// No description provided for @pluginsAgentPresets.
-  ///
-  /// In zh, this message translates to:
-  /// **'Agent 预设'**
-  String get pluginsAgentPresets;
-
   /// No description provided for @pluginsInventoryReadFailed.
   ///
   /// In zh, this message translates to:
@@ -28674,36 +28344,6 @@ abstract class L10n {
   /// **'没有匹配的插件'**
   String get pluginsNoMatchingPlugins;
 
-  /// No description provided for @pluginsPresetLoadFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'这个预设没能加载'**
-  String get pluginsPresetLoadFailed;
-
-  /// No description provided for @pluginsPresetNoPlugins.
-  ///
-  /// In zh, this message translates to:
-  /// **'这个预设没有插件'**
-  String get pluginsPresetNoPlugins;
-
-  /// No description provided for @pluginsStandard.
-  ///
-  /// In zh, this message translates to:
-  /// **'标准'**
-  String get pluginsStandard;
-
-  /// No description provided for @pluginsMinimal.
-  ///
-  /// In zh, this message translates to:
-  /// **'精简'**
-  String get pluginsMinimal;
-
-  /// No description provided for @pluginsDefaultPresetName.
-  ///
-  /// In zh, this message translates to:
-  /// **'{name}（默认）'**
-  String pluginsDefaultPresetName(String name);
-
   /// No description provided for @pluginsSystemComponents.
   ///
   /// In zh, this message translates to:
@@ -28727,12 +28367,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'禁用条件'**
   String get pluginsDisableCondition;
-
-  /// No description provided for @pluginsProvidedByPreset.
-  ///
-  /// In zh, this message translates to:
-  /// **'由预设提供'**
-  String get pluginsProvidedByPreset;
 
   /// No description provided for @pluginsDetailsTitle.
   ///
@@ -29538,12 +29172,6 @@ abstract class L10n {
   /// **'校验中'**
   String get pluginsVerifying;
 
-  /// No description provided for @pluginsPresets.
-  ///
-  /// In zh, this message translates to:
-  /// **'预设'**
-  String get pluginsPresets;
-
   /// No description provided for @pluginsSkills.
   ///
   /// In zh, this message translates to:
@@ -29693,12 +29321,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'{count} 项设置'**
   String pluginsSettingsCount(int count);
-
-  /// No description provided for @pluginsPresetCount.
-  ///
-  /// In zh, this message translates to:
-  /// **'{count} 个预设'**
-  String pluginsPresetCount(int count);
 
   /// No description provided for @pluginsSkillCount.
   ///
@@ -34715,12 +34337,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'权限,别问我,确认,审批,自动允许,只读,完全权限,自动执行命令'**
   String get searchKwPermission;
-
-  /// No description provided for @searchKwAgentPresets.
-  ///
-  /// In zh, this message translates to:
-  /// **'预设,模式,工作方式'**
-  String get searchKwAgentPresets;
 
   /// No description provided for @searchKwLanguage.
   ///
@@ -48749,12 +48365,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'文件夹'**
   String get viewNewChatFolder;
-
-  /// No description provided for @viewNewChatPresetTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'这次对话的预设'**
-  String get viewNewChatPresetTitle;
 
   /// No description provided for @viewNewChatPermissionTitle.
   ///

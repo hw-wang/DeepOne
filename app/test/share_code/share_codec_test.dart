@@ -32,7 +32,6 @@ ProfileShare _profile() => ProfileShare(
     SharedPlugin(name: 'dsh-writer', source: PluginSourceKind.github, spec: 'github:acme/dsh-writer#v2.0.0'),
     SharedPlugin(name: '@deepseek-ai/dsh-experimental-session-titles-bundle', source: PluginSourceKind.official),
   ],
-  presets: const [SharedPreset(id: 'writer', name: '写作', bundle: 'dsh-writer')],
   skills: const [
     SharedSkill(name: 'outline', files: {'SKILL.md': '---\nname: outline\ndescription: 列提纲\n---\n先列提纲。'}),
   ],

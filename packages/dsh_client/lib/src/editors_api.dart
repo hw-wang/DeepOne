@@ -148,13 +148,6 @@ Map<String, Object?> scheduleCreateArguments({
   required ScheduleTiming timing,
 }) => {'title': title, 'prompt': prompt, ...timing.toCreateSelector()};
 
-/// Built-in preset ids (`dsh-web-app` presets): never removable, and the
-/// override of one replaces its whole plugin list.
-const builtInAgentPresets = {'standard', 'ptc', 'minimal', 'cordis'};
-
-/// The Loader module every preset declaration row names.
-const agentPresetModule = '@deepseek-ai/dsh-agent-preset';
-
 extension EditorsApi on DshClient {
   /// `schedule/update` with the stored record as `expected`: any of the
   /// name, the instruction and the run time ([timing]; omitted keeps the
@@ -195,28 +188,5 @@ extension EditorsApi on DshClient {
       );
     }
     return ScheduleUpdate(updated: false, code: asString(value['code']), message: asString(value['message']));
-  }
-
-  /// `agentPresets/select`: switches a blank session's preset (how the
-  /// official creator entry turns a new conversation into 创造模式).
-  Future<String> selectAgentPreset(String sessionId, String preset) async {
-    final value = await rpc.call('agentPresets/select', {'agentId': sessionId, 'agentPreset': preset});
-    return asString(value) ?? preset;
-  }
-
-  /// The removable profile bundle whose patch declares preset [id]: a
-  /// `preset-<id>` row of [agentPresetModule]. Null for built-in presets,
-  /// shipped bundles and declarations no single bundle owns.
-  Future<PluginBundle?> agentPresetBundle(String id) async {
-    if (builtInAgentPresets.contains(id)) return null;
-    final owners = [
-      for (final bundle in await listBundles())
-        if (bundle.removable &&
-            !bundle.official &&
-            !bundle.optional &&
-            bundle.rows.any((r) => r.moduleName == agentPresetModule && r.rowId == 'preset-$id'))
-          bundle,
-    ];
-    return owners.length == 1 ? owners.single : null;
   }
 }

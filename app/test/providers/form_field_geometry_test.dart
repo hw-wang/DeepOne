@@ -1,21 +1,15 @@
-import 'dart:io';
 
 import 'package:dsh_app/remote/secret_store.dart';
-import 'package:dsh_app/state/connection_state.dart';
 import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/state/providers_state.dart';
-import 'package:dsh_app/ui/features/preset_editor/preset_editor_page.dart';
 import 'package:dsh_app/ui/providers/provider_form_page.dart';
 import 'package:dsh_app/ui/providers/provider_widgets.dart';
 import 'package:dsh_app/ui/remote/ssh_host_form.dart';
-import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../plugins/support/fake_plugin_host.dart';
 import '../shell/golden_harness.dart';
 import 'support.dart';
 
@@ -78,32 +72,6 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('预设标识提示和错误共用标签左缘', (tester) async {
-    final carrier = FakePluginCarrier();
-    carrier.handlers['agentPresets/list'] = (_) => {
-      'presets': [
-        {'id': 'standard', 'order': 1, 'isDefault': true},
-        {'id': 'cordis', 'order': 2, 'isDefault': false},
-      ],
-    };
-    carrier.handlers['agentPresets/read'] = (_) => {
-      'agentPreset': 'standard',
-      'content': File('test/features/fixtures/preset_standard.yaml').readAsStringSync(),
-    };
-    final client = DshClient.withCarrier(carrier);
-    addTearDown(client.close);
-    await pump(tester, const PresetEditorPage(), [
-      activeConnectionProvider.overrideWithValue(AsyncData(fakeHost(client))),
-    ]);
-    aligned(tester, '标识', '小写字母、数字和连字符');
-    final before = left(tester, '小写字母、数字和连字符');
-    await tester.tap(find.text('开始创建'));
-    await tester.pumpAndSettle();
-    final error = tester.widget<FormFieldBlock>(block('标识')).error;
-    expect(error, isNotNull);
-    aligned(tester, '标识', error!, prior: before);
-    expect(tester.takeException(), isNull);
-  });
 
   testWidgets('SSH 共用字段组件：提示和错误对齐标签', (tester) async {
     await pump(tester, const SshHostFormPage(), [secretStoreProvider.overrideWithValue(MemorySecretStore())]);

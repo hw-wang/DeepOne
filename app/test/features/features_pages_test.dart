@@ -15,7 +15,6 @@ import 'package:dsh_app/ui/common/app_sheet.dart';
 import 'package:dsh_app/ui/remote/remote_screen.dart';
 import 'package:dsh_app/ui/settings/search/settings_search_page.dart';
 import 'package:dsh_app/ui/settings/settings_screen.dart';
-import 'package:dsh_app/ui/features/agent_presets_page.dart';
 import 'package:dsh_app/ui/features/all_features_page.dart';
 import 'package:dsh_app/ui/features/jobs_page.dart';
 import 'package:dsh_app/ui/features/permission_page.dart';
@@ -141,13 +140,6 @@ const _skills = [
   SkillInfo(name: 'release-notes', description: '根据提交记录写发布说明。', modelInvocable: false),
 ];
 
-const _presets = [
-  AgentPresetInfo(id: 'standard', isDefault: true, order: 1),
-  AgentPresetInfo(id: 'ptc', order: 2),
-  AgentPresetInfo(id: 'minimal', order: 3),
-  AgentPresetInfo(id: 'cordis', order: 4),
-];
-
 const _permissions = PermissionState(
   options: [
     PermissionOption('read-only', 'read-only'),
@@ -185,7 +177,6 @@ List<Override> _fixed({String? current = 's1', bool autoApprove = false}) => [
   ),
   jobsProvider.overrideWith((ref, id) => Stream.value(_jobs)),
   skillsProvider.overrideWith((ref, id) async => _skills),
-  agentPresetsProvider.overrideWith((ref) async => _presets),
   permissionStateProvider.overrideWith((ref, id) async => _permissions),
 ];
 
@@ -504,38 +495,6 @@ void main() {
       });
     });
 
-    testWidgets('Agent 预设: set the default for new conversations', (tester) async {
-      carrier.handlers['agentPresets/list'] = (_) => {
-        'presets': [
-          {'id': 'standard', 'order': 1, 'isDefault': true},
-          {'id': 'ptc', 'order': 2, 'isDefault': false},
-        ],
-      };
-      carrier.handlers['settings/describe'] = (_) => {
-        'writable': true,
-        'namespaces': [
-          {'ns': 'agent-preset-registry', 'value': <String, Object?>{}, 'revision': 1},
-        ],
-      };
-      carrier.handlers['settings/update'] = (args) => {
-        'ns': 'agent-preset-registry',
-        'value': args['patch'],
-        'revision': 2,
-      };
-      await _pump(tester, const AgentPresetsPage(), overrides: live());
-      expect(find.text('标准模式'), findsOneWidget);
-      expect(find.text('新对话默认'), findsOneWidget);
-      await tester.tap(find.text('PTC 模式'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('设为新对话默认'));
-      await tester.pumpAndSettle();
-      expect(carrier.argsOf('settings/update').single, {
-        'ns': 'agent-preset-registry',
-        'patch': {'selectedDefault': 'ptc'},
-        'expectedRevision': 1,
-      });
-    });
-
     testWidgets('后台任务: stop asks, then kills', (tester) async {
       carrier.handlers['job/kill'] = (_) => {'outcome': 'requested'};
       await _pump(
@@ -579,7 +538,6 @@ void main() {
         (tester) =>
             golden(tester, 'permission', const PermissionPage(sessionId: 's1'), overrides: _fixed(autoApprove: true)),
       );
-      testWidgets('agent presets', (tester) => golden(tester, 'agent_presets', const AgentPresetsPage()));
     });
   }
 }

@@ -33,7 +33,6 @@
   "searchKwAccount": "account,balance,top up,sign in,sign out,api key,usage,DeepSeek",
   "searchKwRemote": "remote,ssh,computer,server,DeepOne Remote,connect",
   "searchKwPermission": "permissions,approval,don't ask,read only,full access,auto-run commands",
-  "searchKwAgentPresets": "presets,mode,agent mode",
   "searchKwLanguage": "chinese,english,locale",
   "searchKwAutoCommands": "don't ask,auto approve,full access,no confirmation",
   "searchKwPhoneFiles": "storage,files,downloads,photos",

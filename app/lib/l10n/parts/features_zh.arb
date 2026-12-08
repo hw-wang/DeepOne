@@ -7,35 +7,9 @@
   "featuresCordisEmptyHint": "插件创建后会出现在这里",
   "featuresCurrentChat": "当前对话",
   "featuresOtherChats": "其他对话",
-  "featuresPresetDefaultSet": "新对话将使用「{name}」",
-  "@featuresPresetDefaultSet": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "featuresPresetDefaultFailed": "没能设为默认",
-  "featuresPresetDeleteTitle": "删除「{name}」？",
-  "@featuresPresetDeleteTitle": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "featuresPresetDeleteHint": "新对话不能再选它，已开始的对话不受影响。",
   "featuresDeleted": "已删除",
   "featuresDeleteFailed": "没能删除",
-  "featuresPresetAlreadyDefault": "已是新对话默认",
-  "featuresPresetSetDefault": "设为新对话默认",
-  "featuresPresetViewConfig": "查看配置",
-  "featuresPresetDuplicate": "复制为新预设",
-  "featuresPresetDefaultDeleteHint": "先把别的预设设为新对话默认",
-  "featuresAgentPresets": "Agent 预设",
-  "featuresAgentPresetsSubtitle": "新对话的工具与工作方式",
   "featuresNew": "新建",
-  "featuresPresetsReadFailed": "没能读取 Agent 预设",
   "featuresLoadFailed": "加载失败",
   "featuresNewChatDefault": "新对话默认",
   "featuresEmptyDocument": "（空）",
@@ -109,14 +83,6 @@
   "featuresPermissionWorkspaceWriteHint": "可改工作区内的文件，越界先问你",
   "featuresPermissionFullAccessHint": "不再确认，直接执行",
   "featuresPermissionAutoReviewHint": "由模型逐次审查，拿不准再问你",
-  "featuresPresetStandard": "研究模式",
-  "featuresPresetPtc": "PTC 模式",
-  "featuresPresetMinimal": "极简模式",
-  "featuresPresetCreator": "开发模式",
-  "featuresPresetStandardDescription": "查资料、读文件、做研究",
-  "featuresPresetPtcDescription": "批量调用工具，再筛选、统计、汇总",
-  "featuresPresetMinimalDescription": "只用终端和读图，适合测试对比",
-  "featuresPresetCreatorDescription": "写代码、做项目、开发插件",
   "featuresHostUnreachable": "连不上「{name}」",
   "@featuresHostUnreachable": {
     "placeholders": {
@@ -201,41 +167,9 @@
   "featuresModulePersona": "智能体角色设定",
   "featuresGroupDelegation": "子代理委派",
   "featuresGroupTerminal": "持久终端",
-  "featuresPresetIdRequired": "填写标识",
-  "featuresPresetIdLength": "最多 40 个字符",
-  "featuresPresetIdFormat": "只用小写字母、数字和连字符",
-  "featuresPresetIdTaken": "这个标识已被使用",
-  "featuresPresetCopyName": "{name} 副本",
-  "@featuresPresetCopyName": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "featuresPresetBasedOn": "基于",
   "featuresNameRequired": "填写名称",
-  "featuresCreatorOpenFailed": "没能打开开发模式",
-  "featuresPresetNameHint": "比如：代码审查",
-  "featuresPresetId": "标识",
-  "featuresPresetIdHint": "小写字母、数字和连字符",
-  "featuresPresetDescription": "说明",
-  "featuresPresetDescriptionHint": "一句话说明它适合做什么",
-  "featuresPresetConfigReadFailed": "没能读取预设配置",
-  "featuresPresetCreateTitle": "新建 Agent 预设",
-  "featuresPresetDuplicateTitle": "复制 Agent 预设",
-  "featuresPresetEditTitle": "编辑 Agent 预设",
-  "featuresCreatorOpening": "正在打开开发模式",
   "featuresWaitingEngine": "等待引擎连接",
-  "featuresCreatorUnavailable": "开发模式不可用",
-  "featuresPresetStartUpdate": "开始更新",
-  "featuresPresetStartCreate": "开始创建",
-  "featuresPresetSystemPrompt": "系统提示",
-  "featuresPresetSystemPromptHint": "你是谁、怎么工作",
-  "featuresPresetReplaceSystemPrompt": "完整替换系统提示",
-  "featuresPresetTools": "工具",
   "featuresSkills": "技能",
-  "featuresPresetContextModes": "上下文与模式",
   "featuresCronMinute": "分钟",
   "featuresCronHour": "小时",
   "featuresDate": "日期",
@@ -857,37 +791,6 @@
     "placeholders": {
       "turn": {
         "type": "int"
-      }
-    }
-  },
-  "featuresPresetCreateRequest": "新建 Agent 预设「{name}」（{id}）：在工作区写下这两个文件（内容原样），再用 plugin_manager 的 install_bundle 安装 `{directory}` 目录。只做这些。\n\n",
-  "@featuresPresetCreateRequest": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "id": {
-        "type": "String"
-      },
-      "directory": {
-        "type": "String"
-      }
-    }
-  },
-  "featuresPresetUpdateRequest": "更新 Agent 预设「{name}」（{id}）：在工作区写下这两个文件（内容原样），用 plugin_manager 先移除组合包 `{replacing}`，再用 install_bundle 安装 `{directory}` 目录。只做这些。\n\n",
-  "@featuresPresetUpdateRequest": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "id": {
-        "type": "String"
-      },
-      "replacing": {
-        "type": "String"
-      },
-      "directory": {
-        "type": "String"
       }
     }
   },

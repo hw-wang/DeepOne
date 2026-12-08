@@ -16,9 +16,8 @@ import '../state/phone_state.dart' show phoneChannelProvider;
 import '../state/sessions_state.dart';
 import 'companion_pack.dart' show companionBundledCharacterKey;
 
-/// Full mode's preset, declared in runtime/bridge/dsh-go-bridge/cordis.patch.yml.
+/// Legacy full-mode preset id kept for old bindings and tests; no host preset ships.
 const companionPresetId = 'dsh-go-companion-full';
-
 const _sessionsKey = 'companion_sessions';
 const _lastSeenKey = 'companion_last_seen';
 
@@ -240,11 +239,6 @@ class CompanionSessions extends Notifier<Map<String, CompanionBinding>> {
         if (!saved && startNew) throw StateError('companion session binding was not saved');
         return binding;
       }
-      Future<void> restoreModel(String id, ModelSelection? model) async {
-        if (model == null) return;
-        await conn.client.restoreCompanionSessionModel(id, model);
-        checkCurrent();
-      }
       Future<void> archiveExisting() async {
         if (existing == null || gone) return;
         try {
@@ -266,19 +260,12 @@ class CompanionSessions extends Notifier<Map<String, CompanionBinding>> {
         final sameArchive = memoryArchiveId == null ||
             (existing.memoryArchiveId == memoryArchiveId && existing.memoryControlRevision == memoryControlRevision);
         if (!startNew && !gone && existing.full && sameArchive && replaceSessionId != existing.sessionId) {
-          // Full bindings normally need only this one existence read. A preset
-          // changed on the host must be negotiated again before sending.
-          if (!existing.inlinePersona && (projections?.agentPreset == null || projections?.agentPreset == companionPresetId)) {
-            return existing;
-          }
-          final selected = projections?.agentPreset == companionPresetId ||
-              await _selectPreset(conn.client, existing.sessionId, checkCurrent);
+          // No agent presets ship: a full binding is never valid on this host.
+          if (existing.inlinePersona) return existing;
           checkCurrent();
-          if (selected == !existing.inlinePersona) return existing;
-          if (selected) await restoreModel(existing.sessionId, existing.model);
           final binding = CompanionBinding(
             existing.sessionId,
-            inlinePersona: !selected,
+            inlinePersona: true,
             model: existing.model,
             memoryArchiveId: existing.memoryArchiveId,
             memoryControlRevision: existing.memoryControlRevision,
@@ -304,9 +291,7 @@ class CompanionSessions extends Notifier<Map<String, CompanionBinding>> {
       );
       final CompanionBinding savedBinding;
       try {
-        final selected = await _selectPreset(conn.client, id, checkCurrent);
-        checkCurrent();
-        if (selected) await restoreModel(id, model);
+        const selected = false;
         savedBinding = await save(binding(selected), created: true);
       } on DshException {
         // Creation succeeded. A transient selection failure may already have
@@ -330,18 +315,6 @@ class CompanionSessions extends Notifier<Map<String, CompanionBinding>> {
     } finally {
       if (identical(_pending[slot], release.future)) _pending.remove(slot);
       release.complete();
-    }
-  }
-
-  Future<bool> _selectPreset(DshClient client, String id, void Function() checkCurrent) async {
-    try {
-      final presets = await client.listAgentPresets();
-      checkCurrent();
-      if (!presets.any((p) => p.id == companionPresetId && p.broken == null)) return false;
-      return await client.selectAgentPreset(id, companionPresetId) == companionPresetId;
-    } on DshRemoteException catch (error) {
-      if (error.code == 'gateway/method-not-found' || error.code == 'gateway/not-found') return false;
-      rethrow;
     }
   }
 

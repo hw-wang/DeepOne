@@ -94,19 +94,6 @@ void main() {
     expect(row.metadataErrors, ['Invalid title map']);
   });
 
-  test('a preset composition does not stand in for a global Loader entry', () {
-    const inventory = PluginInventory(
-      entries: [],
-      presets: [
-        PresetPlugins(
-          id: 'writer',
-          rows: [PresetPluginRow(moduleName: 'shared-worker', entryId: 'worker', enabled: true, fiberPhase: 'active')],
-        ),
-      ],
-    );
-    expect(bundleLoadRows(_bundle, inventory).single.status, isNull);
-  });
-
   test('the old-host listPlugins fallback keeps the exact state evidence', () {
     final inventory = PluginInventory.fromEntries([
       const PluginEntry(entryId: 'include:worker', moduleName: 'shared-worker', enabled: true, fiberPhase: 'pending'),
