@@ -20,6 +20,20 @@ tags: [deepone, changelog, 版本]
 
 尚未编译的改动见 `omni-dxj/evolutions/DeepPad/product/software/DeepOne需求池.md`。
 
+## [1.1.6] - 2026-12-08
+
+构建号：12082227（2026-12-08 22:27）
+
+### 改进
+
+- 运行时插件与桥分离：`deepone-core`、`omni-context`、`meow-memory` 从 `runtime/bridge/` 迁到 `runtime/plugins/`，`bridge/` 只留 `dsh-go-bridge`；`deepone-core` 只保留 `session-start` / `skill-on-demand` / `tool-defer` 三个插件。
+- 产品 Skill 只在网关维护：会话首步由 `session-start` 从网关拉取产品指令注入，失败时保留本地人设；App 通过 `SKILL_BASE_URL` / `SKILL_AUTH_USER` / `SKILL_AUTH_PASS` 传入网关与可选 Basic Auth，并清掉旧版落盘的云端 Skill 缓存。
+
+### 删除
+
+- 移除 iOS 与 HarmonyOS 平台支持：删除 `app/ios`、`runtime/ios`、`tooling/ios`、`runtime/ohos`、`tooling/ohos` 及对应 CI 工作流，补丁系统去掉 `ohos` targetSets，market 去掉鸿蒙静态扫描；Android 是唯一发布平台。
+- 删除 Agent 预设编辑器：预设页面、状态、组合逻辑与 13 个相关测试移除，共享 / 导入导出、插件清单、会话概览、新对话与设置页里的预设字段和文案同步清理，伙伴 preset 配置一并删除。
+
 ## [1.1.5] - 2026-12-08
 
 构建号：12080034（2026-12-08 00:34）
