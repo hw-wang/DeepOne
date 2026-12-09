@@ -31,12 +31,12 @@ DSH_WEB_PATCH = "/etc/dsh-app/dsh-web.patch.yml"
 DSH_GO_BRIDGE = "/opt/dsh-go/dsh-go-bridge"
 # Where runtime/plugins/meow-memory lands in the rootfs (auto memory, same overlay row scheme).
 MEOW_MEMORY = "/opt/dsh-go/meow-memory"
-# Context Mode MCP server (vendored 2.2.1, provenance in its NOTICE.txt).
+# Context Mode MCP server (vendored 2.2.11, provenance in its NOTICE.txt).
 CONTEXT_MODE = "/opt/dsh-app/context-mode"
 # Our Context Mode read guard (omni-dxj hook enhancement, ported to a DSH plugin).
 OMNI_CONTEXT = "/opt/dsh-app/omni-context"
 OMNI_CONTEXT_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugins", "omni-context")
-# deepone-core: product plugins (session-start, skill-on-demand, tool-defer), loaded by
+# deepone-core: product plugins (skill-on-demand, tool-defer), loaded by
 # absolute path from /opt/dsh-app/deepone-core; zero dependencies.
 DEEPONE_CORE = "/opt/dsh-app/deepone-core"
 # runtime/boot/boot-cache.mjs: path cache for `dsh web` while it boots, preloaded by the dsh shim.
@@ -1118,7 +1118,7 @@ def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridg
             patch += ("#\n"
                       "# context-mode (omni-context): local MCP server that indexes large tool output into\n"
                       "# FTS5 and lets the model search it back, plus our read guard and result indexer.\n"
-                      "# The server is the vendored 2.2.1 bundle in runtime/context-mode (provenance:\n"
+                      "# The server is the vendored 2.2.11 bundle in runtime/context-mode (provenance:\n"
                       "# NOTICE.txt). Only those files ship; the upstream CLI, hooks and installer stay\n"
                       "# out of the image.\n"
                       "# The launcher resolves server.mjs beside itself, so the same command works under\n"
@@ -1151,18 +1151,6 @@ def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridg
                       "      name: %s/read-guard.mjs\n"
                       "    - id: dsh-app-omni-context-result-index\n"
                       "      name: %s/tool-result-index.mjs\n" % (CONTEXT_MODE, OMNI_CONTEXT, OMNI_CONTEXT))
-        if with_deepone_core:
-            patch += ("#\n"
-                      "# deepone-core-session-start: fetches the product instructions from the gateway\n"
-                      "# at the session's first step and injects them as a user-role message. No local\n"
-                      "# copy is written; a missing gateway URL or a failed fetch leaves the local\n"
-                      "# persona in place. The app's native launcher passes DEEPSEEK_BASE_URL and the\n"
-                      "# optional SKILL_AUTH_USER / SKILL_AUTH_PASS to the engine.\n"
-                      "- insert:\n"
-                      "    - id: deepone-core-session-start\n"
-                      "      name: %s/session-start.mjs\n"
-                      "      disabled: !!js \"typeof process.getBuiltinModule !== 'function' || !process.getBuiltinModule('fs').existsSync('%s/session-start.mjs')\"\n"
-                      % (DEEPONE_CORE, DEEPONE_CORE))
         f(DSH_WEB_PATCH.lstrip("/"), patch)
     if with_memory:
         # meow-memory imports its host peers bare (@deepseek-ai/schemastery, /dsh-llm). A plugin

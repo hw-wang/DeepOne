@@ -39,8 +39,9 @@ abstract final class ServerConfig {
   static const defaultUiFont = 'HarmonyOS_Sans';
   static String uiFont = defaultUiFont;
 
-  /// Basic Auth for the skill gateway's session-start fetch. Empty means the
-  /// endpoint is public and the engine sends no Authorization header.
+  /// Basic Auth for the skill gateway, passed into the engine's launch
+  /// environment. Product rules are injected by the gateway (New API); the
+  /// client no longer fetches them. Empty means no Authorization header.
   static String skillAuthUser = '';
   static String skillAuthPass = '';
 

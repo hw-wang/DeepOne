@@ -147,13 +147,6 @@ class DshProcess(
         }.onFailure {
             listener.onLog("[dsh-app] server.json unavailable: ${it.message}", "system")
         }.getOrNull()
-        // The skill gateway's Basic Auth, read here for the engine's session-start
-        // fetch. The native launcher starts the engine before Dart, so it cannot
-        // rely on the Dart-side env; Dart also forwards the same pair when it
-        // starts the engine. A missing file simply means no header.
-        val skillAuth = runCatching {
-            org.json.JSONObject(context.assets.open("flutter_assets/assets/config/skill_auth.json").bufferedReader().use { it.readText() })
-        }.getOrNull()
         val relayBaseUrl = serverConfig?.optString("apiBaseUrl")?.trim().orEmpty()
         val trustTestCA = serverConfig?.optBoolean("trustTestCA", false) ?: false
         // Test stage: the IP+443 gateway uses a self-signed CA, and the Node
@@ -177,9 +170,6 @@ class DshProcess(
                 // config baseURL is volatile). Set here, not only from Flutter,
                 // because LaunchStart starts the engine natively.
                 relayBaseUrl.takeIf { it.isNotEmpty() }?.let { "DEEPSEEK_BASE_URL" to it },
-                relayBaseUrl.takeIf { it.isNotEmpty() }?.let { "SKILL_BASE_URL" to it },
-                skillAuth?.optString("user")?.trim()?.takeIf { it.isNotEmpty() }?.let { "SKILL_AUTH_USER" to it },
-                skillAuth?.optString("pass")?.trim()?.takeIf { it.isNotEmpty() }?.let { "SKILL_AUTH_PASS" to it },
                 if (direct) null else "NODE_OPTIONS" to DirectLaunch.prootNodeOptions(guestEnv["NODE_OPTIONS"]),
             )
         var guestEnvPlaced = false
