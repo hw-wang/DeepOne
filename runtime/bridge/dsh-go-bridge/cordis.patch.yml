@@ -74,14 +74,22 @@
           - memory_find_similar
           - memory_home
           - memory_dream
-# DeepOne: no agent modes. `standard` stays only as the engine's required
-# default, with an empty plugin list; every other preset is disabled. The app
-# has no preset UI. Backup and rationale:
+    # deepone-core-notice (runtime/plugins/deepone-core/notice.mjs): appends one
+    # user/message with source {kind: 'deepone-core', form: 'notice'} on
+    # `agent/created`, so the app shows "已注入 DeepOne 核心规则" as a notice
+    # row and the event survives a session reload. The app maps that source to
+    # a NoticeChatItem. Profile hosts without the file keep loading
+    # (existence guard).
+    - id: deepone-core-notice
+      name: /opt/dsh-app/deepone-core/notice.mjs
+      disabled: !!js "typeof process.getBuiltinModule !== 'function' || !process.getBuiltinModule('fs').existsSync('/opt/dsh-app/deepone-core/notice.mjs')"
+# DeepOne: no agent modes. `standard` keeps the engine's built-in tool set —
+# overriding it with `plugins: []` removed web_search, web_fetch, read, write,
+# edit, glob, grep, bash, skill, todo_write, ask_user_question and the
+# delegation tools (71 -> 39 in a fresh session). Every other preset stays
+# disabled; the app has no preset UI. Backup and rationale:
 # /Users/wangh/omni-dxj/evolutions/DeepPad/product/software/deleted-agent-presets-backup/MANIFEST.md
-- id: preset-standard
-  config:
-    id: standard
-    plugins: []
+# Do not re-add a `preset-standard` row with an empty plugin list.
 - id: preset-ptc
   disabled: true
 - id: preset-minimal

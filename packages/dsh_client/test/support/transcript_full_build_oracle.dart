@@ -401,6 +401,10 @@ class ChatTranscript {
     for (final event in _log.values) {
       switch (event) {
         case UserMessageEvent(:final message):
+          if (message.source.isCoreNotice) {
+            items.add(NoticeChatItem(seq: event.seq, kind: 'core-rules', text: message.text));
+            break;
+          }
           if (!event.isHumanPrompt && !showSyntheticUserMessages) break;
           items.add(
             UserChatItem(

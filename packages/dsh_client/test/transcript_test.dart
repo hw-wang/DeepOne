@@ -63,6 +63,27 @@ void main() {
     expect(verbose.items.whereType<UserChatItem>(), hasLength(3));
   });
 
+  test('deepone-core notice source renders as a notice, not a user bubble', () {
+    final transcript = ChatTranscript();
+    transcript.apply(SessionLogEvent.fromJson({
+      'seq': 1,
+      'time': DateTime.utc(2026, 12, 9, 13, 30).millisecondsSinceEpoch,
+      'type': 'user/message',
+      'data': {
+        'id': 'notice-1',
+        'role': 'user',
+        'content': [
+          {'type': 'text', 'text': '已注入 DeepOne 核心规则'},
+        ],
+        'source': {'kind': 'deepone-core', 'form': 'notice'},
+      },
+    }));
+    final notice = transcript.items.single as NoticeChatItem;
+    expect(notice.kind, 'core-rules');
+    expect(notice.text, '已注入 DeepOne 核心规则');
+    expect(transcript.items.whereType<UserChatItem>(), isEmpty);
+  });
+
   test('live draft streams, then the durable message replaces it', () {
     final transcript = ChatTranscript();
     final events = follow('follow_reply_ok.jsonl');

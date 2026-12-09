@@ -198,6 +198,10 @@ class MessageSource {
 
   bool get isHuman => kind == 'user';
 
+  /// A plugin-injected notice marker (`deepone-core` / `form: notice`).
+  /// Rendered as a [NoticeChatItem], not a [UserChatItem].
+  bool get isCoreNotice => kind == 'deepone-core' && raw['form'] == 'notice';
+
   /// Client `requestId` of the prompt (`session/prompt`), echoed as `rpcId`.
   String? get requestId => asString(raw['rpcId']);
   String? get provider => asString(raw['provider']);

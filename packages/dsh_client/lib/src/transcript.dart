@@ -168,7 +168,8 @@ final class NoticeChatItem extends ChatItem {
 
   final int seq;
 
-  /// `error`, `aborted`, `blocked`, `max-tokens`, `retry`, `interrupted`.
+  /// `error`, `aborted`, `blocked`, `max-tokens`, `retry`, `interrupted`,
+  /// `core-rules`.
   final String kind;
   final String text;
   final LlmFailure? failure;
@@ -608,7 +609,7 @@ class _DurableFold {
 
   /// Whether [apply] can change what [build] gives for [event].
   static bool folds(SessionLogEvent event, bool showSyntheticUserMessages) => switch (event) {
-    UserMessageEvent() => event.isHumanPrompt || showSyntheticUserMessages,
+    UserMessageEvent() => event.isHumanPrompt || event.message.source.isCoreNotice || showSyntheticUserMessages,
     AssistantMessageEvent() ||
     ToolCallEvent() ||
     ToolResultEvent() ||
@@ -641,6 +642,10 @@ class _DurableFold {
   void apply(SessionLogEvent event) {
     switch (event) {
       case UserMessageEvent(:final message):
+        if (message.source.isCoreNotice) {
+          items.add(NoticeChatItem(seq: event.seq, kind: 'core-rules', text: message.text));
+          break;
+        }
         if (!event.isHumanPrompt && !showSyntheticUserMessages) break;
         if (event.isHumanPrompt) {
           _prompt = message.text;
