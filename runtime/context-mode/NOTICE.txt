@@ -1,14 +1,14 @@
-Context Mode (context-mode) 2.2.1
-==================================
+Context Mode (context-mode) 2.2.11
+===================================
 
 Upstream : https://github.com/mksglu/context-mode
-Package  : context-mode@2.2.1 (npm)
+Package  : context-mode@2.2.11 (npm)
 Author   : Mert Koseoglu
 License  : Elastic License 2.0 (see LICENSE in this directory)
 
 Vendored files
 --------------
-server.mjs    sha256 f5ae6e9ea401817aa3ae83e99a6150c4d474c24085e52f3c99f12720347efff8
+server.mjs    sha256 f6e7369d2e408cd7f2f1f8eac9b5241936cccb4d3b09375d7afd74170c4da10f
               (matches the upstream SHA256SUMS entry for server.mjs)
 package.json  upstream package metadata, unchanged
 LICENSE       upstream license text, unchanged
@@ -27,3 +27,8 @@ Context Mode is source-available under the Elastic License 2.0, not an OSI
 license. Redistributing it inside an APK is a distribution question for the
 product owner; this directory records the version and checksum so the
 decision and the shipped artifact stay traceable.
+
+Upgrade note (2026-12-09)
+-------------------------
+Upgraded from 2.2.1 to 2.2.11 (10 minor versions). Both versions have
+identical file structure and no breaking changes in the MCP protocol.
