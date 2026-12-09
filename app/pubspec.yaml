@@ -157,6 +157,9 @@ flutter:
           weight: 700
 
   assets:
+    # Compliance text and machine rules, hash-anchored by
+    # tooling/gen_compliance_assets.py (lib/state/compliance_gate.dart).
+    - assets/legal/
     - assets/licenses/streaming-asr-model-APACHE-2.0.txt
     # Full upstream WebRTC Android release notices, shown by LicenseRegistry.
     - assets/licenses/webrtc-150.7871.04.md

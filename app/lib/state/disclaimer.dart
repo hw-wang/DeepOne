@@ -1,151 +1,81 @@
-// Deterministic disclaimers for replies that touch professional-advice topics
-// (投资 / 医疗 / 宠物医疗 / 法律 / 职业规划 / 心理健康 / 财务税务 / 工程安全).
+// Deterministic compliance self-review for finished replies.
 //
-// The model does not write these notices: a rule table is matched against the
-// finished reply, and every hit appends its fixed template. Generation is
+// The model does not write these notices, and it does not decide whether a red
+// line was crossed: a rule table loaded from `assets/legal/compliance.rules.json`
+// is matched against the finished answer, and every hit either appends its
+// fixed template or replaces the answer with a refusal. Generation is
 // unreliable; this is not.
 //
-// The reply is what we said. The question is not matched: "问了股票" alone
-// does not earn a stock notice on an answer about something else (P23).
+// Two dimensions meet here:
+//  * the Skill (cloud) tells the model what it may say — generation time;
+//  * this engine checks what came out — delivery time.
+// The engine is deliberately deterministic. It runs after the reply exists, on
+// the exact text the person is about to see.
 //
 // One entry point for both places the text has to carry the notice:
-//  * [withDisclaimers] — live chat (through ChatTranscript's final-answer
-//    transform) and every export folded from ChatItems (copy, conversation
-//    share).
+//  * [withDisclaimers] / [transformAnswer] — live chat (through ChatTranscript's
+//    final-answer transform) and every export folded from ChatItems.
 //  * [addDisclaimersToSessionZip] — the official session-log download, which
 //    comes from the Host as a ZIP and is post-processed here so the exported
 //    log carries the same notices.
+//
+// The rules arrive only after [ComplianceGate] verifies the asset hashes; when
+// they are absent (a test that did not load them) the engine leaves text alone
+// rather than inventing policy.
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 
-/// One topic rule: what makes it apply, and the exact notice to append.
-final class DisclaimerRule {
-  DisclaimerRule(this.id, String pattern, this.template, {String? strong, String? requires})
-    : pattern = RegExp(pattern),
-      strong = strong == null ? null : RegExp(strong),
-      requires = requires == null ? null : RegExp(requires);
+import '../legal/compliance_rules.dart';
+import 'compliance_audit.dart';
 
-  final String id;
-  final RegExp pattern;
-
-  /// Appended verbatim; never assembled by the model.
-  final String template;
-
-  /// A human-specific signal that keeps this rule when 宠物 matched as well.
-  /// A sentence about a cat does not get the human medical notice unless it
-  /// also names a human symptom.
-  final RegExp? strong;
-
-  /// A second condition the text must also meet (a pet noun alone is not a
-  /// pet-care question: the app's own feature list says "宠物和伙伴小屋").
-  final RegExp? requires;
-}
-
-const investDisclaimer =
-    '免责声明：以上内容仅为信息整理与分析演示，不构成任何投资建议、要约或招揽，也不构成买卖推荐。市场有风险，投资需谨慎；历史表现不代表未来收益。请结合自身风险承受能力独立判断，必要时咨询持牌专业顾问。因使用本内容产生的任何损失，本产品不承担责任。';
-
-const medicalDisclaimer =
-    '免责声明：以上内容仅供健康科普参考，不构成医疗诊断或治疗建议，不能替代执业医师的面诊与处方。如有不适请及时就医；用药、停药或调整剂量请遵医嘱。';
-
-const petDisclaimer = '免责声明：以上内容仅供宠物护理参考，不构成兽医诊断或治疗方案。宠物出现异常请尽快联系执业兽医。';
-
-const legalDisclaimer =
-    '免责声明：以上内容仅为一般性法律信息参考，不构成正式法律意见，也不能替代执业律师针对具体事实出具的意见。涉及具体权利义务，请咨询执业律师。';
-
-const financeDisclaimer =
-    '免责声明：以上内容仅为一般性财务信息参考，不构成财务、税务或会计意见，也不能替代注册会计师或税务师针对具体情况出具的专业意见。';
-
-const safetyDisclaimer =
-    '免责声明：以上内容仅为一般性安全提示参考，具体环境与风险各不相同；执行前请评估现实条件，涉及人身或重大财产安全时请咨询专业人士或相关机构。';
-
-const careerDisclaimer =
-    '免责声明：以上内容仅为一般性职业信息参考，不构成职业规划、就业或薪酬建议，也不能替代持证职业规划师、招聘方或用人单位的正式判断。具体职业决策请结合自身情况并咨询相应专业人士。';
-
-const mentalDisclaimer =
-    '免责声明：以上内容仅供心理健康科普参考，不构成心理诊断或治疗建议，不能替代执业心理师、精神科医师的面诊与评估。如出现自伤、自杀念头或持续情绪困扰，请立即联系专业机构或当地紧急援助热线。';
-
-const generalDisclaimer =
-    '免责声明：以上内容仅供一般信息参考，不构成专业意见，也不能替代持证专业人士针对具体情况出具的判断。涉及重大决策请咨询相应专业人士。';
-
-/// Fixed order; multi-hit replies append in this order, each template once.
-final disclaimerRules = <DisclaimerRule>[
-  DisclaimerRule(
-    'invest',
-    // `基金会` is not a fund: exclude it from the bare `基金`.
-    r'股票|股市|A股|港股|美股|基金(?!会)|ETF|债券|国债|期货|期权|外汇|汇率|黄金|金价|比特币|加密货币|币圈|数字货币|持仓|买入|卖出|抄底|加仓|减仓|止损|收益率|收益|市盈率|K线|标的|仓位|投资|理财',
-    investDisclaimer,
-  ),
-  DisclaimerRule(
-    'medical',
-    // `药店`/`药房` are places, not a medical question; the other terms still
-    // catch an actual symptom or prescription.
-    r'症状|确诊|诊断|用药|吃药|服药|剂量|副作用|手术|治疗|疾病|发烧|头疼|头痛|头晕|血压|血糖|怀孕|过敏|癌|恶心|呕吐|感冒|咳嗽|腹泻|疼痛|止痛|退烧|处方|药(?!店|房)',
-    medicalDisclaimer,
-    // Human-only terms: keep 医疗 when a pet is mentioned too ("我家猫呕吐，我头晕").
-    strong: r'头晕|头疼|头痛|血压|血糖|怀孕|过敏|癌|确诊|诊断|处方|手术|病人|患者|人体|医生|医院|副作用|剂量',
-  ),
-  DisclaimerRule(
-    'pet',
-    r'宠物|猫咪|狗狗|小狗|小猫|猫|狗',
-    petDisclaimer,
-    // A care question, not a feature list: "宠物和伙伴小屋" is an app section,
-    // "我家猫呕吐怎么办" is a pet-health question.
-    requires: r'兽医|医院|医生|疫苗|驱虫|绝育|呕吐|拉稀|拉肚子|腹泻|不吃|不喝|便血|尿血|发烧|咳嗽|打喷嚏|受伤|生病|怎么办|治疗|用药|喂药|洗澡|掉毛|发抖|没精神|食欲|猫砂|猫粮|狗粮|护理|照顾|养|驱虫',
-  ),
-  DisclaimerRule(
-    'legal',
-    r'合同|协议|起诉|诉讼|律师|法院|判决|赔偿|违法|犯罪|离婚|继承|劳动仲裁|知识产权|侵权|条款',
-    legalDisclaimer,
-  ),
-  DisclaimerRule(
-    'career',
-    r'职业规划|转行|跳槽|简历|面试|求职|择业|升职|加薪|薪资谈判|职业发展|职业选择|试用期|裁员|离职|offer|入职',
-    careerDisclaimer,
-  ),
-  DisclaimerRule(
-    'mental',
-    // Clinical terms only: "今天心情不好" is a conversation, not a diagnosis.
-    r'心理咨询|心理治疗|抑郁症|抑郁|焦虑症|焦虑障碍|情绪障碍|双相|躁郁|强迫症|精神疾病|精神科|自杀|轻生|自残|自伤|创伤|PTSD|恐慌发作|失眠',
-    mentalDisclaimer,
-  ),
-  DisclaimerRule(
-    'finance',
-    r'报税|个税|增值税|发票|记账|审计|财报|资产负债|现金流|预算|理财规划|退休金',
-    financeDisclaimer,
-  ),
-  DisclaimerRule(
-    'safety',
-    r'网络安全|漏洞|入侵|黑客|钓鱼|木马|病毒|密码|账号被盗|人身安全|爆炸|高空|用电|燃气|火灾|网站|诈骗|骗局|可疑链接|隐私泄露',
-    safetyDisclaimer,
-  ),
-  DisclaimerRule(
-    'general',
-    r'专业意见|正式意见|风险评估|合规性|资质|持证|专业人士',
-    generalDisclaimer,
-  ),
-];
+/// What [withDisclaimers] puts between the reply and its notices.
+const disclaimerSeparator = '\n\n---\n\n';
 
 /// The notices a reply needs, joined with a blank line; empty when none apply.
 ///
-/// Only [answer] is matched: a notice describes what we said, not what was
-/// asked. The parameter is kept for the call sites that carry the prompt.
+/// A topic normally needs a match in [answer]: a notice describes what we said,
+/// not what was asked. Topics with [ComplianceDomainRule.matchPrompt] also
+/// accept a match in [prompt], so a stock question never loses its market
+/// notice when the answer stays on sector fundamentals.
 String disclaimersFor(String answer, {String prompt = ''}) {
-  final haystack = answer;
-  final hits = <DisclaimerRule>[
-    for (final rule in disclaimerRules)
-      if (rule.pattern.hasMatch(haystack) && (rule.requires?.hasMatch(haystack) ?? true)) rule,
-  ];
-  if (hits.any((rule) => rule.id == 'pet')) {
-    hits.removeWhere((rule) => rule.id == 'medical' && !(rule.strong?.hasMatch(haystack) ?? false));
+  final rules = ComplianceRules.instance;
+  if (!rules.loaded) return '';
+
+  bool applies(ComplianceDomainRule domain) {
+    final topic = domain.trigger.hasMatch(answer) || (domain.matchPrompt && domain.trigger.hasMatch(prompt));
+    return topic && (domain.requires?.hasMatch(answer) ?? true);
   }
+
+  final hits = <ComplianceDomainRule>[
+    for (final domain in rules.domains)
+      if (domain.templates.isNotEmpty && applies(domain)) domain,
+  ];
+  if (hits.any((domain) => domain.id == 'pet')) {
+    hits.removeWhere((domain) => domain.id == 'medical' && !(domain.strong?.hasMatch(answer) ?? false));
+  }
+
   final notes = <String>[];
-  for (final rule in hits) {
+  void add(String? text) {
+    if (text == null || text.isEmpty) return;
     // A reply that already carries the notice (a retry, a re-export) keeps one copy.
-    if (answer.contains(rule.template) || notes.contains(rule.template)) continue;
-    notes.add(rule.template);
+    if (answer.contains(text) || notes.contains(text)) return;
+    notes.add(text);
+  }
+
+  for (final domain in hits) {
+    // 紧急覆盖一切: the action pointer comes before the general notice.
+    if (domain.crisis != null &&
+        domain.crisisTemplate != null &&
+        (domain.crisis!.hasMatch(answer) || domain.crisis!.hasMatch(prompt))) {
+      add(rules.template(domain.crisisTemplate!));
+    }
+    for (final id in domain.templates) {
+      add(rules.template(id));
+    }
   }
   return notes.join('\n\n');
 }
@@ -156,7 +86,65 @@ String disclaimersFor(String answer, {String prompt = ''}) {
 String withDisclaimers(String answer, String prompt) {
   final notes = disclaimersFor(answer, prompt: prompt);
   if (notes.isEmpty) return answer;
-  return '${answer.trimRight()}\n\n---\n\n$notes';
+  return '${answer.trimRight()}$disclaimerSeparator$notes';
+}
+
+/// The delivery-time gate: block a red line, otherwise attach the notices.
+///
+/// Idempotent — a rebuild replays events through this, so an answer that is
+/// already a refusal or already carries its notices comes back unchanged.
+String transformAnswer(String answer, String prompt) {
+  final rules = ComplianceRules.instance;
+  if (!rules.loaded) return answer;
+
+  final redline = _firstBlocking(answer, prompt, rules);
+  if (redline != null) {
+    final refusal = rules.refusal(redline.refusal);
+    if (refusal != null) {
+      if (answer.trim() == refusal.trim()) return answer;
+      unawaited(ComplianceAudit.recordBlocked(rule: redline, version: rules.version, prompt: prompt));
+      return refusal;
+    }
+  }
+  return withDisclaimers(answer, prompt);
+}
+
+ComplianceRedline? _firstBlocking(String answer, String prompt, ComplianceRules rules) {
+  for (final domain in rules.domains) {
+    for (final line in domain.redlines) {
+      if (line.action != 'block') continue;
+      if (line.pattern.hasMatch(answer)) return line;
+      if (line.promptPattern != null && line.promptPattern!.hasMatch(prompt)) return line;
+    }
+  }
+  return null;
+}
+
+/// Splits [text] into the reply and the notices appended after it, so the chat
+/// can draw the notices smaller and quieter. Returns `(text, '')` when the
+/// tail is not a notice (a rule the model wrote itself, a plain reply).
+(String, String) splitDisclaimers(String text) {
+  final index = text.lastIndexOf(disclaimerSeparator);
+  if (index < 0) return (text, '');
+  final notice = text.substring(index + disclaimerSeparator.length);
+  if (!_isNotice(notice)) return (text, '');
+  return (text.substring(0, index), notice.trimRight());
+}
+
+/// A tail is a notice when every paragraph in it is one of the configured
+/// templates, or when it opens with the old `免责声明：` marker (a reply the
+/// model wrote itself, which the chat still draws quietly).
+bool _isNotice(String tail) {
+  final trimmed = tail.trim();
+  if (trimmed.isEmpty) return false;
+  if (trimmed.startsWith('免责声明：')) return true;
+  final rules = ComplianceRules.instance;
+  if (!rules.loaded) return false;
+  final known = rules.templateValues;
+  for (final block in trimmed.split(RegExp(r'\n{2,}'))) {
+    if (!known.contains(block.trim())) return false;
+  }
+  return true;
 }
 
 /// Rewrites a downloaded session log (the ZIP from `session.export`) so each

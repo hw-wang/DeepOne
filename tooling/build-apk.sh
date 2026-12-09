@@ -141,6 +141,15 @@ if ((dry)); then
   exit 0
 fi
 
+# Compliance assets and their compiled anchor must agree before every build.
+# `--check` is read-only; a drift regenerates the manifest and the Dart anchor
+# (generated files, never hand-written). A structural error still exits non-zero
+# and stops the build.
+python3 -I "$ROOT/tooling/gen_compliance_assets.py" --check || {
+  echo "build-apk: compliance assets out of sync; regenerating" >&2
+  python3 -I "$ROOT/tooling/gen_compliance_assets.py"
+}
+
 # Check every selected flavor before starting any build or writing build config.
 # Debug/profile may intentionally exercise UI without a bundled runtime.
 if [[ $mode == release ]]; then

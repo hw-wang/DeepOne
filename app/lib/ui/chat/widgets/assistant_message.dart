@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../l10n/l10n.dart';
 import '../../../speech/read_aloud.dart';
+import '../../../state/disclaimer.dart' show splitDisclaimers;
 import '../../speech/speech_ui.dart';
 import '../../common/expand_reveal.dart';
 import '../../common/typing_indicator.dart';
@@ -155,14 +156,23 @@ class _AssistantMessageState extends State<AssistantMessage> {
       // Selection is the message's own (MessageSelection around the text).
       // repairBareViews: a model that forgets the ```dsh-ui fence still gets
       // its view drawn instead of a wall of JSON.
-      _body = MarkdownBody(
-        text: text,
+      // The notices [withDisclaimers] appended are drawn apart from the prose:
+      // smaller and muted, so they take little room and do not read as content.
+      final (prose, notice) = splitDisclaimers(text);
+      final markdown = MarkdownBody(
+        text: prose,
         streaming: streaming,
         reveal: reveal,
         selectable: false,
         repairBareViews: true,
         replyTypography: true,
       );
+      _body = notice.isEmpty
+          ? markdown
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [markdown, _DisclaimerNote(notice: notice)],
+            );
       _bodyText = text;
       _bodyStreaming = streaming;
       _bodyReveal = reveal;
@@ -587,6 +597,41 @@ class _StallDotState extends State<_StallDot> with SingleTickerProviderStateMixi
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// 免责声明：和正文分开画的一小段灰字。
+///
+/// 它是固定模板，不是推理内容。小一号、用次要色、上面一条发丝线隔开，就够
+/// 认出边界，又不占地方。不用斜体：中文斜体是合成倾斜，观感差，缩小加降色
+/// 已经能把层级拉开。
+class _DisclaimerNote extends StatelessWidget {
+  const _DisclaimerNote({required this.notice});
+
+  final String notice;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final themeStyle = DshThemeStyle.of(context);
+    final color =
+        themeStyle.onAssistantBubble?.withValues(alpha: 0.72) ?? theme.colorScheme.onSurfaceVariant;
+    // 0.75 × 正文 16 = 12：与 bodySmall 同档，但跟着用户的正文行高和阅读字体。
+    final base = AppType.chatBody(context, scale: 0.75, color: color);
+    final style = themeStyle.components.useReadingFontForReply
+        ? themeStyle.readingTextStyle(base)
+        : base;
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(height: 1, color: theme.colorScheme.outlineVariant.withValues(alpha: 0.6)),
+          const SizedBox(height: 6),
+          Text(notice, style: style),
+        ],
       ),
     );
   }

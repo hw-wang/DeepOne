@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "complianceVersion": "2026.12.1",
+  "doc": {
+    "file": "compliance.md",
+    "sha256": "a5d6ea98a87a93a3416ac9b35285f83375a465e265d67df2c9bc792cc8d5d34d",
+    "bytes": 41456
+  },
+  "rules": {
+    "file": "compliance.rules.json",
+    "sha256": "ed540baf4834baf72ab45966087d9a96299ff7af193c53ca2525eb8b4fc294fc",
+    "bytes": 16774
+  }
+}

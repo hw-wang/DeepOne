@@ -15,11 +15,13 @@ import 'feel/feel.dart';
 import 'launch/launch_state.dart';
 import 'links/page_links.dart' show registerPageLink, tavernPageLink;
 import 'runtime/local_paths.dart';
+import 'state/compliance_gate.dart';
 import 'state/locale_state.dart';
 import 'themes/preinstalled_themes.dart';
 import 'ui/common/third_party_licenses.dart';
 import 'ui/fx/metal/metal_shader.dart';
 import 'ui/fx/waves/distortion_wave.dart';
+import 'ui/legal/compliance_blocked_page.dart';
 import 'ui/settings/font_licenses.dart';
 import 'ui/tavern/tavern_home_page.dart';
 import 'ui/theme/theme.dart';
@@ -33,6 +35,14 @@ Future<void> _startApp() async {
   // Deployment settings first: endpoints, CA trust and the pre-install mode
   // come from assets/config/server.json, and nothing may read them before it.
   await ServerConfig.load();
+  // Compliance assets must match the anchor compiled into this build. A
+  // mismatch is fail-closed: a read-only screen that can show the document
+  // and export a diagnostic, but cannot produce a model answer.
+  await ComplianceGate.instance.verify();
+  if (!ComplianceGate.instance.isValid) {
+    runApp(ProviderScope(child: ComplianceBlockedApp(check: ComplianceGate.instance.check!)));
+    return;
+  }
   // Test stage: trust the self-signed CA of the IP+443 gateway before any
   // request leaves the app. Off unless the config file says otherwise.
   await _trustTestCertificateIfEnabled();
@@ -66,8 +76,7 @@ Future<void> _startApp() async {
 Future<void> _trustTestCertificateIfEnabled() async {
   if (!ServerConfig.trustTestCA) return;
   final pem = await rootBundle.loadString('assets/certs/deepone_test_ca.crt');
-  final context = SecurityContext(withTrustedRoots: true)
-    ..setTrustedCertificatesBytes(utf8.encode(pem));
+  final context = SecurityContext(withTrustedRoots: true)..setTrustedCertificatesBytes(utf8.encode(pem));
   HttpOverrides.global = _TrustingHttpOverrides(context);
 }
 
