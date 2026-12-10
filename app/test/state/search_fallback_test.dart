@@ -1,17 +1,24 @@
 import 'package:dsh_app/config/endpoints.dart';
 import 'package:dsh_app/state/search_fallback.dart';
+import 'package:dsh_client/dsh_client.dart' show SettingsOp;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('web ops point the built-in search at the free provider', () {
+  test('web ops point the built-in search at the new Search API by default', () {
     expect(webSearchFallbackOps(const {}).map((op) => op.toJson()), [
-      {'op': 'set', 'path': ['searchProvider'], 'value': 'ddg'},
-      {'op': 'set', 'path': ['fetchProvider'], 'value': 'http'},
+      {'op': 'set', 'path': ['searchProvider'], 'value': 'deepseek-search-api'},
+      {'op': 'set', 'path': ['fetchProvider'], 'value': 'deepseek-fetch-api'},
     ]);
     expect(
-      webSearchFallbackOps(const {'searchProvider': 'ddg', 'fetchProvider': 'http'}),
+      webSearchFallbackOps(const {'searchProvider': 'deepseek-search-api', 'fetchProvider': 'deepseek-fetch-api'}),
       isEmpty,
     );
+  });
+
+  test('a stored provider choice is never rewritten', () {
+    expect(webSearchFallbackOps(const {'searchProvider': 'ddg'}), [
+      isA<SettingsOp>().having((op) => op.path, 'path', ['fetchProvider']),
+    ]);
   });
 
   test('free ops enable the chain, not just its order', () {
@@ -42,7 +49,7 @@ void main() {
     expect(freeSearchFallbackOps(value), isEmpty);
   });
 
-  test('a different engine order is rewritten', () {
+  test('a stored engine order is never rewritten', () {
     final value = <String, Object?>{
       'allowedEngines': [...searchFallbackEngines],
       'chainEnabled': [...searchFallbackEngines],
@@ -52,7 +59,6 @@ void main() {
     final ops = freeSearchFallbackOps(value);
     expect(ops.map((op) => op.path), [
       ['provider'],
-      ['fallbackOrder'],
       ['fetchProviderTakeover'],
     ]);
   });

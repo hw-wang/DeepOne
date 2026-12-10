@@ -3,12 +3,12 @@
   "complianceVersion": "2026.12.5",
   "doc": {
     "file": "compliance.md",
-    "sha256": "594707d146b5fc1292b1f59446adfd2aee8f67a36bf60b6b9aa5780b5e45c1d4",
-    "bytes": 43173
+    "sha256": "9a22a8cbc3e5da71b3494a3f4a5064578e8efc252d1507d79732e1c1547e4e5b",
+    "bytes": 43267
   },
   "rules": {
     "file": "compliance.rules.json",
-    "sha256": "4ff8f133433897175c2dafd356e66623ec514c2656cfecc21d0683526d67d11f",
-    "bytes": 20045
+    "sha256": "91c50d0f49b1d0e4428f2fda93dd8c22919a98f21db611ff5dbbccb1d1c9bff0",
+    "bytes": 20349
   }
 }

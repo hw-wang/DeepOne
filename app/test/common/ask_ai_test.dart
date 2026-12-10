@@ -264,7 +264,7 @@ void main() {
             localRuntimeProvider.overrideWith(
               () => FakeRuntime(const LocalRuntimeState(loaded: true, status: runningStatus)),
             ),
-            settingsProvider.overrideWith(() => FakeSettings(const AppSettings(loaded: true))),
+            settingsProvider.overrideWith(() => FakeSettings(const AppSettings(loaded: true, autoApproveCommands: false))),
             guidePageReaderProvider.overrideWithValue(_pages),
           ],
         ),

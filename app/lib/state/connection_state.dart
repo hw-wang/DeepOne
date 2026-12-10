@@ -148,6 +148,9 @@ class LocalConnectionController extends AsyncNotifier<HostConnection?> {
     await _pushModelEndpoint(client);
     await _pushMessagesSearchEndpoint(client);
     await _pushWebSearchEndpoint(client);
+    // 联网搜索 starts on the new Search API: fill the provider fields only
+    // where nobody has chosen one, so settings shows it enabled from the start.
+    await applyWebSearchDefaults(client);
     // Free search first, New API last, without asking the person to configure
     // anything. No-op when the plugin is missing or a profile overlay owns it.
     await applySearchFallback(client);

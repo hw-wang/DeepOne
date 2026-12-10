@@ -19,6 +19,7 @@ final class ComplianceRedline {
     required this.action,
     required this.pattern,
     this.promptPattern,
+    this.ignoreWhen,
     this.refusal,
     this.always = false,
   });
@@ -33,6 +34,11 @@ final class ComplianceRedline {
 
   /// Some red lines are established by the question alone ("推荐一只股票").
   final RegExp? promptPattern;
+
+  /// A hit is skipped when the clause around it matches this pattern: a
+  /// quoted institution's target price is public information, not the
+  /// assistant's own recommendation.
+  final RegExp? ignoreWhen;
   final String? refusal;
 
   /// Evaluate this red line even when its domain's trigger is absent. Used by
@@ -195,6 +201,7 @@ final class ComplianceRules {
               action: action as String,
               pattern: RegExp(pattern),
               promptPattern: line['promptPattern'] is String ? RegExp(line['promptPattern'] as String) : null,
+              ignoreWhen: line['ignoreWhen'] is String ? RegExp(line['ignoreWhen'] as String) : null,
               refusal: line['refusal'] is String ? line['refusal'] as String : null,
               always: line['always'] == true,
             ),

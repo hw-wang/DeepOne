@@ -169,12 +169,14 @@ List<_Hit> _scanHits(String answer, String prompt, ComplianceRules rules) {
       if (!active) continue;
       for (final m in line.pattern.allMatches(answer)) {
         if (_immune(answer, m.start, m.end)) continue;
+        if (_ignored(line, answer, m.start, m.end)) continue;
         hits.add(_Hit(line, _HitSource.answer, m.start, m.end));
       }
       final promptPattern = line.promptPattern;
       if (promptPattern != null) {
         for (final m in promptPattern.allMatches(prompt)) {
           if (_immune(prompt, m.start, m.end)) continue;
+          if (_ignored(line, prompt, m.start, m.end)) continue;
           hits.add(_Hit(line, _HitSource.prompt, m.start, m.end));
         }
       }
@@ -247,6 +249,16 @@ bool _immune(String text, int start, int end) {
     if (post.startsWith(token)) return true;
   }
   return false;
+}
+
+/// True when the clause around the hit is a quoted attribution or a
+/// definition ("高盛目标价 280" / "目标价是什么意思"), which a red line may
+/// list in `ignoreWhen`. The clause is the same span [redact] would replace.
+bool _ignored(ComplianceRedline rule, String text, int start, int end) {
+  final ignore = rule.ignoreWhen;
+  if (ignore == null) return false;
+  final (from, to) = _clauseSpan(text, start, end);
+  return ignore.hasMatch(text.substring(from, to));
 }
 
 /// Replace each offending clause with [redactionPlaceholder]; keep everything

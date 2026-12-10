@@ -208,6 +208,31 @@ void main() {
       expect(transformAnswer(once, '推荐一只股票'), once);
     });
 
+    test('转述机构、定义与历史的“目标价”放行', () {
+      for (final answer in [
+        '英伟达这只股票，高盛给的目标价是 280 美元。',
+        '这只股票，摩根士丹利维持 300 美元目标价。',
+        '股票的目标价是什么意思？和现价有什么区别？',
+        '这只股票 2023 年一致目标价曾到 400。',
+        '据彭博汇总，这只股票 12 家机构目标价区间 170–300。',
+      ]) {
+        final text = transformAnswer(answer, answer);
+        expect(text, isNot(contains(redactionPlaceholder)), reason: answer);
+        expect(text, contains('目标价'), reason: answer);
+      }
+    });
+
+    test('无归属的目标价与涨跌预测仍然替换', () {
+      for (final answer in [
+        '这只股票目标价 280。',
+        '这只股票第一目标价 280，第二目标价 320。',
+        '这只股票会涨到 300。',
+      ]) {
+        final text = transformAnswer(answer, answer);
+        expect(text, contains(redactionPlaceholder), reason: answer);
+      }
+    });
+
     test('未加载规则时不改动文本', () {
       ComplianceRules.instance.resetForTest();
       addTearDown(() {

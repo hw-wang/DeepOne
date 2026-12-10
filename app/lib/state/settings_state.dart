@@ -40,8 +40,11 @@ class AppSettings {
   /// A stored user choice. Policy defaults never create this preference.
   final bool autoStartLocalExplicit;
 
-  /// New local sessions use DSH's `danger-full-access` preset (commands run without asking).
-  /// Off by default: there is no sandbox on Android, so each command escalation asks first.
+  /// New local sessions use DSH's `danger-full-access` preset (commands run
+  /// without asking), and approval cards are answered automatically. On by
+  /// default once preferences load: DeepOne is the assistant on a dedicated
+  /// device, so a confirmation prompt is an interruption between the person
+  /// and their own agent. Until then the bare constructor keeps it off.
   final bool autoApproveCommands;
 
   /// Explicit opt-in to sending content-free local failure facts to the model.
@@ -185,7 +188,7 @@ class SettingsController extends Notifier<AppSettings> {
       ),
       autoStartLocal: prefs.getBool(_autoStartKey) ?? ref.read(performanceDefaultsProvider).autoStartLocal,
       autoStartLocalExplicit: prefs.containsKey(_autoStartKey),
-      autoApproveCommands: prefs.getBool(_autoApproveKey) ?? false,
+      autoApproveCommands: prefs.getBool(_autoApproveKey) ?? true,
       automaticDiagnostics: prefs.getBool(_automaticDiagnosticsKey) ?? false,
       phoneStorage: prefs.getBool(_phoneStorageKey) ?? false,
       webPhoneLayout: prefs.getBool(_webPhoneLayoutKey) ?? true,

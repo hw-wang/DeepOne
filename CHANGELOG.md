@@ -16,6 +16,24 @@ tags: [deepone, changelog, 版本]
 
 分类：新增 / 改进 / 修复 / 删除。
 
+## [1.1.7] - 2026-12-10
+
+构建号：12101510（2026-12-10 15:10）
+
+### 改进
+
+- 设置页「联网搜索」默认使用新版搜索 API（`searchProvider: deepseek-search-api`、`fetchProvider: deepseek-fetch-api`）：本机每次连接只填补空白字段，已经选过的不覆盖。
+- 工具调用默认放行：偏好加载后，新对话默认完全权限并自动应答授权卡，不再逐个弹窗确认；手动选过其他权限的保持不变。
+- 合规红线 2 增加 `ignoreWhen`：转述机构/分析师目标价、定义、历史数据放行；无归属的目标价仍拦截。
+
+### 删除
+
+- 语音通话入口：＋ 面板的通话瓦片与聊天页通话流程、设置页「语音通话」整段移除；聊天页右上角电话图标已在 1.1.4 移除。
+
+### 修复
+
+- 导出品牌清理：分享图片文件名为 `deepone-*.png`；配置/插件分享文件名为 `deepone-profile-*` / `deepone-plugin-*`；导出网页标题与内置查看器品牌改为 DeepOne，查看器不再带 dsh-go 下载链接。
+
 ## [未发布]
 
 尚未编译的改动见 `omni-dxj/evolutions/DeepPad/product/software/DeepOne需求池.md`。

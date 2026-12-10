@@ -4,7 +4,7 @@
 // to answer on a mismatch; regenerate through the build, never by hand.
 
 const String complianceVersion = '2026.12.5';
-const String complianceDocSha256 = '594707d146b5fc1292b1f59446adfd2aee8f67a36bf60b6b9aa5780b5e45c1d4';
-const String complianceRulesSha256 = '4ff8f133433897175c2dafd356e66623ec514c2656cfecc21d0683526d67d11f';
-const int complianceDocBytes = 43173;
-const int complianceRulesBytes = 20045;
+const String complianceDocSha256 = '9a22a8cbc3e5da71b3494a3f4a5064578e8efc252d1507d79732e1c1547e4e5b';
+const String complianceRulesSha256 = '91c50d0f49b1d0e4428f2fda93dd8c22919a98f21db611ff5dbbccb1d1c9bff0';
+const int complianceDocBytes = 43267;
+const int complianceRulesBytes = 20349;

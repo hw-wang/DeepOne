@@ -27,12 +27,13 @@ const freeSearchPackage = 'dsh-free-search';
 /// is a one-line change in endpoints.dart.
 String get searchToolsUrl => '${apiBaseUrl.replaceAll(RegExp(r'/+$'), '')}/tools/search';
 
-/// `web` edits: point the built-in web_search at the free-search provider and
-/// keep fetch on the built-in HTTP provider — only where the person (or the
-/// host's own defaults) has not already chosen.
+/// `web` edits: point the built-in web_search at the new Search API provider
+/// and fetch at the new Fetch API provider — only where the person (or the
+/// host's own defaults) has not already chosen. On by default: 联网搜索 is a
+/// core capability, not something to discover in settings first.
 List<SettingsOp> webSearchFallbackOps(Map<String, Object?> value) => [
-  if (_blank(value['searchProvider'])) SettingsOp.set(const ['searchProvider'], 'ddg'),
-  if (_blank(value['fetchProvider'])) SettingsOp.set(const ['fetchProvider'], 'http'),
+  if (_blank(value['searchProvider'])) SettingsOp.set(const ['searchProvider'], 'deepseek-search-api'),
+  if (_blank(value['fetchProvider'])) SettingsOp.set(const ['fetchProvider'], 'deepseek-fetch-api'),
 ];
 
 /// `web-search-free` edits: fill in the free engines and the New API tools URL
@@ -63,6 +64,20 @@ bool _blank(Object? value) => switch (value) {
   List<Object?> list => list.isEmpty,
   _ => false,
 };
+
+/// Writes the web-search provider defaults when nobody has chosen one. Runs on
+/// every local connect and only fills blank fields; a stored choice stays.
+Future<void> applyWebSearchDefaults(DshClient client) async {
+  try {
+    final web = await client.settingsSection('web');
+    if (web == null || !web.writable) return;
+    final webOps = webSearchFallbackOps(web.value);
+    if (webOps.isEmpty) return;
+    await client.mutateSettings('web', webOps, expectedRevision: web.revision);
+  } catch (_) {
+    // An overlay owns the field; an older bridge may not offer it either.
+  }
+}
 
 /// Makes free-search the first provider and the New API the last resort,
 /// without the person touching any setting.
@@ -98,17 +113,6 @@ Future<void> applySearchFallback(DshClient client) async {
     } catch (_) {
       return;
     }
-  }
-
-  try {
-    final web = await client.settingsSection('web');
-    if (web == null || !web.writable) return;
-    final webOps = webSearchFallbackOps(web.value);
-    if (webOps.isEmpty) return;
-    await client.mutateSettings('web', webOps, expectedRevision: web.revision);
-  } catch (_) {
-    // An overlay owns the field; the plugin will reclaim it at runtime only
-    // when the host's own defaults allow that, which is out of our hands.
   }
 }
 

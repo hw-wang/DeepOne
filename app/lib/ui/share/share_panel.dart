@@ -518,7 +518,7 @@ class SharePanelModel extends ChangeNotifier {
       tools: _privacy.tools,
       images: _privacy.images,
       now: _clock(),
-      app: 'dsh-go ${AppInfo.version.split('+').first}',
+      app: 'DeepOne ${AppInfo.version.split('+').first}',
     );
     final built = ShareBuild(share, export.file(share), assets: {for (final a in export.assets) a.id: a});
     // Changed while building: the newer request answers.

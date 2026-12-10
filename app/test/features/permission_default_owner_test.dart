@@ -18,9 +18,12 @@ import '../chat/support/harness.dart';
 import '../plugins/support/fake_plugin_host.dart';
 import '../shell/golden_harness.dart' show FakeRuntime, runningStatus;
 
-class _RestoreSettings extends SettingsController {
+class _FixedSettings extends SettingsController {
+  _FixedSettings(this.auto);
+  final bool auto;
+
   @override
-  AppSettings build() => const AppSettings(autoApproveCommands: true);
+  AppSettings build() => AppSettings(loaded: true, autoApproveCommands: auto);
 }
 
 void main() {
@@ -34,7 +37,9 @@ void main() {
       testWidgets('permission default confirmation: $surface / $scenario', (tester) async {
         final restoreLocal = scenario == 'restore local';
         final preset = restoreLocal ? 'workspace-write' : 'danger-full-access';
-        SharedPreferences.setMockInitialValues({if (restoreLocal) 'auto_approve_commands': true});
+        // Store the pre-change default explicitly: the app's default is now
+        // full access, and this test is about keeping a stored choice.
+        SharedPreferences.setMockInitialValues({'auto_approve_commands': restoreLocal});
         usePhoneView(tester);
         final remoteCarrier = FakePluginCarrier();
         final localCarrier = FakePluginCarrier();
@@ -75,7 +80,7 @@ void main() {
                 ? const PermissionPage()
                 : const Scaffold(body: SessionPermissionPage(sessionId: 's1')),
             overrides: [
-              if (restoreLocal) settingsProvider.overrideWith(_RestoreSettings.new),
+              settingsProvider.overrideWith(() => _FixedSettings(restoreLocal)),
               sessionModesProvider.overrideWith((ref, id) => SessionModes(preset: preset)),
               activeConnectionProvider.overrideWith((ref) {
                 final host = ref.watch(activeHostProvider);
