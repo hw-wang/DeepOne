@@ -30,6 +30,9 @@ class CommandRow extends StatelessWidget {
         : (text == null || text.isEmpty)
         ? (notice.success ? l10n.commonCompleted : l10n.chatCommandFailed)
         : commandResultCopy(notice) ?? text;
+    // 权限切换只在结果行显示中文（「已切换为完全权限」）；原始指令
+    // `/permission danger-full-access` 是英文，不给人看。
+    final showLine = notice.name != 'permission';
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
@@ -50,21 +53,22 @@ class CommandRow extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 // 指令行与 24 的图形块竖直居中。
-                SizedBox(
-                  height: StreamRow.lead,
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      notice.line,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppType.mono(size: 13, height: 1.35, color: colors.onSurfaceVariant),
+                if (showLine)
+                  SizedBox(
+                    height: StreamRow.lead,
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        notice.line,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppType.mono(size: 13, height: 1.35, color: colors.onSurfaceVariant),
+                      ),
                     ),
                   ),
-                ),
                 if (result != null)
                   Padding(
-                    padding: const EdgeInsets.only(top: 2),
+                    padding: EdgeInsets.only(top: showLine ? 2 : 1),
                     child: SelectableText(
                       result,
                       style: StreamRow.detail(context)?.copyWith(height: 1.45, color: failed ? dsh.danger : null),

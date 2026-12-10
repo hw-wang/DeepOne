@@ -1654,6 +1654,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     // one fix rather than a blank list.
     final idleBlank =
         idle != null && sessionId != null && ref.watch(chatProvider(sessionId).select((s) => s.items.isEmpty));
+    // A conversation with no messages yet (a brand-new chat, or a session
+    // created before its first send): show the empty page — and with it the
+    // 「已注入 DeepOne 核心规则」banner — instead of a blank list. During engine
+    // startup the body was blank here, so the banner never appeared; routing
+    // an empty conversation to the empty page fixes that.
+    final blankSession =
+        sessionId != null && ref.watch(chatProvider(sessionId).select((s) => s.items.isEmpty && !s.running));
 
     // 只盯顶栏 / 输入条需要的几个字段:流式增量不重建整页。
     final chat = sessionId == null
@@ -1921,56 +1928,78 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
               children: [
                 LayoutId(
                   id: _Slot.body,
-                  child: sessionId == null || idleBlank
-                      ? Padding(
-                          padding: EdgeInsets.only(top: headerHeight, bottom: _ChatLayout.overlap),
-                          child: Align(
-                            alignment: const Alignment(0, -0.25),
-                            child: SingleChildScrollView(
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  // The on-device engine stopped on its
-                                  // own (a remote host has its own errors).
-                                  if (failureCard) const EngineFailureCard(padding: EdgeInsets.fromLTRB(16, 0, 16, 20)),
-                                  ChatEmptyState(
-                                    connected: connected,
-                                    // DeepPad: no example cards and no rotating
-                                    // tip line on the start page.
-                                    suggestions: const [],
-                                    tips: const [],
-                                    connecting: connAsync.isLoading,
-                                    starting: starting,
-                                    tidying: tidying,
-                                    idle: idle,
-                                    onReconnect: connAsync.hasError && !connAsync.isLoading && !failureCard
-                                        ? _reconnect
-                                        : null,
-                                    onSuggestion: _onSuggestion,
-                                    options: NewChatOptions(
-                                      folderLabel: !hasFolders
-                                          ? null
-                                          : newFolder == null
-                                          ? context.l10n.shellFolders
-                                          : context.l10n.shellFolderLabel(newFolder.name),
-                                      onFolder: hasFolders ? _pickNewChatFolder : null,
-                                    ),
-                                    workspace: workspace != null
-                                        ? workspaceTitle(workspace)
-                                        : inHostDefault
-                                        ? context.l10n.viewEmptyHostDefaultDirectory
-                                        : null,
-                                    onWorkspace: () => showWorkspaceSheet(
-                                      context,
-                                      onManage: () =>
-                                          Navigator.of(context)
-                                              .push(MaterialPageRoute<void>(builder: (_) => const WorkspacesPage())),
+                  child: sessionId == null || idleBlank || blankSession
+                      ? Stack(
+                          children: [
+                            Positioned.fill(
+                              child: Padding(
+                                padding: EdgeInsets.only(top: headerHeight, bottom: _ChatLayout.overlap),
+                                child: Align(
+                                  alignment: const Alignment(0, -0.25),
+                                  child: SingleChildScrollView(
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        // The on-device engine stopped on its
+                                        // own (a remote host has its own errors).
+                                        if (failureCard)
+                                          const EngineFailureCard(padding: EdgeInsets.fromLTRB(16, 0, 16, 20)),
+                                        ChatEmptyState(
+                                          connected: connected,
+                                          // DeepPad: no example cards and no rotating
+                                          // tip line on the start page.
+                                          suggestions: const [],
+                                          tips: const [],
+                                          connecting: connAsync.isLoading,
+                                          starting: starting,
+                                          tidying: tidying,
+                                          idle: idle,
+                                          onReconnect: connAsync.hasError && !connAsync.isLoading && !failureCard
+                                              ? _reconnect
+                                              : null,
+                                          onSuggestion: _onSuggestion,
+                                          options: NewChatOptions(
+                                            folderLabel: !hasFolders
+                                                ? null
+                                                : newFolder == null
+                                                ? context.l10n.shellFolders
+                                                : context.l10n.shellFolderLabel(newFolder.name),
+                                            onFolder: hasFolders ? _pickNewChatFolder : null,
+                                          ),
+                                          workspace: workspace != null
+                                              ? workspaceTitle(workspace)
+                                              : inHostDefault
+                                              ? context.l10n.viewEmptyHostDefaultDirectory
+                                              : null,
+                                          onWorkspace: () => showWorkspaceSheet(
+                                            context,
+                                            onManage: () => Navigator.of(context)
+                                                .push(MaterialPageRoute<void>(builder: (_) => const WorkspacesPage())),
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                ],
+                                ),
                               ),
                             ),
-                          ),
+                            // 「已注入 DeepOne 核心规则」:网关在每次请求前把产品规则
+                            // 拼进首个 system 消息,App 看不到那一段。这里只在空
+                            // 对话页做一条提示,不写 Session、不进上下文。
+                            // 不跟 connected:引擎「正在启动」时连接还没就绪,但规则
+                            // 一旦发出就会注入,提示照常显示,避免新对话里一闪就没。
+                            Positioned(
+                              top: headerHeight + 6,
+                              left: ChatEmptyState.sideMargin,
+                              right: ChatEmptyState.sideMargin,
+                              child: Center(
+                                child: ConstrainedBox(
+                                  constraints: const BoxConstraints(maxWidth: ChatEmptyState.maxWidth),
+                                  child: const _CoreRulesBanner(),
+                                ),
+                              ),
+                            ),
+                          ],
                         )
                       : _ChatTextScale(
                           child: MediaCardActions(
@@ -2533,6 +2562,47 @@ class _BalanceBannerSlot extends ConsumerWidget {
     final show = ref.watch(balanceProvider.select((b) => b.showBanner));
     if (!show) return const SizedBox(width: double.infinity);
     return const Padding(padding: EdgeInsets.only(bottom: 8), child: LowBalanceBanner());
+  }
+}
+
+/// 空对话页顶部的「已注入 DeepOne 核心规则」提示。
+///
+/// 产品规则由网关在每次请求前拼进首个 system 消息,App 看不到那段文本。
+/// 这条只作说明:不写 Session、不进上下文,离开空对话页即消失。
+class _CoreRulesBanner extends StatelessWidget {
+  const _CoreRulesBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final dsh = DshColors.of(context);
+    final text = AppLocale.isEnglish ? 'DeepOne core rules injected' : '已注入 DeepOne 核心规则';
+    return IgnorePointer(
+      child: DecoratedBox(
+        decoration: ShapeDecoration(
+          color: Color.alphaBlend(dsh.infoContainer.withValues(alpha: 0.9), theme.colorScheme.surface),
+          shape: AppShape.pill,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(AppIcons.info, size: 15, color: dsh.info),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  text,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(color: dsh.onInfoContainer),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 
