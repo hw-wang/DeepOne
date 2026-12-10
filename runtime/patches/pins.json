@@ -3,15 +3,15 @@
     "attachment-direct-boundary.diff": {
       "0.2.2-rc.1": {
         "node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js": {
-          "after": "3c17ef1ee80f8e1c9dc9229df4dd680e63387af750a4d26c3d9d056841e2911d",
-          "before": "d530f581e816f0238f454388bcedb1541f98692286efbc3dbed7bd8b3e154d44"
+          "after": "ad4d9f52f31bf6e8b26a73719a304f7b323840de29aeb1e6b09e7ebd83fe1f3e",
+          "before": "ab3955527f0d55116db4bba515bb0fa9dd525c6f393262eb131581548224f039"
         }
       }
     },
     "attachment-link-fallback.diff": {
       "0.2.2-rc.1": {
         "node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js": {
-          "after": "d530f581e816f0238f454388bcedb1541f98692286efbc3dbed7bd8b3e154d44",
+          "after": "ab3955527f0d55116db4bba515bb0fa9dd525c6f393262eb131581548224f039",
           "before": "d99fe87a115b5d4eda5858d67a463ebf1a01d87c3bda891b25590ee3f01d4f51"
         }
       }

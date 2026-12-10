@@ -84,6 +84,17 @@ for (const code of ['EACCES', 'EPERM']) test(`${code}: files, streams and normal
   await f.clean();
 });
 
+test('a refused chmod (shared storage) does not fail publication', async t => {
+  const f = await fixture(t);
+  denyLinks(t, 'EACCES');
+  t.mock.method(fs, 'chmod', async () => { throw failure('EPERM'); });
+  syncBuiltinESMExports();
+  const ref = await f.store.saveFile({ data, name: 'fuse.bin' });
+  assert.deepEqual(await readFile(f.store, ref), data);
+  assert.deepEqual(await fs.readFile(f.object), data, 'the published object keeps its bytes');
+  await f.clean();
+});
+
 test('ordinary publication still uses hard links without rename', async t => {
   const f = await fixture(t), link = fs.link, rename = fs.rename;
   let links = 0, renames = 0;

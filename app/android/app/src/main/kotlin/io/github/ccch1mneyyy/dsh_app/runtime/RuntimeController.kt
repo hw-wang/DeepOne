@@ -275,7 +275,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
         setPhase(Phase.INSTALLING)
         worker.execute {
             try {
-                log("[dsh-app] unpacking runtime ${manifest.runtimeVersion} (${manifest.abi})", "system")
+                log("[dsh-app] unpacking runtime ${manifest.runtimeVersion} (${manifest.abi}) from ${manifest.sourceLabel}", "system")
                 val started = System.currentTimeMillis()
                 if (installer.rootfs.exists() &&
                     !DshProcess(app, manifest, installer.rootfs, this).killStrays()) {
@@ -602,6 +602,12 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                 noteDns(GuestSetup.writeResolvConf(app, installer.rootfs), DnsConfigSource.START)
                 val storage = pendingPhoneStorage && PhoneStorage.isGranted(app) && PhoneStorage.binds().isNotEmpty()
                 PhoneStorage.syncShortcut(installer.rootfs, storage)
+                // The user's files live on shared storage; the private copy is the fallback
+                // when this fails (no permission, disk error), never a half-bound mix.
+                val userData = PhoneStorage.isGranted(app) && PhoneStorage.prepareUserData(app, installer.rootfs)
+                if (userData) log("[dsh-app] user data: ${PhoneStorage.userDataRoot().absolutePath}", "system")
+                val binds = (if (storage) PhoneStorage.binds() else emptyList()) +
+                    (if (userData) PhoneStorage.userDataBinds() else emptyList())
                 // Phone control: bridge up and guest files written before DSH starts; off in safe mode.
                 val phone = PhoneControl.get(app).prepareLaunch(installer.rootfs, safe) { log(it, "system") }
                 val searchOverlay = !safe && SessionSearchGuest.writeFiles(installer.rootfs)
@@ -680,7 +686,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                 timeline.spawned()
                 val direct = directEngine()
                 val tawc = tawcEngine()
-                p.start(env, if (storage) PhoneStorage.binds() else emptyList(), safe, phone, direct.requested, direct.failed, searchOverlay, authOverlay, speechOverlay,
+                p.start(env, binds, safe, phone, direct.requested, direct.failed, searchOverlay, authOverlay, speechOverlay,
                     tawcEngine = tawc.saved == true, tawcFailed = tawc.failed) { actualDirect ->
                     // SafeMode.prepare writes its own briefing; leave the original home untouched.
                     if (!safe) GuestSetup.writeAgentsMd(

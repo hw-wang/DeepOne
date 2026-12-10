@@ -44,6 +44,10 @@ abstract class SideShortcuts : DefaultTask() {
 
 // Per-ABI runtime bundles produced by runtime/build-runtime.sh.
 val runtimeOut = rootProject.file("../../runtime/out")
+// Thin shell: the APK carries the launcher and native libs but no rootfs archive.
+// The bundle is then read from the device (/product/deeppad or /sdcard/DeepOne/runtime,
+// see RuntimeSource in RuntimeManifest.kt). jniLibs stay in the APK: proot must run from nativeLibraryDir.
+val bundleRuntime = System.getenv("DSH_THIN_APK") != "1"
 // libtawcroot.so for the opt-in tawcroot launch method (runtime/tawcroot/build.py; missing = unavailable).
 val tawcrootOut = rootProject.file("../../runtime/out-tawcroot")
 
@@ -101,11 +105,11 @@ android {
             jniLibs.srcDir(File(tawcrootOut, "jniLibs"))
         }
         getByName("arm64") {
-            assets.srcDir(File(runtimeOut, "arm64-v8a/assets"))
+            if (bundleRuntime) assets.srcDir(File(runtimeOut, "arm64-v8a/assets"))
             jniLibs.srcDir(File(runtimeOut, "arm64-v8a/jniLibs"))
         }
         getByName("x64") {
-            assets.srcDir(File(runtimeOut, "x86_64/assets"))
+            if (bundleRuntime) assets.srcDir(File(runtimeOut, "x86_64/assets"))
             jniLibs.srcDir(File(runtimeOut, "x86_64/jniLibs"))
         }
     }

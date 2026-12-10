@@ -68,4 +68,69 @@ object PhoneStorage {
         return Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:${context.packageName}"))
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }
+
+    // ---- User data on shared storage: attachments / sessions / workspace ----
+
+    /**
+     * Shared-storage root for the user's own files. Outside the app's private
+     * directory, so an uninstall keeps it; `.nomedia` keeps it out of galleries.
+     */
+    fun userDataRoot(): java.io.File = java.io.File(hostRoot(), "DeepOne")
+
+    /** Shared subdirectory -> guest path inside the rootfs. Also the tawcroot bind whitelist. */
+    private val userDataMap: List<Pair<String, String>> = listOf(
+        "attachments" to "/root/.dsh/attachments",
+        "sessions" to "/root/.dsh/sessions",
+        "archived-sessions" to "/root/.dsh/archived-sessions",
+        "workspace" to "/root/workspace",
+    )
+
+    fun userDataGuests(): Set<String> = userDataMap.map { it.second }.toSet()
+
+    /** proot `-b host:guest` values for user data; only valid once [prepareUserData] returned true. */
+    fun userDataBinds(): List<String> =
+        userDataMap.map { (name, guest) -> "${java.io.File(userDataRoot(), name).absolutePath}:$guest" }
+
+    /**
+     * Creates the shared directories and the guest mount points, then copies the
+     * data a previous version kept in the private rootfs across, once.
+     *
+     * Every directory is copied and counted first; only when all of them match are
+     * the private copies removed. A failure anywhere returns false with every
+     * private copy intact, and the caller then skips the binds so the guest keeps
+     * using the private copy exactly as before.
+     */
+    fun prepareUserData(context: Context, rootfs: java.io.File): Boolean = try {
+        val root = userDataRoot()
+        check(root.isDirectory || root.mkdirs()) { "cannot create ${root.absolutePath}" }
+        // Users may delete this; it is recreated (no media scan either way without it).
+        java.io.File(root, ".nomedia").let { if (!it.exists()) it.writeText("") }
+        val marker = java.io.File(context.filesDir, "runtime/userdata.migrated")
+        val migrated = marker.isFile
+        val copied = mutableListOf<java.io.File>()
+        for ((name, guestPath) in userDataMap) {
+            val host = java.io.File(root, name)
+            val guest = java.io.File(rootfs, guestPath.removePrefix("/"))
+            check(host.isDirectory || host.mkdirs()) { "cannot create ${host.absolutePath}" }
+            check(guest.isDirectory || guest.mkdirs()) { "cannot create ${guest.absolutePath}" }
+            if (migrated) continue
+            // Nothing to move, or a previous run already published this directory.
+            if (host.list()?.isNotEmpty() == true) continue
+            if (guest.list()?.isNotEmpty() != true) continue
+            val (sourceFiles, sourceBytes) = UserDataCopy.countTree(rootfs, guest)
+            UserDataCopy.copyTree(rootfs, guest, host)
+            val (copiedFiles, copiedBytes) = UserDataCopy.countTree(rootfs, host)
+            check(sourceFiles == copiedFiles && sourceBytes == copiedBytes) { "copy of $name did not match" }
+            copied += guest
+        }
+        if (!migrated) {
+            // Every copy is verified: the shared copy is the authority, the private one retires.
+            for (guest in copied) guest.listFiles()?.forEach { it.deleteRecursively() }
+            marker.parentFile?.mkdirs()
+            marker.writeText(System.currentTimeMillis().toString())
+        }
+        true
+    } catch (_: Exception) {
+        false
+    }
 }

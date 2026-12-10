@@ -1,7 +1,11 @@
 package io.github.ccch1mneyyy.dsh_app.runtime
 
 import android.content.Context
+import java.io.File
+import java.io.InputStream
 import org.json.JSONObject
+import org.tukaani.xz.SeekableFileInputStream
+import org.tukaani.xz.SeekableInputStream
 
 data class RuntimeArchive(
     val asset: String,
@@ -11,8 +15,64 @@ data class RuntimeArchive(
 )
 
 /**
- * Describes the Linux runtime bundled in this APK flavor
- * (assets/runtime/manifest.json, written by runtime/build-runtime.sh).
+ * Where the runtime bundle (manifest.json + archives) is read from.
+ *
+ * A thin APK carries no runtime of its own: the bundle is a device-local
+ * directory, `/product/deeppad` on a factory image or `/sdcard/DeepOne/runtime`
+ * for adb push. A normal build still bundles it as assets, which is the last
+ * resort (release, development machines).
+ */
+sealed class RuntimeSource {
+    abstract val label: String
+    abstract fun manifestText(): String
+    abstract fun open(name: String): InputStream
+    /** Compressed size, or -1 when it cannot be known up front (compressed asset). */
+    abstract fun length(name: String): Long
+    abstract fun seekable(name: String): SeekableInputStream
+
+    class Dir(val dir: File) : RuntimeSource() {
+        override val label: String = dir.absolutePath
+        private fun file(name: String) = File(dir, name)
+        override fun manifestText(): String = file("manifest.json").readText()
+        override fun open(name: String): InputStream = file(name).inputStream()
+        override fun length(name: String): Long = file(name).length()
+        override fun seekable(name: String): SeekableInputStream = SeekableFileInputStream(file(name))
+    }
+
+    class Assets(private val context: Context) : RuntimeSource() {
+        override val label: String = "assets"
+        private fun asset(name: String) = "${RuntimeManifest.ASSET_DIR}/$name"
+        override fun manifestText(): String =
+            context.assets.open(asset("manifest.json")).bufferedReader().use { it.readText() }
+        override fun open(name: String): InputStream =
+            context.assets.open(asset(name), android.content.res.AssetManager.ACCESS_STREAMING)
+        override fun length(name: String): Long = try {
+            context.assets.openFd(asset(name)).use { it.length }
+        } catch (_: Exception) {
+            -1L // compressed asset; fall back to the manifest
+        }
+        override fun seekable(name: String): SeekableInputStream =
+            AssetSeekableInputStream(context.assets.openFd(asset(name)))
+    }
+
+    companion object {
+        /** Device-local bundle directories, in order: the factory image, then shared storage. */
+        private val DIRS = listOf("/product/deeppad", "/sdcard/DeepOne/runtime")
+
+        fun resolve(context: Context): RuntimeSource {
+            for (path in DIRS) {
+                val dir = File(path)
+                if (File(dir, "manifest.json").isFile) return Dir(dir)
+            }
+            return Assets(context)
+        }
+    }
+}
+
+/**
+ * Describes the Linux runtime this app runs (manifest.json, written by
+ * runtime/build-runtime.sh). Read from [RuntimeSource]: the device's own copy on
+ * a thin build, the APK's assets otherwise.
  */
 data class RuntimeManifest(
     val runtimeVersion: String,
@@ -25,6 +85,8 @@ data class RuntimeManifest(
     val launchArgv: List<String>,
     val launchEnv: Map<String, String>,
     val raw: JSONObject,
+    /** Where this manifest came from (see [RuntimeSource]); shown in the runtime log. */
+    val sourceLabel: String = "bundled",
 ) {
     fun archivesForInstall(hasRootfs: Boolean): List<RuntimeArchive> =
         if (hasRootfs) archives.takeLast(1) else archives
@@ -32,10 +94,8 @@ data class RuntimeManifest(
     companion object {
         const val ASSET_DIR = "runtime"
 
-        fun load(context: Context): RuntimeManifest {
-            val text = context.assets.open("$ASSET_DIR/manifest.json").bufferedReader().use { it.readText() }
-            return fromJson(JSONObject(text))
-        }
+        fun load(context: Context, source: RuntimeSource = RuntimeSource.resolve(context)): RuntimeManifest =
+            fromJson(JSONObject(source.manifestText())).copy(sourceLabel = source.label)
 
         internal fun fromJson(json: JSONObject): RuntimeManifest {
             val schema = try { if (json.has("schema")) json.getInt("schema") else 1 }

@@ -1,6 +1,18 @@
 --- a/node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js
 +++ b/node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js
-@@ -486,6 +486,17 @@
+@@ -390,6 +390,10 @@ async function ensureDurableDirectory(path, boundary) {
+ 	await mkdir(target, {
+ 		recursive: true,
+ 		mode: 448
+ 	});
+-	await chmod(target, 448);
++	try {
++		await chmod(target, 448);
++	} catch {
++		// FUSE (shared storage) fixes its own permission bits; the directory already exists.
++	}
+ 	let level = target;
+@@ -486,6 +490,17 @@
 -		try {
 -			await link(source, target);
 -		} catch (error) {
@@ -24,7 +36,7 @@
 +			/* v8 ignore next -- Private same-filesystem directories make EEXIST the only recoverable link race. */
 +			if (!(error instanceof Error && "code" in error && error.code === "EEXIST")) throw error;
 +			if (await digestFile(target) !== sha256) throw new AttachmentError("Stored attachment failed integrity verification.", "ATTACHMENT_CORRUPT");
-@@ -549,11 +560,16 @@
+@@ -549,11 +564,20 @@
 -		try {
 -			await link(staged.path, target);
 -		} catch (error) {
@@ -49,6 +61,10 @@
 +			}
 +		}
 +		await removeTemporary(staged.path);
-+		await chmod(target, 256);
++		try {
++			await chmod(target, 256);
++		} catch {
++			// FUSE (shared storage) fixes its own permission bits; the bytes are already published.
++		}
 +		const stop = resolve(root);
 +		for (let level = parent; level !== stop; level = dirname(level)) {

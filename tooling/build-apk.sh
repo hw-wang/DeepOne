@@ -20,6 +20,8 @@
 #   --beta                           embed the beta channel token (internal builds only)
 #   --side                           test build that installs next to the released app
 #                                    (package ...dsh_app.test, named DSH Go 测试, own data)
+#   --thin                           thin shell: no rootfs in the APK; the device loads it
+#                                    from /product/deeppad or /sdcard/DeepOne/runtime
 #   --dry-run                        print what would run
 #
 # The version name comes from app/pubspec.yaml; its `+N` is only a placeholder.
@@ -37,7 +39,7 @@ OUT="$APP/build/app/outputs/flutter-apk"
 usage() { sed -n '2,26p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
 die() { echo "build-apk: $*" >&2; exit 1; }
 
-flavor=arm64 mode=release target='' code='' name='' dry=0 keep_daemon=0 want_beta=0 side=0
+flavor=arm64 mode=release target='' code='' name='' dry=0 keep_daemon=0 want_beta=0 side=0 thin=0
 extra=()
 while (($#)); do
   case "$1" in
@@ -53,6 +55,7 @@ while (($#)); do
     --keep-daemon) keep_daemon=1; shift ;;
     --beta) want_beta=1; shift ;;
     --side) side=1; shift ;;
+    --thin) thin=1; shift ;;
     --dry-run) dry=1; shift ;;
     -h | --help) usage; exit 0 ;;
     --) shift; extra=("$@"); break ;;
@@ -134,7 +137,13 @@ if ((side)); then
 else
   unset DSH_SIDE_BUILD
 fi
-echo "dsh-go $name ($code, $when) · $mode · ${flavors[*]}$( ((beta)) && echo ' · beta channel')$( ((side)) && echo ' · side (dsh_app.test)')"
+# Thin builds read the runtime from the device; build.gradle.kts skips the assets.
+if ((thin)); then
+  export DSH_THIN_APK=1
+else
+  unset DSH_THIN_APK
+fi
+echo "dsh-go $name ($code, $when) · $mode · ${flavors[*]}$( ((beta)) && echo ' · beta channel')$( ((side)) && echo ' · side (dsh_app.test)')$( ((thin)) && echo ' · thin (runtime not bundled)')"
 if ((dry)); then
   for c in "${commands[@]}"; do echo "(cd app && ${c% })"; done
   ((keep_daemon)) || echo "(cd app/android && ./gradlew --stop)"
@@ -151,8 +160,9 @@ python3 -I "$ROOT/tooling/gen_compliance_assets.py" --check || {
 }
 
 # Check every selected flavor before starting any build or writing build config.
-# Debug/profile may intentionally exercise UI without a bundled runtime.
-if [[ $mode == release ]]; then
+# Debug/profile may intentionally exercise UI without a bundled runtime, and a thin
+# build deliberately carries none (the device supplies it).
+if [[ $mode == release ]] && ((!thin)); then
   python3 -I "$ROOT/tooling/check_runtime_bundle.py" "${flavors[@]}"
 fi
 

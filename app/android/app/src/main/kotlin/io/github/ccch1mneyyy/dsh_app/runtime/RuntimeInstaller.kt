@@ -3,7 +3,6 @@ package io.github.ccch1mneyyy.dsh_app.runtime
 import io.github.ccch1mneyyy.dsh_app.i18n.AppStrings
 import io.github.ccch1mneyyy.dsh_app.R
 import android.content.Context
-import android.content.res.AssetManager
 import java.io.File
 import java.nio.channels.FileChannel
 import java.nio.file.Files
@@ -33,6 +32,7 @@ class RuntimeInstaller(
     private val manifest: RuntimeManifest,
     private val onLog: (String) -> Unit,
     private val sync: () -> Unit = ::syncFilesystems,
+    private val source: RuntimeSource = RuntimeSource.resolve(context),
 ) {
     val baseDir = File(context.filesDir, "runtime")
     val rootfs = File(baseDir, "rootfs")
@@ -72,14 +72,13 @@ class RuntimeInstaller(
         checkFreeSpace(archives)
         staging.mkdirs()
 
-        val assetLengths = archives.map { assetLength("${RuntimeManifest.ASSET_DIR}/${it.asset}") }
+        val assetLengths = archives.map { source.length(it.asset) }
         val totals = archives.mapIndexed { i, archive -> assetLengths[i].takeIf { it > 0 } ?: archive.bytes }
         val total = totals.sum()
-        onLog("[dsh-app] install assets: ${archives.joinToString { it.asset }} ($total compressed bytes)")
+        onLog("[dsh-app] install assets from ${source.label}: ${archives.joinToString { it.asset }} ($total compressed bytes)")
         var completed = 0L
         var lastReported = 0L
         for ((index, archive) in archives.withIndex()) {
-            val assetPath = "${RuntimeManifest.ASSET_DIR}/${archive.asset}"
             val progress: (Long) -> Unit = { read ->
                 val aggregate = completed + read
                 if (aggregate - lastReported >= 512 * 1024 || aggregate == total) {
@@ -90,7 +89,7 @@ class RuntimeInstaller(
             timed("verify") {
                 // Parallel readers revisit compressed bytes; hash each selected asset once, in order.
                 val digest = MessageDigest.getInstance("SHA-256")
-                DigestInputStream(context.assets.open(assetPath, AssetManager.ACCESS_STREAMING), digest).use { input ->
+                DigestInputStream(source.open(archive.asset), digest).use { input ->
                     val buffer = ByteArray(1 shl 16)
                     while (input.read(buffer) >= 0) {}
                 }
@@ -105,11 +104,11 @@ class RuntimeInstaller(
                 val extractor = TarExtractor(staging, progress)
                 if (archive.asset.endsWith(".xz") && assetLengths[index] > 0) {
                     val decoded = ParallelXZInputStream.open(
-                        { AssetSeekableInputStream(context.assets.openFd(assetPath)) }, progress,
+                        { source.seekable(archive.asset) }, progress,
                     )
                     extractor.extractDecoded(decoded)
                 } else {
-                    context.assets.open(assetPath, AssetManager.ACCESS_STREAMING).use { raw ->
+                    source.open(archive.asset).use { raw ->
                         extractor.extract(raw, archive.asset)
                     }
                 }
@@ -159,12 +158,6 @@ class RuntimeInstaller(
             check(!(result as TawcrootLinks.Result.Done).unseen) { "keep: some files from the tawcroot launch could not be read; nothing was reset" }
         }
         retireRuntime(baseDir, retiredDir, keepDir, keep, sync)
-    }
-
-    private fun assetLength(path: String): Long = try {
-        context.assets.openFd(path).use { it.length }
-    } catch (_: Exception) {
-        -1L // compressed asset; fall back to the manifest
     }
 }
 

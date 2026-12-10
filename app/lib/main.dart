@@ -24,6 +24,7 @@ import 'ui/fx/waves/distortion_wave.dart';
 import 'ui/legal/compliance_blocked_page.dart';
 import 'ui/settings/font_licenses.dart';
 import 'ui/tavern/tavern_home_page.dart';
+import 'ui/theme/external_fonts.dart';
 import 'ui/theme/theme.dart';
 
 Future<void> main() => runWithFrameProbe(_startApp);
@@ -52,6 +53,9 @@ Future<void> _startApp() async {
   // DeepOne 默认: shipped in the APK, copied into the theme library
   // before the first frame so the appearance controller reads the default.
   await seedPreinstalledThemes();
+  // The DeepPad image puts its fonts on shared storage; without them the
+  // system family stays in use.
+  await loadExternalFonts();
   // MIT / OFL notices must ship with the APK, not just the sources.
   // 声音与触感: the stored choices and the sounds, off the first frame's path.
   unawaited(Feel.load());
