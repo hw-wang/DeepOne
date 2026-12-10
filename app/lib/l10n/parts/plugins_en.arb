@@ -224,6 +224,8 @@
   "pluginsArchitecture": "Architecture",
   "pluginsBundledVersion": "Bundled version",
   "pluginsInstalledVersion": "Installed version",
+  "pluginsProductRules": "Product rules",
+  "pluginsProductRulesValue": "Injected by the gateway",
   "pluginsErrorLabel": "Error",
   "pluginsConnection": "Connection",
   "pluginsAddress": "Address",

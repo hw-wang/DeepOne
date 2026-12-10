@@ -120,6 +120,7 @@ class DiagnosticsPage extends ConsumerWidget {
               value: shortRuntimeVersion(status.installedVersion),
               mono: true,
             ),
+            InfoRow(label: l10n.pluginsProductRules, value: l10n.pluginsProductRulesValue),
             RuntimeLaunchFacts(status: status),
             InfoRow(label: 'DeepOne', value: status.dshVersion ?? '—', mono: true),
             InfoRow(label: 'Node.js', value: status.nodeVersion ?? '—', mono: true),

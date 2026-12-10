@@ -509,6 +509,8 @@
   "pluginsArchitecture": "架构",
   "pluginsBundledVersion": "内置版本",
   "pluginsInstalledVersion": "已安装版本",
+  "pluginsProductRules": "产品规则",
+  "pluginsProductRulesValue": "由网关注入",
   "pluginsErrorLabel": "错误",
   "pluginsConnection": "连接",
   "pluginsAddress": "地址",

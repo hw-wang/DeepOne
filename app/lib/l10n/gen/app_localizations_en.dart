@@ -16548,6 +16548,12 @@ class L10nEn extends L10n {
   String get pluginsInstalledVersion => 'Installed version';
 
   @override
+  String get pluginsProductRules => 'Product rules';
+
+  @override
+  String get pluginsProductRulesValue => 'Injected by the gateway';
+
+  @override
   String get pluginsErrorLabel => 'Error';
 
   @override

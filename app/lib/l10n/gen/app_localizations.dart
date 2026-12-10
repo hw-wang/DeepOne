@@ -28866,6 +28866,18 @@ abstract class L10n {
   /// **'已安装版本'**
   String get pluginsInstalledVersion;
 
+  /// No description provided for @pluginsProductRules.
+  ///
+  /// In zh, this message translates to:
+  /// **'产品规则'**
+  String get pluginsProductRules;
+
+  /// No description provided for @pluginsProductRulesValue.
+  ///
+  /// In zh, this message translates to:
+  /// **'由网关注入'**
+  String get pluginsProductRulesValue;
+
   /// No description provided for @pluginsErrorLabel.
   ///
   /// In zh, this message translates to:

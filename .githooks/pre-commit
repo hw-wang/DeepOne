@@ -1,0 +1,48 @@
+#!/bin/sh
+# 提交前密钥扫描（gitleaks，只扫暂存内容）。
+# 启用：./scripts/install-git-hooks.sh（Windows: scripts\install-git-hooks.bat）
+# 紧急跳过：SKIP_SECRET_SCAN=1 git commit ...（不推荐）或 git commit --no-verify
+
+set -u
+
+if [ "${SKIP_SECRET_SCAN:-0}" = "1" ]; then
+  echo "[secret-scan] SKIP_SECRET_SCAN=1，跳过扫描" >&2
+  exit 0
+fi
+
+root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+cd "$root" || exit 0
+
+# 没有暂存内容就不扫
+if git diff --cached --quiet --exit-code; then
+  exit 0
+fi
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "" >&2
+  echo "[secret-scan] 未安装 gitleaks，跳过本次扫描（提交不会被阻塞）。" >&2
+  echo "  macOS:        brew install gitleaks" >&2
+  echo "  Windows:      scoop install gitleaks   （或 winget install Gitleaks.Gitleaks）" >&2
+  echo "  Go 环境通用:  go install github.com/zricethezav/gitleaks/v8@latest" >&2
+  echo "  安装后重新提交即可；详见 README。" >&2
+  echo "" >&2
+  exit 0
+fi
+
+config=""
+[ -f .gitleaks.toml ] && config="--config .gitleaks.toml"
+
+tmp="${TMPDIR:-/tmp}/gitleaks-precommit.$$"
+trap 'rm -f "$tmp"' EXIT INT TERM
+
+# shellcheck disable=SC2086
+if gitleaks git --staged --redact --no-banner --exit-code 1 $config . >"$tmp" 2>&1; then
+  exit 0
+fi
+
+cat "$tmp" >&2
+echo "" >&2
+echo "[secret-scan] 检测到疑似密钥，提交已阻止。" >&2
+echo "  确认是误报：把路径或常量加入 .gitleaks.toml 的 allowlist。" >&2
+echo "  紧急跳过：SKIP_SECRET_SCAN=1 git commit ...（不推荐）" >&2
+exit 1

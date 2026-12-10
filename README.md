@@ -20,6 +20,33 @@ DeepOne 是运行在 Android 设备上的 AI Agent 应用，基于 [dsh-Go](http
 
 🚧 **Alpha 阶段**：当前正在进行品牌替换与功能定制，尚未发布稳定版本。
 
+## 本地开发准备
+
+首次 clone 后先启用仓库自带的 Git 钩子（提交前用 gitleaks 扫描暂存内容）：
+
+```bash
+./scripts/install-git-hooks.sh          # macOS / Linux / Git Bash
+scripts\install-git-hooks.bat           # Windows CMD
+```
+
+钩子只扫描暂存内容，约 0.04 秒。未安装 gitleaks 时只提示、不阻塞提交；安装方式：
+
+```bash
+# macOS
+brew install gitleaks
+
+# Windows
+scoop install gitleaks
+# 或
+winget install Gitleaks.Gitleaks
+
+# Windows Server / 有 Go 的环境
+# 从 https://github.com/gitleaks/gitleaks/releases 下载 gitleaks.exe 放进 PATH
+# 或：go install github.com/zricethezav/gitleaks/v8@latest
+```
+
+CI 在每次 push / PR 跑一次；每周日凌晨跑全历史扫描，发现命中会开（或更新）一个 Issue。误报请写进 `.gitleaks.toml` 的 allowlist，不要整体关闭规则。
+
 ## 与 DSH Go 的关系
 
 **DeepOne 是 [DSH Go](https://github.com/ccch1mneyyy/dsh-Go) 的独立分支（fork）**，基于 v1.6.1 版本开发。

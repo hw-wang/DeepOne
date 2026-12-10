@@ -26,6 +26,7 @@
 
 按 [README](README.md) 完成工具链与运行时准备。普通 App 开发不需要维护者的签名密钥、内测通道令牌或生产部署凭据。
 
+- Git 钩子：首次 clone 后运行 `./scripts/install-git-hooks.sh`（Windows 用 `scripts\install-git-hooks.bat`），启用提交前 gitleaks 扫描。未安装 gitleaks 时钩子只提示、不阻塞提交。
 - Flutter/Dart：使用仓库对应的 Flutter 版本和 App 的 Dart SDK 要求。
 - Android：JDK 17，运行时 ABI 与 APK flavor 匹配。
 - 插件 SDK：Node.js 22.19 或更新版本。SDK 在 `sdk/plugin-kit/` 内使用，尚未发布到 npm。

@@ -15702,6 +15702,12 @@ class L10nZh extends L10n {
   String get pluginsInstalledVersion => '已安装版本';
 
   @override
+  String get pluginsProductRules => '产品规则';
+
+  @override
+  String get pluginsProductRulesValue => '由网关注入';
+
+  @override
   String get pluginsErrorLabel => '错误';
 
   @override

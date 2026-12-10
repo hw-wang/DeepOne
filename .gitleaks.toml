@@ -1,0 +1,32 @@
+# gitleaks 配置：保留默认规则，放行测试/夹具/已删除的上游目录及已确认常量。
+# 生产代码、文档、脚本一律扫描。
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "测试、夹具与示例中的假密钥"
+paths = [
+  '''^app/test/''',
+  '''^packages/.*/test/''',
+  '''^packages/.*/example/''',
+  '''^runtime/tests/''',
+  '''^services/.*/test/''',
+  '''(^|/)fixtures/''',
+  '''.*\.example$''',
+  '''.*\.template$''',
+]
+
+[[allowlists]]
+description = "已删除的上游 HarmonyOS 目录，只存在于 git 历史"
+paths = [
+  '''^runtime/ohos/''',
+]
+
+[[allowlists]]
+description = "已人工确认的常量，不是密钥"
+regexTarget = "match"
+regexes = [
+  '''_personaKey\s*=\s*'[^']*''',
+  '''KEY_ALPHABET\s*=\s*'[^']*''',
+  '''(node_api|js_native_api|napi)[^']*\.h''',
+]
