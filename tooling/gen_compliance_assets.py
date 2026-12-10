@@ -5,8 +5,10 @@ Reads app/assets/legal/compliance.md and compliance.rules.json, computes their
 SHA-256, writes app/assets/legal/manifest.json and the const anchors in
 app/lib/legal/compliance_gen.dart. Refuses to write when the two sources
 disagree: every red-line id under rules.domains[].redlines[] must appear in the
-doc's "七、红线速查表" section, and the base T0–T9 templates must exist. That is
-what keeps the prose and the machine rules from drifting apart.
+doc's "七、红线速查表" section, and the base disclaimer templates (T0–T7, T9)
+must exist. T8 is a refusal script (R6), not a disclaimer, so it is not
+required here and must never be attached as a footnote. That is what keeps the
+prose and the machine rules from drifting apart.
 
     python3 tooling/gen_compliance_assets.py            # write
     python3 tooling/gen_compliance_assets.py --check    # verify only, exit 1 on drift
@@ -29,8 +31,10 @@ RULES_REL = "app/assets/legal/compliance.rules.json"
 MANIFEST_REL = "app/assets/legal/manifest.json"
 GEN_REL = "app/lib/legal/compliance_gen.dart"
 
-# Template ids the engine assumes exist; T0-V / T2-C / T3-M are variants.
-REQUIRED_TEMPLATES = ["T0", "T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9"]
+# Template ids the engine assumes exist. T8 is deliberately absent: the spec
+# calls it a 话术 (a refusal script), not a disclaimer, so it lives in
+# rules.refusals (R6) and must never be attached as a footnote.
+REQUIRED_TEMPLATES = ["T0", "T1", "T2", "T3", "T4", "T5", "T6", "T7", "T9"]
 
 
 class Fail(Exception):
@@ -118,7 +122,7 @@ def _validate(doc: str, rules: dict) -> None:
     section = re.search(r"# 七、红线速查表([\s\S]*?)(?=# 八、|$)", doc)
     if section is None:
         raise Fail(2, 'compliance.md has no "七、红线速查表" section')
-    md_ids = set(re.findall(r"^\|\s*(\d+)\s*\|", section.group(1), re.MULTILINE))
+    md_ids = set(re.findall(r"^\|\s*([0-9A-Za-z]+)\s*\|", section.group(1), re.MULTILINE))
 
     domains = rules.get("domains")
     if not isinstance(domains, list):
@@ -144,7 +148,7 @@ def _validate(doc: str, rules: dict) -> None:
                 raise Fail(2, f'duplicate redline id "{rid}"')
             seen.add(rid)
             action = line.get("action")
-            if action not in ("block", "annotate"):
+            if action not in ("block", "annotate", "redact"):
                 raise Fail(2, f'redline "{rid}" has invalid action "{action or ""}"')
             if rid not in md_ids:
                 missing.append(rid)

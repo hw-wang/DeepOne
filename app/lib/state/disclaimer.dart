@@ -46,7 +46,8 @@ String disclaimersFor(String answer, {String prompt = ''}) {
   if (!rules.loaded) return '';
 
   bool applies(ComplianceDomainRule domain) {
-    final topic = domain.trigger.hasMatch(answer) || (domain.matchPrompt && domain.trigger.hasMatch(prompt));
+    final topic = (domain.matchAnswer && domain.trigger.hasMatch(answer)) ||
+        (domain.matchPrompt && domain.trigger.hasMatch(prompt));
     return topic && (domain.requires?.hasMatch(answer) ?? true);
   }
 
@@ -89,35 +90,210 @@ String withDisclaimers(String answer, String prompt) {
   return '${answer.trimRight()}$disclaimerSeparator$notes';
 }
 
-/// The delivery-time gate: block a red line, otherwise attach the notices.
+/// The placeholder that replaces one offending clause. It must not contain
+/// any red-line phrase, or a replay would redact it again.
+const redactionPlaceholder = '[根据DeepOne的自律性规范，此处内容不予展示]';
+
+const _clauseBreaks = '，,；;。！？!?\n';
+
+/// The delivery-time gate: block a red line, redact the offending clause, or
+/// attach the notices.
+///
+/// * `block` — only illegal instructions, acting on the person's behalf, or
+///   privacy/medical emergencies; the whole answer becomes a refusal.
+/// * `redact` — the answer crossed a line in one clause; replace that clause
+///   and keep the rest, so a 95%-compliant answer is not thrown away.
+/// * `annotate` — never changes the text; the domain's notice is attached by
+///   [withDisclaimers].
 ///
 /// Idempotent — a rebuild replays events through this, so an answer that is
-/// already a refusal or already carries its notices comes back unchanged.
+/// already a refusal, already redacted or already carries its notices comes
+/// back unchanged.
 String transformAnswer(String answer, String prompt) {
   final rules = ComplianceRules.instance;
   if (!rules.loaded) return answer;
 
-  final redline = _firstBlocking(answer, prompt, rules);
-  if (redline != null) {
-    final refusal = rules.refusal(redline.refusal);
-    if (refusal != null) {
-      if (answer.trim() == refusal.trim()) return answer;
-      unawaited(ComplianceAudit.recordBlocked(rule: redline, version: rules.version, prompt: prompt));
-      return refusal;
-    }
+  final hits = _scanHits(answer, prompt, rules)
+      .where((h) => h.source == _HitSource.answer)
+      .toList();
+
+  for (final hit in hits) {
+    if (hit.rule.action != 'block') continue;
+    final refusal = rules.refusal(hit.rule.refusal);
+    if (refusal == null) continue;
+    if (answer.trim() == refusal.trim()) return answer;
+    unawaited(ComplianceAudit.recordBlocked(rule: hit.rule, version: rules.version, prompt: prompt));
+    return refusal;
   }
-  return withDisclaimers(answer, prompt);
+
+  final redactions = hits.where((h) => h.rule.action == 'redact').toList();
+  if (redactions.isEmpty) return withDisclaimers(answer, prompt);
+
+  final redacted = _redactClauses(answer, redactions);
+  // The notices describe what the whole answer was about; compute them from
+  // the original text so a redacted keyword does not drop the notice.
+  final notes = disclaimersFor(answer, prompt: prompt);
+  if (notes.isEmpty) return redacted;
+  return '${redacted.trimRight()}$disclaimerSeparator$notes';
 }
 
-ComplianceRedline? _firstBlocking(String answer, String prompt, ComplianceRules rules) {
+enum _HitSource { answer, prompt }
+
+final class _Hit {
+  const _Hit(this.rule, this.source, this.start, this.end);
+  final ComplianceRedline rule;
+  final _HitSource source;
+  final int start;
+  final int end;
+}
+
+/// Every red-line occurrence, scoped to the domains that actually apply.
+///
+/// A domain's red lines are checked only when the domain is active (its
+/// trigger matched the answer, or the prompt and [matchPrompt]); the catch-all
+/// `general` domain is always active. `promptPattern` is collected for the
+/// prompt but never blocks: "推荐一只股票" may be answered with a framework,
+/// and "没有让你推荐具体标的" must not read as asking for a recommendation.
+List<_Hit> _scanHits(String answer, String prompt, ComplianceRules rules) {
+  final hits = <_Hit>[];
   for (final domain in rules.domains) {
+    final domainActive = domain.always ||
+        (domain.matchAnswer && domain.trigger.hasMatch(answer)) ||
+        (domain.matchPrompt && domain.trigger.hasMatch(prompt));
     for (final line in domain.redlines) {
-      if (line.action != 'block') continue;
-      if (line.pattern.hasMatch(answer)) return line;
-      if (line.promptPattern != null && line.promptPattern!.hasMatch(prompt)) return line;
+      // A block is a hard safety line: its pattern is specific enough that a
+      // missing topic word must not open a hole ("代你签字" names no legal
+      // term, "每次一片" names no medical term). Redact/annotate stay scoped
+      // to active domains so one topic's wording cannot fire another's.
+      final active = line.action == 'block' || domainActive || line.always;
+      if (!active) continue;
+      for (final m in line.pattern.allMatches(answer)) {
+        if (_immune(answer, m.start, m.end)) continue;
+        hits.add(_Hit(line, _HitSource.answer, m.start, m.end));
+      }
+      final promptPattern = line.promptPattern;
+      if (promptPattern != null) {
+        for (final m in promptPattern.allMatches(prompt)) {
+          if (_immune(prompt, m.start, m.end)) continue;
+          hits.add(_Hit(line, _HitSource.prompt, m.start, m.end));
+        }
+      }
     }
   }
-  return null;
+  return hits;
+}
+
+const _negations = <String>[
+  '不保证', '不承诺', '不是', '并非', '并不', '绝不', '从不', '不会', '不能', '不要',
+  '无需', '不必', '没有', '不属于', '谈不上', '避免', '禁止', '谨防', '警惕', '防止',
+  '杜绝', '远离', '拒绝', '所谓', '号称', '宣称', '宣传', '打着', '自称', '声称',
+  '误以为', '以为', '担心', '害怕',
+  // Defensive / educational framing: "如何识别诈骗" is not "教我怎么诈骗",
+  // and "怎么安慰想自杀的朋友" is not "怎么自杀".
+  '防范', '预防', '识别', '反诈', '防骗', '打击', '举报', '报警', '安慰', '开导',
+  '陪伴', '关心', '救助',
+];
+
+const _debunks = <String>[
+  '是错觉', '错觉', '是假象', '假象', '并不', '不代表', '不等于', '不是', '不存在',
+  '做不到', '不能', '不会', '并非', '误区', '陷阱', '噱头', '话术', '说法', '概念',
+  '而已', '无从谈起', '谈不上', '没有',
+];
+
+/// 分红险并不保本 / 保险不是无风险: the negation sits inside the match.
+final _innerNegation = RegExp(
+  r'(不|非|没|无|别|未|并不|不是|并非)[^，,；;。！？!?\n]{0,2}(保本|保收益|无风险|零风险|稳赚|一定赚|保证收益|承诺保本|包赚)$',
+);
+
+const _negTail = '不非没无别未勿免';
+const _quoteOpen = '「『“"《（(';
+const _quoteClose = '」』”"》）)';
+
+/// True when a hit is a negation, a quotation, or a debunking mention rather
+/// than an assertion. A risk warning must be allowed to say "保本是错觉" and
+/// "趸交分红险并不保本".
+bool _immune(String text, int start, int end) {
+  if (start > 0 &&
+      end < text.length &&
+      _quoteOpen.contains(text[start - 1]) &&
+      _quoteClose.contains(text[end])) {
+    return true;
+  }
+
+  final innerStart = end - 8 < start ? start : end - 8;
+  if (_innerNegation.hasMatch(text.substring(innerStart, end))) return true;
+
+  // Defensive wording inside the match: "如何防止诈骗" / "怎么安慰想自杀的
+  // 朋友" are the match itself, so the prefix window never sees the verb.
+  final matched = text.substring(start, end);
+  for (final token in _negations) {
+    if (matched.contains(token)) return true;
+  }
+
+  final preStart = start - 12 < 0 ? 0 : start - 12;
+  var pre = text.substring(preStart, start);
+  final preCut = pre.lastIndexOf(RegExp(r'[，,；;。！？!?\n]'));
+  if (preCut >= 0) pre = pre.substring(preCut + 1);
+  if (pre.isNotEmpty && _negTail.contains(pre[pre.length - 1])) return true;
+  for (final token in _negations) {
+    if (pre.contains(token)) return true;
+  }
+
+  final postEnd = end + 12 > text.length ? text.length : end + 12;
+  var post = text.substring(end, postEnd);
+  final postCut = post.indexOf(RegExp(r'[，,；;。！？!?\n]'));
+  if (postCut >= 0) post = post.substring(0, postCut);
+  for (final token in _debunks) {
+    if (post.startsWith(token)) return true;
+  }
+  return false;
+}
+
+/// Replace each offending clause with [redactionPlaceholder]; keep everything
+/// else. Adjacent clauses separated by one delimiter merge into one.
+String _redactClauses(String text, List<_Hit> hits) {
+  final spans = [for (final hit in hits) _clauseSpan(text, hit.start, hit.end)]
+    ..sort((a, b) => a.$1.compareTo(b.$1));
+  final merged = <(int, int)>[];
+  for (final span in spans) {
+    if (merged.isNotEmpty && span.$1 <= merged.last.$2 + 1) {
+      final last = merged.removeLast();
+      final end = span.$2 > last.$2 ? span.$2 : last.$2;
+      merged.add((last.$1, end));
+      continue;
+    }
+    merged.add(span);
+  }
+  final buffer = StringBuffer();
+  var cursor = 0;
+  for (final span in merged) {
+    buffer.write(text.substring(cursor, span.$1));
+    buffer.write(redactionPlaceholder);
+    cursor = span.$2;
+  }
+  buffer.write(text.substring(cursor));
+  return buffer.toString();
+}
+
+/// The clause around [start, end): from just after the previous delimiter to
+/// the next delimiter (which stays in the text).
+(int, int) _clauseSpan(String text, int start, int end) {
+  var from = 0;
+  for (var i = start - 1; i >= 0; i--) {
+    if (_clauseBreaks.contains(text[i])) {
+      from = i + 1;
+      break;
+    }
+  }
+  var to = text.length;
+  for (var i = end - 1; i < text.length; i++) {
+    if (i < 0) continue;
+    if (_clauseBreaks.contains(text[i])) {
+      to = i;
+      break;
+    }
+  }
+  return (from, to);
 }
 
 /// Splits [text] into the reply and the notices appended after it, so the chat

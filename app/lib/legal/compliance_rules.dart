@@ -20,6 +20,7 @@ final class ComplianceRedline {
     required this.pattern,
     this.promptPattern,
     this.refusal,
+    this.always = false,
   });
 
   /// Stable id shared with `compliance.md` §七（红线速查表）.
@@ -33,6 +34,11 @@ final class ComplianceRedline {
   /// Some red lines are established by the question alone ("推荐一只股票").
   final RegExp? promptPattern;
   final String? refusal;
+
+  /// Evaluate this red line even when its domain's trigger is absent. Used by
+  /// hard "acting on the person's behalf" lines ("代你签字") whose wording may
+  /// not contain any of the domain's topic words.
+  final bool always;
 }
 
 /// One topic: when it applies and the template(s) its answers carry.
@@ -42,6 +48,8 @@ final class ComplianceDomainRule {
     required this.name,
     required this.trigger,
     required this.matchPrompt,
+    this.matchAnswer = true,
+    this.always = false,
     required this.templates,
     required this.redlines,
     this.requires,
@@ -57,6 +65,16 @@ final class ComplianceDomainRule {
   /// Whether the question alone establishes the topic (a stock question is a
   /// stock discussion even when the answer talks sector fundamentals).
   final bool matchPrompt;
+
+  /// Whether the answer alone establishes the topic. Politics sets this false:
+  /// a travel answer mentioning 新疆 must not read as a political statement.
+  final bool matchAnswer;
+
+  /// Whether this domain's red lines apply even when its trigger is absent
+  /// (the catch-all `general` domain: illegal instructions must be caught
+  /// without naming a "professional opinion" first).
+  final bool always;
+
   final List<String> templates;
   final List<ComplianceRedline> redlines;
 
@@ -164,7 +182,7 @@ final class ComplianceRules {
           if (rid is! String || rid.isEmpty) {
             throw const FormatException('compliance.rules.json: redline needs id');
           }
-          if (action != 'block' && action != 'annotate') {
+          if (action != 'block' && action != 'annotate' && action != 'redact') {
             throw FormatException('compliance.rules.json: redline $rid has invalid action');
           }
           if (pattern is! String || pattern.isEmpty) {
@@ -178,6 +196,7 @@ final class ComplianceRules {
               pattern: RegExp(pattern),
               promptPattern: line['promptPattern'] is String ? RegExp(line['promptPattern'] as String) : null,
               refusal: line['refusal'] is String ? line['refusal'] as String : null,
+              always: line['always'] == true,
             ),
           );
         }
@@ -190,6 +209,8 @@ final class ComplianceRules {
           name: raw['name'] is String ? raw['name'] as String : id,
           trigger: RegExp(trigger),
           matchPrompt: raw['matchPrompt'] == true,
+          matchAnswer: raw['matchAnswer'] != false,
+          always: raw['always'] == true,
           templates: templateIds,
           redlines: redlines,
           requires: requires is String ? RegExp(requires) : null,

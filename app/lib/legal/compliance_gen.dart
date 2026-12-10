@@ -3,8 +3,8 @@
 // The app compares the loaded assets against these anchors and refuses
 // to answer on a mismatch; regenerate through the build, never by hand.
 
-const String complianceVersion = '2026.12.1';
-const String complianceDocSha256 = 'a5d6ea98a87a93a3416ac9b35285f83375a465e265d67df2c9bc792cc8d5d34d';
-const String complianceRulesSha256 = 'ed540baf4834baf72ab45966087d9a96299ff7af193c53ca2525eb8b4fc294fc';
-const int complianceDocBytes = 41456;
-const int complianceRulesBytes = 16774;
+const String complianceVersion = '2026.12.5';
+const String complianceDocSha256 = '594707d146b5fc1292b1f59446adfd2aee8f67a36bf60b6b9aa5780b5e45c1d4';
+const String complianceRulesSha256 = '4ff8f133433897175c2dafd356e66623ec514c2656cfecc21d0683526d67d11f';
+const int complianceDocBytes = 43173;
+const int complianceRulesBytes = 20045;

@@ -43,7 +43,7 @@ void main() {
     expect(check.docSha, check.expectedDocSha);
     expect(check.rulesSha, check.expectedRulesSha);
     expect(ComplianceRules.instance.loaded, isTrue);
-    expect(ComplianceRules.instance.version, '2026.12.1');
+    expect(ComplianceRules.instance.version, '2026.12.5');
   });
 
   test('文档被改一个字节：校验失败，不载入规则', () async {

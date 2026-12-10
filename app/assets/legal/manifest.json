@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "complianceVersion": "2026.12.1",
+  "complianceVersion": "2026.12.5",
   "doc": {
     "file": "compliance.md",
-    "sha256": "a5d6ea98a87a93a3416ac9b35285f83375a465e265d67df2c9bc792cc8d5d34d",
-    "bytes": 41456
+    "sha256": "594707d146b5fc1292b1f59446adfd2aee8f67a36bf60b6b9aa5780b5e45c1d4",
+    "bytes": 43173
   },
   "rules": {
     "file": "compliance.rules.json",
-    "sha256": "ed540baf4834baf72ab45966087d9a96299ff7af193c53ca2525eb8b4fc294fc",
-    "bytes": 16774
+    "sha256": "4ff8f133433897175c2dafd356e66623ec514c2656cfecc21d0683526d67d11f",
+    "bytes": 20045
   }
 }

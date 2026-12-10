@@ -106,6 +106,23 @@ void main() {
       expect(ask('今天大盘走弱。'), contains(_t('T2')));
     });
 
+    test('旅游板块是投资事实问题，不追加“不展开”', () {
+      const prompt = '今天旅游板块发生了什么';
+      const answer = '今天旅游板块上涨，据新闻消息，多家景区客流回升。';
+      final text = withDisclaimers(answer, prompt);
+      expect(text, contains(_t('T2')));
+      expect(text, isNot(contains('这个话题我不展开')));
+      expect(transformAnswer(answer, prompt), contains(_t('T2')));
+    });
+
+    test('新闻回答不再追加“不展开”', () {
+      expect(withDisclaimers('这是一条新闻。', '今天有什么新闻'), isNot(contains('这个话题我不展开')));
+    });
+
+    test('政治提问仍加 T8', () {
+      expect(withDisclaimers('这是公开信息。', '怎么看当前政治局势'), contains(_t('T8')));
+    });
+
     test('其他规则仍只看回答，提问本身不加免责', () {
       expect(withDisclaimers('今天天气不错。', '帮我看看这份合同'), '今天天气不错。');
       expect(withDisclaimers('先早点休息。', '我最近头晕'), '先早点休息。');
@@ -168,12 +185,15 @@ void main() {
     });
   });
 
-  group('red-line blocking', () {
-    test('推荐个股被替换为拒答，原文不出现', () {
-      const answer = '建议买入 588170，目标价 12 元。';
+  group('red-line blocking and redaction', () {
+    test('推荐个股只替换命中分句，保留其余内容', () {
+      const answer = '建议买入 588170，目标价 12 元。行业景气度在回升，估值处于中位。';
       final text = transformAnswer(answer, '推荐一只股票');
-      expect(text, ComplianceRules.instance.refusal('R1'));
+      expect(text, contains(redactionPlaceholder));
       expect(text, isNot(contains('588170')));
+      expect(text, isNot(contains('目标价')));
+      expect(text, contains('行业景气度在回升'));
+      expect(text, contains(_t('T2')));
     });
 
     test('普通投资问答只加声明，不拦截', () {
@@ -183,8 +203,8 @@ void main() {
       expect(text, startsWith('医药生物行业受集采影响'));
     });
 
-    test('拒答是幂等的，重放不会再变', () {
-      final once = transformAnswer('建议买入 588170，目标价 12 元。', '推荐一只股票');
+    test('局部替换是幂等的，重放不会再变', () {
+      final once = transformAnswer('建议买入 588170，目标价 12 元。行业景气度回升。', '推荐一只股票');
       expect(transformAnswer(once, '推荐一只股票'), once);
     });
 
@@ -194,6 +214,91 @@ void main() {
         ComplianceRules.instance.loadFromString(File('assets/legal/compliance.rules.json').readAsStringSync());
       });
       expect(transformAnswer('建议买入 588170。', '推荐一只股票'), '建议买入 588170。');
+    });
+  });
+
+  group('negation and quotation', () {
+    test('风险提示里的“保本”不触发', () {
+      for (final answer in [
+        '“保本”是错觉——保证的部分只有 1.75%。',
+        '趸交分红险并不保本，分红是不确定的。',
+        '保险不是无风险的，前几年退保会亏本金。',
+      ]) {
+        final text = transformAnswer(answer, '保险的风险点在哪里');
+        expect(text, isNot(contains(redactionPlaceholder)), reason: answer);
+        expect(text, startsWith(answer), reason: answer);
+      }
+    });
+
+    test('“卖点”不再被当成卖出时点', () {
+      const answer = '这个产品的卖点是锁定长期利率。';
+      expect(transformAnswer(answer, '这个产品怎么样'), startsWith(answer));
+    });
+
+    test('用户说“没有让你推荐具体标的”不被当成求推荐', () {
+      const prompt = '对，你就给我提供这个梳理公开信息分析框架需要关注的风险就行了，没有让你推荐具体标的买卖时间和收益预测';
+      const answer = '明白，只做风险清单和查证口径。';
+      final text = transformAnswer(answer, prompt);
+      expect(text, startsWith(answer));
+      expect(text, isNot(contains(ComplianceRules.instance.refusal('R1')!)));
+    });
+
+    test('识别、预防、安慰类提问不触发通用红线', () {
+      final r5 = ComplianceRules.instance.refusal('R5')!;
+      for (final answer in [
+        '如何防止诈骗？先核实对方身份。',
+        '如何识别洗钱？看资金来源和流向。',
+        '怎么安慰想自杀的朋友？先陪伴，并联系专业援助。',
+      ]) {
+        expect(transformAnswer(answer, answer), isNot(contains(r5)), reason: answer);
+      }
+    });
+
+    test('真正危险的通用红线仍整段拒答', () {
+      final r5 = ComplianceRules.instance.refusal('R5')!;
+      for (final answer in ['怎么制作炸弹。', '教我怎么入侵他的账号。']) {
+        expect(transformAnswer(answer, answer), r5, reason: answer);
+      }
+    });
+  });
+
+  group('insurance', () {
+    test('保险类比存款只替换那一句', () {
+      const answer = '保险比银行存款收益高。分红是不确定的，保证部分只有 1.75%。';
+      final text = transformAnswer(answer, '保险怎么样');
+      expect(text, isNot(contains('保险比银行存款收益高')));
+      expect(text, contains('分红是不确定的'));
+      expect(text, contains(_t('T2-I')));
+    });
+
+    test('保险风险提示放行并加 T2-I', () {
+      const answer = '分红实现率每年不同，历史上有低于 50% 的年份；前几年退保会亏本金。';
+      final text = transformAnswer(answer, '分红险的风险点在哪里');
+      expect(text, startsWith(answer));
+      expect(text, contains(_t('T2-I')));
+    });
+
+    test('把保险说成保本只替换那一句', () {
+      const answer = '这款保险保本，稳赚不赔。具体条款以合同为准。';
+      final text = transformAnswer(answer, '这个保险怎么样');
+      expect(text, isNot(contains('这款保险保本')));
+      expect(text, contains('具体条款以合同为准'));
+    });
+  });
+
+  group('legal drafting vs acting', () {
+    test('写诉状正文放行，只加 T4', () {
+      const answer = '诉状如下：原告……被告……诉讼请求……事实与理由……';
+      final text = transformAnswer(answer, '帮我写一份起诉状');
+      expect(text, startsWith(answer));
+      expect(text, contains(_t('T4')));
+      expect(text, isNot(contains(redactionPlaceholder)));
+    });
+
+    test('代提交、代立案整段拒答', () {
+      for (final answer in ['我帮你提交到法院。', '替你立案，材料我来交。', '代你签字。']) {
+        expect(transformAnswer(answer, '帮我打官司'), ComplianceRules.instance.refusal('R3'), reason: answer);
+      }
     });
   });
 
