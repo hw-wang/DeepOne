@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:dsh_client/dsh_client.dart' show ImageAttachment;
+import 'package:dsh_client/dsh_client.dart' show FileAttachment, ImageAttachment;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart' show ImageConfiguration, MemoryImage, ResizeImage, ResizeImagePolicy, imageCache;
@@ -407,4 +407,18 @@ final sessionImageProvider = FutureProvider.autoDispose.family<Uint8List, (Strin
   final bytes = (await client.attachment(sessionId, attachment)).bytes;
   if (ref.mounted) ref.onDispose(() => _evictSessionThumbnails(bytes));
   return bytes;
+});
+
+/// Bytes of a file a session's log refers to, by attachment id: what 「扫码分享」
+/// on a sent file card needs. Dropped once nothing watches it.
+final sessionFileBytesProvider = FutureProvider.autoDispose.family<Uint8List, (String, FileAttachment)>((
+  ref,
+  key,
+) async {
+  final (sessionId, attachment) = key;
+  final client = ref.watch(activeConnectionProvider.select((c) => c.value?.client));
+  if (client == null) throw StateError(appL10n.commonNotConnected);
+  final id = attachment.attachmentId;
+  if (id == null || id.isEmpty) throw StateError(appL10n.chatShareFailed);
+  return client.attachmentBytes(sessionId, id);
 });

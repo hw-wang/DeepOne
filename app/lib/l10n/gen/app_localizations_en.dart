@@ -11342,6 +11342,43 @@ class L10nEn extends L10n {
   String get iosPetPipReopen => 'Get picture-in-picture ready again';
 
   @override
+  String get lanShareTitle => 'Share by QR code';
+
+  @override
+  String get lanShareHint => 'Scan with another device on the same Wi-Fi to view it';
+
+  @override
+  String get lanSharePreparing => 'Preparing the share…';
+
+  @override
+  String get lanShareNoNetwork => 'No local network — connect to Wi-Fi first';
+
+  @override
+  String get lanShareFailed => 'Couldn’t start sharing';
+
+  @override
+  String lanShareExpires(String time) {
+    return 'Sharing ends in $time';
+  }
+
+  @override
+  String get lanShareStop => 'Stop sharing';
+
+  @override
+  String get lanShareDownload => 'Download file';
+
+  @override
+  String get lanShareNoPreview => 'No preview for this kind of file — download it to open';
+
+  @override
+  String get lanShareExpired => 'This share has ended';
+
+  @override
+  String lanSharePageHint(int minutes) {
+    return 'Opens on the same Wi-Fi, valid for $minutes minutes';
+  }
+
+  @override
   String get launchScreenTitle => 'Launch screen';
 
   @override

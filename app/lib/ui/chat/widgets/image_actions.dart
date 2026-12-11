@@ -12,6 +12,7 @@ import '../../../feel/feel.dart';
 import '../../../l10n/l10n.dart';
 import '../../../media/gallery.dart';
 import '../../common/brief_notice.dart';
+import '../../lan_share/lan_share_sheet.dart';
 import '../../shell/page_frame.dart' show GlassIconButton;
 import '../../theme/app_icons.dart';
 import 'message_menu.dart';
@@ -82,21 +83,26 @@ Future<void> shareImageFile(BuildContext context, ImageBytes load, {String? name
   }
 }
 
-/// Long-press on a picture in a message: its menu, then the chosen action.
-/// [image] is the thumbnail to show; [load] gives the bytes to keep.
+/// Long-press on a picture in a message (or the viewer's share key): its
+/// menu, then the chosen action. [image] is the thumbnail to show; [load]
+/// gives the bytes to keep. [actions] narrows the menu (the share key offers
+/// only the ways out, not 「保存到相册」).
 Future<void> showImageActions(
   BuildContext context, {
   required ImageProvider image,
   required ImageBytes load,
   String? name,
+  List<ImageAction> actions = ImageAction.values,
 }) async {
-  final action = await showImageMenu(context, image: image, name: name);
+  final action = await showImageMenu(context, image: image, name: name, actions: actions);
   if (action == null || !context.mounted) return;
   switch (action) {
     case ImageAction.save:
       await saveImageToGallery(context, load, name: name);
     case ImageAction.share:
       await shareImageFile(context, load, name: name);
+    case ImageAction.scanShare:
+      await shareBytesOverLan(context, name: name ?? 'image.png', load: load);
   }
 }
 

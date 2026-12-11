@@ -28,7 +28,6 @@ import '../../state/settings_state.dart';
 import '../../ui_config/ui_skill.dart';
 import '../../usage/usage_stats.dart';
 import '../common/usage_privacy_notice.dart';
-import '../onboarding/connect_page.dart';
 import '../onboarding/onboarding_flow.dart';
 import '../onboarding/setup_progress.dart';
 import '../remote/remote_screen.dart';
@@ -445,24 +444,10 @@ class _RootGateState extends ConsumerState<RootGate> {
           });
         }
       }
-      // A truly fresh install starts with phone registration: the token it
-      // receives becomes the app's model key, and the runtime unpack follows
-      // the sign-up. Upgrades and a device that already has a key skip it.
-      final bool needsPhoneSignup = !deeponePreinstalled &&
-          runtime.status.installedVersion == null &&
-          !settings.hasApiKey &&
-          settings.customProviderIds.isEmpty &&
-          !prefs.keySkipped &&
-          !prefs.localDeclined;
-      if (needsPhoneSignup) {
-        child = ConnectPage(
-          onDone: () => setState(() {
-            // The key is saved: show the normal first-run flow (welcome, then
-            // the unpack). If it was already skipped, _step stays as it was.
-            _step = OnboardingStep.welcome;
-          }),
-        );
-      } else if (_step case final step?) {
+      // The connect step is device verification (onboarding_flow.dart): the
+      // hardware serial and its TEE attestation are exchanged for a model
+      // token, which is saved as the app's key.
+      if (_step case final step?) {
         child = OnboardingFlow(
           step: step,
           chooseRuntime: _chooseRuntime,

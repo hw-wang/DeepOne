@@ -31,6 +31,7 @@ import '../common/capsule_chip.dart';
 import '../common/list_page_row.dart';
 import '../../feel/feel.dart';
 import '../files/file_glyph.dart';
+import '../lan_share/lan_share_sheet.dart';
 import '../files/table_view.dart';
 import '../files/workspace_browser.dart' show WorkspaceCardSliver, WorkspaceSearchField;
 import '../session/workspace_files.dart' show formatBytes;
@@ -43,8 +44,10 @@ import 'render/markdown_body.dart';
 import 'render/markdown_image.dart' show MarkdownImageScope;
 import 'widgets/artifact_card.dart' show ArtifactAction, showArtifactMenu;
 import 'widgets/change_card.dart' show copyPath;
-import 'widgets/image_actions.dart' show GallerySaveButton;
+import 'widgets/image_actions.dart' show GallerySaveButton, showImageActions;
 import 'widgets/image_gallery.dart' show ImagePager, ViewerImage, ZoomableImage;
+import 'widgets/message_menu.dart' show ImageAction, MenuItem, MenuSheet, MenuTextPreview;
+import '../common/app_sheet.dart' show showAppSheet;
 import '../common/brief_notice.dart';
 import '../web/web_view_guard.dart';
 import '../web/web_view_page.dart' show RendererGone;
@@ -263,6 +266,10 @@ Future<Artifact> _absolute(WidgetRef ref, String sessionId, Artifact artifact) a
 
 enum _Fix { none, retry, open }
 
+/// The two ways 「分享」 leaves the phone: another app, or a QR code for the
+/// device next to it on the same Wi-Fi.
+enum _ShareChoice { system, scan }
+
 /// 一个文件的预览页:图片可缩放,PDF 逐页显示,Markdown 排版显示,文本带行号,
 /// 表格固定表头。右上角:分享和更多操作(打开、存到「下载」、复制路径)。
 /// 文件变了自动刷新。
@@ -453,10 +460,62 @@ class _ArtifactPreviewPageState extends ConsumerState<ArtifactPreviewPage> {
     GlassIconButton(
       icon: ArtifactAction.share.icon,
       tooltip: context.l10n.commonShare,
-      onPressed: _busy ? null : () => _act(ArtifactAction.share),
+      onPressed: _busy ? null : _shareMenu,
     ),
     GlassIconButton(icon: AppIcons.more, tooltip: context.l10n.viewArtifactMore, onPressed: _busy ? null : _menu),
   ];
+
+  /// 「分享」: the system share sheet, or a QR code for the same device on the
+  /// same Wi-Fi.
+  Future<void> _shareMenu() async {
+    final l10n = context.l10n;
+    final epoch = _selectionEpoch;
+    final artifact = _artifact;
+    final choice = await showAppSheet<_ShareChoice>(
+      context,
+      isScrollControlled: true,
+      builder: (sheet) => MenuSheet(
+        preview: MenuTextPreview(artifact.name),
+        groups: [
+          [
+            MenuItem(
+              icon: AppIcons.share,
+              label: l10n.commonShare,
+              onTap: () => Navigator.pop(sheet, _ShareChoice.system),
+            ),
+            MenuItem(
+              icon: AppIcons.qrCode,
+              label: l10n.lanShareTitle,
+              onTap: () => Navigator.pop(sheet, _ShareChoice.scan),
+            ),
+          ],
+        ],
+      ),
+    );
+    if (choice == null || !mounted || epoch != _selectionEpoch) return;
+    switch (choice) {
+      case _ShareChoice.system:
+        await _act(ArtifactAction.share);
+      case _ShareChoice.scan:
+        await _shareOverLan(artifact, epoch);
+    }
+  }
+
+  /// Materializes [artifact] (a cache copy for a workspace file), then the QR
+  /// sheet; the sheet closes before its file is used again.
+  Future<void> _shareOverLan(Artifact artifact, int epoch) async {
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    setState(() => _busy = true);
+    try {
+      final file = await ref.read(artifactFilesProvider).materialize(widget.sessionId, artifact);
+      if (!mounted || epoch != _selectionEpoch) return;
+      await showLanShareSheet(context, file: file, name: artifact.name);
+    } catch (e) {
+      messenger?.showSnackBar(SnackBar(content: Text(artifactErrorText(e))));
+    } finally {
+      if (mounted && epoch == _selectionEpoch) setState(() => _busy = false);
+    }
+  }
 
   VoidCallback? get _openElsewhere => _busy ? null : () => _act(ArtifactAction.open);
 
@@ -1618,6 +1677,25 @@ class _ImageViewerPageState extends State<ImageViewerPage> {
     return image == null ? Future<ImageProvider>.sync(source.load!) : SynchronousFuture(image);
   });
 
+  /// The viewer's share key: 「分享」 or 「扫码分享」.
+  Future<void> _share(int index) async {
+    final ImageProvider image;
+    try {
+      image = await _resolve(index);
+    } catch (_) {
+      return;
+    }
+    if (!mounted || _index != index) return;
+    final name = _images[index].name;
+    await showImageActions(
+      context,
+      image: image,
+      load: () async => imageProviderBytes(await _resolve(index)),
+      name: name.isEmpty ? null : name,
+      actions: const [ImageAction.share, ImageAction.scanShare],
+    );
+  }
+
   Widget _page(BuildContext context, int index) {
     final source = _images[index];
     Widget imageWidget(ImageProvider image) {
@@ -1645,6 +1723,12 @@ class _ImageViewerPageState extends State<ImageViewerPage> {
       page: index,
       itemCount: _images.length,
       actions: [
+        GlassIconButton(
+          key: const ValueKey('image-viewer-share'),
+          icon: AppIcons.share,
+          tooltip: context.l10n.commonShare,
+          onPressed: () => _share(index),
+        ),
         GallerySaveButton(
           key: ValueKey(index),
           load: () async => imageProviderBytes(await _resolve(index)),

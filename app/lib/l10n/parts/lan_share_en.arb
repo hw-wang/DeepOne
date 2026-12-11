@@ -1,0 +1,13 @@
+{
+  "lanShareTitle": "Share by QR code",
+  "lanShareHint": "Scan with another device on the same Wi-Fi to view it",
+  "lanSharePreparing": "Preparing the share…",
+  "lanShareNoNetwork": "No local network — connect to Wi-Fi first",
+  "lanShareFailed": "Couldn’t start sharing",
+  "lanShareExpires": "Sharing ends in {time}",
+  "lanShareStop": "Stop sharing",
+  "lanShareDownload": "Download file",
+  "lanShareNoPreview": "No preview for this kind of file — download it to open",
+  "lanShareExpired": "This share has ended",
+  "lanSharePageHint": "Opens on the same Wi-Fi, valid for {minutes} minutes"
+}

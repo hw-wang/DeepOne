@@ -13,7 +13,7 @@ import 'package:dsh_app/state/onboarding_state.dart';
 import 'package:dsh_app/state/settings_state.dart';
 import 'package:dsh_app/ui/onboarding/access_step.dart';
 import 'package:dsh_app/ui/onboarding/appearance_step.dart';
-import 'package:dsh_app/ui/onboarding/connect_page.dart';
+import 'package:dsh_app/ui/onboarding/device_activation_page.dart';
 import 'package:dsh_app/ui/onboarding/onboarding_flow.dart';
 import 'package:dsh_app/ui/onboarding/runtime_setup_page.dart';
 import 'package:dsh_app/ui/onboarding/setup_progress.dart';
@@ -149,7 +149,7 @@ void main() {
       await frames(tester, 2);
 
       await pastAppearance(tester);
-      expect(find.byType(ConnectPage), findsOneWidget);
+      expect(find.byType(DeviceActivationPage), findsOneWidget);
       expect(_capsuleText('运行环境 40%'), findsOneWidget);
       expect(rig.prefs.setupStep, SetupStep.connect);
       // No engine to start while it unpacks.
@@ -172,7 +172,7 @@ void main() {
 
       await tester.tap(find.widgetWithText(TextButton, '跳过'));
       await frames(tester);
-      expect(find.byType(ConnectPage), findsOneWidget);
+      expect(find.byType(DeviceActivationPage), findsOneWidget);
       expect(find.bySemanticsLabel('第 4 步，共 4 步'), findsOneWidget);
     });
 
@@ -248,7 +248,7 @@ void main() {
       final rig = await pumpGate(tester, settings: const AppSettings(loaded: true, apiKey: 'sk-1'));
       await chooseThisPhone(tester);
       await pastAppearance(tester);
-      expect(find.byType(ConnectPage), findsNothing);
+      expect(find.byType(DeviceActivationPage), findsNothing);
       expect(find.text('完成后自动进入'), findsOneWidget);
       expect(rig.prefs.setupStep, SetupStep.finishing);
     });
@@ -423,7 +423,7 @@ void main() {
         runtime: unpackingState(0.3),
         prefs: _seen.copyWith(setupStep: SetupStep.connect),
       );
-      expect(find.byType(ConnectPage), findsOneWidget);
+      expect(find.byType(DeviceActivationPage), findsOneWidget);
       expect(_capsuleText('运行环境 30%'), findsOneWidget);
       expect(rig.runtime.calls, isEmpty);
     });
@@ -495,7 +495,7 @@ void main() {
 
     testWidgets('installed without a key: just 连接 DeepSeek, step 2 of 2, no capsule', (tester) async {
       await pumpGate(tester, runtime: const LocalRuntimeState(loaded: true, status: stoppedStatus));
-      expect(find.byType(ConnectPage), findsOneWidget);
+      expect(find.byType(DeviceActivationPage), findsOneWidget);
       expect(find.bySemanticsLabel('第 2 步，共 2 步'), findsOneWidget);
       expect(find.byKey(_capsule), findsNothing);
     });

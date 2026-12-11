@@ -59,7 +59,8 @@ enum MessageAction {
 /// What the menu of a picture in a message offers.
 enum ImageAction {
   save(AppIcons.save),
-  share(AppIcons.share);
+  share(AppIcons.share),
+  scanShare(AppIcons.qrCode);
 
   const ImageAction(this.icon);
   final IconData icon;
@@ -67,6 +68,7 @@ enum ImageAction {
   String get label => switch (this) {
     ImageAction.save => appL10n.chatSaveToPhotos,
     ImageAction.share => appL10n.commonShare,
+    ImageAction.scanShare => appL10n.lanShareTitle,
   };
 }
 

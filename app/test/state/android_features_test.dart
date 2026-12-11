@@ -23,7 +23,7 @@ import 'package:dsh_app/ui/features/permission_page.dart';
 import 'package:dsh_app/ui/notify/background_net_host.dart';
 import 'package:dsh_app/ui/notify/background_pause_host.dart';
 import 'package:dsh_app/ui/onboarding/access_step.dart';
-import 'package:dsh_app/ui/onboarding/connect_page.dart';
+import 'package:dsh_app/ui/onboarding/device_activation_page.dart';
 import 'package:dsh_app/ui/onboarding/runtime_setup_page.dart';
 import 'package:dsh_app/ui/phone/phone_control_screen.dart';
 import 'package:dsh_app/ui/phone/system_actions_page.dart';
@@ -670,7 +670,7 @@ void main() {
 
       await tester.tap(find.widgetWithText(TextButton, _zh.accessSkip));
       await frames(tester);
-      expect(find.byType(ConnectPage), findsOneWidget);
+      expect(find.byType(DeviceActivationPage), findsOneWidget);
       expect(find.bySemanticsLabel('第 4 步，共 4 步'), findsOneWidget);
       expect(rig.prefs.setupStep, SetupStep.connect);
     });

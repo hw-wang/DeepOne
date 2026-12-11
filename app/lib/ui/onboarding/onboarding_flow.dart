@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'access_step.dart';
+import 'device_activation_page.dart';
 import 'appearance_step.dart';
-import 'connect_page.dart';
 import 'onboarding_scaffold.dart';
 import 'runtime_setup_page.dart';
 import 'welcome_page.dart';
@@ -105,7 +105,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
       ),
       OnboardingStep.appearance => AppearanceStepPage(onDone: widget.onAppearanceDone ?? () {}),
       OnboardingStep.access => AccessStepPage(onDone: widget.onAccessDone ?? () {}),
-      OnboardingStep.apiKey => ConnectPage(onDone: widget.onKeyDone),
+      OnboardingStep.apiKey => DeviceActivationPage(onDone: widget.onKeyDone),
       OnboardingStep.finishing => RuntimeSetupPage(
         onDone: widget.onFinished ?? widget.onRuntimeDone,
         waiting: true,

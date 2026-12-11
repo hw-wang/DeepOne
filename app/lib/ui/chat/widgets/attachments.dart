@@ -7,12 +7,15 @@ import '../../../feel/feel.dart';
 import '../../../l10n/l10n.dart';
 import '../../../media/gallery.dart' show imageProviderBytes;
 import '../../../state/attachments.dart';
+import '../../common/app_sheet.dart';
 import '../../common/pressable.dart';
+import '../../lan_share/lan_share_sheet.dart';
 import '../../shell/page_frame.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'image_actions.dart';
 import 'image_gallery.dart';
+import 'message_menu.dart';
 import 'plus_panel.dart';
 
 export 'plus_panel.dart' show AttachSource;
@@ -218,11 +221,53 @@ class SentAttachments extends StatelessWidget {
       for (var i = 0; i < images.length; i++)
         _SessionImage(sessionId: sessionId!, images: images, index: i, single: single),
       for (final d in drafts)
-        if (!d.isImage) FileCard(name: d.name, bytes: d.size),
-      for (final f in files) FileCard(name: f.name ?? l10n.chatFile, bytes: f.bytes),
+        if (!d.isImage)
+          FileCard(
+            name: d.name,
+            bytes: d.size,
+            onLongPress: () => showFileShareMenu(context, name: d.name, load: () async => d.bytes),
+          ),
+      for (final f in files)
+        FileCard(
+          name: f.name ?? l10n.chatFile,
+          bytes: f.bytes,
+          onLongPress: () => _shareStoredFile(context, sessionId!, f),
+        ),
     ];
     return Wrap(alignment: WrapAlignment.end, spacing: 4, runSpacing: 4, children: children);
   }
+
+  /// 「扫码分享」 on a file the session stored: bytes come from the Host when
+  /// the QR sheet asks for them (the bubble may be gone by then).
+  void _shareStoredFile(BuildContext context, String sessionId, FileAttachment file) {
+    final container = ProviderScope.containerOf(context, listen: false);
+    showFileShareMenu(
+      context,
+      name: file.name ?? context.l10n.chatFile,
+      load: () => container.read(sessionFileBytesProvider((sessionId, file)).future),
+    );
+  }
+}
+
+/// Long-press on a file attachment: 「扫码分享」 (the bytes are fetched or
+/// already in memory), then the QR sheet.
+Future<void> showFileShareMenu(
+  BuildContext context, {
+  required String name,
+  required Future<Uint8List> Function() load,
+}) async {
+  final l10n = context.l10n;
+  final picked = await showAppSheet<bool>(
+    context,
+    builder: (sheet) => MenuSheet(
+      preview: MenuTextPreview(name),
+      groups: [
+        [MenuItem(icon: AppIcons.qrCode, label: l10n.lanShareTitle, onTap: () => Navigator.pop(sheet, true))],
+      ],
+    ),
+  );
+  if (picked != true || !context.mounted) return;
+  await shareBytesOverLan(context, name: name, load: load);
 }
 
 /// Largest side of a lone image in a message.
@@ -313,8 +358,7 @@ class _SessionImage extends ConsumerWidget {
           ViewerImage.lazy(
             name: image.name ?? '',
             heroTag: 'img-$sessionId-${image.attachmentId}',
-            load: () async =>
-                MemoryImage(await container.read(sessionImageProvider((sessionId, image)).future)),
+            load: () async => MemoryImage(await container.read(sessionImageProvider((sessionId, image)).future)),
           ),
       ];
       openAttachmentGallery(context, gallery, initialPage: index);
@@ -367,7 +411,7 @@ class _ImagePlaceholder extends StatelessWidget {
 
 /// A file attachment: type badge, name, "PDF · 1.2 MB".
 class FileCard extends StatelessWidget {
-  const FileCard({super.key, required this.name, this.bytes, this.height = 56, this.tinted = false});
+  const FileCard({super.key, required this.name, this.bytes, this.height = 56, this.tinted = false, this.onLongPress});
 
   final String name;
   final int? bytes;
@@ -375,6 +419,9 @@ class FileCard extends StatelessWidget {
 
   /// On the composer's glass (a faint fill) rather than a bubble-coloured card.
   final bool tinted;
+
+  /// 「扫码分享」 on a sent (or drafted) file.
+  final VoidCallback? onLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -387,7 +434,7 @@ class FileCard extends StatelessWidget {
     final onBadge = dsh.onIdentity[tint % dsh.onIdentity.length];
     final meta = [if (ext != null) ext.toUpperCase(), if (bytes != null) formatBytes(bytes!)].join(' · ');
     // 外圆角 16、内边距 8、类型块圆角 8:内外同心(16 − 8)。
-    return Container(
+    final card = Container(
       height: height,
       constraints: const BoxConstraints(minWidth: 140, maxWidth: 220),
       padding: const EdgeInsets.fromLTRB(8, 8, 16, 8),
@@ -425,6 +472,8 @@ class FileCard extends StatelessWidget {
         ],
       ),
     );
+    if (onLongPress == null) return card;
+    return GestureDetector(onLongPress: onLongPress, behavior: HitTestBehavior.opaque, child: card);
   }
 
   static String? _extension(String name) {
@@ -524,6 +573,26 @@ class _ImageViewerState extends State<_ImageViewer> {
     await showImageActions(context, image: image, load: () => _bytes(index), name: name.isEmpty ? null : name);
   }
 
+  /// The viewer's share key: 「分享」 and 「扫码分享」 (the gallery's own save key
+  /// sits beside it).
+  Future<void> _share(int index) async {
+    final ImageProvider image;
+    try {
+      image = await _image(index);
+    } catch (_) {
+      return;
+    }
+    if (!mounted || _page != index) return;
+    final name = widget.images[index].name;
+    await showImageActions(
+      context,
+      image: image,
+      load: () => _bytes(index),
+      name: name.isEmpty ? null : name,
+      actions: const [ImageAction.share, ImageAction.scanShare],
+    );
+  }
+
   Widget _placeholder(int index, {bool failed = false}) => Center(
     child: failed
         ? Icon(AppIcons.imageBroken, key: ValueKey('attachment-gallery-error-$index'), size: 36, color: Colors.white54)
@@ -616,6 +685,14 @@ class _ImageViewerState extends State<_ImageViewer> {
                       ),
                     ),
                     const SizedBox(width: 12),
+                    GlassIconButton(
+                      key: ValueKey('attachment-gallery-share-$index'),
+                      icon: AppIcons.share,
+                      tooltip: l10n.commonShare,
+                      grouped: false,
+                      onPressed: () => _share(index),
+                    ),
+                    const SizedBox(width: 8),
                     GallerySaveButton(
                       key: ValueKey(index),
                       load: () => _bytes(index),

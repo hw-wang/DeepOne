@@ -6515,6 +6515,31 @@
   },
   "iosPetPipChoosePetHint": "在宠物设置里选一只",
   "iosPetPipReopen": "重新准备画中画",
+  "lanShareTitle": "扫码分享",
+  "lanShareHint": "另一台设备连同一个 Wi-Fi，扫码即可查看",
+  "lanSharePreparing": "正在准备分享…",
+  "lanShareNoNetwork": "没有可用的局域网连接，请先连接 Wi-Fi",
+  "lanShareFailed": "打不开扫码分享",
+  "lanShareExpires": "分享将在 {time} 后自动结束",
+  "@lanShareExpires": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "lanShareStop": "停止分享",
+  "lanShareDownload": "下载文件",
+  "lanShareNoPreview": "这个文件不支持预览，请下载后查看",
+  "lanShareExpired": "分享已结束",
+  "lanSharePageHint": "同一 Wi-Fi 下打开，{minutes} 分钟内有效",
+  "@lanSharePageHint": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "launchScreenTitle": "启动画面",
   "launchDefault": "默认",
   "launchCustom": "自定义",

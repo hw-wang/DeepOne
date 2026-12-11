@@ -603,6 +603,20 @@ class DshClient {
     );
   }
 
+  /// Bytes of a stored attachment by id alone (a file attachment, or an image
+  /// whose reference is already known). Same request as [attachment], always
+  /// through `attachmentId`, which every Host accepts.
+  Future<Uint8List> attachmentBytes(String sessionId, String attachmentId) async {
+    final value = asMapOrEmpty(
+      await rpc.call('session/attachment', {
+        'request': {'sessionId': sessionId, 'attachmentId': attachmentId},
+      }),
+    );
+    final data = asString(value['data']) ?? '';
+    if (data.isEmpty) throw const DshProtocolException('session/attachment: no data');
+    return data.length > 256 * 1024 ? await _decodeLargeAttachment(data) : base64Decode(data);
+  }
+
   /// Edits/removes/steers a still-queued prompt (`session/updateQueue`).
   Future<void> updateQueue(
     String sessionId,

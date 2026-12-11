@@ -20,7 +20,7 @@ import '../remote/remote_screen.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
-import 'connect_page.dart';
+import 'device_activation_page.dart';
 import 'onboarding_scaffold.dart';
 import 'runtime_setup_page.dart';
 
@@ -71,7 +71,7 @@ class _LocalInstallPageState extends ConsumerState<LocalInstallPage> {
       return;
     }
     await navigator.pushReplacement<void, void>(
-      MaterialPageRoute(builder: (context) => ConnectPage(onDone: () => Navigator.of(context).pop())),
+      MaterialPageRoute(builder: (context) => DeviceActivationPage(onDone: () => Navigator.of(context).pop())),
     );
     // Left without a key or a sign-in: don't bring the step back at launch.
     if (!container.read(settingsProvider).hasModelAccess) {

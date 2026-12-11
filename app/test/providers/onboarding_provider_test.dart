@@ -5,7 +5,7 @@ import 'package:dsh_app/phone/operator/phone_operator_credentials.dart';
 import 'package:dsh_app/state/account_state.dart';
 import 'package:dsh_app/state/onboarding_state.dart';
 import 'package:dsh_app/state/settings_state.dart';
-import 'package:dsh_app/ui/onboarding/connect_page.dart';
+import 'package:dsh_app/ui/onboarding/device_activation_page.dart';
 import 'package:dsh_app/ui/providers/provider_form_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,7 +28,7 @@ void main() {
     var done = 0;
     await tester.pumpWidget(
       goldenApp(
-        home: ConnectPage(onDone: () => done++),
+        home: DeviceActivationPage(onDone: () => done++),
         brightness: Brightness.light,
         overrides: [
           ...providerOverrides(backend, vault: vault, settings: const AppSettings(loaded: true)),
@@ -66,7 +66,7 @@ void main() {
     final binding = await const PhoneOperatorCredentialStore().read('custom-siliconflow');
     expect(binding?.endpointFor(backend.profiles.single, 'sk-sf-1'), isNotNull);
     expect(done, 1);
-    final container = ProviderScope.containerOf(tester.element(find.byType(ConnectPage)));
+    final container = ProviderScope.containerOf(tester.element(find.byType(DeviceActivationPage)));
     expect(container.read(onboardingPrefsProvider).keySkipped, isTrue);
   });
 }

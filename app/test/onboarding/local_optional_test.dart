@@ -18,7 +18,7 @@ import 'package:dsh_app/state/sessions_state.dart';
 import 'package:dsh_app/state/settings_state.dart';
 import 'package:dsh_app/ui/chat/empty_state.dart';
 import 'package:dsh_app/ui/engine/engine_screen.dart';
-import 'package:dsh_app/ui/onboarding/connect_page.dart';
+import 'package:dsh_app/ui/onboarding/device_activation_page.dart';
 import 'package:dsh_app/ui/onboarding/local_install.dart';
 import 'package:dsh_app/ui/onboarding/onboarding_flow.dart';
 import 'package:dsh_app/ui/onboarding/runtime_choice.dart';
@@ -488,7 +488,7 @@ void main() {
       await _frames(tester, 3);
       runtime.emit(stoppedStatus);
       await _frames(tester, 20);
-      expect(find.byType(ConnectPage), findsOneWidget);
+      expect(find.byType(DeviceActivationPage), findsOneWidget);
       await tester.binding.handlePopRoute();
       await _frames(tester);
       expect(find.text('open'), findsOneWidget);

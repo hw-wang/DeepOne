@@ -10689,6 +10689,43 @@ class L10nZh extends L10n {
   String get iosPetPipReopen => '重新准备画中画';
 
   @override
+  String get lanShareTitle => '扫码分享';
+
+  @override
+  String get lanShareHint => '另一台设备连同一个 Wi-Fi，扫码即可查看';
+
+  @override
+  String get lanSharePreparing => '正在准备分享…';
+
+  @override
+  String get lanShareNoNetwork => '没有可用的局域网连接，请先连接 Wi-Fi';
+
+  @override
+  String get lanShareFailed => '打不开扫码分享';
+
+  @override
+  String lanShareExpires(String time) {
+    return '分享将在 $time 后自动结束';
+  }
+
+  @override
+  String get lanShareStop => '停止分享';
+
+  @override
+  String get lanShareDownload => '下载文件';
+
+  @override
+  String get lanShareNoPreview => '这个文件不支持预览，请下载后查看';
+
+  @override
+  String get lanShareExpired => '分享已结束';
+
+  @override
+  String lanSharePageHint(int minutes) {
+    return '同一 Wi-Fi 下打开，$minutes 分钟内有效';
+  }
+
+  @override
   String get launchScreenTitle => '启动画面';
 
   @override

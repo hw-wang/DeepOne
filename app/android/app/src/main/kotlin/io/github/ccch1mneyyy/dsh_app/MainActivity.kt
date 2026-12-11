@@ -196,6 +196,29 @@ class MainActivity : FlutterActivity() {
         appChannel!!.setMethodCallHandler { call, result ->
             when (call.method) {
                 "getTimeZoneId" -> result.success(TimeZone.getDefault().id)
+                "deviceSerial" -> result.success(DeviceAuth.serial())
+                "deviceHasKey" -> {
+                    val alias = call.argument<String>("alias") ?: "deepone-device"
+                    result.success(DeviceAuth.hasKey(alias))
+                }
+                "deviceSign" -> {
+                    val alias = call.argument<String>("alias") ?: "deepone-device"
+                    val challenge = call.argument<String>("challenge") ?: ""
+                    try {
+                        result.success(DeviceAuth.sign(alias, challenge))
+                    } catch (error: Exception) {
+                        result.error("device_sign_failed", error.message ?: error.javaClass.simpleName, null)
+                    }
+                }
+                "deviceAttestation" -> {
+                    val alias = call.argument<String>("alias") ?: "deepone-device"
+                    val challenge = call.argument<String>("challenge") ?: ""
+                    try {
+                        result.success(DeviceAuth.attest(alias, challenge))
+                    } catch (error: Exception) {
+                        result.error("device_attestation_failed", error.message ?: error.javaClass.simpleName, null)
+                    }
+                }
                 "companionAssistantStatus" -> result.success(mapOf(
                     "selected" to CompanionAssistant.selected(this),
                     "sharePage" to CompanionAssistant.sharePage(this),

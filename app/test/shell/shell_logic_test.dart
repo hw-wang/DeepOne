@@ -13,7 +13,7 @@ import 'package:dsh_app/ui/engine/engine_screen.dart';
 import 'package:dsh_app/ui/engine/engine_status.dart';
 import 'package:dsh_app/ui/engine/log_view.dart';
 import 'package:dsh_app/ui/onboarding/api_key_page.dart';
-import 'package:dsh_app/ui/onboarding/connect_page.dart';
+import 'package:dsh_app/ui/onboarding/device_activation_page.dart';
 import 'package:dsh_app/ui/onboarding/onboarding_flow.dart';
 import 'package:dsh_app/ui/onboarding/runtime_setup_page.dart';
 import 'package:dsh_app/ui/onboarding/welcome_page.dart';
@@ -352,15 +352,14 @@ void main() {
       expect(find.byType(RuntimeSetupPage), findsOneWidget);
     });
 
-    testWidgets('installed without a key shows the connect step with a skip option', (tester) async {
+    testWidgets('installed without a key verifies the device', (tester) async {
       await pumpGate(
         tester,
         LocalRuntimeState(loaded: true, status: _status(RuntimePhase.installed, installed: _v)),
         const AppSettings(loaded: true),
       );
-      // Account sign-in (recommended) or API key; ConnectPage hosts both.
-      expect(find.byType(ConnectPage), findsOneWidget);
-      expect(find.text('稍后设置'), findsOneWidget);
+      // The connect step signs in with this device; manual key entry is a fallback.
+      expect(find.byType(DeviceActivationPage), findsOneWidget);
     });
   });
 

@@ -15,7 +15,7 @@ import 'package:dsh_app/state/balance_state.dart';
 import 'package:dsh_app/ui/common/progress_halo.dart';
 import 'package:dsh_app/ui/common/side_insets.dart';
 import 'package:dsh_app/ui/onboarding/appearance_step.dart';
-import 'package:dsh_app/ui/onboarding/connect_page.dart';
+import 'package:dsh_app/ui/onboarding/device_activation_page.dart';
 import 'package:dsh_app/ui/onboarding/onboarding_scaffold.dart';
 import 'package:dsh_app/ui/onboarding/runtime_setup_page.dart';
 import 'package:dsh_app/ui/onboarding/setup_progress.dart';
@@ -165,7 +165,7 @@ void main() {
     });
 
     testWidgets('steps aside for the keyboard', (tester) async {
-      await _pump(tester, _beside(ConnectPage(onDone: () {}), step: 3), runtime: unpackingState(0.5));
+      await _pump(tester, _beside(DeviceActivationPage(onDone: () {}), step: 3), runtime: unpackingState(0.5));
       expect(find.byKey(_slot), findsOneWidget);
       tester.view.viewInsets = const FakeViewPadding(bottom: 300 * 2);
       await frames(tester, 2);
@@ -235,9 +235,9 @@ void main() {
         low,
         null,
       ),
-      'connect': (() => _beside(ConnectPage(onDone: () {}), step: 3), unpackingState(0.68), const [], null),
+      'connect': (() => _beside(DeviceActivationPage(onDone: () {}), step: 3), unpackingState(0.68), const [], null),
       'sign-in waits': (
-        () => _beside(ConnectPage(onDone: () {}), step: 3),
+        () => _beside(DeviceActivationPage(onDone: () {}), step: 3),
         unpackingState(0.68),
         const [],
         (tester) async {

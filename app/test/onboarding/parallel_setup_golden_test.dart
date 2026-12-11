@@ -9,7 +9,7 @@ import 'package:dsh_app/runtime/runtime_state.dart';
 import 'package:dsh_app/state/account_state.dart';
 import 'package:dsh_app/state/settings_state.dart';
 import 'package:dsh_app/ui/onboarding/appearance_step.dart';
-import 'package:dsh_app/ui/onboarding/connect_page.dart';
+import 'package:dsh_app/ui/onboarding/device_activation_page.dart';
 import 'package:dsh_app/ui/onboarding/onboarding_scaffold.dart';
 import 'package:dsh_app/ui/onboarding/runtime_setup_page.dart';
 import 'package:flutter/material.dart';
@@ -27,7 +27,7 @@ Widget _beside(Widget page, {int step = 2}) =>
 
 Widget _appearance() => _beside(AppearanceStepPage(onDone: () {}));
 
-Widget _connect() => _beside(ConnectPage(onDone: () {}), step: 3);
+Widget _connect() => _beside(DeviceActivationPage(onDone: () {}), step: 3);
 
 /// Overrides built inside each test (fakes made at load time would live
 /// outside the test's zone).

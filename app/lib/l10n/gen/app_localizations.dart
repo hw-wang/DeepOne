@@ -19746,6 +19746,72 @@ abstract class L10n {
   /// **'重新准备画中画'**
   String get iosPetPipReopen;
 
+  /// No description provided for @lanShareTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'扫码分享'**
+  String get lanShareTitle;
+
+  /// No description provided for @lanShareHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'另一台设备连同一个 Wi-Fi，扫码即可查看'**
+  String get lanShareHint;
+
+  /// No description provided for @lanSharePreparing.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在准备分享…'**
+  String get lanSharePreparing;
+
+  /// No description provided for @lanShareNoNetwork.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有可用的局域网连接，请先连接 Wi-Fi'**
+  String get lanShareNoNetwork;
+
+  /// No description provided for @lanShareFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'打不开扫码分享'**
+  String get lanShareFailed;
+
+  /// No description provided for @lanShareExpires.
+  ///
+  /// In zh, this message translates to:
+  /// **'分享将在 {time} 后自动结束'**
+  String lanShareExpires(String time);
+
+  /// No description provided for @lanShareStop.
+  ///
+  /// In zh, this message translates to:
+  /// **'停止分享'**
+  String get lanShareStop;
+
+  /// No description provided for @lanShareDownload.
+  ///
+  /// In zh, this message translates to:
+  /// **'下载文件'**
+  String get lanShareDownload;
+
+  /// No description provided for @lanShareNoPreview.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个文件不支持预览，请下载后查看'**
+  String get lanShareNoPreview;
+
+  /// No description provided for @lanShareExpired.
+  ///
+  /// In zh, this message translates to:
+  /// **'分享已结束'**
+  String get lanShareExpired;
+
+  /// No description provided for @lanSharePageHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'同一 Wi-Fi 下打开，{minutes} 分钟内有效'**
+  String lanSharePageHint(int minutes);
+
   /// No description provided for @launchScreenTitle.
   ///
   /// In zh, this message translates to:

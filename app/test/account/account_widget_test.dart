@@ -7,7 +7,7 @@ import 'package:dsh_app/ui/account/account_page.dart';
 import 'package:dsh_app/ui/account/account_widgets.dart';
 import 'package:dsh_app/ui/common/app_sheet.dart';
 import 'package:dsh_app/ui/onboarding/api_key_page.dart';
-import 'package:dsh_app/ui/onboarding/connect_page.dart';
+import 'package:dsh_app/ui/onboarding/device_activation_page.dart';
 import 'package:dsh_app/ui/theme/theme.dart';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
@@ -35,7 +35,7 @@ void main() {
       usePhoneSurface(tester);
       await tester.pumpWidget(
         accountApp(
-          home: ConnectPage(onDone: () => done++),
+          home: DeviceActivationPage(onDone: () => done++),
           overrides: accountOverrides(api: api, browser: browser),
         ),
       );
@@ -87,7 +87,7 @@ void main() {
       expect(done, 0);
       await tester.pump(const Duration(seconds: 1));
       expect(done, 1);
-      expect(_containerOf(tester, ConnectPage).read(onboardingPrefsProvider).keySkipped, isTrue);
+      expect(_containerOf(tester, DeviceActivationPage).read(onboardingPrefsProvider).keySkipped, isTrue);
       expect(api.calls, contains('initializeDefaultModel'));
     });
 
@@ -111,7 +111,7 @@ void main() {
       api.emit(signedOutView(attempt: attempt(SignInPhase.waitingBrowser)));
       await _settle(tester);
 
-      _containerOf(tester, ConnectPage).read(accountProvider.notifier).noteAppResumed();
+      _containerOf(tester, DeviceActivationPage).read(accountProvider.notifier).noteAppResumed();
       await tester.pump(const Duration(seconds: 2));
       await _settle(tester);
       expect(find.text('还没收到登录结果'), findsOneWidget);
@@ -173,7 +173,7 @@ void main() {
       await tester.tap(find.text('稍后设置'));
       await _settle(tester);
       expect(done, 1);
-      expect(_containerOf(tester, ConnectPage).read(onboardingPrefsProvider).keySkipped, isTrue);
+      expect(_containerOf(tester, DeviceActivationPage).read(onboardingPrefsProvider).keySkipped, isTrue);
       expect(api.calls.where((c) => c.startsWith('startSignIn')), isEmpty);
     });
   });
@@ -286,14 +286,14 @@ void main() {
     );
     final screens = <String, (Widget Function(), AccountState)>{
       'connect': (
-        () => ConnectPage(onDone: () {}),
+        () => DeviceActivationPage(onDone: () {}),
         const AccountState(
           phase: AccountPhase.signedOut,
           connected: true,
           failure: SignInFailure(SignInFailureKind.interrupted),
         ),
       ),
-      'connect waiting': (() => ConnectPage(onDone: () {}), waiting),
+      'connect waiting': (() => DeviceActivationPage(onDone: () {}), waiting),
       'account signed in': (
         () => const AccountPage(),
         const AccountState(

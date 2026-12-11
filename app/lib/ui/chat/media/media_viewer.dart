@@ -30,6 +30,7 @@ import '../render/markdown_image.dart';
 import '../widgets/image_actions.dart';
 import '../widgets/image_gallery.dart';
 import '../widgets/message_actions.dart' show copyMessage;
+import '../widgets/message_menu.dart' show ImageAction;
 import 'media_card.dart';
 import 'media_format.dart';
 import 'media_image_feedback.dart';
@@ -141,6 +142,24 @@ class _MediaViewerPageState extends ConsumerState<MediaViewerPage> {
 
   Future<Uint8List> _bytes() => mediaItemBytes(ref, widget.sessionId, _items[_index], reader: _sourceReader);
 
+  /// 「分享」 on a picture: the system share sheet, or 「扫码分享」.
+  Future<void> _shareImage({required String name, required Future<Uint8List> Function() load}) async {
+    final Uint8List bytes;
+    try {
+      bytes = await load();
+    } catch (_) {
+      return;
+    }
+    if (!mounted) return;
+    await showImageActions(
+      context,
+      image: MemoryImage(bytes),
+      load: () async => bytes,
+      name: name,
+      actions: const [ImageAction.share, ImageAction.scanShare],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (widget.pictures case final pictures?) return _picturesPage(context, pictures);
@@ -238,7 +257,7 @@ class _MediaViewerPageState extends ConsumerState<MediaViewerPage> {
                                   icon: AppIcons.share,
                                   tooltip: l10n.commonShare,
                                   grouped: false,
-                                  onPressed: () => unawaited(shareImageFile(context, _bytes, name: item.name)),
+                                  onPressed: () => unawaited(_shareImage(name: item.name, load: _bytes)),
                                 ),
                               ] else
                                 GlassIconButton(
@@ -362,7 +381,7 @@ class _MediaViewerPageState extends ConsumerState<MediaViewerPage> {
                                   icon: AppIcons.share,
                                   tooltip: l10n.commonShare,
                                   grouped: false,
-                                  onPressed: () => unawaited(shareImageFile(context, bytes, name: picture.name)),
+                                  onPressed: () => unawaited(_shareImage(name: picture.name, load: bytes)),
                                 ),
                               ],
                             ],
