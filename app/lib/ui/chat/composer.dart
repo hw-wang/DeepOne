@@ -510,10 +510,11 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
           final dictating = phase == VoicePhase.listening || phase == VoicePhase.transcribing;
           final empty = _draftEmpty.value && !widget.hasAttachments;
           final showStop = widget.running && empty && !dictating;
-          final showMic = !dictating && !showStop && empty && !widget.busy && (voice?.available ?? false);
+          // 语音按钮已去掉：草稿为空时发送键不再变成麦克风（听写仍可由
+          // 启动器的语音入口触发，此时照常显示取消 / 波形 / 停止）。
           final enabled =
               !widget.busy && widget.connected && widget.sessionReady && (showStop || !empty || widget.sendWhenEmpty);
-          final emptySend = empty && widget.sendWhenEmpty && !showStop && !showMic && !dictating;
+          final emptySend = empty && widget.sendWhenEmpty && !showStop && !dictating;
           final waiting = widget.waiting || widget.waitHint != null;
           final hint = switch (phase) {
             VoicePhase.listening => l10n.chatListeningEllipsis,
@@ -540,8 +541,6 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
             mode = _KeyMode.stopVoice;
           } else if (showStop) {
             mode = _KeyMode.stopRun;
-          } else if (showMic) {
-            mode = _KeyMode.mic;
           } else {
             mode = _KeyMode.send;
           }

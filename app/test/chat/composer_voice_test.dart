@@ -1,7 +1,9 @@
-// Voice input in the composer: the mic key on an empty draft, dictation with
-// the system recognizer (preferred: partials stream into the draft), the
-// engine's recognizer as the fallback when the phone has none (record, then
-// transcribe), cancel, the permission flow, and goldens. Regenerate with
+// Dictation in the composer: the key no longer turns into a mic on an empty
+// draft (the button was removed), but dictation still starts from elsewhere
+// (the launcher's voice entry): the system recognizer (preferred: partials
+// stream into the draft), the engine's recognizer as the fallback when the
+// phone has none (record, then transcribe), cancel, the permission flow, and
+// goldens. Regenerate with
 // `flutter test --update-goldens test/chat/composer_voice_test.dart`.
 
 import 'dart:convert';
@@ -82,11 +84,12 @@ Future<void> _settle(WidgetTester tester) async {
 void main() {
   setUpAll(loadTestFonts);
 
-  testWidgets('the mic shows on an empty draft and gives way to send', (tester) async {
+  testWidgets('no mic on an empty draft: the send key stays send', (tester) async {
     final rig = _Rig();
     await rig.pump(tester);
-    expect(_mic, findsOneWidget);
-    expect(find.bySemanticsLabel('语音输入'), findsOneWidget);
+    expect(_mic, findsNothing);
+    expect(find.bySemanticsLabel('语音输入'), findsNothing);
+    expect(find.byIcon(AppIcons.send), findsOneWidget);
     rig.input.text = '你好';
     await _settle(tester);
     expect(_mic, findsNothing);
@@ -111,7 +114,7 @@ void main() {
   testWidgets('system recognizer: partials stream in, the final stays', (tester) async {
     final rig = _Rig();
     await rig.pump(tester);
-    await tester.tap(_mic);
+    await rig.voice.start();
     await _settle(tester);
     expect(rig.bridge.calls, ['permission', 'recognizer']);
     expect(rig.voice.phase, VoicePhase.listening);
@@ -141,7 +144,7 @@ void main() {
   testWidgets('stop waits for the final text', (tester) async {
     final rig = _Rig();
     await rig.pump(tester);
-    await tester.tap(_mic);
+    await rig.voice.start();
     await _settle(tester);
     rig.bridge.emit(const VoicePartial('明天'));
     await tester.pump();
@@ -160,7 +163,7 @@ void main() {
   testWidgets('✕ puts the draft back', (tester) async {
     final rig = _Rig();
     await rig.pump(tester);
-    await tester.tap(_mic);
+    await rig.voice.start();
     await _settle(tester);
     rig.bridge.emit(const VoicePartial('算了'));
     await tester.pump();
@@ -168,13 +171,13 @@ void main() {
     await _settle(tester);
     expect(rig.input.text, '');
     expect(rig.bridge.calls.last, 'cancel');
-    expect(_mic, findsOneWidget);
+    expect(_mic, findsNothing);
   });
 
   testWidgets('nothing heard: a short note, the draft unchanged', (tester) async {
     final rig = _Rig();
     await rig.pump(tester);
-    await tester.tap(_mic);
+    await rig.voice.start();
     await _settle(tester);
     rig.bridge.emit(const VoiceError(7));
     await _settle(tester);
@@ -186,7 +189,7 @@ void main() {
   testWidgets('permission: denied explains, blocked offers Settings', (tester) async {
     final rig = _Rig(bridge: FakeVoiceBridge(permission: VoicePermission.denied));
     await rig.pump(tester);
-    await tester.tap(_mic);
+    await rig.voice.start();
     await _settle(tester);
     expect(find.text('需要麦克风权限才能语音输入'), findsOneWidget);
     expect(rig.bridge.calls, ['permission']);
@@ -195,7 +198,7 @@ void main() {
     rig.bridge.permission = VoicePermission.blocked;
     ScaffoldMessenger.of(tester.element(find.byType(Composer))).removeCurrentSnackBar();
     await _settle(tester);
-    await tester.tap(_mic);
+    await rig.voice.start();
     await _settle(tester);
     expect(find.text('麦克风权限已关闭'), findsOneWidget);
     await tester.tap(find.text('去设置'));
@@ -207,7 +210,7 @@ void main() {
     final carrier = FakeRpcCarrier({'speech/catalog': (_) => readySpeechCatalog()});
     final rig = _Rig(client: DshClient.withCarrier(carrier), modelReady: true);
     await rig.pump(tester);
-    await tester.tap(_mic);
+    await rig.voice.start();
     await _settle(tester);
     // Phone services on Chinese ROMs report themselves available and then fail.
     expect(rig.bridge.calls, ['permission', 'recorder:119']);
@@ -220,7 +223,7 @@ void main() {
     final carrier = FakeRpcCarrier({'speech/catalog': (_) => readySpeechCatalog()});
     final rig = _Rig(client: DshClient.withCarrier(carrier));
     await rig.pump(tester);
-    await tester.tap(_mic);
+    await rig.voice.start();
     await _settle(tester);
     expect(rig.bridge.calls, ['permission', 'recognizer']);
     expect(rig.voice.engine, VoiceEngine.system);
@@ -240,8 +243,8 @@ void main() {
       ..recording = silentWav(1);
     final rig = _Rig(bridge: bridge, client: DshClient.withCarrier(carrier));
     await rig.pump(tester);
-    expect(_mic, findsOneWidget);
-    await tester.tap(_mic);
+    expect(_mic, findsNothing);
+    await rig.voice.start();
     await _settle(tester);
     expect(bridge.calls, ['permission', 'recorder:119']);
     expect(rig.voice.engine, VoiceEngine.engine);
@@ -263,7 +266,7 @@ void main() {
       ..recording = silentWav(0.1);
     final rig = _Rig(bridge: bridge, client: DshClient.withCarrier(carrier));
     await rig.pump(tester);
-    await tester.tap(_mic);
+    await rig.voice.start();
     await _settle(tester);
     await tester.tap(_stop);
     await _settle(tester);
@@ -290,11 +293,11 @@ void main() {
   });
 
   for (final brightness in Brightness.values) {
-    testWidgets('golden: mic, then dictating (${brightness.name})', (tester) async {
+    testWidgets('golden: idle without a mic, then dictating (${brightness.name})', (tester) async {
       final rig = _Rig();
       await rig.pump(tester, brightness: brightness);
       await expectLater(find.byType(Composer), matchesGoldenFile('goldens/composer_voice_idle_${brightness.name}.png'));
-      await tester.tap(_mic);
+      await rig.voice.start();
       await _settle(tester);
       for (final level in [0.2, 0.7, 1.0, 0.5, 0.3]) {
         rig.bridge.emit(VoiceLevel(level));

@@ -34,29 +34,15 @@ class DeviceAuthException implements Exception {
 }
 
 const _channel = MethodChannel('dsh/app');
-const _keyAlias = 'deepone-device';
 const _httpTimeout = Duration(seconds: 30);
 
 /// Signs this device in.
 ///
-/// If a key is already there (factory pre-bound, or an earlier activation),
-/// a single-use nonce is signed and exchanged for the token. Otherwise a new
-/// TEE-backed key is generated together with the server's challenge and the
-/// attestation is registered. The server allowlists serials and verifies the
-/// attestation (verified boot, locked device, fresh challenge, attested
-/// serial); a rooted pad that fakes its serial fails the check.
+/// The hardware serial is the whole credential: it goes to the server, which
+/// checks it against its allowlist and returns a token. No key generation, no
+/// TEE attestation, no challenge round trip (2026-12-11).
 Future<DeviceActivation> activateDevice() async {
   final deviceId = await _readSerial();
-  if (await _hasKey()) {
-    try {
-      final token = await _login(deviceId);
-      return DeviceActivation(deviceId: deviceId, token: token);
-    } on DeviceAuthException catch (error) {
-      // Pre-bound key that the server does not know yet (or a device being
-      // set up for the first time): fall through to first activation.
-      if (!error.message.contains('未绑定')) rethrow;
-    }
-  }
   final token = await _register(deviceId);
   return DeviceActivation(deviceId: deviceId, token: token);
 }
@@ -75,70 +61,9 @@ Future<String> _readSerial() async {
   return deviceId;
 }
 
-Future<bool> _hasKey() async {
-  try {
-    return await _channel.invokeMethod<bool>('deviceHasKey', {'alias': _keyAlias}) ?? false;
-  } on PlatformException {
-    return false;
-  }
-}
-
-Future<String> _challenge(String deviceId) async {
-  final body = await _post('/api/device/challenge', {'device_id': deviceId});
-  final nonce = body['nonce'];
-  if (nonce is! String || nonce.isEmpty) {
-    throw DeviceAuthException(_message(body) ?? '服务器没有返回验证挑战，请稍后重试');
-  }
-  return nonce;
-}
-
-Future<Map<String, dynamic>?> _sign(String nonce) async {
-  try {
-    return await _channel.invokeMapMethod<String, dynamic>('deviceSign', {'alias': _keyAlias, 'challenge': nonce});
-  } on PlatformException catch (error) {
-    if (kDebugMode) debugPrint('[deviceAuth] sign ${error.code}: ${error.message}');
-    return null;
-  }
-}
-
-Future<String> _login(String deviceId) async {
-  final nonce = await _challenge(deviceId);
-  final signed = await _sign(nonce);
-  if (signed == null) throw const DeviceAuthException('设备密钥不可用，请重新激活');
-  final signature = signed['signature'];
-  if (signature is! String || signature.isEmpty) {
-    throw const DeviceAuthException('设备签名失败，请重试');
-  }
-  final body = await _post('/api/device/login', {'device_id': deviceId, 'challenge': nonce, 'signature': signature});
-  return _token(body);
-}
-
 Future<String> _register(String deviceId) async {
-  final nonce = await _challenge(deviceId);
-  final Map<String, dynamic> attestation;
-  try {
-    final result = await _channel.invokeMapMethod<String, dynamic>('deviceAttestation', {
-      'alias': _keyAlias,
-      'challenge': nonce,
-    });
-    if (result == null) throw const DeviceAuthException('设备没有返回安全证明');
-    attestation = result;
-  } on PlatformException catch (error) {
-    if (kDebugMode) debugPrint('[deviceAuth] attestation ${error.code}: ${error.message}');
-    throw DeviceAuthException('设备安全证明生成失败：${error.message ?? error.code}');
-  }
-  final publicKey = attestation['publicKey'];
-  final signature = attestation['signature'];
-  final chain = (attestation['chain'] as List?)?.whereType<String>().toList() ?? const <String>[];
-  if (publicKey is! String || publicKey.isEmpty || signature is! String || signature.isEmpty || chain.isEmpty) {
-    throw const DeviceAuthException('设备安全证明不完整，请更新系统后重试');
-  }
   final body = await _post('/api/device/register', {
     'device_id': deviceId,
-    'challenge': nonce,
-    'public_key': publicKey,
-    'attestation_chain': chain,
-    'signature': signature,
     'app_version': AppInfo.version,
   });
   return _token(body);

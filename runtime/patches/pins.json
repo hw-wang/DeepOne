@@ -528,6 +528,14 @@
         }
       }
     },
+    "jsonl-portable-lease-fallback.diff": {
+      "0.2.2-rc.1": {
+        "node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/index.js": {
+          "after": "b8dea147d178aa17332818302317cbcb84e6de421b1591de035265d4b6d9918c",
+          "before": "8714888700f1508ffa212c5cdcd5650bf8c1ccb07014703120dc3fb0a825c7f2"
+        }
+      }
+    },
     "messages-usage-evidence.diff": {
       "0.2.2-rc.1": {
         "node_modules/@deepseek-ai/dsh-llm-deepseek/lib/index.js": {
@@ -2940,7 +2948,8 @@
       "companion-screen-lines-rpc.diff",
       "phone-task-call-run-id.diff",
       "phone-model-minimum-reasoning.diff",
-      "phone-task-dispatch-seq.diff"
+      "phone-task-dispatch-seq.diff",
+      "jsonl-portable-lease-fallback.diff"
     ]
   }
 }

@@ -1,0 +1,96 @@
+--- a/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/index.js
+@@ -651,8 +651,61 @@
+ function isLockContention(error) {
+ 	const code = error?.code;
+ 	return code === "EAGAIN" || code === "EWOULDBLOCK";
++}
++/** Whether flock itself is unavailable: Android shared storage is FUSE, which answers ENOSYS. */
++function isLockUnsupported(error) {
++	const code = error?.code;
++	return code === "ENOSYS" || code === "EOPNOTSUPP" || code === "ENOTSUP";
+ }
++/** Ownership record beside the kernel lock file, used where flock does not exist. */
++function portableLeasePath(path) {
++	return `${path}.owner`;
++}
++/** Whether the holder a `<pid>\n` record names is proven gone: a signal probe finds no such process. */
++function portableHolderExited(record) {
++	if (!/^\d+\n$/.test(record)) return false;
++	const pid = Number(record.trim());
++	if (pid === 0 || pid > 2147483647 || pid === process.pid) return false;
++	try {
++		process.kill(pid, 0);
++		return false;
++	} catch (error) {
++		return error?.code === "ESRCH";
++	}
++}
+ /**
++* Take ownership through an exclusive create where the filesystem has no flock.
++* Mirrors dsh-atomic-write's file lock: the winner writes its pid, and a record
++* naming a process that no longer exists is stolen.
++*/
++async function acquirePortableLease(path, id) {
++	const recordPath = portableLeasePath(path);
++	for (let attempt = 0; attempt < 8; attempt += 1) {
++		let handle;
++		try {
++			handle = await open(recordPath, "wx", 384);
++		} catch (error) {
++			if (error?.code !== "EEXIST") throw error;
++			const record = await readFile(recordPath, "utf8").catch(() => void 0);
++			if (record !== void 0 && portableHolderExited(record)) {
++				await rm(recordPath, { force: true });
++				continue;
++			}
++			throw new SessionAlreadyOwnedError(id);
++		}
++		try {
++			await handle.writeFile(`${process.pid}\n`);
++		} catch (error) {
++			await handle.close().catch(() => void 0);
++			await rm(recordPath, { force: true }).catch(() => void 0);
++			throw error;
++		}
++		await handle.close();
++		return { path: recordPath };
++	}
++	throw new SessionAlreadyOwnedError(id);
++}
++/**
+ * One held write lock. Constructed only by {@link SessionWriteLease.acquire};
+ * `release` closes the descriptor or handle, which is what releases the lock.
+ */
+@@ -697,7 +750,15 @@
+ 					await tryLockExclusive(handle.fd);
+ 				} catch (error) {
+ 					if (isLockContention(error)) throw new SessionAlreadyOwnedError(id);
+-					throw error;
++					if (!isLockUnsupported(error)) throw error;
++					/* Android shared storage is FUSE and has no flock; own the session through an
++					exclusive-create record instead of the kernel lock. */
++					const lease = await acquirePortableLease(path, id);
++					return new SessionWriteLease({
++						kind: "portable",
++						handle,
++						lease
++					});
+ 				}
+ 				const held = await handle.stat({ bigint: true });
+ 				const current = await stat(path, { bigint: true }).catch((error) => {
+@@ -730,6 +791,14 @@
+ 			await releaseLockHandleWin32(this.held.handle);
+ 			return;
+ 		}
++		if (this.held.kind === "portable") {
++			try {
++				await rm(this.held.lease.path, { force: true });
++			} finally {
++				await this.held.handle.close();
++			}
++			return;
++		}
+ 		/* v8 ignore stop */
+ 		await this.held.handle.close();
+ 	}

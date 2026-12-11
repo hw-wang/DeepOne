@@ -12,10 +12,9 @@ import 'onboarding_scaffold.dart';
 
 /// The "connect" step: verify this device and sign in with it.
 ///
-/// No phone number and no code — the hardware serial goes to the server
-/// together with a TEE key attestation (see [activateDevice]); the token that
-/// comes back is saved as the app's model key. On failure the person can retry
-/// or fall back to a hand-entered API key.
+/// No phone number and no code — the hardware serial goes to the server (see
+/// [activateDevice]); the token that comes back is saved as the app's model
+/// key. On failure the person can retry or fall back to a hand-entered API key.
 class DeviceActivationPage extends ConsumerStatefulWidget {
   const DeviceActivationPage({super.key, required this.onDone});
 

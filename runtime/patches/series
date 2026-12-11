@@ -236,3 +236,4 @@ companion-screen-lines-rpc.diff
 phone-task-call-run-id.diff
 phone-model-minimum-reasoning.diff
 phone-task-dispatch-seq.diff
+jsonl-portable-lease-fallback.diff
