@@ -1903,9 +1903,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     final typing =
         MediaQuery.sizeOf(context).height < WindowClass.compactHeight && MediaQuery.viewInsetsOf(context).bottom > 0;
     // 「自动允许中」/「完全权限」 ride on the bar right above the composer, not a
-    // row of their own: beside the activity strip while a reply generates, at
-    // the start of the capsule row otherwise. Their own row only where neither
-    // shows (read only; a phone on its side typing folds both away).
+    // row of their own: at the start of the capsule row; while a reply
+    // generates, only auto-approve is shown (beside the strip) and the
+    // permission warning stays hidden. Their own row only where neither shows
+    // (read only; a phone on its side typing folds both away).
     final running = chat?.running ?? false;
     final pillsBesideStrip = sessionId != null && running && !typing;
     final pillsInCapsules = !readOnly && !running && !typing;
@@ -2466,20 +2467,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     );
   }
 
-  /// 「自动允许中」/「完全权限」 beside the activity strip while a reply generates.
+  /// 「自动允许中」 beside the activity strip while a reply generates.
+  /// The permission warning badge (⚠) is not shown while running.
   Widget? _stripRisk(String sessionId, {required bool autoApprove}) {
-    if (autoApprove) {
-      return StripRiskChip.autoApprove(
-        context,
-        onDisable: () => ref.read(chatProvider(sessionId).notifier).setAutoApprove(false),
-      );
-    }
-    final risky = ref.watch(sessionModesProvider(sessionId).select((m) => m.risky ? m.preset : null));
-    if (risky == null) return null;
-    return StripRiskChip.permission(
+    if (!autoApprove) return null;
+    return StripRiskChip.autoApprove(
       context,
-      preset: risky,
-      onTap: () => unawaited(showPermissionSheet(context, sessionId)),
+      onDisable: () => ref.read(chatProvider(sessionId).notifier).setAutoApprove(false),
     );
   }
 

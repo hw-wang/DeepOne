@@ -2,7 +2,7 @@
 // the conversation is looser than 工作区内修改 — 「⚠ 完全权限 ›」 — and a tap
 // opens its permissions. Grown out of [AutoApprovePill], which still says
 // 「自动允许中 ×」 while this client allows everything itself. While a reply
-// generates, either one sits right of the activity strip ([StripRiskChip]).
+// generates, only auto-approve sits right of the activity strip ([StripRiskChip]).
 
 import 'dart:async';
 
@@ -93,8 +93,8 @@ class PermissionPill extends StatelessWidget {
   }
 }
 
-/// 「自动允许中」 or 「完全权限」 right of the activity strip while a reply
-/// generates, instead of a row of its own above it: as high as the strip.
+/// 「自动允许中」 right of the activity strip while a reply generates,
+/// instead of a row of its own above it: as high as the strip.
 /// Its words show for the first seconds of each run, then only its icons
 /// stay; it is read out whole all along, and a tap does what the pill's does.
 class StripRiskChip extends StatefulWidget {
@@ -117,20 +117,6 @@ class StripRiskChip extends StatefulWidget {
         onTap: onDisable,
         closes: true,
       );
-
-  /// 「⚠ 完全权限」: a tap opens the conversation's permissions.
-  factory StripRiskChip.permission(
-    BuildContext context, {
-    Key? key,
-    required String preset,
-    required VoidCallback onTap,
-  }) => StripRiskChip(
-    key: key,
-    icon: AppIcons.permissionRisky,
-    label: permissionName(preset),
-    semanticsLabel: context.l10n.nearbyPermissionPill(permissionName(preset)),
-    onTap: onTap,
-  );
 
   final IconData icon;
   final String label;

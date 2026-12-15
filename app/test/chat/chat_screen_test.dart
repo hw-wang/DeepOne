@@ -13,6 +13,7 @@ import 'package:dsh_app/state/composer_quote.dart';
 import 'package:dsh_app/state/connection_state.dart';
 import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/state/models_state.dart';
+import 'package:dsh_app/state/session_modes.dart';
 import 'package:dsh_app/state/sessions_state.dart';
 import 'package:dsh_app/ui/chat/chat_header.dart';
 import 'package:dsh_app/ui/chat/chat_screen.dart';
@@ -23,7 +24,7 @@ import 'package:dsh_app/ui/chat/widgets/activity_strip.dart';
 import 'package:dsh_app/ui/chat/widgets/attachments.dart';
 import 'package:dsh_app/ui/chat/dock/dock_stack.dart' show DockStackMetrics;
 import 'package:dsh_app/ui/chat/widgets/auto_approve_pill.dart';
-import 'package:dsh_app/ui/chat/widgets/permission_pill.dart' show StripRiskChip;
+import 'package:dsh_app/ui/chat/widgets/permission_pill.dart' show PermissionPill, StripRiskChip;
 import 'package:dsh_app/ui/shell/sessions_drawer.dart';
 import 'package:dsh_app/ui/theme/app_icons.dart';
 import 'package:dsh_client/dsh_client.dart';
@@ -496,6 +497,27 @@ void main() {
     await pumpFrames(tester, 4);
     expect(harness.controllers['s1']!.autoApproveToggles, [false]);
     semantics.dispose();
+  });
+
+  testWidgets('while a reply generates, the permission warning badge is not shown', (tester) async {
+    usePhoneView(tester);
+    mockClipboard(tester);
+    final harness = ChatHarness(
+      session: 's1',
+      states: {'s1': const ChatState(running: true, loading: false)},
+    );
+    await tester.pumpWidget(
+      testApp(
+        const ChatScreen(),
+        overrides: [
+          ...harness.overrides,
+          sessionModesProvider.overrideWith((ref, id) => const SessionModes(preset: 'danger-full-access')),
+        ],
+      ),
+    );
+    await pumpFrames(tester);
+    expect(find.byType(PermissionPill), findsNothing);
+    expect(find.byIcon(AppIcons.permissionRisky), findsNothing);
   });
 
   group('new chat', () {
