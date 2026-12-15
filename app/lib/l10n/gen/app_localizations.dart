@@ -19746,6 +19746,108 @@ abstract class L10n {
   /// **'重新准备画中画'**
   String get iosPetPipReopen;
 
+  /// No description provided for @lanReceiveTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'扫码上传'**
+  String get lanReceiveTitle;
+
+  /// No description provided for @lanReceiveHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'手机连同一个 Wi-Fi，扫码选择文件上传到 Pad'**
+  String get lanReceiveHint;
+
+  /// No description provided for @lanReceivePreparing.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在准备接收…'**
+  String get lanReceivePreparing;
+
+  /// No description provided for @lanReceiveNoNetwork.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有可用的局域网连接，请先连接 Wi-Fi'**
+  String get lanReceiveNoNetwork;
+
+  /// No description provided for @lanReceiveFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'打不开扫码上传'**
+  String get lanReceiveFailed;
+
+  /// No description provided for @lanReceiveExpires.
+  ///
+  /// In zh, this message translates to:
+  /// **'接收将在 {time} 后自动结束'**
+  String lanReceiveExpires(String time);
+
+  /// No description provided for @lanReceiveStop.
+  ///
+  /// In zh, this message translates to:
+  /// **'停止接收'**
+  String get lanReceiveStop;
+
+  /// No description provided for @lanReceiveReceivedTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'已收到'**
+  String get lanReceiveReceivedTitle;
+
+  /// No description provided for @lanReceivePageTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'上传到 DeepOne'**
+  String get lanReceivePageTitle;
+
+  /// No description provided for @lanReceivePageHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择要上传的文件，支持多选'**
+  String get lanReceivePageHint;
+
+  /// No description provided for @lanReceivePick.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择文件'**
+  String get lanReceivePick;
+
+  /// No description provided for @lanReceiveTakePhoto.
+  ///
+  /// In zh, this message translates to:
+  /// **'拍照'**
+  String get lanReceiveTakePhoto;
+
+  /// No description provided for @lanReceiveUploading.
+  ///
+  /// In zh, this message translates to:
+  /// **'上传中…'**
+  String get lanReceiveUploading;
+
+  /// No description provided for @lanReceiveUploaded.
+  ///
+  /// In zh, this message translates to:
+  /// **'已上传'**
+  String get lanReceiveUploaded;
+
+  /// No description provided for @lanReceiveUploadFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'上传失败'**
+  String get lanReceiveUploadFailed;
+
+  /// No description provided for @lanReceiveUploadExpired.
+  ///
+  /// In zh, this message translates to:
+  /// **'接收已结束'**
+  String get lanReceiveUploadExpired;
+
+  /// No description provided for @lanReceiveLargeTip.
+  ///
+  /// In zh, this message translates to:
+  /// **'大文件请用系统浏览器打开'**
+  String get lanReceiveLargeTip;
+
   /// No description provided for @lanShareTitle.
   ///
   /// In zh, this message translates to:

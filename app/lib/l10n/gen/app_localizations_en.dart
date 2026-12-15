@@ -11342,6 +11342,59 @@ class L10nEn extends L10n {
   String get iosPetPipReopen => 'Get picture-in-picture ready again';
 
   @override
+  String get lanReceiveTitle => 'Upload by QR';
+
+  @override
+  String get lanReceiveHint => 'Scan with your phone on the same Wi-Fi to upload files to the Pad';
+
+  @override
+  String get lanReceivePreparing => 'Preparing to receive…';
+
+  @override
+  String get lanReceiveNoNetwork => 'No local network — connect to Wi-Fi first';
+
+  @override
+  String get lanReceiveFailed => 'Couldn’t start receiving';
+
+  @override
+  String lanReceiveExpires(String time) {
+    return 'Receiving ends in $time';
+  }
+
+  @override
+  String get lanReceiveStop => 'Stop receiving';
+
+  @override
+  String get lanReceiveReceivedTitle => 'Received';
+
+  @override
+  String get lanReceivePageTitle => 'Upload to DeepOne';
+
+  @override
+  String get lanReceivePageHint => 'Choose files to upload — multiple at once';
+
+  @override
+  String get lanReceivePick => 'Choose files';
+
+  @override
+  String get lanReceiveTakePhoto => 'Take photo';
+
+  @override
+  String get lanReceiveUploading => 'Uploading…';
+
+  @override
+  String get lanReceiveUploaded => 'Uploaded';
+
+  @override
+  String get lanReceiveUploadFailed => 'Upload failed';
+
+  @override
+  String get lanReceiveUploadExpired => 'This receive session has ended';
+
+  @override
+  String get lanReceiveLargeTip => 'For large files, open this page in your system browser';
+
+  @override
   String get lanShareTitle => 'Share by QR code';
 
   @override

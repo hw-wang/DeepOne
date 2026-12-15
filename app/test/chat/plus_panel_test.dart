@@ -123,12 +123,12 @@ void main() {
     for (final width in [320.0, 390.0]) {
       for (final generate in [false, true]) {
         for (final scale in [1.0, 1.3]) {
-          testWidgets('${generate ? 4 : 3} tiles at ${width.round()} (×$scale): equal, 8 apart, 16 in; card lined up', (
+          testWidgets('${generate ? 5 : 4} tiles at ${width.round()} (×$scale): equal, 8 apart, 16 in; card lined up', (
             tester,
           ) async {
             await _openPanel(tester, width: width, generate: generate, scale: scale);
             final tiles = _tiles(tester);
-            expect(tiles, hasLength(generate ? 4 : 3));
+            expect(tiles, hasLength(generate ? 5 : 4));
             expect(tiles.first.left, moreOrLessEquals(PlusPanelMetrics.side, epsilon: 0.01));
             expect(width - tiles.last.right, moreOrLessEquals(PlusPanelMetrics.side, epsilon: 0.01));
             for (var i = 1; i < tiles.length; i++) {
@@ -136,7 +136,9 @@ void main() {
               expect(tiles[i].left - tiles[i - 1].right, moreOrLessEquals(PlusPanelMetrics.gap, epsilon: 0.01));
               expect(tiles[i].top, tiles.first.top);
             }
-            if (width == 320 && generate) expect(tiles.first.width, moreOrLessEquals(66, epsilon: 0.01));
+            final expectedWidth =
+                (width - 2 * PlusPanelMetrics.side - (tiles.length - 1) * PlusPanelMetrics.gap) / tiles.length;
+            expect(tiles.first.width, moreOrLessEquals(expectedWidth, epsilon: 0.01));
             // The coloured squares sit centred in their tiles: mirrored.
             final squares = [
               for (final e in find.byType(PlusTile).evaluate())

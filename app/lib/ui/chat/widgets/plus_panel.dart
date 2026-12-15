@@ -16,6 +16,7 @@
 // ```
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -70,6 +71,11 @@ final class GenerateChoice extends PlusChoice {
 final class NativeToolChoice extends PlusChoice {
   const NativeToolChoice(this.action);
   final NativeAction action;
+}
+
+/// 「扫码上传」: the caller opens the receive sheet.
+final class LanReceiveChoice extends PlusChoice {
+  const LanReceiveChoice();
 }
 
 /// The panel's measured geometry; `test/chat/plus_panel_test.dart` checks it.
@@ -137,6 +143,7 @@ class _PlusRoot extends ConsumerWidget {
       (AttachChoice(AttachSource.gallery), AppIcons.gallery, l10n.chatGallery, 0),
       (AttachChoice(AttachSource.camera), AppIcons.camera, l10n.chatTakePhoto, 2),
       if (files) (AttachChoice(AttachSource.files), AppIcons.files, l10n.chatFile, 4),
+      (const LanReceiveChoice(), AppIcons.qrCode, l10n.lanReceiveTitle, 1),
       if (generate) (const GenerateChoice(), AppIcons.generateMedia, l10n.mediaGenerateTile, 6),
     ];
     return Column(
@@ -235,18 +242,23 @@ class PlusTile extends StatelessWidget {
         customBorder: AppShape.card,
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: PlusPanelMetrics.square,
-                height: PlusPanelMetrics.square,
-                decoration: ShapeDecoration(color: bg, shape: Squircle.border(AppShape.lg)),
-                child: Icon(icon, size: 26, color: fg),
-              ),
-              const SizedBox(height: 8),
-              Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.labelLarge),
-            ],
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final side = math.min(PlusPanelMetrics.square, constraints.maxWidth);
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: side,
+                    height: side,
+                    decoration: ShapeDecoration(color: bg, shape: Squircle.border(AppShape.lg)),
+                    child: Icon(icon, size: side < 56 ? 22 : 26, color: fg),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.labelLarge),
+                ],
+              );
+            },
           ),
         ),
       ),

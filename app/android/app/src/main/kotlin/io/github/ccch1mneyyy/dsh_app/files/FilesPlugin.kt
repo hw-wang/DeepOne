@@ -38,11 +38,11 @@ import kotlin.concurrent.thread
  *
  * - `resolveGuest {path}` → host path of a local-engine file, or null.
  * - `listOutputs {depth}` → up to 500 most recently modified `[{path, bytes, modified}]` from
- *   `/sdcard/Download/DeepOne` and the old `/sdcard/Download/DSH`
- *   (guest paths; empty without phone storage).
+ *   `/sdcard/DeepOne/Download` (guest paths; empty without phone storage). Until the legacy
+ *   merge has run, the old public-Download folders are also read, without writing.
  * - `open {path, mime, name, chooser}` → ACTION_VIEW through this app's FileProvider.
- * - `saveToDownloads {path, name, mime}` → shown location (`Download/DeepOne/x.pdf`):
- *   MediaStore Downloads on API 29+, the public Downloads directory before
+ * - `saveToDownloads {path, name, mime}` → shown location (`Download/x.pdf`):
+ *   MediaStore Downloads root on API 29+, the public Downloads directory root before
  *   (asks for the storage permission when needed).
  *
  * - `pdfInfo {path}` → page sizes; `pdfPage {path, page, width}` → PNG bytes;
@@ -236,11 +236,10 @@ class FilesPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
             }
         }
         if (!canWriteShared()) throw FilesError("permission", "storage permission denied")
-        val downloads = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
-        val dir = File(downloads, SUBDIR).apply { mkdirs() }
+        val dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).apply { mkdirs() }
         val target = file.inputStream().use { LegacyDownloads.copy(it, dir, name) }
         MediaScannerConnection.scanFile(context, arrayOf(target.absolutePath), arrayOf(mime), null)
-        return "${Environment.DIRECTORY_DOWNLOADS}/$SUBDIR/${target.name}"
+        return "${Environment.DIRECTORY_DOWNLOADS}/${target.name}"
     }
 
     private fun saveToMediaStore(file: File, name: String, mime: String): String {
@@ -248,7 +247,7 @@ class FilesPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
         val values = ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, name)
             put(MediaStore.MediaColumns.MIME_TYPE, mime)
-            put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_DOWNLOADS}/$SUBDIR")
+            put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
             put(MediaStore.MediaColumns.IS_PENDING, 1)
         }
         val collection = MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
@@ -267,7 +266,7 @@ class FilesPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
         val shown = resolver.query(uri, arrayOf(MediaStore.MediaColumns.DISPLAY_NAME), null, null, null)?.use {
             if (it.moveToFirst()) it.getString(0) else null
         } ?: name
-        return "${Environment.DIRECTORY_DOWNLOADS}/$SUBDIR/$shown"
+        return "${Environment.DIRECTORY_DOWNLOADS}/$shown"
     }
 
     private fun canWriteShared(): Boolean {
@@ -299,8 +298,12 @@ class FilesPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
                 }
             }
         }
-        // The old folder too: earlier chats' files, and a user's own AGENTS.md that still names it.
-        for (folder in listOf(SUBDIR, LEGACY_SUBDIR)) walk(File(hostRoot, "${Environment.DIRECTORY_DOWNLOADS}/$folder"), 1)
+        walk(PhoneStorage.appDownloadRoot(), 1)
+        // Before the one-time legacy merge has finished, also read the old folders so
+        // an upgrade does not lose outputs that are still waiting to be moved.
+        if (!PhoneStorage.outputsMigrated(context)) {
+            for (folder in PhoneStorage.LEGACY_OUTPUT_DIRS) walk(File(hostRoot, folder), 1)
+        }
         return out.sortedByDescending { it["modified"] as Long }.take(MAX_OUTPUTS)
     }
 
@@ -338,11 +341,6 @@ class FilesPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
 
     companion object {
         const val CHANNEL = "dsh/files"
-        /** `Download/DeepOne`: saved files, and the local engine's output folder (GuestSetup). No
-         *  space: the agent types this path into shell commands. */
-        private const val SUBDIR = "DeepOne"
-        /** The folder before the app was called DSH Go; nothing is written there any more. */
-        private const val LEGACY_SUBDIR = "DSH"
         private const val STORAGE_REQUEST = 0x5d6
         private const val MAX_OUTPUTS = 500
 

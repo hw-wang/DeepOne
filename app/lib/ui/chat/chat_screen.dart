@@ -71,6 +71,7 @@ import '../common/smooth_size.dart';
 import '../common/status_dot.dart';
 import '../features/all_features_page.dart';
 import '../features/session_export_page.dart';
+import '../lan_share/lan_receive_sheet.dart';
 import '../onboarding/local_install.dart';
 import '../plugins/native/composer_strip.dart' show ComposerStripSlot;
 import '../plugins/native/native_composer_bar.dart';
@@ -955,12 +956,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
           filesAllowed: canStageFiles(ref.read(activeConnectionProvider).value, ref.read(activeHostProvider)),
         );
         setState(() => _drafts = merged.attachments);
-        _compose(merged.text, quoteChip: false, focus: !request.voice);
+        _compose(merged.text, quoteChip: false, focus: true);
         _saveDraft();
-        if (request.voice) {
-          _focus.unfocus();
-          unawaited(_voice.start());
-        }
         if (merged.problem ?? request.note case final line?) {
           showComposerToast(context, line, composerHeight: _veilHeight.value + _ChatLayout.overlap);
         }
@@ -1132,6 +1129,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
         if (ownsDraft() && mounted) {
           final scope = DshGoScope(sessionId: ref.read(currentSessionProvider));
           unawaited(runNativeAction(context, ref, choice.action, scope: scope, composer: _nativeHost));
+        }
+        return;
+      }
+      if (choice is LanReceiveChoice) {
+        if (ownsDraft() && mounted) {
+          await showLanReceiveSheet(
+            context,
+            onPicked: (picked) {
+              if (ownsDraft()) _addDrafts(picked.attachments, problem: picked.problem);
+            },
+          );
         }
         return;
       }
@@ -2371,7 +2379,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                                       : l10n.mediaHintImage,
                                   onSend: _send,
                                   onSendOptions: chat?.controlReady ?? true ? _sendOptions : null,
-                                  voice: _voice,
                                   onKeyEvent: _composerKey,
                                   onContentInserted: connected ? _pasteContent : null,
                                   onStop: _stop,

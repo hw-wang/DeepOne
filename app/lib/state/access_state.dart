@@ -642,6 +642,13 @@ class AccessSetupController extends Notifier<AccessSetup> {
     if (features.contains(AccessFeature.systemActions)) {
       await attempt(() => ref.read(systemActionsProvider.notifier).setEnabled(true));
     }
+    if (features.contains(AccessFeature.background)) {
+      // 后台运行默认开启：电池优化豁免需要系统弹窗/设置页，未豁免时申请一次。
+      if (readings.battery == false) {
+        await attempt(() => ref.read(runtimeBridgeProvider).requestBatteryExempt());
+        ref.invalidate(batteryExemptProvider);
+      }
+    }
     final phase = ref.read(localRuntimeProvider).status.phase;
     if (restart && !restarting && (phase == RuntimePhase.running || phase == RuntimePhase.starting)) {
       unawaited(EngineControl.restart(ref.container));

@@ -1,0 +1,19 @@
+{
+  "lanReceiveTitle": "Upload by QR",
+  "lanReceiveHint": "Scan with your phone on the same Wi-Fi to upload files to the Pad",
+  "lanReceivePreparing": "Preparing to receive…",
+  "lanReceiveNoNetwork": "No local network — connect to Wi-Fi first",
+  "lanReceiveFailed": "Couldn’t start receiving",
+  "lanReceiveExpires": "Receiving ends in {time}",
+  "lanReceiveStop": "Stop receiving",
+  "lanReceiveReceivedTitle": "Received",
+  "lanReceivePageTitle": "Upload to DeepOne",
+  "lanReceivePageHint": "Choose files to upload — multiple at once",
+  "lanReceivePick": "Choose files",
+  "lanReceiveTakePhoto": "Take photo",
+  "lanReceiveUploading": "Uploading…",
+  "lanReceiveUploaded": "Uploaded",
+  "lanReceiveUploadFailed": "Upload failed",
+  "lanReceiveUploadExpired": "This receive session has ended",
+  "lanReceiveLargeTip": "For large files, open this page in your system browser"
+}

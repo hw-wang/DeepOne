@@ -606,6 +606,13 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                 // when this fails (no permission, disk error), never a half-bound mix.
                 val userData = PhoneStorage.isGranted(app) && PhoneStorage.prepareUserData(app, installer.rootfs)
                 if (userData) log("[dsh-app] user data: ${PhoneStorage.userDataRoot().absolutePath}", "system")
+                if (PhoneStorage.isGranted(app)) {
+                    try {
+                        PhoneStorage.migrateLegacyOutputs(app)
+                    } catch (e: Exception) {
+                        log("[dsh-app] legacy outputs migration failed: ${e.message}", "system")
+                    }
+                }
                 val binds = (if (storage) PhoneStorage.binds() else emptyList()) +
                     (if (userData) PhoneStorage.userDataBinds() else emptyList())
                 // Phone control: bridge up and guest files written before DSH starts; off in safe mode.

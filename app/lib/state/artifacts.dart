@@ -168,7 +168,7 @@ bool isArtifactPath(String path) {
 const phoneStorageGuestPath = '/sdcard';
 
 /// The folder the local engine's instructions send output files to.
-const phoneOutputDir = '$phoneStorageGuestPath/Download/DSH-Go';
+const phoneOutputDir = '$phoneStorageGuestPath/DeepOne/Download';
 
 /// How an artifact was found.
 enum ArtifactOrigin {
@@ -181,7 +181,7 @@ enum ArtifactOrigin {
   /// Linked from the turn's final reply, and named by its tool calls.
   linked,
 
-  /// Appeared in `/sdcard/Download/DSH-Go` (or the old `DSH`) while the turn ran (local engine).
+  /// Appeared in `/sdcard/DeepOne/Download` while the turn ran (local engine).
   phoneOutput,
 }
 
@@ -233,7 +233,8 @@ class Artifact {
   String get mimeType => mimeTypeOf(path);
   bool get delivered => origin == ArtifactOrigin.delivered;
 
-  /// Already in the phone's public Downloads (nothing to save).
+  /// Already in the phone's public Downloads root (nothing to save). AI output lives in
+  /// `DeepOne/Download` instead, so it is not counted here.
   bool get inPhoneDownloads => path.startsWith('$phoneStorageGuestPath/Download/');
 
   /// `PDF`, `表格 · XLSX`: the kind, plus the extension when it adds something.
@@ -266,7 +267,7 @@ class TurnArtifacts {
 class PhoneOutput {
   const PhoneOutput({required this.path, required this.modified, this.bytes});
 
-  /// Guest path (`/sdcard/Download/DSH-Go/…`).
+  /// Guest path (`/sdcard/DeepOne/Download/…`).
   final String path;
   final DateTime modified;
   final int? bytes;
@@ -562,8 +563,7 @@ class FilesChannel {
   /// Android path of a local-engine file; null when it is not there.
   Future<String?> resolveGuest(String path) => channel.invokeMethod<String>('resolveGuest', {'path': path});
 
-  /// Files under [phoneOutputDir] and the old `Download/DSH` (empty without phone
-  /// storage access).
+  /// Files under [phoneOutputDir] (empty without phone storage access).
   Future<List<PhoneOutput>> listOutputs({int depth = 3}) async {
     final raw = await channel.invokeListMethod<Object?>('listOutputs', {'depth': depth}) ?? const [];
     return [
@@ -582,13 +582,13 @@ class FilesChannel {
   Future<void> open(String hostPath, {required String name, required String mime, bool chooser = false}) =>
       channel.invokeMethod<void>('open', {'path': hostPath, 'name': name, 'mime': mime, 'chooser': chooser});
 
-  /// Copies an Android file into the public Downloads (`Download/DSH-Go`);
-  /// returns where it landed (`Download/DSH-Go/report.pdf`). On HarmonyOS the
+  /// Copies an Android file into the public Downloads root (`Download`);
+  /// returns where it landed (`Download/report.pdf`). On HarmonyOS the
   /// system's save window asks where: see [savedInChosenPlace] and
   /// [saveWindowDismissed].
   Future<String> saveToDownloads(String hostPath, {required String name, required String mime}) async =>
       await channel.invokeMethod<String>('saveToDownloads', {'path': hostPath, 'name': name, 'mime': mime}) ??
-      'Download/DSH-Go/$name';
+      'Download/$name';
 
   /// Page sizes (PDF points) of a PDF on this phone.
   Future<List<({int width, int height})>> pdfInfo(String hostPath) async {

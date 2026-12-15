@@ -30,6 +30,22 @@ object GuestFiles {
     internal fun resolve(rootfs: File, path: String, phoneRoot: String): File? {
         if (!path.startsWith("/")) return null
         val rootPaths = listOf(rootfs.absolutePath, rootfs.canonicalPath)
+        val physical = rootPaths.any { path == it || path.startsWith("$it/") }
+        // Old shared-storage output folders are read-only aliases of the new folder.
+        legacyOutputPath(path)?.let { mapped ->
+            resolvePath(rootfs, mapped, phoneRoot, rootPaths)?.let { return it }
+        }
+        // User data lives on shared storage and is bind-mounted into the guest
+        // (`/root/workspace` -> `/sdcard/DeepOne/workspace`); try that shared
+        // spelling first, else fall back to the private rootfs copy.
+        val mapped = if (physical) null else userDataGuest(path)
+        if (mapped != null) {
+            resolvePath(rootfs, mapped, phoneRoot, rootPaths)?.let { return it }
+        }
+        return resolvePath(rootfs, path, phoneRoot, rootPaths)
+    }
+
+    private fun resolvePath(rootfs: File, path: String, phoneRoot: String, rootPaths: List<String>): File? {
         // Direct media results already name the physical rootfs before any symlink is followed.
         val initialRoot = rootPaths.firstOrNull { path == it || path.startsWith("$it/") }
         val pending = ArrayDeque(segments(if (initialRoot == null) path else path.removePrefix(initialRoot)))
@@ -70,6 +86,8 @@ object GuestFiles {
                     val rest = pending.joinToString("/")
                     val file = if (rest.isEmpty()) File(target) else File(target, rest)
                     return file.takeIf { it.isFile && it.canRead() }
+                } else {
+                    target = userDataGuest(target) ?: target
                 }
                 resolved.clear()
             }
@@ -88,6 +106,28 @@ object GuestFiles {
             guest == "/storage" || guest.startsWith("/storage/") -> File(guest)
             else -> File(rootfs, guest.removePrefix("/"))
         }
+    }
+
+    /** `/sdcard/Download/{DSH-Go,DSH,DeepOne}/...` → `/sdcard/DeepOne/Download/...`, else null. */
+    private fun legacyOutputPath(path: String): String? {
+        val phone = PhoneStorage.GUEST_PATH
+        val legacy = listOf("$phone/Download/DSH-Go/", "$phone/Download/DSH/", "$phone/Download/DeepOne/")
+        for (prefix in legacy) {
+            if (path.startsWith(prefix)) {
+                return "$phone/DeepOne/Download/" + path.removePrefix(prefix)
+            }
+        }
+        return null
+    }
+
+    /** Shared storage spelling of a bind-mounted user-data guest path, else null. */
+    private fun userDataGuest(path: String): String? {
+        for ((name, guest) in PhoneStorage.userDataMap) {
+            if (path == guest || path.startsWith("$guest/")) {
+                return "${PhoneStorage.GUEST_PATH}/DeepOne/$name" + path.removePrefix(guest)
+            }
+        }
+        return null
     }
 
     private fun segments(path: String): List<String> = path.split('/').filter { it.isNotEmpty() }

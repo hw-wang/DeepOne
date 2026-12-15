@@ -177,8 +177,8 @@ void main() {
       expect(a('/w/r.pdf').typeLabel, 'PDF');
       expect(a('/w/s.xlsx').typeLabel, '表格 · XLSX');
       expect(a('/w/x.bin').typeLabel, 'BIN');
-      expect(a('$phoneOutputDir/r.pdf').inPhoneDownloads, isTrue);
-      expect(a('/sdcard/Download/DSH/r.pdf').inPhoneDownloads, isTrue);
+      expect(a('$phoneOutputDir/r.pdf').inPhoneDownloads, isFalse);
+      expect(a('/sdcard/Download/r.pdf').inPhoneDownloads, isTrue);
       expect(a('/root/workspace/r.pdf').inPhoneDownloads, isFalse);
     });
 
@@ -213,7 +213,7 @@ void main() {
         '$_ws/chart v2.png',
         '$_ws/src/a.py',
         '/sdcard/Download/DSH/x.xlsx',
-        '$phoneOutputDir/y.pdf',
+        '/sdcard/Download/DSH-Go/y.pdf',
       ]);
     });
   });

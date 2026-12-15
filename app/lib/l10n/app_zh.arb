@@ -6515,6 +6515,30 @@
   },
   "iosPetPipChoosePetHint": "在宠物设置里选一只",
   "iosPetPipReopen": "重新准备画中画",
+  "lanReceiveTitle": "扫码上传",
+  "lanReceiveHint": "手机连同一个 Wi-Fi，扫码选择文件上传到 Pad",
+  "lanReceivePreparing": "正在准备接收…",
+  "lanReceiveNoNetwork": "没有可用的局域网连接，请先连接 Wi-Fi",
+  "lanReceiveFailed": "打不开扫码上传",
+  "lanReceiveExpires": "接收将在 {time} 后自动结束",
+  "@lanReceiveExpires": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "lanReceiveStop": "停止接收",
+  "lanReceiveReceivedTitle": "已收到",
+  "lanReceivePageTitle": "上传到 DeepOne",
+  "lanReceivePageHint": "选择要上传的文件，支持多选",
+  "lanReceivePick": "选择文件",
+  "lanReceiveTakePhoto": "拍照",
+  "lanReceiveUploading": "上传中…",
+  "lanReceiveUploaded": "已上传",
+  "lanReceiveUploadFailed": "上传失败",
+  "lanReceiveUploadExpired": "接收已结束",
+  "lanReceiveLargeTip": "大文件请用系统浏览器打开",
   "lanShareTitle": "扫码分享",
   "lanShareHint": "另一台设备连同一个 Wi-Fi，扫码即可查看",
   "lanSharePreparing": "正在准备分享…",

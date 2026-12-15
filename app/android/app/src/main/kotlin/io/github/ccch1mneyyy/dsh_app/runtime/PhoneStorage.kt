@@ -77,8 +77,18 @@ object PhoneStorage {
      */
     fun userDataRoot(): java.io.File = java.io.File(hostRoot(), "DeepOne")
 
+    /** App-managed output folder: AI deliverables, scanned by [FilesPlugin.listOutputs]. */
+    fun appDownloadRoot(): java.io.File = java.io.File(userDataRoot(), "Download")
+
+    /** Legacy shared-storage output folders, relative to the storage root; merged into [appDownloadRoot]. */
+    val LEGACY_OUTPUT_DIRS = listOf("Download/DSH-Go", "Download/DSH", "Download/DeepOne")
+
+    /** Marker written once the legacy output folders have been merged into [appDownloadRoot]. */
+    fun outputsMigrated(context: Context): Boolean =
+        java.io.File(context.filesDir, "runtime/path-layout-v2.migrated").isFile
+
     /** Shared subdirectory -> guest path inside the rootfs. Also the tawcroot bind whitelist. */
-    private val userDataMap: List<Pair<String, String>> = listOf(
+    internal val userDataMap: List<Pair<String, String>> = listOf(
         "attachments" to "/root/.dsh/attachments",
         "sessions" to "/root/.dsh/sessions",
         "archived-sessions" to "/root/.dsh/archived-sessions",
@@ -103,6 +113,8 @@ object PhoneStorage {
     fun prepareUserData(context: Context, rootfs: java.io.File): Boolean = try {
         val root = userDataRoot()
         check(root.isDirectory || root.mkdirs()) { "cannot create ${root.absolutePath}" }
+        val download = appDownloadRoot()
+        check(download.isDirectory || download.mkdirs()) { "cannot create ${download.absolutePath}" }
         // Users may delete this; it is recreated (no media scan either way without it).
         java.io.File(root, ".nomedia").let { if (!it.exists()) it.writeText("") }
         val marker = java.io.File(context.filesDir, "runtime/userdata.migrated")
@@ -132,5 +144,140 @@ object PhoneStorage {
         true
     } catch (_: Exception) {
         false
+    }
+
+    /**
+     * One-time, idempotent merge of the legacy public-Download folders
+     * (`DSH-Go`, `DSH`, `DeepOne`) into [appDownloadRoot]. Source files are kept
+     * on any failure; the marker is written only after every folder is done.
+     * Failures are logged by the caller and retried on the next start.
+     */
+    fun migrateLegacyOutputs(context: Context): Boolean {
+        if (!isGranted(context)) return false
+        if (outputsMigrated(context)) return true
+        return try {
+            val hostRoot = java.io.File(hostRoot())
+            val targetRoot = appDownloadRoot()
+            check(targetRoot.isDirectory || targetRoot.mkdirs()) { "cannot create ${targetRoot.absolutePath}" }
+            var complete = true
+            for (relative in LEGACY_OUTPUT_DIRS) {
+                val source = java.io.File(hostRoot, relative)
+                if (!source.exists()) continue
+                if (source.isFile) {
+                    if (!moveFile(source, java.io.File(targetRoot, renamedOutput(source.name)))) complete = false
+                    continue
+                }
+                if (!migrateTree(source, source, targetRoot)) complete = false
+                if (source.list()?.isEmpty() == true) source.delete()
+            }
+            if (complete) {
+                val marker = java.io.File(context.filesDir, "runtime/path-layout-v2.migrated")
+                marker.parentFile?.mkdirs()
+                marker.writeText(System.currentTimeMillis().toString())
+            }
+            complete
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    /** App-generated names that change as their files move. */
+    private fun renamedOutput(name: String): String = when {
+        name.startsWith("dsh-go-diagnostics-") -> "deepone-diagnostics-" + name.removePrefix("dsh-go-diagnostics-")
+        name == "dsh-phone-self-check.md" -> "deepone-phone-self-check.md"
+        else -> name
+    }
+
+    private fun migrateTree(sourceRoot: java.io.File, dir: java.io.File, targetRoot: java.io.File): Boolean {
+        val children = dir.listFiles() ?: return false
+        var ok = true
+        for (child in children) {
+            if (!child.name.startsWith(".")) {
+                if (child.isDirectory) {
+                    if (!migrateTree(sourceRoot, child, targetRoot)) ok = false
+                } else if (child.isFile) {
+                    val relative = child.relativeTo(sourceRoot)
+                    val parent = relative.parentFile
+                    val name = renamedOutput(relative.name)
+                    val target = if (parent == null) java.io.File(targetRoot, name)
+                    else java.io.File(java.io.File(targetRoot, parent.path), name)
+                    if (!moveFile(child, target)) ok = false
+                } else {
+                    ok = false
+                }
+            } else if (child.isFile && child.name == ".nomedia") {
+                child.delete()
+            } else {
+                ok = false
+            }
+        }
+        if (ok && dir != sourceRoot && dir.list()?.isEmpty() == true) dir.delete()
+        return ok
+    }
+
+    private fun moveFile(source: java.io.File, target: java.io.File): Boolean = try {
+        target.parentFile?.let { if (!it.isDirectory && !it.mkdirs()) return false }
+        when {
+            target.exists() && sameContent(source, target) -> source.delete()
+            target.exists() -> place(source, uniqueFile(target))
+            else -> place(source, target)
+        }
+    } catch (_: Exception) {
+        false
+    }
+
+    /** Moves [source] to [target], which must not exist; deletes [source] only after [target] is verified. */
+    private fun place(source: java.io.File, target: java.io.File): Boolean {
+        if (source.renameTo(target)) return true
+        val temp = java.io.File(target.parentFile, ".${target.name}.dsh-tmp")
+        return try {
+            source.inputStream().use { input -> temp.outputStream().use { out -> input.copyTo(out) } }
+            if (temp.length() != source.length() || !temp.renameTo(target)) {
+                temp.delete()
+                return false
+            }
+            source.delete()
+        } catch (_: Exception) {
+            temp.delete()
+            false
+        }
+    }
+
+    private fun sameContent(a: java.io.File, b: java.io.File): Boolean {
+        if (a.length() != b.length()) return false
+        return try {
+            a.inputStream().buffered().use { x ->
+                b.inputStream().buffered().use { y ->
+                    val bx = ByteArray(8192)
+                    val by = ByteArray(8192)
+                    while (true) {
+                        val nx = x.read(bx)
+                        if (nx < 0) break
+                        var read = 0
+                        while (read < nx) {
+                            val n = y.read(by, read, nx - read)
+                            if (n < 0) return false
+                            read += n
+                        }
+                        if (!bx.copyOf(nx).contentEquals(by.copyOf(nx))) return false
+                    }
+                    y.read() < 0
+                }
+            }
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun uniqueFile(target: java.io.File): java.io.File {
+        val name = target.name
+        val dir = target.parentFile ?: return target
+        val dot = name.lastIndexOf('.').takeIf { it > 0 } ?: name.length
+        val stem = name.substring(0, dot)
+        val ext = name.substring(dot)
+        var n = 2
+        var candidate = target
+        while (candidate.exists()) candidate = java.io.File(dir, "$stem ($n)$ext").also { n++ }
+        return candidate
     }
 }

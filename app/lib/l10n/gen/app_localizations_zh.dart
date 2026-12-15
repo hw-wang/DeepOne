@@ -10689,6 +10689,59 @@ class L10nZh extends L10n {
   String get iosPetPipReopen => '重新准备画中画';
 
   @override
+  String get lanReceiveTitle => '扫码上传';
+
+  @override
+  String get lanReceiveHint => '手机连同一个 Wi-Fi，扫码选择文件上传到 Pad';
+
+  @override
+  String get lanReceivePreparing => '正在准备接收…';
+
+  @override
+  String get lanReceiveNoNetwork => '没有可用的局域网连接，请先连接 Wi-Fi';
+
+  @override
+  String get lanReceiveFailed => '打不开扫码上传';
+
+  @override
+  String lanReceiveExpires(String time) {
+    return '接收将在 $time 后自动结束';
+  }
+
+  @override
+  String get lanReceiveStop => '停止接收';
+
+  @override
+  String get lanReceiveReceivedTitle => '已收到';
+
+  @override
+  String get lanReceivePageTitle => '上传到 DeepOne';
+
+  @override
+  String get lanReceivePageHint => '选择要上传的文件，支持多选';
+
+  @override
+  String get lanReceivePick => '选择文件';
+
+  @override
+  String get lanReceiveTakePhoto => '拍照';
+
+  @override
+  String get lanReceiveUploading => '上传中…';
+
+  @override
+  String get lanReceiveUploaded => '已上传';
+
+  @override
+  String get lanReceiveUploadFailed => '上传失败';
+
+  @override
+  String get lanReceiveUploadExpired => '接收已结束';
+
+  @override
+  String get lanReceiveLargeTip => '大文件请用系统浏览器打开';
+
+  @override
   String get lanShareTitle => '扫码分享';
 
   @override

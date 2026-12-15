@@ -445,7 +445,7 @@ void main() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(_files, (call) async {
       expect(call.method, 'saveToDownloads');
       final args = call.arguments as Map;
-      expect(args['name'], 'dsh-phone-self-check.md');
+      expect(args['name'], 'deepone-phone-self-check.md');
       expect(args['mime'], 'text/markdown');
       path = args['path'] as String;
       content = await File(path!).readAsString();
@@ -457,7 +457,7 @@ void main() {
     await copied.future;
     expect(await File(path!).exists(), isTrue);
     expect(content, isNot(contains('never-export')));
-    reply.complete('Download/DSH-Go/dsh-phone-self-check.md');
+    reply.complete('Download/deepone-phone-self-check.md');
     await done;
     expect(await File(path!).exists(), isFalse);
     expect(await root.list().toList(), isEmpty);

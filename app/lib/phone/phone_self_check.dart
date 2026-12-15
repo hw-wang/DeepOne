@@ -311,9 +311,9 @@ class PhoneSelfCheckReport {
     final bytes = utf8.encode(phoneSelfCheckMarkdown(snapshot));
     final directory = await (await _cacheRoot()).createTemp('phone-self-check-');
     try {
-      final file = File('${directory.path}/dsh-phone-self-check.md');
+      final file = File('${directory.path}/deepone-phone-self-check.md');
       await file.writeAsBytes(bytes, flush: true);
-      await files.saveToDownloads(file.path, name: 'dsh-phone-self-check.md', mime: 'text/markdown');
+      await files.saveToDownloads(file.path, name: 'deepone-phone-self-check.md', mime: 'text/markdown');
     } finally {
       try { await directory.delete(recursive: true); } catch (_) { /* Copy outcome is not changed by cache cleanup. */ }
     }
