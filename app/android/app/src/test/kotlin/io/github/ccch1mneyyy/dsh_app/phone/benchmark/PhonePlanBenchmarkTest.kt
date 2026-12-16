@@ -11,7 +11,7 @@ class PhonePlanBenchmarkTest {
 
     private fun save(name: String, report: String) {
         val root = generateSequence(File(System.getProperty("user.dir"))) { it.parentFile }
-            .first { File(it, "docs/phone-eval").isDirectory }
+            .first { File(it, "app/pubspec.yaml").isFile }
         File(root, "app/build/reports/phone-benchmark/$name").apply {
             parentFile.mkdirs()
             writeText(report)

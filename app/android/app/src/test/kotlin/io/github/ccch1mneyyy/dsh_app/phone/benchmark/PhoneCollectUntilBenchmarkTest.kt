@@ -73,7 +73,7 @@ class PhoneCollectUntilBenchmarkTest {
     @Test fun publicCollectionBodyPassesTheOriginalCountAndOrderChecks() {
         val report = collectUntilAttempt()
         val root = generateSequence(File(System.getProperty("user.dir"))) { it.parentFile }
-            .first { File(it, "docs/phone-eval").isDirectory }
+            .first { File(it, "app/pubspec.yaml").isFile }
         File(root, "app/build/reports/phone-benchmark/collect-until-attempt.json").apply {
             parentFile.mkdirs()
             writeText(Json.write(report) + "\n")

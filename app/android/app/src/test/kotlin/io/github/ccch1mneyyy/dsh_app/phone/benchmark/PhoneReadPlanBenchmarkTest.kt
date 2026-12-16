@@ -32,7 +32,7 @@ class PhoneReadPlanBenchmarkTest {
         }
         val report = PhoneDeviceBenchmarks.report(rows)
         val root = generateSequence(File(System.getProperty("user.dir"))) { it.parentFile }
-            .first { File(it, "docs/phone-eval").isDirectory }
+            .first { File(it, "app/pubspec.yaml").isFile }
         File(root, "app/build/reports/phone-benchmark/read-plan-runtime.tsv").apply {
             parentFile.mkdirs()
             writeText(report)

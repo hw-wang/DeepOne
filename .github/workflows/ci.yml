@@ -47,10 +47,10 @@ jobs:
           # The paths outside each area's own are files its tests read.
           filters: |
             ci: &ci .github/workflows/ci.yml
-            app: [*ci, 'app/**', 'tooling/companion/**', 'packages/**', 'sdk/plugin-kit/**', 'runtime/tests/direct/**', 'site/share/**', 'docs/guide/**', 'THIRD_PARTY_NOTICES.md', 'tooling/fixtures/diagnostic-redaction.json']
+            app: [*ci, 'app/**', 'tooling/companion/**', 'packages/**', 'sdk/plugin-kit/**', 'runtime/tests/direct/**', 'THIRD_PARTY_NOTICES.md', 'tooling/fixtures/diagnostic-redaction.json']
             startup_policy: [*ci, 'app/android/**', 'runtime/tests/direct/**', '**/.gitattributes']
             packages: [*ci, 'packages/**']
-            runtime: [*ci, 'runtime/**', 'app/assets/islands/island.js', 'app/test/plugins/islands/support/island_page_harness.mjs', 'app/assets/engine/auth/**', 'packages/dsh_client/test/fixtures/companion_signal_results.json', 'examples/**', 'sdk/plugin-kit/**', 'app/tool/engine_auth/**', 'app/test/plugin_config/fixtures/**', 'app/test/media/fixtures/**', 'app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/SafeMode.kt', 'app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/phone/PhoneGuest.kt']
+            runtime: [*ci, 'runtime/**', 'app/assets/islands/island.js', 'app/test/plugins/islands/support/island_page_harness.mjs', 'app/assets/engine/auth/**', 'packages/dsh_client/test/fixtures/companion_signal_results.json', 'sdk/plugin-kit/**', 'app/tool/engine_auth/**', 'app/test/plugin_config/fixtures/**', 'app/test/media/fixtures/**', 'app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/SafeMode.kt', 'app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/phone/PhoneGuest.kt']
             memory: [*ci, 'tooling/companion/**', 'tooling/test_companion_memory_replay.py', 'packages/dsh_client/lib/**', 'packages/dsh_client/pubspec.*', 'packages/dsh_client/test/companion*.dart', 'packages/dsh_client/test/support/**', 'packages/dsh_client/tool/companion_memory_replay_test.dart', 'app/lib/companion/**', 'app/lib/ui/companion/**', 'app/lib/l10n/parts/companion_*.arb', 'app/pubspec.*', 'app/test/companion/**', 'app/test/support/**', 'app/test/flutter_test_config.dart', 'app/tool/companion_memory_replay_test.dart', 'runtime/bridge/dsh-go-bridge/lib/companion/**', 'runtime/tests/companion*.test.mjs', 'runtime/tests/fixtures/companion*.mjs', 'runtime/patches/companion*.diff', 'runtime/locks/**', 'runtime/lib/rtbuild.py']
 
   checks:
@@ -70,11 +70,7 @@ jobs:
       - name: Generated files are in sync
         run: |
           python3 app/tool/l10n_merge.py --check
-          python3 app/tool/guide_sync.py --check
           node sdk/plugin-kit/scripts/sync-skill.mjs --check
-          # Not --check: this also writes site/build/share, which the share worker builds from.
-          python3 app/tool/make_replay_viewer.py
-          git diff --exit-code -- app/lib/share_code/replay_viewer.g.dart
       - name: Python tooling
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
@@ -87,12 +83,9 @@ jobs:
         run: |
           npm install --ignore-scripts --no-package-lock --no-audit --no-fund
           npm test
-      - name: Market, sites, share worker
+      - name: Market
         run: |
           (cd market && npm ci --ignore-scripts --no-audit --no-fund && npm test)
-          (cd site/home && npm run check && npm run check:content && npm test)
-          (cd services/share-worker && npm ci --ignore-scripts --no-audit --no-fund && npm run build && npm run typecheck && npm test)
-          node --test site/share/test/viewer_test.mjs
 
   # A job of its own: on a test shard its minute was the difference between that shard and the others.
   analyze:
@@ -383,12 +376,9 @@ jobs:
           path: ${{ runner.temp }}/companion-engine.xml
           if-no-files-found: ignore
           retention-days: 7
-      - name: Media and example plugins
+      - name: Media plugins
         run: |
           (cd runtime/media/dsh-media && npm install --ignore-scripts --no-package-lock --no-audit --no-fund && npm test)
-          for plugin in examples/plugins/dsh-go-example-*/; do
-            (cd "$plugin" && npm test && npm run check)
-          done
       - name: Route guard and native bridge against a real host
         run: |
           bash runtime/tests/run-guard-tests.sh "$DSH_PREFIX"

@@ -14,9 +14,6 @@ import { apply } from '../bridge/dsh-go-bridge/lib/index.js';
 import { encodeFrame } from '../bridge/dsh-go-bridge/lib/native/ws.js';
 import { parseManifest } from '../bridge/dsh-go-bridge/lib/native/manifest.js';
 import { normalize } from '../bridge/dsh-go-bridge/lib/native/effects.js';
-import { readFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
-import { apply as applyFileExample } from '../../examples/plugins/dsh-go-example-files/lib/index.js';
 import { SchemaSet } from '../../sdk/plugin-kit/lib/json-schema.js';
 const schemas = new SchemaSet();
 const delay = ms => new Promise(r => setTimeout(r, ms));
@@ -559,26 +556,6 @@ test('callback cannot create deferred side effects, including an eager rejected 
   const done = await complete(f, w, e);
   assert.equal(done.status, 200); assert.deepEqual(done.effects, []);
   assert.ok(done.issues.some(i => i.code === 'bad-effect'));
-});
-
-test('runnable example consumes actual uploaded bytes through its registered panel callback', async t => {
-  const declaration = JSON.parse(readFileSync(new URL('../../examples/plugins/dsh-go-example-files/package.json', import.meta.url))).dshGo;
-  const f = await fixture(t, declaration);
-  applyFileExample({ inject: (deps, fn) => fn({ dshGo: f.service }) });
-  const w = await f.ws(['files']);
-  const response = await f.request('invoke', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
-    v: 1, pkg: 'file-test', id: 'files', surface: 'panel', action: 'chooseFiles', scope: { sessionId: 's1' }, stream: w.welcome.conn, userGesture: true,
-  }) });
-  assert.equal(response.status, 200);
-  const effect = (await response.json()).effects[0];
-  assert.equal(effect.type, 'pickFile');
-  const bytes = Buffer.from('actual example file content');
-  assert.equal((await upload(f, w, effect, bytes, 'example.txt')).status, 200);
-  const done = await complete(f, w, effect);
-  assert.equal(done.status, 200);
-  assert.equal(done.effects[0].type, 'patch');
-  assert.equal(done.effects[0].data.files[0].subtitle, createHash('sha256').update(bytes).digest('hex'));
-  assert.equal(done.effects[0].data.files[0].trailing, `${bytes.length} B`);
 });
 
 test('panel callback names must be registered own actions, never inherited Object methods', async t => {

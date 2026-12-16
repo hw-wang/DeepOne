@@ -12,7 +12,7 @@ class PhoneWaitBenchmarkTest {
         val report = PhoneDeviceBenchmarks.report(rows)
         val events = PhoneDeviceBenchmarks.eventReport(rows)
         val root = generateSequence(File(System.getProperty("user.dir"))) { it.parentFile }
-            .first { File(it, "docs/phone-eval").isDirectory }
+            .first { File(it, "app/pubspec.yaml").isFile }
         File(root, "app/build/reports/phone-benchmark/core-runtime.tsv").apply {
             parentFile.mkdirs()
             writeText(report)

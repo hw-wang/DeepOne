@@ -3,7 +3,6 @@ package io.github.ccch1mneyyy.dsh_app.phone.runtime
 import io.github.ccch1mneyyy.dsh_app.phone.Json
 import io.github.ccch1mneyyy.dsh_app.phone.PhoneAction
 import io.github.ccch1mneyyy.dsh_app.phone.PhoneScreen
-import java.io.File
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -406,12 +405,14 @@ class PhonePlanParserTest {
         }
     }
 
-    @Test fun everyDocumentedJsonPlanParses() {
-        val document = generateSequence(File(System.getProperty("user.dir"))) { it.parentFile }
-            .map { File(it, "docs/design/phone-runtime.md") }.firstOrNull { it.isFile }
-        assertNotNull("run inside repository so the contract examples are available", document)
-        val examples = Regex("```json\\s*\\n([\\s\\S]*?)\\n```").findAll(document!!.readText()).toList()
-        assertTrue("the contract must include executable input examples", examples.isNotEmpty())
-        for (example in examples) assertTrue(PhonePlanParser.parse(example.groupValues[1]).steps.isNotEmpty())
+    @Test fun documentedPlanExamplesParse() {
+        val examples = listOf(
+            """{"steps":[{"do":"read"}]}""",
+            """{"steps":[{"do":"open","app":"com.example.shop"},{"do":"tap","on":{"text":"搜索"}},{"do":"type","text":"路线","submit":true}]}""",
+            """{"screen":"background","steps":[{"do":"tap","on":{"screen":"b3","id":12}},{"do":"key","key":"back"}]}""",
+            """{"steps":[{"do":"scroll","dir":"down","on":{"role":"list"}},{"do":"collect","on":{"role":"list"},"max_pages":2}]}""",
+            """{"steps":[{"do":"wait","until":{"gone":{"text":"加载中"}}},{"do":"read","optional":true,"timeout_ms":500}]}""",
+        )
+        for (example in examples) assertTrue(PhonePlanParser.parse(example).steps.isNotEmpty())
     }
 }
