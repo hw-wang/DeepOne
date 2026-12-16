@@ -14,7 +14,7 @@ import { apply } from '../bridge/dsh-go-bridge/lib/index.js';
 import { encodeFrame } from '../bridge/dsh-go-bridge/lib/native/ws.js';
 import { parseManifest } from '../bridge/dsh-go-bridge/lib/native/manifest.js';
 import { normalize } from '../bridge/dsh-go-bridge/lib/native/effects.js';
-import { SchemaSet } from '../../sdk/plugin-kit/lib/json-schema.js';
+import { SchemaSet } from '../plugin-kit/lib/json-schema.js';
 const schemas = new SchemaSet();
 const delay = ms => new Promise(r => setTimeout(r, ms));
 const manifest = { v: 1, capabilities: ['files'], contributes: {

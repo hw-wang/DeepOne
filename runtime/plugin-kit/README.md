@@ -16,7 +16,7 @@
 ## check
 
 ```sh
-node sdk/plugin-kit/bin/check.mjs <插件目录 | package.json | 视图.json | -> [--load] [--json] [--lang en] [--budget toolCard|panel|strip] [--app x.y.z]
+node runtime/plugin-kit/bin/check.mjs <插件目录 | package.json | 视图.json | -> [--load] [--json] [--lang en] [--budget toolCard|panel|strip] [--app x.y.z]
 ```
 
 ```

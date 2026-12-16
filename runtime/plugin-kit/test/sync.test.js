@@ -19,7 +19,7 @@ test('lib/bridge/ is a byte copy of the bridge modules', { skip: existsSync(BRID
 })
 
 const tsc = join(root, 'node_modules', 'typescript', 'bin', 'tsc')
-test('types compile and reject what the schemas reject', { skip: existsSync(tsc) ? false : 'typescript not installed (npm install in sdk/plugin-kit)' }, () => {
+test('types compile and reject what the schemas reject', { skip: existsSync(tsc) ? false : 'typescript not installed (npm install in runtime/plugin-kit)' }, () => {
   try {
     const sources = readdirSync(join(root, 'test', 'types')).filter(name => name.endsWith('.ts')).sort()
       .map(name => join(root, 'test', 'types', name))

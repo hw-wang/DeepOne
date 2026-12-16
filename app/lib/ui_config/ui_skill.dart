@@ -32,8 +32,8 @@ const uiSkillName = 'dsh-go-ui';
 const uiSkillAssetDir = 'assets/skills/dsh-go-ui/';
 
 /// The second skill the app ships: teaches a host's agent to write a small
-/// local native plugin (sdk/plugin-kit/skill, built into
-/// assets/skills/dsh-go-plugin/ by sdk/plugin-kit/scripts/sync-skill.mjs).
+/// local native plugin (runtime/plugin-kit/skill, built into
+/// assets/skills/dsh-go-plugin/ by runtime/plugin-kit/scripts/sync-skill.mjs).
 /// Installed and kept current exactly like [uiSkillName], in its own folder.
 const pluginSkillName = 'dsh-go-plugin';
 

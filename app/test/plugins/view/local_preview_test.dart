@@ -1,5 +1,5 @@
 // Opt-in developer preview. Ordinary test runs skip it; it never reads or writes
-// a golden baseline. Invoke through sdk/plugin-kit/bin/preview.mjs.
+// a golden baseline. Invoke through runtime/plugin-kit/bin/preview.mjs.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;

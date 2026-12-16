@@ -5,7 +5,7 @@ import 'package:dsh_app/ui/plugins/view/plugin_view.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  final dir = Directory('../sdk/plugin-kit/test/parity');
+  final dir = Directory('../runtime/plugin-kit/test/parity');
   final inputs = jsonDecode(File('${dir.path}/controls-inputs.json').readAsStringSync()) as List;
   final expected = jsonDecode(File('${dir.path}/controls-expected.json').readAsStringSync()) as Map;
   for (final c in inputs.cast<Map>()) {

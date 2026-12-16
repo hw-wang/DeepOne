@@ -6,7 +6,7 @@ import 'package:dsh_app/ui/plugins/view/plugin_view.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  final kit = Directory('../sdk/plugin-kit');
+  final kit = Directory('../runtime/plugin-kit');
   test('App and SDK agree on v2 diagnostics and 256 quantised colour corrections', () {
     final process = Process.runSync('node', ['${kit.path}/test/style-parity.mjs']);
     expect(process.exitCode, 0, reason: '${process.stderr}');

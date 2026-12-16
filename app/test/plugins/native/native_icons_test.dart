@@ -45,7 +45,7 @@ void main() {
   });
 
   test("the SDK's view schema lists the same names, in the same order", () {
-    final schema = jsonDecode(File('../sdk/plugin-kit/schema/view.schema.json').readAsStringSync()) as Map;
+    final schema = jsonDecode(File('../runtime/plugin-kit/schema/view.schema.json').readAsStringSync()) as Map;
     final icon = ((schema[r'$defs'] as Map)['icon'] as Map)['anyOf'] as List;
     expect((icon.first as Map)['enum'], nativeIconNames);
   });

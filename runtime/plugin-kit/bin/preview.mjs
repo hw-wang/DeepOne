@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process'
 import { checkView, checkViewText, exitCode, formatReport } from '../lib/check.js'
 
 const appDir = resolve(dirname(fileURLToPath(import.meta.url)), '../../../app')
-const usage = `node sdk/plugin-kit/bin/preview.mjs view.json --out NEW_DIRECTORY
+const usage = `node runtime/plugin-kit/bin/preview.mjs view.json --out NEW_DIRECTORY
   [--data data.json] [--budget toolCard|panel|strip] [--lang zh|en]
   [--width 320] [--height 960] [--scale 1.3] [--theme light|dark|both]
   [--flutter /path/to/flutter]

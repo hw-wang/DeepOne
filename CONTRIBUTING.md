@@ -28,7 +28,7 @@
 - Git 钩子：首次 clone 后运行 `./scripts/install-git-hooks.sh`（Windows 用 `scripts\install-git-hooks.bat`），启用提交前 gitleaks 扫描。未安装 gitleaks 时钩子只提示、不阻塞提交。
 - Flutter/Dart：使用仓库对应的 Flutter 版本和 App 的 Dart SDK 要求。
 - Android：JDK 17，运行时 ABI 与 APK flavor 匹配。
-- 插件 SDK：Node.js 22.19 或更新版本。SDK 在 `sdk/plugin-kit/` 内使用，尚未发布到 npm。
+- 插件 SDK：Node.js 22.19 或更新版本。SDK 在 `runtime/plugin-kit/` 内使用，尚未发布到 npm。
 
 ## 修改范围
 
@@ -66,10 +66,10 @@ PR 上的 Flutter 测试按目录打包运行（`app/tool/bundle_tests.py`）：
 **插件 SDK：**
 
 ```bash
-(cd sdk/plugin-kit && npm install && npm test)
+(cd runtime/plugin-kit && npm install && npm test)
 ```
 
-SDK 的类型检查需要开发依赖 TypeScript；未安装时，相应测试会跳过。请检查测试输出，不能将跳过写成通过。生成器与同步顺序见 [SDK 维护说明](sdk/plugin-kit/README.md)。
+SDK 的类型检查需要开发依赖 TypeScript；未安装时，相应测试会跳过。请检查测试输出，不能将跳过写成通过。生成器与同步顺序见 [SDK 维护说明](runtime/plugin-kit/README.md)。
 
 **界面文案：** 修改 `app/lib/l10n/parts/` 的中英文 ARB，再生成并检查：
 
@@ -85,11 +85,11 @@ python3 app/tool/guide_sync.py
 python3 app/tool/guide_sync.py --check
 ```
 
-**插件教学技能：** 修改 `sdk/plugin-kit/skill/` 或 SDK 对应输入，再同步：
+**插件教学技能：** 修改 `runtime/plugin-kit/skill/` 或 SDK 对应输入，再同步：
 
 ```bash
-node sdk/plugin-kit/scripts/sync-skill.mjs
-node sdk/plugin-kit/scripts/sync-skill.mjs --check
+node runtime/plugin-kit/scripts/sync-skill.mjs
+node runtime/plugin-kit/scripts/sync-skill.mjs --check
 ```
 
 需要 APK 验证时，使用 README 中的构建入口。涉及 Android 进程、PRoot、直接启动、手机操控或更新安装的改动，应说明测试的 ABI、Android 版本、启动方式和设备；桌面测试结果不能替代真机结果。
