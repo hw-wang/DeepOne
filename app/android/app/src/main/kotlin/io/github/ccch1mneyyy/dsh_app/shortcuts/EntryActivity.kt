@@ -6,8 +6,6 @@ import android.content.Intent
 import android.os.Bundle
 import io.github.ccch1mneyyy.dsh_app.MainActivity
 import io.github.ccch1mneyyy.dsh_app.companion.CompanionAssistant
-import io.github.ccch1mneyyy.dsh_app.companion.CompanionReminderReceiver
-import io.github.ccch1mneyyy.dsh_app.companion.ReminderKey
 import io.github.ccch1mneyyy.dsh_app.pet.PetOverlay
 import io.github.ccch1mneyyy.dsh_app.pet.PetScreenshot
 
@@ -31,12 +29,6 @@ class EntryActivity : Activity() {
             return
         }
         val kind = kindOf(intent.action)
-        val reminder = if (kind == ShortcutsPlugin.KIND_COMPANION_TASK) {
-            if (savedInstanceState != null || (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) {
-                finish(); return
-            }
-            ReminderKey.parse(intent.data, "open") ?: run { finish(); return }
-        } else null
         val screenshot = if (kind == ShortcutsPlugin.KIND_SCREENSHOT) {
             ScreenshotFiles.validate(cacheDir, intent.getStringExtra(EXTRA_PATH)) ?: run { finish(); return }
         } else null
@@ -45,10 +37,6 @@ class EntryActivity : Activity() {
                 if (kind != null) {
                     action = ShortcutsPlugin.ACTION_ENTRY
                     putExtra(ShortcutsPlugin.EXTRA_KIND, kind)
-                    reminder?.let {
-                        putExtra(ShortcutsPlugin.EXTRA_TASK, it.taskId)
-                        putExtra(ShortcutsPlugin.EXTRA_TASK_REV, it.revision)
-                    }
                     screenshot?.let { putExtra(ShortcutsPlugin.EXTRA_PATH, it.path) }
                     if (kind == ShortcutsPlugin.KIND_COMPANION_ASSISTANT) {
                         putExtra(ShortcutsPlugin.EXTRA_ASSIST_PAGE, intent.getStringExtra(ShortcutsPlugin.EXTRA_ASSIST_PAGE))
@@ -68,12 +56,6 @@ class EntryActivity : Activity() {
             }
             try {
                 startActivity(forward)
-                reminder?.let {
-                    // This private Activity, reached by our immutable PendingIntent,
-                    // records an open. Exported MainActivity extras are not evidence.
-                    sendBroadcast(Intent(this, CompanionReminderReceiver::class.java)
-                        .setAction(CompanionReminderReceiver.ACTION_OPENED).setData(it.uri("open")))
-                }
             } catch (_: Exception) {
             }
         }
