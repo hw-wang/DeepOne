@@ -19755,7 +19755,7 @@ abstract class L10n {
   /// No description provided for @lanReceiveHint.
   ///
   /// In zh, this message translates to:
-  /// **'手机连同一个 Wi-Fi，扫码选择文件上传到 Pad'**
+  /// **'手机连同一个 Wi-Fi，扫码上传文件或发送文本到当前对话'**
   String get lanReceiveHint;
 
   /// No description provided for @lanReceivePreparing.
@@ -19803,7 +19803,7 @@ abstract class L10n {
   /// No description provided for @lanReceivePageHint.
   ///
   /// In zh, this message translates to:
-  /// **'选择要上传的文件，支持多选'**
+  /// **'选择要上传的文件，或粘贴文本到当前对话'**
   String get lanReceivePageHint;
 
   /// No description provided for @lanReceivePick.
@@ -19847,6 +19847,78 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'大文件请用系统浏览器打开'**
   String get lanReceiveLargeTip;
+
+  /// No description provided for @lanReceivePasteLink.
+  ///
+  /// In zh, this message translates to:
+  /// **'粘贴'**
+  String get lanReceivePasteLink;
+
+  /// No description provided for @lanReceiveTextHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'粘贴文本或链接'**
+  String get lanReceiveTextHint;
+
+  /// No description provided for @lanReceiveSend.
+  ///
+  /// In zh, this message translates to:
+  /// **'发送'**
+  String get lanReceiveSend;
+
+  /// No description provided for @lanReceiveSending.
+  ///
+  /// In zh, this message translates to:
+  /// **'发送中…'**
+  String get lanReceiveSending;
+
+  /// No description provided for @lanReceiveSent.
+  ///
+  /// In zh, this message translates to:
+  /// **'已发送到当前对话'**
+  String get lanReceiveSent;
+
+  /// No description provided for @lanReceiveSendFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'发送失败'**
+  String get lanReceiveSendFailed;
+
+  /// No description provided for @lanReceivePasteFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法读取剪贴板，请长按输入框手动粘贴'**
+  String get lanReceivePasteFailed;
+
+  /// No description provided for @lanReceiveTextEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'请先粘贴文本'**
+  String get lanReceiveTextEmpty;
+
+  /// No description provided for @externalReceiveTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'外部传入'**
+  String get externalReceiveTitle;
+
+  /// No description provided for @externalReceiveQrHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'手机连同一 WiFi 或连热点后\n扫码可上传文件/粘贴文本'**
+  String get externalReceiveQrHint;
+
+  /// No description provided for @externalReceiveHotspotHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'请打开系统热点，手机连接后扫左侧二维码'**
+  String get externalReceiveHotspotHint;
+
+  /// No description provided for @externalReceiveOpenHotspotSettings.
+  ///
+  /// In zh, this message translates to:
+  /// **'打开热点设置'**
+  String get externalReceiveOpenHotspotSettings;
 
   /// No description provided for @lanShareTitle.
   ///

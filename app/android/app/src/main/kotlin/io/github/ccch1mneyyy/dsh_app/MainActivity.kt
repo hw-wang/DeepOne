@@ -276,6 +276,17 @@ class MainActivity : FlutterActivity() {
                     )
                     result.success(null)
                 }
+                "openHotspotSettings" -> {
+                    val tether = Intent("android.settings.TETHER_SETTINGS")
+                    val intent = if (packageManager.resolveActivity(tether, 0) != null) tether
+                        else Intent(Settings.ACTION_WIRELESS_SETTINGS)
+                    try {
+                        startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                        result.success(true)
+                    } catch (_: Exception) {
+                        result.success(false)
+                    }
+                }
                 else -> result.notImplemented()
             }
         }

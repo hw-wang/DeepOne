@@ -10692,7 +10692,7 @@ class L10nZh extends L10n {
   String get lanReceiveTitle => '扫码上传';
 
   @override
-  String get lanReceiveHint => '手机连同一个 Wi-Fi，扫码选择文件上传到 Pad';
+  String get lanReceiveHint => '手机连同一个 Wi-Fi，扫码上传文件或发送文本到当前对话';
 
   @override
   String get lanReceivePreparing => '正在准备接收…';
@@ -10718,7 +10718,7 @@ class L10nZh extends L10n {
   String get lanReceivePageTitle => '上传到 DeepOne';
 
   @override
-  String get lanReceivePageHint => '选择要上传的文件，支持多选';
+  String get lanReceivePageHint => '选择要上传的文件，或粘贴文本到当前对话';
 
   @override
   String get lanReceivePick => '选择文件';
@@ -10740,6 +10740,42 @@ class L10nZh extends L10n {
 
   @override
   String get lanReceiveLargeTip => '大文件请用系统浏览器打开';
+
+  @override
+  String get lanReceivePasteLink => '粘贴';
+
+  @override
+  String get lanReceiveTextHint => '粘贴文本或链接';
+
+  @override
+  String get lanReceiveSend => '发送';
+
+  @override
+  String get lanReceiveSending => '发送中…';
+
+  @override
+  String get lanReceiveSent => '已发送到当前对话';
+
+  @override
+  String get lanReceiveSendFailed => '发送失败';
+
+  @override
+  String get lanReceivePasteFailed => '无法读取剪贴板，请长按输入框手动粘贴';
+
+  @override
+  String get lanReceiveTextEmpty => '请先粘贴文本';
+
+  @override
+  String get externalReceiveTitle => '外部传入';
+
+  @override
+  String get externalReceiveQrHint => '手机连同一 WiFi 或连热点后\n扫码可上传文件/粘贴文本';
+
+  @override
+  String get externalReceiveHotspotHint => '请打开系统热点，手机连接后扫左侧二维码';
+
+  @override
+  String get externalReceiveOpenHotspotSettings => '打开热点设置';
 
   @override
   String get lanShareTitle => '扫码分享';

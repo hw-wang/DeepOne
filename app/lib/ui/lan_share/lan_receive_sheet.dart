@@ -19,29 +19,43 @@ import 'lan_receive_server.dart';
 import 'lan_share_sheet.dart' show lanShareTtl;
 
 /// Opens the receive sheet: a QR code, a countdown, and the files received.
-Future<void> showLanReceiveSheet(BuildContext context, {ValueChanged<PickedAttachments>? onPicked}) {
-  final l10n = appL10n;
-  final texts = LanReceivePageTexts(
-    title: l10n.lanReceivePageTitle,
-    hint: l10n.lanReceivePageHint,
-    pick: l10n.lanReceivePick,
-    photo: l10n.lanReceiveTakePhoto,
-    uploading: l10n.lanReceiveUploading,
-    uploaded: l10n.lanReceiveUploaded,
-    failed: l10n.lanReceiveUploadFailed,
-    expired: l10n.lanReceiveUploadExpired,
-    largeTip: l10n.lanReceiveLargeTip,
-  );
+Future<void> showLanReceiveSheet(
+  BuildContext context, {
+  ValueChanged<PickedAttachments>? onPicked,
+  LanReceiveTextListener? onText,
+}) {
+  final texts = lanReceivePageTexts(appL10n);
   return showAppSheet<void>(
     context,
     isScrollControlled: true,
-    builder: (_) => LanReceiveSheet(texts: texts, ttl: lanShareTtl, onPicked: onPicked),
+    builder: (_) => LanReceiveSheet(texts: texts, ttl: lanShareTtl, onPicked: onPicked, onText: onText),
   );
 }
 
+/// The upload page's text in [l10n]; shared by the sheets that host [LanReceiveServer].
+LanReceivePageTexts lanReceivePageTexts(L10n l10n) => LanReceivePageTexts(
+  title: l10n.lanReceivePageTitle,
+  hint: l10n.lanReceivePageHint,
+  pick: l10n.lanReceivePick,
+  photo: l10n.lanReceiveTakePhoto,
+  uploading: l10n.lanReceiveUploading,
+  uploaded: l10n.lanReceiveUploaded,
+  failed: l10n.lanReceiveUploadFailed,
+  expired: l10n.lanReceiveUploadExpired,
+  largeTip: l10n.lanReceiveLargeTip,
+  pasteLink: l10n.lanReceivePasteLink,
+  textHint: l10n.lanReceiveTextHint,
+  send: l10n.lanReceiveSend,
+  sending: l10n.lanReceiveSending,
+  sent: l10n.lanReceiveSent,
+  sendFailed: l10n.lanReceiveSendFailed,
+  pasteFailed: l10n.lanReceivePasteFailed,
+  textEmpty: l10n.lanReceiveTextEmpty,
+);
+
 /// The QR sheet itself.
 class LanReceiveSheet extends ConsumerStatefulWidget {
-  const LanReceiveSheet({super.key, required this.texts, required this.ttl, this.onPicked});
+  const LanReceiveSheet({super.key, required this.texts, required this.ttl, this.onPicked, this.onText});
 
   final LanReceivePageTexts texts;
   final Duration ttl;
@@ -49,6 +63,10 @@ class LanReceiveSheet extends ConsumerStatefulWidget {
   /// Each received file, as a composer attachment; the chat adds it to its
   /// draft tray (same path as a pick from the ＋ menu).
   final ValueChanged<PickedAttachments>? onPicked;
+
+  /// A link/text posted from the phone; the chat sends it as a user message
+  /// in the open conversation. Returns whether it went in.
+  final LanReceiveTextListener? onText;
 
   @override
   ConsumerState<LanReceiveSheet> createState() => _LanReceiveSheetState();
@@ -83,6 +101,7 @@ class _LanReceiveSheetState extends ConsumerState<LanReceiveSheet> {
         onReceived: (file) {
           if (mounted) setState(() => _received.insert(0, file));
         },
+        onText: widget.onText,
         ttl: widget.ttl,
       );
       if (!mounted) {

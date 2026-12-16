@@ -20,6 +20,14 @@ const _texts = LanReceivePageTexts(
   failed: 'Failed',
   expired: 'Ended',
   largeTip: 'Browser',
+  pasteLink: 'Paste',
+  textHint: 'Link or text',
+  send: 'Send',
+  sending: 'Sending',
+  sent: 'Sent',
+  sendFailed: 'Send failed',
+  pasteFailed: 'Paste by hand',
+  textEmpty: 'Empty',
 );
 
 const _png = <int>[
@@ -179,6 +187,62 @@ void main() {
     expect(firstResponse.statusCode, 200);
   });
 
+  test('text: posts a link into the open chat, validates token/method/size', () async {
+    if (!await hasLan()) return;
+    final got = <String>[];
+    var insert = true;
+    final server = await LanReceiveServer.serve(
+      texts: _texts,
+      maxTextBytes: 64,
+      onText: (text) async {
+        if (!insert) return false;
+        got.add(text);
+        return true;
+      },
+      save: (file, name, mime) async => 'Download/$name',
+    );
+    addTearDown(server.stop);
+    final token = server.url.queryParameters['t']!;
+    Uri at(String path, {String? token}) => Uri.parse('${server.url.origin}$path')
+        .replace(queryParameters: {'t': token ?? server.url.queryParameters['t']!});
+
+    final page = await _send(server.url);
+    final html = utf8.decode(page.body);
+    expect(html, contains('id="text"'));
+    expect(html, contains('navigator.clipboard.readText'));
+    expect(html, contains('/text?t='));
+    expect(html, contains('id="sendText"'));
+
+    final ok = await _send(at('/text'), method: 'POST', body: utf8.encode('  https://example.com/a?b=1  '));
+    expect(ok.status, 200);
+    expect((jsonDecode(utf8.decode(ok.body)) as Map)['ok'], isTrue);
+    expect(got, ['https://example.com/a?b=1']);
+
+    final chinese = await _send(at('/text'), method: 'POST', body: utf8.encode('中文'));
+    expect(chinese.status, 200);
+    expect(got.last, '中文');
+
+    // Over the cap, empty, bad UTF-8.
+    expect((await _send(at('/text'), method: 'POST', body: utf8.encode('x' * 65))).status, 413);
+    expect((await _send(at('/text'), method: 'POST', body: utf8.encode('   '))).status, 400);
+    expect((await _send(at('/text'), method: 'POST', body: const [0xff, 0xfe])).status, 400);
+
+    // The chat refused the insert.
+    insert = false;
+    final refused = await _send(at('/text'), method: 'POST', body: utf8.encode('hello'));
+    expect(refused.status, 500);
+
+    // Auth and method.
+    expect((await _send(at('/text', token: 'wrong'), method: 'POST', body: utf8.encode('x'))).status, 403);
+    expect((await _send(Uri.parse('${server.url.origin}/text'), method: 'POST', body: utf8.encode('x'))).status, 403);
+    final wrongMethod = await _send(at('/text'));
+    expect(wrongMethod.status, 405);
+    expect(wrongMethod.headers.value('allow'), 'POST');
+
+    expect((await _send(at('/u', token: token), method: 'POST', body: [1])).status, 200);
+    expect((await _send(at('/text', token: token), method: 'PUT', body: utf8.encode('x'))).status, 405);
+  });
+
   test('expired session answers 410', () async {
     if (!await hasLan()) return;
     final out = Directory('${dir.path}/out')..createSync();
@@ -186,6 +250,7 @@ void main() {
     addTearDown(server.stop);
     await Future<void>.delayed(const Duration(milliseconds: 500));
     expect((await _send(server.url)).status, 410);
+    expect((await _send(server.url.replace(path: '/text'), method: 'POST', body: utf8.encode('x'))).status, 410);
   });
 
   test('sanitizeLanReceiveName strips paths and control characters', () {

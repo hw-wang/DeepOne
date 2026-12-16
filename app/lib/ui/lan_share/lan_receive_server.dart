@@ -2,7 +2,8 @@
 // the same Wi-Fi. It answers the upload page at `/` and one file per POST at
 // `/u?t=<token>&name=<name>`, writes the body straight to a temp file (never
 // the whole file in memory), hands it to [save] (FilesChannel.saveToDownloads
-// → public Download root) and deletes the temp copy.
+// → public Download root) and deletes the temp copy. A link or text is posted
+// to `/text?t=<token>` and handed to [onText] (inserted into the open chat).
 //
 // Only this session's token gets in: missing/wrong token 403, expired or
 // stopped 410, unknown path 404, wrong method 405. One upload at a time
@@ -41,6 +42,14 @@ class LanReceivePageTexts {
     required this.failed,
     required this.expired,
     required this.largeTip,
+    required this.pasteLink,
+    required this.textHint,
+    required this.send,
+    required this.sending,
+    required this.sent,
+    required this.sendFailed,
+    required this.pasteFailed,
+    required this.textEmpty,
   });
 
   final String title;
@@ -52,6 +61,22 @@ class LanReceivePageTexts {
   final String failed;
   final String expired;
   final String largeTip;
+
+  /// 「粘贴链接」 button: reads the phone clipboard into the text box.
+  final String pasteLink;
+
+  /// Placeholder of the text box.
+  final String textHint;
+
+  /// Sends the text box to the open conversation.
+  final String send;
+  final String sending;
+  final String sent;
+  final String sendFailed;
+
+  /// The browser refused clipboard access (HTTP page): paste by hand.
+  final String pasteFailed;
+  final String textEmpty;
 }
 
 /// A file that arrived and was saved.
@@ -73,6 +98,10 @@ typedef LanReceiveSave = Future<String> Function(File file, String name, String 
 /// Called for each saved file, after the save succeeded.
 typedef LanReceiveListener = void Function(LanReceivedFile file);
 
+/// Called with a link or text posted to `/text`; returns whether it went into
+/// the conversation. False or a throw answers the phone with 500.
+typedef LanReceiveTextListener = Future<bool> Function(String text);
+
 /// A running receive session. [url] is what the QR encodes; [stop] closes the port.
 class LanReceiveServer {
   LanReceiveServer._(
@@ -80,12 +109,14 @@ class LanReceiveServer {
     this._token,
     this._texts,
     this._save,
-    this._onReceived, {
+    this._onReceived,
+    this._onText, {
     required this.url,
     required this.expiresAt,
     required this.ttl,
     required this.maxFileBytes,
     required this.maxFiles,
+    required this.maxTextBytes,
   });
 
   /// Opens a receive session until [ttl] passes (or [stop] is called).
@@ -93,9 +124,11 @@ class LanReceiveServer {
     required LanReceivePageTexts texts,
     required LanReceiveSave save,
     LanReceiveListener? onReceived,
+    LanReceiveTextListener? onText,
     Duration ttl = const Duration(minutes: 10),
     int maxFileBytes = 2 * 1024 * 1024 * 1024,
     int maxFiles = 100,
+    int maxTextBytes = 64 * 1024,
   }) async {
     final ip = await LanShareServer.lanIpv4();
     if (ip == null) throw const LanReceiveException('no-network');
@@ -113,11 +146,13 @@ class LanReceiveServer {
       texts,
       save,
       onReceived,
+      onText,
       url: Uri.parse('http://$ip:${server.port}/?t=$token'),
       expiresAt: DateTime.now().add(ttl),
       ttl: ttl,
       maxFileBytes: maxFileBytes,
       maxFiles: maxFiles,
+      maxTextBytes: maxTextBytes,
     );
     session._listen();
     return session;
@@ -128,6 +163,7 @@ class LanReceiveServer {
   final LanReceivePageTexts _texts;
   final LanReceiveSave _save;
   final LanReceiveListener? _onReceived;
+  final LanReceiveTextListener? _onText;
 
   /// `http://<ip>:<port>/?t=<token>`.
   final Uri url;
@@ -144,6 +180,9 @@ class LanReceiveServer {
 
   /// Largest number of files accepted.
   final int maxFiles;
+
+  /// Largest link/text body accepted.
+  final int maxTextBytes;
 
   /// How long an expired session keeps answering 410 before the port closes.
   static const expiredGrace = Duration(seconds: 30);
@@ -210,7 +249,7 @@ class LanReceiveServer {
         response.statusCode = HttpStatus.noContent;
         return;
       }
-      if (path != '/' && path != '/u') {
+      if (path != '/' && path != '/u' && path != '/text') {
         response.statusCode = HttpStatus.notFound;
         response.write('Not Found');
         return;
@@ -220,6 +259,10 @@ class LanReceiveServer {
         return;
       }
       if (path == '/u' && method != 'POST') {
+        _notAllowed(response, 'POST');
+        return;
+      }
+      if (path == '/text' && method != 'POST') {
         _notAllowed(response, 'POST');
         return;
       }
@@ -240,6 +283,10 @@ class LanReceiveServer {
         response.write(_page());
         return;
       }
+      if (path == '/text') {
+        await _receiveText(request, response);
+        return;
+      }
       await _upload(request, response);
     } on Object {
       if (response.statusCode == HttpStatus.ok) response.statusCode = HttpStatus.internalServerError;
@@ -256,6 +303,48 @@ class LanReceiveServer {
     response.statusCode = HttpStatus.methodNotAllowed;
     response.headers.set(HttpHeaders.allowHeader, allow);
     response.write('Method Not Allowed');
+  }
+
+  Future<void> _receiveText(HttpRequest request, HttpResponse response) async {
+    final length = request.contentLength;
+    if (length < 0 || length > maxTextBytes) {
+      _json(response, HttpStatus.requestEntityTooLarge, {'ok': false, 'error': 'too_large'});
+      return;
+    }
+    final bytes = <int>[];
+    await for (final chunk in request) {
+      if (bytes.length + chunk.length > maxTextBytes) {
+        _json(response, HttpStatus.requestEntityTooLarge, {'ok': false, 'error': 'too_large'});
+        return;
+      }
+      bytes.addAll(chunk);
+    }
+    final String decoded;
+    try {
+      decoded = utf8.decode(bytes);
+    } on FormatException {
+      _json(response, HttpStatus.badRequest, {'ok': false, 'error': 'encoding'});
+      return;
+    }
+    final text = decoded.trim();
+    if (text.isEmpty) {
+      _json(response, HttpStatus.badRequest, {'ok': false, 'error': 'empty'});
+      return;
+    }
+    final onText = _onText;
+    bool inserted = false;
+    if (onText != null) {
+      try {
+        inserted = await onText(text);
+      } on Object {
+        inserted = false;
+      }
+    }
+    if (!inserted) {
+      _json(response, HttpStatus.internalServerError, {'ok': false, 'error': 'insert'});
+      return;
+    }
+    _json(response, HttpStatus.ok, {'ok': true});
   }
 
   Future<void> _upload(HttpRequest request, HttpResponse response) async {
@@ -363,6 +452,11 @@ class LanReceiveServer {
       'uploaded': t.uploaded,
       'failed': t.failed,
       'expired': t.expired,
+      'sending': t.sending,
+      'sent': t.sent,
+      'sendFailed': t.sendFailed,
+      'pasteFailed': t.pasteFailed,
+      'textEmpty': t.textEmpty,
     }).replaceAll('<', r'<');
     return '''<!doctype html>
 <html>
@@ -384,6 +478,15 @@ class LanReceiveServer {
   label.pick, label.secondary { display:block; padding:15px 18px; border-radius:14px; font-weight:600; text-align:center; }
   label.pick { background:var(--accent); color:#fff; }
   label.secondary { background:rgba(127,127,127,.14); color:var(--text); }
+  button.pick, button.secondary { display:block; width:100%; border:0; font:inherit; padding:15px 18px; border-radius:14px; font-weight:600; text-align:center; cursor:pointer; }
+  button.pick { background:var(--accent); color:#fff; }
+  button.secondary { background:rgba(127,127,127,.14); color:var(--text); }
+  button:disabled { opacity:.55; }
+  textarea { width:100%; min-height:96px; resize:vertical; border:1px solid rgba(127,127,127,.3); border-radius:14px; padding:12px 14px; font:inherit; color:var(--text); background:transparent; }
+  .card + .card { margin-top:12px; }
+  .text-state { min-height:18px; font-size:12px; color:var(--muted); text-align:center; }
+  .text-state.ok { color:var(--ok); }
+  .text-state.bad { color:var(--bad); }
   .tip { color:var(--muted); font-size:12px; text-align:center; }
   ul { list-style:none; margin:16px 0 0; padding:0; display:flex; flex-direction:column; gap:10px; }
   li { background:var(--card); border-radius:14px; padding:12px 14px; }
@@ -409,6 +512,12 @@ class LanReceiveServer {
     <label class="secondary" for="camera">${_escape(t.photo)}</label>
     <input id="camera" type="file" accept="image/*" capture="environment" hidden>
     <div class="tip">${_escape(t.largeTip)}</div>
+  </div>
+  <div class="card">
+    <button class="pick" id="pasteLink" type="button">${_escape(t.pasteLink)}</button>
+    <textarea id="text" placeholder="${_escape(t.textHint)}"></textarea>
+    <button class="secondary" id="sendText" type="button">${_escape(t.send)}</button>
+    <div class="text-state" id="textState"></div>
   </div>
   <ul id="list"></ul>
 </main>
@@ -468,6 +577,54 @@ class LanReceiveServer {
   }
   files.addEventListener('change', function () { enqueue(files); });
   camera.addEventListener('change', function () { enqueue(camera); });
+  var textBox = document.getElementById('text');
+  var pasteLink = document.getElementById('pasteLink');
+  var sendText = document.getElementById('sendText');
+  var textState = document.getElementById('textState');
+  function say(message, kind) {
+    textState.textContent = message;
+    textState.className = 'text-state' + (kind ? ' ' + kind : '');
+  }
+  pasteLink.addEventListener('click', function () {
+    if (!navigator.clipboard || !navigator.clipboard.readText) {
+      say(texts.pasteFailed, 'bad');
+      textBox.focus();
+      return;
+    }
+    navigator.clipboard.readText().then(function (value) {
+      if (!value) { say(texts.textEmpty, 'bad'); textBox.focus(); return; }
+      textBox.value = value;
+      say('', '');
+    }, function () {
+      say(texts.pasteFailed, 'bad');
+      textBox.focus();
+    });
+  });
+  sendText.addEventListener('click', function () {
+    var value = textBox.value.trim();
+    if (!value) { say(texts.textEmpty, 'bad'); textBox.focus(); return; }
+    sendText.disabled = true;
+    say(texts.sending, '');
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', '/text?t=' + encodeURIComponent(token));
+    xhr.setRequestHeader('Content-Type', 'text/plain;charset=UTF-8');
+    xhr.onload = function () {
+      sendText.disabled = false;
+      var ok = false;
+      try { ok = xhr.status === 200 && JSON.parse(xhr.responseText).ok === true; } catch (_) {}
+      if (ok) {
+        textBox.value = '';
+        say(texts.sent, 'ok');
+      } else {
+        say(xhr.status === 410 ? texts.expired : (texts.sendFailed + ' (' + xhr.status + ')'), 'bad');
+      }
+    };
+    xhr.onerror = function () {
+      sendText.disabled = false;
+      say(texts.sendFailed, 'bad');
+    };
+    xhr.send(value);
+  });
 })();
 </script>
 </body>

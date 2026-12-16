@@ -11345,7 +11345,8 @@ class L10nEn extends L10n {
   String get lanReceiveTitle => 'Upload by QR';
 
   @override
-  String get lanReceiveHint => 'Scan with your phone on the same Wi-Fi to upload files to the Pad';
+  String get lanReceiveHint =>
+      'Connect your phone to the same Wi-Fi and scan to upload files or send text to the current chat';
 
   @override
   String get lanReceivePreparing => 'Preparing to receive…';
@@ -11371,7 +11372,7 @@ class L10nEn extends L10n {
   String get lanReceivePageTitle => 'Upload to DeepOne';
 
   @override
-  String get lanReceivePageHint => 'Choose files to upload — multiple at once';
+  String get lanReceivePageHint => 'Choose files to upload, or paste text into the current chat';
 
   @override
   String get lanReceivePick => 'Choose files';
@@ -11393,6 +11394,44 @@ class L10nEn extends L10n {
 
   @override
   String get lanReceiveLargeTip => 'For large files, open this page in your system browser';
+
+  @override
+  String get lanReceivePasteLink => 'Paste';
+
+  @override
+  String get lanReceiveTextHint => 'Paste text or a link';
+
+  @override
+  String get lanReceiveSend => 'Send';
+
+  @override
+  String get lanReceiveSending => 'Sending…';
+
+  @override
+  String get lanReceiveSent => 'Sent to the current chat';
+
+  @override
+  String get lanReceiveSendFailed => 'Couldn\'t send';
+
+  @override
+  String get lanReceivePasteFailed => 'Couldn\'t read the clipboard — long-press the input box to paste manually';
+
+  @override
+  String get lanReceiveTextEmpty => 'Paste some text first';
+
+  @override
+  String get externalReceiveTitle => 'External receive';
+
+  @override
+  String get externalReceiveQrHint =>
+      'Connect your phone to the same Wi-Fi or hotspot, then scan to upload files or paste text';
+
+  @override
+  String get externalReceiveHotspotHint =>
+      'Turn on the system hotspot, connect your phone, then scan the QR code on the left';
+
+  @override
+  String get externalReceiveOpenHotspotSettings => 'Open hotspot settings';
 
   @override
   String get lanShareTitle => 'Share by QR code';

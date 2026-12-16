@@ -71,11 +71,11 @@ import '../common/smooth_size.dart';
 import '../common/status_dot.dart';
 import '../features/all_features_page.dart';
 import '../features/session_export_page.dart';
-import '../lan_share/lan_receive_sheet.dart';
+import '../lan_share/external_receive_sheet.dart';
 import '../onboarding/local_install.dart';
 import '../plugins/native/composer_strip.dart' show ComposerStripSlot;
 import '../plugins/native/native_composer_bar.dart';
-import '../plugins/native/native_taps.dart' show NativeComposerHost, NativeComposerScope, runNativeAction;
+import '../plugins/native/native_taps.dart' show NativeComposerHost, NativeComposerScope;
 import '../plugins/seats/plugin_overlay_layer.dart';
 import '../remote/host_status.dart';
 import '../safe_mode/engine_failure_card.dart';
@@ -380,6 +380,33 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
         if (showReceipt) _composerToast(ok ? appL10n.phoneSkillReplayQueued : appL10n.phoneSkillReplaySendUncertain);
       }
     }
+  }
+
+  /// 手机扫码发来的链接/文本：直接作为用户消息发进当前对话，不经过输入框。
+  Future<bool> _receiveLanText(String text) async {
+    final trimmed = text.trim();
+    if (trimmed.isEmpty) return false;
+    final client = ref.read(activeConnectionProvider).value?.client;
+    if (client == null) return false;
+    final generation = client.mux.generation;
+    final scope = _draftScope;
+    final readyNumber = client.mux.lastReadyGenerationNumber;
+    bool current() =>
+        mounted &&
+        identical(_draftScope, scope) &&
+        identical(ref.read(activeConnectionProvider).value?.client, client) &&
+        identical(client.mux.generation, generation) &&
+        client.mux.lastReadyGenerationNumber == readyNumber;
+    final sessionId = await _ensureSession(isCurrent: current);
+    if (sessionId == null || !current() || _draftKey != sessionId) return false;
+    final chat = ref.read(chatProvider(sessionId).notifier);
+    if (!ref.read(chatProvider(sessionId)).controlReady) {
+      if (!await chat.waitForSync(isCurrent: current)) return false;
+    }
+    if (!current() || _draftKey != sessionId || ref.read(currentSessionProvider) != sessionId) return false;
+    final ok = await chat.send(trimmed);
+    if (ok) Feel.cue(Cue.send);
+    return ok;
   }
 
   void _saveDraft() => _draftStore.save(_draftKey, _input.text, _drafts);
@@ -1118,26 +1145,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
       final choice = await showPlusPanel(
         context,
         files: canStageFiles(ref.read(activeConnectionProvider).value, ref.read(activeHostProvider)),
-        sessionId: ref.read(currentSessionProvider),
-        generate: ref.read(mediaPluginProvider) != MediaPluginState.absent,
       );
-      if (choice is GenerateChoice) {
-        if (ownsDraft()) _enterGenerate();
-        return;
-      }
-      if (choice is NativeToolChoice) {
+      if (choice is ExternalReceiveChoice) {
         if (ownsDraft() && mounted) {
-          final scope = DshGoScope(sessionId: ref.read(currentSessionProvider));
-          unawaited(runNativeAction(context, ref, choice.action, scope: scope, composer: _nativeHost));
-        }
-        return;
-      }
-      if (choice is LanReceiveChoice) {
-        if (ownsDraft() && mounted) {
-          await showLanReceiveSheet(
+          await showExternalReceiveSheet(
             context,
             onPicked: (picked) {
               if (ownsDraft()) _addDrafts(picked.attachments, problem: picked.problem);
+            },
+            onText: (text) {
+              if (!ownsDraft()) return Future<bool>.value(false);
+              return _receiveLanText(text);
             },
           );
         }
