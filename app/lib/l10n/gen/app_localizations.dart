@@ -4100,12 +4100,6 @@ abstract class L10n {
   /// **'导入'**
   String get botsPetImport;
 
-  /// No description provided for @botsPetImportHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'导入你自己的像素宠物：一个 zip，里面是 pack.json 和序列帧 PNG，格式见仓库里的 docs/design/pets.md。长按导入的宠物可以删除。'**
-  String get botsPetImportHint;
-
   /// No description provided for @botsPetMake.
   ///
   /// In zh, this message translates to:

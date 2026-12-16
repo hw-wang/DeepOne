@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 # Records real bridge traffic and validates it against schema/*.schema.json:
 #   1. the protocol integration test (runtime/tests/native-bridge.mjs) against `dsh web` with the
-#      runtime/tests/fixtures plugins, then its --empty run without them;
-#   2. the example plugins' end-to-end (examples/plugins/e2e/host-e2e.sh --capture).
+#      runtime/tests/fixtures plugins, then its --empty run without them.
 # Every request and frame passes through scripts/wire-capture.mjs. Never touches ~/.dsh.
 #
 #   runtime/plugin-kit/scripts/wire-check.sh [--dsh-prefix DIR] [--keep]
@@ -88,12 +87,7 @@ boot empty "$TMP/bridge.patch.yml"
 grep -E 'FAIL' "$TMP/na-empty.out" | head -10 || true
 stop_all
 
-echo "== example plugins end-to-end through the recording proxy"
-ex_rc=0
-"$REPO/examples/plugins/e2e/host-e2e.sh" --capture "$TMP/wire-examples.jsonl" > "$TMP/examples.out" 2>&1 || ex_rc=$?
-tail -1 "$TMP/examples.out"
-
 echo "== schema validation"
 wc -l "$TMP"/wire-*.jsonl | sed 's/^/  /'
 "$NODE" "$HERE/validate-wire.mjs" "$TMP"/wire-*.jsonl || exit 1
-echo "bridge test exit $na_rc, examples exit $ex_rc"
+echo "bridge test exit $na_rc"

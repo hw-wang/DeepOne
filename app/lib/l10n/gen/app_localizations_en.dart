@@ -2434,10 +2434,6 @@ class L10nEn extends L10n {
   String get botsPetImport => 'Import';
 
   @override
-  String get botsPetImportHint =>
-      'Bring your own pixel pet: a zip with pack.json and PNG frame sheets; the format is in docs/design/pets.md in the repository. Long-press an imported pet to delete it.';
-
-  @override
   String get botsPetMake => 'Make a pet with AI';
 
   @override

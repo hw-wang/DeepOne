@@ -140,9 +140,9 @@ DS Bot 的 NOTICE 原文附在文末。
 
 | 本仓库文件 | 上游来源 |
 |---|---|
-| `lib/src/server/server_api.dart` | `apps/android/src/services/api.ts`（`RemoteServerApi`，含 `turnCredentials`）、`docs/protocol.md`、`docs/plugin-integration.md` |
+| `lib/src/server/server_api.dart` | `apps/android/src/services/api.ts`（`RemoteServerApi`，含 `turnCredentials`） |
 | `lib/src/account/remote_account.dart` | `apps/android/src/services/server-session-manager.ts`、`device-directory.ts`、`connection.ts`、`packages/plugin/src/cli.ts`；初次选路失败在同一 tunnel 回落、已确认 lease 的 Control 恢复参考当前 `adaptive-transport.ts`、`server-connection.ts` |
-| `lib/src/carrier/tunnel_carrier.dart` | `packages/client-core/src/remote-gateway.ts`；白名单来自 `packages/plugin/src/harness-remote-bridge.ts`、`terminal-policy.ts`；工作区上传协议与文件名校验参考 `docs/protocol.md`、`packages/plugin/src/workspace-upload.ts`、`rpc-router.ts`（`479b943`），Dart 重写，遵守协议绝对上限，具体路径/版本限制以主机回复为准 |
+| `lib/src/carrier/tunnel_carrier.dart` | `packages/client-core/src/remote-gateway.ts`；白名单来自 `packages/plugin/src/harness-remote-bridge.ts`、`terminal-policy.ts`；工作区上传协议与文件名校验参考 `packages/plugin/src/workspace-upload.ts`、`rpc-router.ts`（`479b943`），Dart 重写，遵守协议绝对上限，具体路径/版本限制以主机回复为准 |
 | `lib/src/crypto/noise_ik.dart` | `packages/crypto/src/noise.ts`、`packages/crypto/src/index.ts`（会话封装）；Noise IK 状态机为本项目自行实现，经上游作者同意 |
 | `lib/src/channel/secure_channel.dart` | `packages/plugin/src/client-secure-transport.ts`、`packages/plugin/src/server-connection.ts` |
 | `lib/src/channel/rpc_client.dart` | `packages/client-core/src/index.ts`（`RemoteClientCore`） |
@@ -203,7 +203,7 @@ Libraries.dev metal-fx, translated to Flutter GLSL.
 | 版权人 | Copyright (c) 2018 Civilized Discourse Construction Kit, Inc. |
 | 许可 | MIT |
 | 用途 | 社区论坛的容器配置，基于官方 `samples/standalone.yml` 改写 |
-| 文件 | `infra/forum/containers/app.yml`、`infra/forum/containers/app.reverse-proxy.yml` |
+| 文件 | 论坛容器配置（随 infra/ 目录移除） |
 
 ### SillyTavern（AGPL-3.0）
 
@@ -253,7 +253,7 @@ Libraries.dev metal-fx, translated to Flutter GLSL.
 | 版权人 | Discourse（gemspec 作者 Joffrey Jaffeux） |
 | 许可 | MIT（见其 `discourse-emojis.gemspec`） |
 | 用途 | 论坛表情的名称与别名表，只用数据，不含图片 |
-| 文件 | `app/lib/forum/emoji_data.g.dart`，由 `infra/forum/tools/gen_emoji_table.py` 从 `dist/emojis.json`、`dist/aliases.json` 生成 |
+| 文件 | `app/lib/forum/emoji_data.g.dart`（由 Discourse emoji 数据生成） |
 
 ### jQuery 3.7.1（MIT）
 
@@ -455,7 +455,6 @@ C710 新增的 `image` 4.12.0 是 MIT 许可 pub 依赖；其原许可由 Flutte
 - **Clawd on Desk**（https://github.com/rullerzhou-afk/clawd-on-desk，AGPL-3.0）：桌宠的主题包格式、状态名、优先级与时长默认值与它兼容，宠物包可以在两边通用。本项目没有复制它的代码。
 - **Streamdown**（https://github.com/vercel/streamdown）：`app/lib/ui/chat/render/stream_repair.dart` 修补流式 Markdown 末尾的方式参照了它的 `remend`。
 - **DS Bot**：dsh-ui 组件的名称与 DS Bot 一致。
-- **Open-Meteo**（https://open-meteo.com，数据 CC BY 4.0）：示例插件 `examples/plugins/dsh-go-example-weather` 使用它的天气数据，卡片上注明来源。
 
 ## 六、OpenHarmony 虚拟进程与构建工具
 

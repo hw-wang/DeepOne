@@ -2256,9 +2256,6 @@ class L10nZh extends L10n {
   String get botsPetImport => '导入';
 
   @override
-  String get botsPetImportHint => '导入你自己的像素宠物：一个 zip，里面是 pack.json 和序列帧 PNG，格式见仓库里的 docs/design/pets.md。长按导入的宠物可以删除。';
-
-  @override
   String get botsPetMake => '让 AI 做一只宠物';
 
   @override

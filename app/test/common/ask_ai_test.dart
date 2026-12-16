@@ -88,10 +88,8 @@ void main() {
     test('every topic names a guide page that ships with the app', () {
       for (final topic in AskAiTopic.values) {
         for (final english in [false, true]) {
-          for (final harmony in [false, true]) {
-            final asset = guidePageAsset(topic.guidePage, english: english, harmony: harmony);
-            expect(File(asset).existsSync(), isTrue, reason: '$topic → $asset');
-          }
+          final asset = guidePageAsset(topic.guidePage, english: english);
+          expect(File(asset).existsSync(), isTrue, reason: '$topic → $asset');
         }
         expect(topic.question, isNotEmpty);
       }
