@@ -16,7 +16,7 @@ class _Platform implements NativeMediaPlatform {
   @override
   Future<Set<String>> capabilities() async {
     probes++;
-    return {'audio', 'voice', 'overlay'};
+    return {'audio', 'overlay'};
   }
 
   @override
@@ -47,7 +47,7 @@ class _FeatureBridge extends FakeBridge {
             },
           ],
         ),
-        'capabilities': ['audio', 'voice', 'micro', 'overlay'],
+        'capabilities': ['audio', 'micro', 'overlay'],
       },
     ], rev: ready ? 'r2' : 'r1');
   }
@@ -76,8 +76,8 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 10));
     }
     expect(platform.probes, 1);
-    expect(container.read(nativeFeatureStateProvider), ['audio', 'micro', 'overlay', 'voice']);
-    expect(bridge.asked.last, ['audio', 'micro', 'overlay', 'voice']);
+    expect(container.read(nativeFeatureStateProvider), ['audio', 'micro', 'overlay']);
+    expect(bridge.asked.last, ['audio', 'micro', 'overlay']);
     expect(container.read(nativeContributionsProvider).plugin('voice')!.messageActions.map((a) => a.id), ['read']);
     menu.close();
     discovery.close();

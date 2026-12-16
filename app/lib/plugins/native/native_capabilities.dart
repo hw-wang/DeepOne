@@ -1,26 +1,20 @@
 // v1.2 capabilities of native plugins (docs/design/native-plugins-protocol.md
-// §11): a finite audio clip from the Host, speech activity detected in the app,
-// a small caption channel and one floating caption line.
+// §11): a finite audio clip from the Host, a small caption channel and one
+// floating caption line.
 //
 // One owner at a time, app-wide: the tap that started it (plugin, instance,
 // bridge lease, session, stream connection). Every async completion checks
 // it is still the owner it started for. Nothing here exists while no plugin
 // declares a capability: no platform call, no event channel, no timer.
-//
-// Speech: the native side detects it, stops the owner's playback itself and
-// only then reports `voice.speechStart` (with `localStopped`); this side
-// tells the plugin afterwards. The network is never on the stopping path.
 
 import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 
 import 'package:dsh_client/dsh_client.dart';
-import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../state/hosts_state.dart';
 import '../../state/sessions_state.dart';
@@ -30,13 +24,13 @@ import 'native_platform.dart';
 import 'native_file_platform.dart';
 import 'native_state.dart';
 
-/// An `audio` / `voice` / `overlay` effect from an invoke answer, with the
-/// lease the bridge added.
+/// An `audio` / `overlay` effect from an invoke answer, with the lease the
+/// bridge added.
 @immutable
 class NativeCapabilityEffect {
   const NativeCapabilityEffect(this.type, this.op, this.instance, this.lease, {this.resource, this.key});
 
-  /// `audio`, `voice`, `overlay`.
+  /// `audio`, `overlay`.
   final String type;
   final String op;
   final String instance;
@@ -48,7 +42,7 @@ class NativeCapabilityEffect {
 
   bool get starts => op == 'play' || op == 'start' || op == 'show';
 
-  static bool isType(Object? value) => const {'audio', 'voice', 'overlay'}.contains(value);
+  static bool isType(Object? value) => const {'audio', 'overlay'}.contains(value);
 
   static final _key = RegExp(r'^[A-Za-z0-9_-]{1,128}$');
 
@@ -67,7 +61,6 @@ class NativeCapabilityEffect {
     }
     final ops = switch (type) {
       'audio' => const {'play', 'pause', 'resume', 'stop'},
-      'voice' => const {'start', 'stop'},
       'overlay' => const {'show', 'hide'},
       _ => const <String>{},
     };
@@ -128,12 +121,7 @@ Future<(File, String)> downloadNativeMedia(
   return (file, media.contentType);
 }
 
-/// Asks the person whether [package] may listen for them speaking: true
-/// allowed, false not (and remembered; the switch in its settings turns it
-/// back on).
-typedef NativeVoiceConsent = Future<bool> Function(String package);
-
-const _terminals = {'audio.ended', 'audio.stopped', 'audio.error', 'voice.stopped', 'voice.error', 'overlay.closed'};
+const _terminals = {'audio.ended', 'audio.stopped', 'audio.error', 'overlay.closed'};
 
 class _Owner {
   _Owner(this.token, this.generation, this.pkg, this.instance, this.lease, this.scope, this.conn);
@@ -158,9 +146,8 @@ class _Owner {
   final events = <(String, String?)>[];
   int seq = 0;
 
-  /// Bumped by stop / speech: a download that finishes later must not play.
+  /// Bumped by stop: a download that finishes later must not play.
   int audioGeneration = 0;
-  bool granted = false, denied = false, speaking = false;
   File? file;
   StreamSubscription<DshGoEvent>? captions;
   Timer? eventTimer;
@@ -206,7 +193,6 @@ class NativeCapabilityRuntime {
   int _generation = 0;
   bool _foreground, _disposed = false, _nativeFailed = false;
   Future<void>? _closing;
-  final _deniedLeases = <String>{};
 
   bool get active => _owner != null;
 
@@ -230,8 +216,7 @@ class NativeCapabilityRuntime {
     if (o != null && !_current(o)) unawaited(revoke());
   }
 
-  /// Runs one effect of a tap's answer; true when it was taken. [consent] is
-  /// asked before a plugin first listens (and remembered by it).
+  /// Runs one effect of a tap's answer; true when it was taken.
   Future<bool> execute(
     NativeCapabilityEffect effect, {
     required String pkg,
@@ -239,7 +224,6 @@ class NativeCapabilityRuntime {
     required String? connection,
     required DateTime tappedAt,
     required DateTime now,
-    NativeVoiceConsent? consent,
   }) async {
     final declaration = plugin(pkg);
     if (_disposed ||
@@ -254,8 +238,7 @@ class NativeCapabilityRuntime {
         declaration == null ||
         !declaration.native ||
         !declaration.capabilities.contains(effect.type) ||
-        !stream.negotiatedFeatures.contains(effect.type) ||
-        (effect.type == 'voice' && effect.op == 'start' && _deniedLeases.contains(effect.lease))) {
+        !stream.negotiatedFeatures.contains(effect.type)) {
       return false;
     }
     if (effect.type == 'audio' && effect.op == 'play' && !declaration.media.contains(effect.resource)) return false;
@@ -321,44 +304,6 @@ class NativeCapabilityRuntime {
             if (!_current(o)) return false;
             if (effect.op == 'stop') _terminal(o, 'audio.stopped');
           }
-        case 'voice':
-          if (effect.op == 'start') {
-            if (o.denied || o.roles.contains('voice') || o.ended.contains('voice')) return false;
-            final allowed = consent == null ? false : await consent(pkg);
-            if (!_current(o)) return false;
-            if (!allowed) {
-              _deny(o, 'declined');
-              return false;
-            }
-            // The system permission (asked once by Android, then remembered).
-            final granted = await platform.call('requestVoiceGrant', o.args);
-            if (!_current(o)) return false;
-            if (granted != true) {
-              _deny(o, 'permission');
-              return false;
-            }
-            o.granted = true;
-            o.roles.add('voice');
-            try {
-              await platform.call('startVoice', o.args);
-            } on PlatformException catch (e) {
-              // No microphone now (dictation has it, it would not open): listening is off,
-              // the clip and the caption go on.
-              if (_current(o)) {
-                _terminal(
-                  o,
-                  'voice.error',
-                  const {'busy', 'permission', 'capture', 'indicator'}.contains(e.code) ? e.code : 'error',
-                );
-              }
-              return false;
-            }
-            if (!_current(o)) return false;
-          } else {
-            if (!o.roles.contains('voice')) return false;
-            await platform.call('stopVoice', o.args);
-            if (_current(o)) _terminal(o, 'voice.stopped');
-          }
         case 'overlay':
           if (effect.op == 'show') {
             if (o.roles.contains('overlay') || o.ended.contains('overlay')) return false;
@@ -402,14 +347,6 @@ class NativeCapabilityRuntime {
     }
   }
 
-  void _deny(_Owner o, String reason) {
-    o.denied = true;
-    _deniedLeases.add(o.lease);
-    if (_deniedLeases.length > 32) _deniedLeases.remove(_deniedLeases.first);
-    o.ended.add('voice');
-    _queue(o, 'voice.error', reason);
-  }
-
   Future<void> _prepare(_Owner o, NativeCapabilityEffect effect, int audioGeneration) async {
     File? file;
     var handedToNative = false;
@@ -445,27 +382,12 @@ class NativeCapabilityRuntime {
     final kind = value['kind'];
     final reason = value['reason'] is String ? value['reason'] as String : null;
     if (kind == 'owner.revoked') {
-      // The 停止 on the listening indicator, dictation taking the
-      // microphone, the app leaving the screen: the native side has stopped
-      // everything already.
+      // The 停止 on the indicator, the app leaving the screen: the native
+      // side has stopped everything already.
       unawaited(_revokeOwner(o));
       return;
     }
-    if (kind == 'voice.speechStart') {
-      // Only with proof that this owner's playback is already stopped.
-      if (!o.granted || !o.roles.contains('voice') || o.speaking || value['localStopped'] != true) return;
-      o.speaking = true;
-      ++o.audioGeneration;
-      // The bridge ends the audio role on speechStart; no audio.stopped follows.
-      if (o.roles.remove('audio')) o.ended.add('audio');
-      _queue(o, 'voice.speechStart');
-      _afterAudio(o);
-    } else if (kind == 'voice.speechEnd') {
-      if (!o.roles.contains('voice') || !o.speaking) return;
-      o.speaking = false;
-      _queue(o, 'voice.speechEnd');
-      _afterAudio(o, 'speech-ended');
-    } else if (kind is String && _terminals.contains(kind)) {
+    if (kind is String && _terminals.contains(kind)) {
       _terminal(o, kind, reason);
     }
   }
@@ -473,7 +395,6 @@ class NativeCapabilityRuntime {
   void _terminal(_Owner o, String event, [String? reason]) {
     final role = event.split('.').first;
     if (!o.roles.remove(role) || !o.ended.add(role)) return;
-    if (role == 'voice') o.granted = false;
     if (role == 'overlay') {
       unawaited(o.captions?.cancel());
       o.captions = null;
@@ -482,23 +403,21 @@ class NativeCapabilityRuntime {
     if (role == 'audio') _afterAudio(o);
   }
 
-  /// Listening and the caption go with the owner's clip: once it is over
-  /// (and whatever the person was saying is finished), they stop too.
-  void _afterAudio(_Owner o, [String reason = 'audio-ended']) {
+  /// The caption goes with the owner's clip: once it is over, it stops too.
+  void _afterAudio(_Owner o) {
     if (!o.claimed.contains('audio') || o.roles.contains('audio')) return;
     if (o.roles.contains('overlay')) unawaited(_stopRole(o, 'overlay', 'audio-ended'));
-    if (o.roles.contains('voice') && !o.speaking) unawaited(_stopRole(o, 'voice', reason));
   }
 
   Future<void> _stopRole(_Owner o, String role, String reason) async {
     if (!o.roles.contains(role) || !o.stopping.add(role)) return;
     try {
-      await platform.call(role == 'voice' ? 'stopVoice' : 'hideOverlay', o.args);
+      await platform.call('hideOverlay', o.args);
     } catch (_) {
       await _revokeOwner(o);
       return;
     }
-    if (_current(o)) _terminal(o, role == 'voice' ? 'voice.stopped' : 'overlay.closed', reason);
+    if (_current(o)) _terminal(o, 'overlay.closed', reason);
   }
 
   void _queue(_Owner o, String event, [String? reason]) {
@@ -611,7 +530,7 @@ final nativeCapabilityDiscoveryProvider = FutureProvider.autoDispose<void>((ref)
       .where((p) => p.native)
       .expand((p) => p.capabilities)
       .toSet();
-  final media = declarations.any({'audio', 'voice', 'micro', 'overlay'}.contains);
+  final media = declarations.any({'audio', 'micro', 'overlay'}.contains);
   final bridge = ref.watch(nativeBridgeProvider);
   // Establish both dependencies before awaiting: a host switch can dispose this
   // discovery while either platform probe is still pending.
@@ -653,13 +572,6 @@ final nativeCapabilityRuntimeProvider = Provider.autoDispose<NativeCapabilityRun
   // notification shade) keeps it; hidden / paused stops it.
   final lifecycle = AppLifecycleListener(onStateChange: (s) => runtime.foreground(onScreen(s)));
   ref.listen(nativeContributionsProvider, (previous, next) => runtime.revalidate());
-  // The plugin's 「听你开口」 switch turned off while it listens: stop listening.
-  ref.listen(nativeVoiceConsentProvider, (previous, next) {
-    final o = runtime._owner;
-    if (o != null && o.roles.contains('voice') && next[NativeVoiceConsents.keyOf(host, o.pkg)] != true) {
-      unawaited(runtime._stopRole(o, 'voice', 'declined'));
-    }
-  });
   ref.onDispose(() {
     lifecycle.dispose();
     unawaited(runtime.dispose());
@@ -680,46 +592,3 @@ class NativeOverlayTop extends Notifier<double?> {
 
 final nativeOverlayTopProvider = NotifierProvider<NativeOverlayTop, double?>(NativeOverlayTop.new);
 
-// ── Listening consent ────────────────────────────────────────────────────────
-
-/// Whether a plugin may listen for the person speaking, per host and plugin:
-/// true allowed, false declined, missing never asked. Turned back on or off
-/// with the plugin's 「听你开口」 switch.
-class NativeVoiceConsents extends Notifier<Map<String, bool>> {
-  static const prefsKey = 'native_plugins.voice';
-
-  @override
-  Map<String, bool> build() {
-    unawaited(_load());
-    return const {};
-  }
-
-  Future<void> _load() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final list = prefs.getStringList(prefsKey) ?? const [];
-      final loaded = <String, bool>{
-        for (final entry in list)
-          if (entry.length > 2 && (entry.startsWith('1:') || entry.startsWith('0:')))
-            entry.substring(2): entry[0] == '1',
-      };
-      if (ref.mounted) state = {...loaded, ...state};
-    } catch (_) {}
-  }
-
-  static String keyOf(HostRef host, String package) => '${uiHostKey(host)}|$package';
-
-  bool? of(HostRef host, String package) => state[keyOf(host, package)];
-
-  Future<void> set(HostRef host, String package, bool allowed) async {
-    state = {...state, keyOf(host, package): allowed};
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setStringList(prefsKey, [
-        for (final MapEntry(:key, :value) in state.entries) '${value ? 1 : 0}:$key',
-      ]);
-    } catch (_) {}
-  }
-}
-
-final nativeVoiceConsentProvider = NotifierProvider<NativeVoiceConsents, Map<String, bool>>(NativeVoiceConsents.new);

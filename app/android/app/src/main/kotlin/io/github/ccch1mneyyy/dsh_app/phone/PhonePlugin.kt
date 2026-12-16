@@ -58,8 +58,6 @@ class PhonePlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
     }
     private lateinit var appContext: Context
     private lateinit var control: PhoneControl
-    private lateinit var companion: CompanionPhoneBridge
-    private lateinit var companionScreen: CompanionScreenBridge
     private lateinit var traceChannel: PhoneTraceChannel
     private var activity: ActivityPluginBinding? = null
     private var sink: ((Map<String, Any?>) -> Unit)? = null
@@ -83,11 +81,9 @@ class PhonePlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
         (appContext as Application).registerActivityLifecycleCallbacks(previewLifecycle)
         promptOwner = Any()
         attached = true
-        companion = CompanionPhoneBridge(control, main, io, controlIo) { attached }
         control.background.restoreKeptChannel()
         methods = MethodChannel(binding.binaryMessenger, "dsh/phone").also { it.setMethodCallHandler(this) }
         attachOperator(binding)
-        companionScreen = CompanionScreenBridge(appContext, control, binding.binaryMessenger)
         traceChannel = PhoneTraceChannel(binding.binaryMessenger, main, control.traceIo, control::traceRecords, control.traceSelfCheck::read)
         events = EventChannel(binding.binaryMessenger, "dsh/phone/events").also { it.setStreamHandler(this) }
         previewEvents = EventChannel(binding.binaryMessenger, "dsh/phone/preview").also { channel ->
@@ -119,8 +115,6 @@ class PhonePlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
         attached = false
         control.operatorBridge.detach(operatorClient)
         operatorChannel.setMethodCallHandler(null)
-        companion.detach()
-        companionScreen.close()
         traceChannel.close()
         skillSelectionRequest = Any()
         skillInspection = null
@@ -260,12 +254,8 @@ class PhonePlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
     }
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
-        if (companion.handle(call, result)) return
         when (call.method) {
-            "companionScreenState" -> result.success(companionScreen.state(call.arguments as? Map<*, *>))
-            "companionScreenSample" -> async(result) { companionScreen.sample(call.arguments as? Map<*, *>) }
             "status" -> control.status { complete(result, it) }
-            "setCompanionSessions" -> result.success(control.setCompanionSessions((call.arguments as? Map<*, *>)?.get("ids")))
             "androidShellStatus" -> async(result, shortControl = true) { control.shell.status() }
             "configureAndroidShell" -> {
                 val args = call.arguments as? Map<*, *>

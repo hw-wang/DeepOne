@@ -1,16 +1,11 @@
 package io.github.ccch1mneyyy.dsh_app.nativemedia
 
-import android.Manifest
 import android.app.Activity
 import android.app.Application
-import android.content.BroadcastReceiver
 import android.content.Context
-import android.content.pm.ApplicationInfo
-import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.os.SystemClock
 import android.util.Log
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.embedding.engine.plugins.activity.ActivityAware
@@ -18,32 +13,27 @@ import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
-import io.flutter.plugin.common.PluginRegistry
 
 /**
  * Native plugins' v1.2 capabilities (docs/design/native-plugins-protocol.md §11): MethodChannel
  * `dsh/native-media`, EventChannel `dsh/native-media/events`. The Dart side
  * (lib/plugins/native/native_capabilities.dart) decides what may run; this side owns the
- * player, the microphone and the views, and stops them on its own.
+ * player and the views, and stops them on its own.
  *
  * One owner at a time — the token, generation and bridge lease Dart sends with `activate`; every
  * other call names it, and calls for any other owner fail with `stale-owner`. Nothing is created
  * before a call asks for it: without a declaring plugin Dart never calls in at all.
  *
- * Speech while a clip plays: the capture thread's edge reaches the main thread, the clip is
- * released here, and only then does `voice.speechStart` go to Dart, with `localStopped: true`.
- *
- * This side ends an owner by itself — the indicator's 停止, dictation taking the microphone, the
- * activity leaving the screen, Dart going away — and reports `owner.revoked`; Dart then tells the
- * plugin. Methods: capabilities, activate, play, pause, resume, stop, requestVoiceGrant,
- * startVoice, stopVoice, showOverlay, updateOverlay, hideOverlay, disposeOwner.
+ * This side ends an owner by itself — the indicator's 停止, the activity leaving the screen,
+ * Dart going away — and reports `owner.revoked`; Dart then tells the plugin. Methods:
+ * capabilities, activate, play, pause, resume, stop, showOverlay, updateOverlay, hideOverlay,
+ * disposeOwner.
  */
 class NativeMediaPlugin :
     FlutterPlugin,
     ActivityAware,
     MethodChannel.MethodCallHandler,
-    EventChannel.StreamHandler,
-    PluginRegistry.RequestPermissionsResultListener {
+    EventChannel.StreamHandler {
 
     private class Owner(val token: String, val generation: Int, val lease: String, val pluginTitle: String)
 
@@ -56,27 +46,17 @@ class NativeMediaPlugin :
     private var activity: Activity? = null
     private var stopped = false
     private var owner: Owner? = null
-    private var pendingGrant: Pair<Owner, MethodChannel.Result>? = null
 
     private var player: ClipPlayer? = null
-    private var capture: VoiceCapture? = null
     private val overlays = MediaOverlays(onStop = { revoke("user") }, onCaptionClosed = { emitCurrent("overlay.closed", "user") })
-    private val micHolder = MicArbiter.Holder { revoke("dictation") }
-
-    private var probe: BroadcastReceiver? = null
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         appContext = binding.applicationContext
         methods = MethodChannel(binding.binaryMessenger, "dsh/native-media").also { it.setMethodCallHandler(this) }
         events = EventChannel(binding.binaryMessenger, "dsh/native-media/events").also { it.setStreamHandler(this) }
-        if (appContext.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) {
-            probe = NativeMediaProbe.register(appContext, ::onSpeechEdge, ::debugState)
-        }
     }
 
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
-        probe?.let { runCatching { appContext.unregisterReceiver(it) } }
-        probe = null
         methods.setMethodCallHandler(null)
         events.setStreamHandler(null)
         revoke("detached")
@@ -108,7 +88,6 @@ class NativeMediaPlugin :
         this.binding = binding
         activity = binding.activity
         stopped = false
-        binding.addRequestPermissionsResultListener(this)
         (appContext as? Application)?.registerActivityLifecycleCallbacks(lifecycle)
         overlays.attach(binding.activity)
     }
@@ -120,13 +99,10 @@ class NativeMediaPlugin :
     override fun onDetachedFromActivity() = detachActivity(configChange = false)
 
     private fun detachActivity(configChange: Boolean) {
-        binding?.removeRequestPermissionsResultListener(this)
         (appContext as? Application)?.unregisterActivityLifecycleCallbacks(lifecycle)
         binding = null
         activity = null
         overlays.attach(null)
-        pendingGrant?.second?.success(false)
-        pendingGrant = null
         if (!configChange) revoke("detached")
     }
 
@@ -136,8 +112,7 @@ class NativeMediaPlugin :
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         if (call.method == "capabilities") {
-            val mic = appContext.packageManager.hasSystemFeature(PackageManager.FEATURE_MICROPHONE)
-            result.success(mapOf("features" to listOfNotNull("audio", "overlay", if (mic) "voice" else null)))
+            result.success(mapOf("features" to listOf("audio", "overlay")))
             return
         }
         if (call.method == "activate") return activate(call, result)
@@ -153,24 +128,15 @@ class NativeMediaPlugin :
             "play" -> play(o, call, result)
             "pause" -> {
                 val p = player
-                val wasPlaying = p?.playing == true
                 val done = p?.pause() == true
-                if (done && wasPlaying) capture?.setPlaying(false)
                 ok(result, done, "audio")
             }
             "resume" -> {
                 val p = player
                 val done = onScreen() && p?.resume() == true
-                if (done && p.playing == true) capture?.setPlaying(true)
                 ok(result, done, "audio")
             }
-            "stop" -> {
-                capture?.setPlaying(false)
-                ok(result, player?.release() != false, "close")
-            }
-            "requestVoiceGrant" -> requestGrant(o, result)
-            "startVoice" -> startVoice(o, result)
-            "stopVoice" -> ok(result, stopVoice(), "close")
+            "stop" -> ok(result, player?.release() != false, "close")
             "showOverlay" -> showOverlay(call, result, update = false)
             "updateOverlay" -> showOverlay(call, result, update = true)
             "hideOverlay" -> {
@@ -216,106 +182,19 @@ class NativeMediaPlugin :
     }
 
     private val playerEvents = object : ClipPlayer.Listener {
-        override fun onStarted() {
-            capture?.setPlaying(true)
-        }
+        override fun onStarted() {}
 
         override fun onEnded() {
-            capture?.setPlaying(false)
             emitCurrent("audio.ended")
         }
 
         override fun onStopped(reason: String) {
-            capture?.setPlaying(false)
             emitCurrent("audio.stopped", reason)
         }
 
         override fun onError(reason: String) {
-            capture?.setPlaying(false)
             emitCurrent("audio.error", reason)
         }
-    }
-
-    // ---- listening -----------------------------------------------------------------------------
-
-    private fun hasMicPermission() =
-        appContext.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
-
-    /** Android's RECORD_AUDIO (asked by the system once; the app's own consent comes first, in Dart). */
-    private fun requestGrant(o: Owner, result: MethodChannel.Result) {
-        if (hasMicPermission()) return result.success(true)
-        val host = activity
-        if (host == null || !onScreen() || pendingGrant != null) return result.success(false)
-        pendingGrant = o to result
-        host.requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), REQUEST_CODE)
-    }
-
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray): Boolean {
-        if (requestCode != REQUEST_CODE) return false
-        val (o, result) = pendingGrant ?: return true
-        pendingGrant = null
-        val granted = grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED
-        // Answered after the owner changed or the app left: no.
-        result.success(granted && owner === o && onScreen())
-        return true
-    }
-
-    private fun startVoice(o: Owner, result: MethodChannel.Result) {
-        if (!onScreen()) return result.error("not-foreground", "the app is not on screen", null)
-        if (!hasMicPermission()) return result.error("permission", "RECORD_AUDIO is not granted", null)
-        if (capture?.active == true) return result.success(null)
-        if (!MicArbiter.acquire(micHolder)) return result.error("busy", "dictation is using the microphone", null)
-        // The indicator first: no listening without it.
-        if (!overlays.showIndicator(o.pluginTitle)) {
-            MicArbiter.release(micHolder)
-            return result.error("indicator", "nothing to show the indicator in", null)
-        }
-        val c = capture ?: VoiceCapture(main, ::onSpeechEdge, ::onCaptureError).also { capture = it }
-        if (!c.start()) {
-            overlays.hideIndicator()
-            MicArbiter.release(micHolder)
-            return result.error("capture", "the microphone could not be opened", null)
-        }
-        c.setPlaying(player?.playing == true)
-        Log.i(TAG, "listening: voice-communication source, echo canceller ${if (c.echoCancelled) "on" else "unavailable"}")
-        result.success(null)
-    }
-
-    /** Stops listening; the indicator goes only once the microphone is closed. */
-    private fun stopVoice(): Boolean {
-        val closed = capture?.stop() != false
-        MicArbiter.release(micHolder)
-        overlays.hideIndicator()
-        return closed
-    }
-
-    private fun debugState(): String = "{owner=${owner?.generation}, player=${player?.active == true}, playing=${player?.playing == true}, " +
-        "listening=${capture?.active == true}, echoCancelled=${capture?.echoCancelled == true}, indicator=${overlays.listening}, caption=${overlays.captionShown}}"
-
-    private fun onSpeechEdge(edge: SpeechGate.Edge) {
-        if (owner == null || capture?.active != true) return
-        when (edge) {
-            SpeechGate.Edge.START -> {
-                // Stop the clip here first; only a released player is proof enough to report.
-                val t0 = SystemClock.elapsedRealtimeNanos()
-                val hadClip = player?.active == true
-                capture?.setPlaying(false)
-                if (player?.release() == false) {
-                    revoke("player")
-                    return
-                }
-                Log.i(TAG, "speech: ${if (hadClip) "clip released" else "no clip"} in ${(SystemClock.elapsedRealtimeNanos() - t0) / 1000} µs, then notify")
-                emitCurrent("voice.speechStart", localStopped = true)
-            }
-            SpeechGate.Edge.END -> emitCurrent("voice.speechEnd")
-            SpeechGate.Edge.NONE -> {}
-        }
-    }
-
-    private fun onCaptureError(reason: String) {
-        if (owner == null) return
-        stopVoice()
-        emitCurrent("voice.error", reason)
     }
 
     // ---- caption -------------------------------------------------------------------------------
@@ -333,18 +212,12 @@ class NativeMediaPlugin :
 
     // ---- ending --------------------------------------------------------------------------------
 
-    /** Frees everything of the current owner; true when the player and the microphone are closed. */
+    /** Frees everything of the current owner; true when the player is closed. */
     private fun disposeLocal(): Boolean {
-        val wasOwner = owner
         owner = null
-        if (pendingGrant?.first === wasOwner) {
-            pendingGrant?.second?.success(false)
-            pendingGrant = null
-        }
         val playerClosed = player?.release() != false
-        val micClosed = stopVoice()
         overlays.hideAll()
-        return playerClosed && micClosed
+        return playerClosed
     }
 
     /** Ends the current owner from this side and tells Dart (`owner.revoked`). */
@@ -354,12 +227,12 @@ class NativeMediaPlugin :
         emit(o, "owner.revoked", reason)
     }
 
-    private fun emitCurrent(kind: String, reason: String? = null, localStopped: Boolean = false) {
+    private fun emitCurrent(kind: String, reason: String? = null) {
         val o = owner ?: return
-        emit(o, kind, reason, localStopped)
+        emit(o, kind, reason)
     }
 
-    private fun emit(o: Owner, kind: String, reason: String? = null, localStopped: Boolean = false) {
+    private fun emit(o: Owner, kind: String, reason: String? = null) {
         Log.i(TAG, "event $kind${reason?.let { " ($it)" } ?: ""}")
         sink?.success(
             buildMap {
@@ -368,7 +241,6 @@ class NativeMediaPlugin :
                 put("lease", o.lease)
                 put("kind", kind)
                 if (reason != null) put("reason", reason)
-                if (localStopped) put("localStopped", true)
             },
         )
     }
@@ -385,7 +257,6 @@ class NativeMediaPlugin :
 
     private companion object {
         const val TAG = "DshMedia"
-        const val REQUEST_CODE = 0x4E4D
         const val MAX_TITLE = 24
         const val MAX_CAPTION_CHARS = 240
         const val MAX_CAPTION_BYTES = 1024

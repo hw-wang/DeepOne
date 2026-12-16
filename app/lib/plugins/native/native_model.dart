@@ -364,7 +364,7 @@ class NativePlugin {
   /// Surfaces it shows something on (the switches in 设置).
   final Set<NativeSurface> declared;
 
-  /// v1.2 capabilities it declares (`audio`, `voice`, `micro`, `overlay`),
+  /// v1.2 capabilities it declares (`audio`, `micro`, `overlay`),
   /// and its media, micro channel and overlay declarations. Empty for a
   /// v1.1 plugin, which then never reaches the capability code.
   final Set<String> capabilities;

@@ -31,7 +31,7 @@ int _bytes(String expression) =>
     expression.replaceAll('L', '').split('*').map((p) => int.parse(p.trim())).reduce((a, b) => a * b);
 
 void main() {
-  const glyphs = ['ic_shortcut_new_chat_glyph', 'ic_shortcut_voice_glyph', 'ic_shortcut_chat_glyph'];
+  const glyphs = ['ic_shortcut_new_chat_glyph', 'ic_shortcut_chat_glyph'];
 
   group('shortcut glyphs', () {
     for (final name in glyphs) {
@@ -101,15 +101,15 @@ void main() {
 
     String attr(String block, String name) => RegExp('android:$name="([^"]+)"').firstMatch(block)!.group(1)!;
 
-    test('新对话 then 语音输入, with their labels and icons', () {
-      expect(shortcuts.map((s) => attr(s, 'shortcutId')), ['new_chat', 'voice_input']);
+    test('新对话, with its label and icon', () {
+      expect(shortcuts.map((s) => attr(s, 'shortcutId')), ['new_chat']);
       final labels = {
         for (final m in RegExp(r'<string name="([^"]+)">([^<]+)</string>').allMatches(strings))
           m.group(1)!: m.group(2)!,
       };
       expect(
         [for (final s in shortcuts) labels[attr(s, 'shortcutShortLabel').replaceFirst('@string/', '')]],
-        ['新对话', '语音输入'],
+        ['新对话'],
       );
       for (final s in shortcuts) {
         final icon = attr(s, 'icon').replaceFirst('@drawable/', '');
@@ -123,7 +123,7 @@ void main() {
     test('point at EntryActivity with the actions it knows', () {
       expect(
         [for (final s in shortcuts) attr(s, 'action')],
-        [_constant(entry, 'ACTION_NEW_CHAT'), _constant(entry, 'ACTION_VOICE')],
+        [_constant(entry, 'ACTION_NEW_CHAT')],
       );
       for (final s in shortcuts) {
         expect(attr(s, 'targetPackage'), applicationId);

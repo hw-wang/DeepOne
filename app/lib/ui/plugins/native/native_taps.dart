@@ -547,10 +547,8 @@ Future<bool> _invoke(
       if (current() && context.mounted) _toast(context, message);
     }
   }
-  // Only an immediate answer starts audio, listening or a caption: never a
-  // static effect, never a deferred result. The 3 s window counts to the
-  // answer's arrival, not to the end of a consent question — which comes
-  // first, before anything starts playing.
+  // Only an immediate answer starts audio or a caption: never a static effect,
+  // never a deferred result. The 3 s window counts to the answer's arrival.
   if (!guard.current) return false;
   for (final raw in capabilityEffects) {
     if (!guard.current) return false;
