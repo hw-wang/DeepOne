@@ -173,8 +173,6 @@ flutter:
     - assets/licenses/yaml-2.9.1-LICENSE.txt
     # Phone layout for the embedded DSH Web (see lib/ui/web/web_view_page.dart).
     - assets/web/
-    # The tavern's own sample card (林晚), offered on its empty home.
-    - assets/tavern/
     # Engine-side subscription sign-in, copied by runtime/AppAuthGuest.kt.
     - assets/engine/auth/
     - assets/engine/auth/siwc/

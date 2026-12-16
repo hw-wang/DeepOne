@@ -7,6 +7,7 @@
 // sends them with it. Without an account, the API key in 设置 goes straight to
 // api.deepseek.com from the phone. Account first: it is what 默认免配置 means.
 
+import '../config/server_config.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show Platform;
@@ -20,7 +21,6 @@ import 'package:http/http.dart' as http;
 import '../state/account_state.dart';
 import '../state/connection_state.dart';
 import '../state/settings_state.dart';
-import '../tavern/tavern_channels.dart';
 
 part 'ohos_deepseek_speech.dart';
 
@@ -36,7 +36,7 @@ const deepSeekAsrMaxBytes = 8 * 1024 * 1024;
 
 /// Speech API endpoint: use the same base URL as the main API, without /v1 suffix
 String get _api {
-  return tavernDeepSeekBaseUrl.replaceFirst(RegExp(r'/v1$'), '');
+  return ServerConfig.apiBaseUrl.replaceFirst(RegExp(r'/v1$'), '');
 }
 
 const _bridge = '/dsh-go/v1/speech';

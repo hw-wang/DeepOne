@@ -4,6 +4,7 @@
 // saved in the app. The room writes new source lines to its shared SQLite
 // owner; CompanionLightHistory below remains the reader for old visible logs.
 
+import '../config/server_config.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -12,12 +13,11 @@ import 'dart:math';
 import 'package:dsh_client/companion.dart' show MemorySelection;
 import 'package:http/http.dart' as http;
 
-import '../tavern/tavern_channels.dart';
 import 'companion_context.dart';
 
 /// Companion light endpoint: use Messages API path on the configured base URL
 String get companionLightEndpoint {
-  final base = tavernDeepSeekBaseUrl.replaceFirst(RegExp(r'/v1$'), '');
+  final base = ServerConfig.apiBaseUrl.replaceFirst(RegExp(r'/v1$'), '');
   return '$base/anthropic/v1/messages';
 }
 

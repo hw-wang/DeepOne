@@ -1,3 +1,4 @@
+import '../config/server_config.dart';
 import 'dart:async';
 import 'dart:collection';
 
@@ -7,7 +8,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/l10n.dart';
 import '../state/settings_state.dart';
 import '../state/read_list_epoch.dart';
-import '../tavern/tavern_channels.dart';
 import 'background_protection.dart';
 import 'runtime_bridge.dart';
 
@@ -22,7 +22,7 @@ final runtimeBridgeProvider = Provider<RuntimeBridge>((ref) => RuntimeBridge());
 /// the app shows 「API Key 无效或已过期」. `assets/config/server.json` always
 /// names the relay, so it is always exported.
 Map<String, String> get engineRelayEnv => {
-  'DEEPSEEK_BASE_URL': tavernDeepSeekBaseUrl,
+  'DEEPSEEK_BASE_URL': ServerConfig.apiBaseUrl,
 };
 
 /// [RuntimeBridge.batteryExempt]; invalidate to read it again.

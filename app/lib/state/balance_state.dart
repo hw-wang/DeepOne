@@ -1,3 +1,4 @@
+import '../config/server_config.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -5,7 +6,6 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../tavern/tavern_channels.dart';
 import 'account_state.dart';
 import 'settings_state.dart';
 
@@ -112,7 +112,7 @@ const deepSeekTopUpUrl = 'https://platform.deepseek.com/top_up';
 
 /// Balance query endpoint: use the same base URL as the main API
 String get deepSeekBalanceUrl {
-  final base = tavernDeepSeekBaseUrl.replaceFirst(RegExp(r'/v1$'), '');
+  final base = ServerConfig.apiBaseUrl.replaceFirst(RegExp(r'/v1$'), '');
   return '$base/user/balance';
 }
 

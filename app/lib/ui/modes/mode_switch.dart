@@ -17,14 +17,13 @@ import '../common/app_sheet.dart';
 import '../common/sheet_title_bar.dart';
 import '../settings/settings_widgets.dart';
 import '../shell/page_frame.dart';
-import '../tavern/tavern_home_page.dart';
 import '../fx/waves/distortion_wave.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 
 /// The page of a mode other than 工作.
 Widget appModePage(AppMode mode) => switch (mode) {
-  AppMode.tavern => const TavernHomePage(),
+  AppMode.tavern => const SizedBox.shrink(),
   AppMode.work => throw ArgumentError.value(mode, 'mode', '工作 is the home, not a page'),
 };
 
@@ -100,8 +99,8 @@ class ModeSheet extends ConsumerWidget {
       AppMode.work => l10n.modeWorkSubtitle,
       AppMode.tavern => l10n.modeTavernSubtitle,
     };
-    // DeepOne ships two modes: 工作 and 酒馆. 伙伴小屋 is not offered.
-    const offered = [AppMode.work, AppMode.tavern];
+    // 酒馆 has been removed; only 工作 remains.
+    const offered = [AppMode.work];
     return SafeArea(
       top: false,
       child: Column(

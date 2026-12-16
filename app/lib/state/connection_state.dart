@@ -1,3 +1,4 @@
+import '../config/server_config.dart';
 import 'dart:async';
 import 'dart:collection';
 
@@ -14,7 +15,6 @@ import '../runtime/runtime_bridge.dart';
 import '../runtime/container_paths.dart';
 import 'workspaces_state.dart';
 import '../runtime/runtime_state.dart';
-import '../tavern/tavern_channels.dart';
 import '../usage/usage_stats.dart';
 import 'hosts_state.dart';
 import 'permission_default_repair.dart';
@@ -187,7 +187,7 @@ class LocalConnectionController extends AsyncNotifier<HostConnection?> {
   /// engine's own default (api.deepseek.com) never is.
   Future<void> _pushModelEndpoint(DshClient client) async {
     try {
-      await client.setSetting('llm-deepseek', const ['baseURL'], tavernDeepSeekBaseUrl);
+      await client.setSetting('llm-deepseek', const ['baseURL'], ServerConfig.apiBaseUrl);
     } catch (_) {
       // A read-only engine or a home patch owns this route; the model call
       // then keeps failing with whatever that endpoint reports.
@@ -206,7 +206,7 @@ class LocalConnectionController extends AsyncNotifier<HostConnection?> {
   Future<void> _pushMessagesSearchEndpoint(DshClient client) async {
     try {
       await client.mutateSettings('web-search-deepseek', [
-        SettingsOp.set(const ['baseURL'], tavernDeepSeekBaseUrl),
+        SettingsOp.set(const ['baseURL'], ServerConfig.apiBaseUrl),
         SettingsOp.set(const ['model'], 'deepseek-flash'),
       ]);
     } catch (_) {
@@ -224,7 +224,7 @@ class LocalConnectionController extends AsyncNotifier<HostConnection?> {
   /// once the relay serves the `deepseek-search` model; until then the default
   /// Messages route above is what actually searches on a relay build.
   Future<void> _pushWebSearchEndpoint(DshClient client) async {
-    final toolsUrl = '${tavernDeepSeekBaseUrl.replaceAll(RegExp(r'/+$'), '')}/tools';
+    final toolsUrl = '${ServerConfig.apiBaseUrl.replaceAll(RegExp(r'/+$'), '')}/tools';
     try {
       await client.setSetting('web-deepseek-api', const ['baseURL'], toolsUrl);
     } catch (_) {
