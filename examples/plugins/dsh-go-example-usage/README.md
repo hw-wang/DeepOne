@@ -1,7 +1,5 @@
 # dsh-go-example-usage
 
-[English](README.en.md) | 中文
-
 一个 dsh-go 原生插件示例：输入框上方一行状态条，显示本对话和今天用了多少 token；点开是「用量」面板。
 
 | 位置 | 内容 |

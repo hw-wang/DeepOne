@@ -1,6 +1,6 @@
 # 相同 25 个任务：逐请求与 run 批量计划
 
-[English](plan-benchmark.en.md) · [历史等待对比](wait-benchmark.md) · [指标口径](benchmark.md) · [比较器](compare.md)
+[历史等待对比](wait-benchmark.md) · [指标口径](benchmark.md) · [比较器](compare.md)
 
 [逐场景原因与扩大脚本后的三路线重放](plan-roundtrips.md)
 

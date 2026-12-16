@@ -1,6 +1,6 @@
 # 25 场景：真实等待器前后计数
 
-[English](wait-benchmark.en.md) · [场景与指标口径](benchmark.md) · [通用比较器](compare.md)
+[场景与指标口径](benchmark.md) · [通用比较器](compare.md)
 
 本页保留主线已更新的等待策略对照；以下计数已在主线 `a76cbcdc8fe82133811e5fe99ede57ad6edaa1a8` 的生产源码上重新执行核对。启动等待入口变化前的历史页与四表见[固定提交 b4870a01](https://github.com/ccch1mneyyy/dsh-Go/blob/b4870a01768e46016852cb8c54b162a70755e24e/docs/phone-eval/wait-benchmark.md)。当前测试使用 `core-` 前缀报告和另名资源；同版本单步与批量计划见[请求策略比较](plan-benchmark.md)，不把生产版本变化归为请求合批收益。
 

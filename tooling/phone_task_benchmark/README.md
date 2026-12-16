@@ -1,6 +1,5 @@
 # task 路线的可重复基准
 
-[English](README.en.md)
 
 本工具把原有 25 个设备场景接到生产链：真实 MCP 派发与 task 准入 → 原生
 Bridge → Dart Bridge → localhost HTTP/SSE → 原生子调用 → Sessions、Core 和

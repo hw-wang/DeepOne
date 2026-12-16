@@ -1,6 +1,6 @@
 # 相同 25 个任务：逐步、保守 run 与 task 起步
 
-[English](task-benchmark.en.md) · [构建与复现](../../tooling/phone_task_benchmark/README.md) · [原两路线](plan-benchmark.md) · [逐场景原始表](task-benchmark.tsv)
+[构建与复现](../../tooling/phone_task_benchmark/README.md) · [原两路线](plan-benchmark.md) · [逐场景原始表](task-benchmark.tsv)
 
 本轮使用快档实际合入后的主线 `7dfb3a2d485705118cdbc0d08d26016d77d1ab3c`，
 其手机生产源码与合入提交 `2301d3a6848e6acd1d53065195f27724dca65391` 逐字相同。

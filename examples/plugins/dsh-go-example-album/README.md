@@ -1,7 +1,5 @@
 # 贴纸相册：聊天页插件弹层示例
 
-[English](README.en.md)
-
 一个放在聊天页「插件」弹层和「全部功能」里的贴纸面板，演示视图 v2 的四样东西：图集（`gallery`）、空状态（`emptyState`）、环形进度（`progress.shape: "ring"`）和趋势线（`metric.trend`），整块跟随用户在 App 里选的主题色（`accent: "app"`）。贴纸是包里自带的四张小图（`assets/stickers/`），不联网。
 
 ```sh

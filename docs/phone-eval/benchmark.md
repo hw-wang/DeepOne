@@ -1,6 +1,6 @@
 # 手机操控离散事件基准
 
-[English](benchmark.en.md) · [评测流程](README.md)
+[评测流程](README.md)
 
 本文说明当前单步基准。启动等待接缝变化前的四份历史资源保存在[固定提交 b4870a01](https://github.com/ccch1mneyyy/dsh-Go/tree/b4870a01768e46016852cb8c54b162a70755e24e/app/android/app/src/test/resources/phone)，不能把当前同名资源当作那次测量。当前 Core 的另名基准、回归入口和批量计划对照见[相同任务的请求策略比较](plan-benchmark.md)。
 

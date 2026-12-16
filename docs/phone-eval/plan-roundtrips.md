@@ -1,6 +1,6 @@
 # 合批脚本：原来为什么只减少 6 次往返
 
-[English](plan-roundtrips.en.md) · [原始逐请求/批量对照](plan-benchmark.md)
+[原始逐请求/批量对照](plan-benchmark.md)
 
 原 58→52 的结果由脚本分组规则决定：11 个原 tap/type 步骤合成 5 个 run 请求，另外 47 个步骤仍单独请求。旧策略只接受无 occurrence 的 tap/type，还会在中途输出断言、预期错误或不同 thinkMs 处切断。25 个场景中有 20 个没有尝试 run，其中 4 个原本就只有一次请求。没有尝试的路线不能作为定位失败、超时或必须再问模型的证据。
 

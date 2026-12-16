@@ -1,7 +1,5 @@
 # 网页浮层与三槽示例
 
-[English](README.en.md)
-
 一个仅有网页界面的 DSH 插件：可拖动、可点击计数的小按钮，加上三个常见长尾 slot。它不声明原生 `dshGo` 贡献，不新增原生 `pets` / `bubbles` / `actions` 协议，也不做跨 App 悬浮。
 
 ## 包的约定

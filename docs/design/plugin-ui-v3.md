@@ -576,7 +576,6 @@ owner 举的例子里，**已经有的**：列表 `list`、网格 `grid`、标�
 | `docs/plugins/from-web.md`（新） | §3.6 对照表 + 每行一个最小例子 | `check --from-web` |
 | `docs/plugins/native-for-free.md` | `dsh-ui` 围栏和 genui 的关系；工具卡「已经在写 `presentationMeta` 就再加一个键」 | — |
 | `docs/plugins/versions.md` | 新组件的降级、`caps.components` | 新 surface 与桥接版本 |
-| `docs/plugins/en/*` | 同步英文 | 同步英文 |
 | `sdk/plugin-kit/schema/view.schema.json` | `emptyState`、`gallery`、`progress.shape`、`metric.trend`、`accent: "app"`、`x-dsh-go` 里的上限 | P2 组件 |
 | `schema/manifest.schema.json`、`contributions.schema.json` | `chat.panel` 已在，补说明 | 新 surface、`tools`、`notify`、`presentation` |
 | `types/schema.d.ts`（`scripts/gen-types.mjs` 生成）、`lib/view.js` | 生成类型；构造函数 `emptyState()`、`gallery()` | 同 |
@@ -709,4 +708,3 @@ owner 举的例子里，**已经有的**：列表 `list`、网格 `grid`、标�
 | `conversation.chat.flow` | D | 1 | 不做（替换点） | — |
 
 没有任何第三方包注册的 16 个：`conversation.chat.message.images`、`conversation.chat.user.images`、`conversation.header`、`conversation.session`、`conversation.session.header.views.actions`、`conversation.trajectory.images`、`deliverables.review.file.actions`、`settings.models.sign-in`、`sidebar.chat.conversation`、`sidebar.panellist.actions`、`sidebar.right.tab.document.action`、`sidebar.right.tab.document.office.pdf`、`sidebar.right.tab.guide`、`sidebar.right.tab.guide.actions`、`sidebar.toggle.badge`、`tool.call.images`。
-

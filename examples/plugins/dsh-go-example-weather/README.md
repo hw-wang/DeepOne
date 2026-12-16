@@ -1,7 +1,5 @@
 # dsh-go-example-weather
 
-[English](README.en.md) | 中文
-
 一个 DSH 插件示例：注册 `weather_forecast` 工具。模型读到的是一段文字，dsh-go App 里显示的是一张原生天气卡。
 
 | 天数 | 卡片 |

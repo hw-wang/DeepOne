@@ -1,7 +1,5 @@
 # dsh-go-example-quick
 
-[English](README.en.md) | 中文
-
 一个 dsh-go 原生插件示例：输入框上方两个胶囊，助手消息长按菜单里两项。
 
 | 位置 | 项 | 做什么 | 怎么实现 |

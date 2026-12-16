@@ -1,7 +1,5 @@
 # 工具箱（dsh-go-example-toolbox）
 
-[English](README.en.md)
-
 演示较新的原生位置，每个只用几行：
 
 | 位置 | 在这个插件里 |

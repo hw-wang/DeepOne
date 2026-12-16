@@ -1,6 +1,6 @@
 # 模型延时参数的路线对比
 
-[English](model-delay.en.md) · [task 基准](task-benchmark.md)
+[task 基准](task-benchmark.md)
 
 本实验固定原有 24 个共同目标场景，分别执行逐步调用、保守 run 和 task 起步路线。
 原有验证码场景 login-code-refused-handoff 只在 legacy 的 25 场景控制中保留；

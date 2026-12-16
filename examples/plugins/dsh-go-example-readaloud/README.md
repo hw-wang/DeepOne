@@ -1,7 +1,5 @@
 # dsh-go-example-readaloud
 
-[English](README.en.md) | 中文
-
 一个 dsh-go 原生插件示例，演示 v1.2 的四样能力：助手消息长按菜单里点「朗读」，App 把这条回复读出来；你一开口它就停；读到哪里，悬浮字幕跟到哪里。
 
 | 能力 | 在这里 |

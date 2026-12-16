@@ -1,6 +1,6 @@
 # read-plan 与技能脚本回放
 
-[English](skill-replay.en.md) · [模型延时对照](model-delay.md)
+[模型延时对照](model-delay.md)
 
 这项基准在原有逐步、run、read-plan、task 四条路线之外，增加先学习一次、再用
 `run {skill, params}` 执行同一任务的 replay 路线。固定沿用延时实验的24题，只有

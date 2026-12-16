@@ -1,7 +1,5 @@
 # @dsh-go/plugin-kit
 
-[English](README.en.md) | 中文
-
 给 dsh-go 原生插件作者的工具包。零运行时依赖，Node 22.19+。不发布到 npm：在仓库里引用，或把需要的文件拷进你的插件。
 
 | 件 | 入口 | 用途 |
