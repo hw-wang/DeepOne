@@ -625,10 +625,6 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                 if (!safe && !authOverlay) {
                     log("[dsh-app] subscription sign-in overlay not written; ChatGPT / Claude sign-in is unavailable", "system")
                 }
-                val speechOverlay = !safe && SpeechGuest.writeFiles(installer.rootfs)
-                if (!safe && !speechOverlay) {
-                    log("[dsh-app] voice input overlay not written; the voice model keeps DSH's defaults", "system")
-                }
                 if (pendingPhoneStorage && !storage) log("[dsh-app] phone storage requested but permission not granted", "system")
                 val env = LinkedHashMap<String, String>()
                 env["TZ"] = java.util.TimeZone.getDefault().id
@@ -693,7 +689,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                 timeline.spawned()
                 val direct = directEngine()
                 val tawc = tawcEngine()
-                p.start(env, binds, safe, phone, direct.requested, direct.failed, searchOverlay, authOverlay, speechOverlay,
+                p.start(env, binds, safe, phone, direct.requested, direct.failed, searchOverlay, authOverlay,
                     tawcEngine = tawc.saved == true, tawcFailed = tawc.failed) { actualDirect ->
                     // SafeMode.prepare writes its own briefing; leave the original home untouched.
                     if (!safe) GuestSetup.writeAgentsMd(
