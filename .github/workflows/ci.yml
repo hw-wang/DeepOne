@@ -70,7 +70,6 @@ jobs:
       - name: Generated files are in sync
         run: |
           python3 app/tool/l10n_merge.py --check
-          node runtime/plugin-kit/scripts/sync-skill.mjs --check
       - name: Python tooling
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"

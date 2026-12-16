@@ -37,8 +37,7 @@
   ],
   "scripts": {
     "test": "node --test test/*.test.js",
-    "gen": "node scripts/gen-types.mjs",
-    "sync-skill": "node scripts/sync-skill.mjs"
+    "gen": "node scripts/gen-types.mjs"
   },
   "engines": {
     "node": ">=22.19"

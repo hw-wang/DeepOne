@@ -1,8 +1,6 @@
 // ui.json's one quiet line in settings and the sheet behind it: 「界面配置 · 2
 // 处没生效」, and on tap what did not apply, with the JSON Pointer of each. No
-// banners, no notifications. Without a ui.json the line is not there — except
-// on a remote host without the dsh-go-ui skill, where it offers to install it
-// (when the app's wiring provides an installer).
+// banners, no notifications. Without a ui.json the line is not there.
 
 import 'dart:async';
 
@@ -19,7 +17,6 @@ import '../../ui/theme/theme.dart';
 import '../ui_config_labels.dart';
 import '../ui_config_model.dart';
 import '../ui_config_state.dart';
-import '../ui_skill.dart';
 import '../../ui/common/brief_notice.dart';
 
 /// The row's value: 「2 处没生效」「已应用 12 项」「没有生效」.
@@ -46,19 +43,7 @@ class UiConfigStatusTile extends ConsumerWidget {
     final host = ref.watch(activeHostProvider);
     final state = ref.watch(uiConfigProvider(host));
     final load = state.load;
-    if (load == null) {
-      final installer = ref.watch(uiSkillRemoteInstallerProvider);
-      if (host.isLocal || !state.needsSkill || installer == null) return const SizedBox.shrink();
-      return SettingsTile(
-        key: const ValueKey('ui-config-status'),
-        icon: icon,
-        tinted: tinted,
-        tint: tint,
-        title: l10n.shellInterfaceConfig,
-        value: Text(l10n.shellSkillNotInstalled),
-        onTap: () => unawaited(_install(context, ref, host, installer)),
-      );
-    }
+    if (load == null) return const SizedBox.shrink();
     return SettingsTile(
       key: const ValueKey('ui-config-status'),
       icon: icon,
@@ -69,63 +54,7 @@ class UiConfigStatusTile extends ConsumerWidget {
       onTap: () => unawaited(showUiConfigIssues(context)),
     );
   }
-
-  Future<void> _install(BuildContext context, WidgetRef ref, HostRef host, UiSkillRemoteInstaller installer) async {
-    final agreed = await confirmUiSkillInstall(context);
-    if (agreed != true || !context.mounted) return;
-    final bundle = await ref.read(uiSkillBundleLoaderProvider)();
-    if (!context.mounted) return;
-    await installer.install(context, host, bundle);
-  }
 }
-
-/// Asks before the skill goes onto a remote host.
-Future<bool?> confirmUiSkillInstall(BuildContext context) => showAppSheet<bool>(
-  context,
-  builder: (context) {
-    final theme = Theme.of(context);
-    return SafeArea(
-      top: false,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SheetHeader(context.l10n.shellInstallInterfaceSkill),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(kSheetGutter, 0, kSheetGutter, 20),
-            child: Text(
-              context.l10n.shellInstallInterfaceSkillMessage,
-              style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(kSheetGutter, 0, kSheetGutter, 16),
-            child: Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-                    onPressed: () => Navigator.of(context).pop(false),
-                    child: Text(context.l10n.commonCancel),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: FilledButton(
-                    key: const ValueKey('ui-skill-install'),
-                    style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-                    onPressed: () => Navigator.of(context).pop(true),
-                    child: Text(context.l10n.commonInstall),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  },
-);
 
 /// What the active host's ui.json did and did not apply.
 Future<void> showUiConfigIssues(BuildContext context) =>

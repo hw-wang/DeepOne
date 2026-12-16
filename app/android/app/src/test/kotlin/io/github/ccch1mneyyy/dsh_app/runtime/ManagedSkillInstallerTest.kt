@@ -1,6 +1,5 @@
 package io.github.ccch1mneyyy.dsh_app.runtime
 
-import io.github.ccch1mneyyy.dsh_app.phone.Json
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.Paths
@@ -41,32 +40,6 @@ class ManagedSkillInstallerTest {
         val times = request.files.keys.associateWith { File(dir(root), it).lastModified() }
         assertEquals("unchanged", ManagedSkillInstaller.install(root, request) { true }.result)
         for ((path, time) in times) assertEquals(time, File(dir(root), path).lastModified())
-        noTemps(root)
-    }
-
-    @Test fun actualBundlesFitBudgetAndMatchEveryByte() = withRoot { root ->
-        // Gradle runs unit tests in app/android/app; the Flutter app (and its
-        // assets/) is two levels up. phase2.app still overrides it.
-        val app = listOfNotNull(System.getProperty("phase2.app"), "../..", ".")
-            .map(::File)
-            .first { File(it, "assets/skills").isDirectory }
-        var count = 0
-        var size = 0
-        for (name in listOf("dsh-go-ui", "dsh-go-plugin", "dsh-go-support")) {
-            val assets = File(app, "assets/skills/$name")
-            val manifest = Json.parse(File(assets, "manifest.json").readText()) as Map<*, *>
-            val bundled = (manifest["files"] as Map<*, *>).entries.associate { (asset, target) ->
-                target as String to File(assets, asset as String).readText()
-            }
-            assertEquals("installed", ManagedSkillInstaller.install(root, request(root, name, bundled, name)) { true }.result)
-            for ((path, text) in bundled) {
-                assertArrayEquals(text.toByteArray(), File(dir(root, name), path).readBytes())
-                count++; size += text.toByteArray().size
-            }
-        }
-        assertTrue(count > 0)
-        assertTrue(size > 0)
-        println("managed-skill-assets files=$count utf8Bytes=$size")
         noTemps(root)
     }
 

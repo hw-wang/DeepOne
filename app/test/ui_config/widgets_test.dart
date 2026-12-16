@@ -1,6 +1,5 @@
 // The feedback widgets: 「来自 ui.json」 + 「恢复默认」, the quiet 「界面配置」
-// row and its sheet, the remote skill install entry. Goldens in light and
-// dark for the row pair and both sheets.
+// row and its sheet. Goldens in light and dark for the row pair and both sheets.
 
 import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/ui/settings/settings_widgets.dart';
@@ -14,8 +13,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../shell/golden_harness.dart' show goldenApp, goldenBoth, usePhoneSurface;
 import 'support.dart';
-
-const _ssh = HostRef.ssh('pc');
 
 const _sample = '''
 {
@@ -59,16 +56,6 @@ class _Page extends ConsumerWidget {
         ],
       ),
     );
-  }
-}
-
-class _Installer implements UiSkillRemoteInstaller {
-  final installs = <(HostRef, UiSkillBundle)>[];
-
-  @override
-  Future<bool> install(BuildContext context, HostRef host, UiSkillBundle bundle) async {
-    installs.add((host, bundle));
-    return true;
   }
 }
 
@@ -161,36 +148,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('ui.json · 未生效，沿用上次配置'), findsOneWidget);
     expect(find.text('第 1 行第 36 列：多余的逗号'), findsOneWidget);
-  });
-
-  testWidgets('a remote host without the skill offers to install it, after a confirmation', (tester) async {
-    final installer = _Installer();
-    final source = FakeUiSource()..push(const UiConfigAbsent(skillMissing: true));
-    await pumpPage(
-      tester,
-      source,
-      host: _ssh,
-      extra: [
-        uiSkillRemoteInstallerProvider.overrideWithValue(installer),
-        uiSkillBundleLoaderProvider.overrideWithValue(
-          () async => UiSkillBundle({'SKILL.md': '---\nname: dsh-go-ui\n---\n'}),
-        ),
-      ],
-    );
-    expect(find.widgetWithText(SettingsTile, '未安装技能'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('ui-config-status')));
-    await tester.pumpAndSettle();
-    expect(find.text('安装界面技能'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('ui-skill-install')));
-    await tester.pumpAndSettle();
-    expect(installer.installs.single.$1, _ssh);
-    expect(installer.installs.single.$2.files.keys, ['SKILL.md']);
-  });
-
-  testWidgets('without an installer the remote row stays hidden', (tester) async {
-    final source = FakeUiSource()..push(const UiConfigAbsent(skillMissing: true));
-    await pumpPage(tester, source, host: _ssh);
-    expect(find.byKey(const ValueKey('ui-config-status')), findsNothing);
   });
 
   goldenBoth('ui_config_rows', () => const _Page(), overrides: () => _overrides(FakeUiSource()..text(_sample)));

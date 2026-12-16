@@ -19,7 +19,7 @@ class GuestAgentsModeTest {
             GuestSetup.writeAgentsMd(root, phoneStorage = true, phoneControl = true, nativeLocale = "en")
             val english = file.readText()
             assertTrue(english.contains("# Runtime environment (DSH mobile app)"))
-            assertTrue(english.contains("## Interface and skills"))
+            assertTrue(english.contains("## Interface and plugins"))
             assertTrue(english.contains("## Visual replies (dsh-ui)"))
             assertTrue(english.contains("## Phone control"))
             assertTrue(english.contains("## Local diagnostics"))
@@ -167,7 +167,7 @@ class GuestAgentsModeTest {
             GuestSetup.writeAgentsMd(root, phoneStorage = true)
             val text = File(root, "root/.dsh/AGENTS.md").readText()
             // The folder FilesPlugin saves into and lists, with no space to quote in shell commands.
-            assertTrue(text.contains("给用户的产出文件放到 `/sdcard/DeepOne/Download/`。"))
+            assertTrue(text.contains("给用户的产出文件放到 `/sdcard/DeepOne/Download/`"))
             assertFalse(text.contains("/sdcard/Download/DSH/"))
         } finally { root.deleteRecursively() }
     }
@@ -180,7 +180,6 @@ class GuestAgentsModeTest {
             val proot = file.readText()
             assertTrue(proot.contains("## 本机诊断"))
             assertTrue(proot.contains("`\$DSH_HOME/dsh-app/diagnostics.md`"))
-            assertTrue(proot.contains("dsh-go-support"))
             GuestSetup.writeAgentsMd(root, phoneStorage = false, directEngine = true)
             val direct = file.readText()
             assertTrue(direct.contains("`${root.canonicalPath}/root/.dsh/dsh-app/diagnostics.md`"))

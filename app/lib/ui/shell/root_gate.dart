@@ -25,7 +25,6 @@ import '../../state/ohos_linux_state.dart';
 import '../../state/onboarding_state.dart';
 import '../../state/preinstalled_key.dart';
 import '../../state/settings_state.dart';
-import '../../ui_config/ui_skill.dart';
 import '../../usage/usage_stats.dart';
 import '../common/usage_privacy_notice.dart';
 import '../onboarding/onboarding_flow.dart';
@@ -398,16 +397,12 @@ class _RootGateState extends ConsumerState<RootGate> {
         if (_beside || deeponePreinstalled) _startEngineBeside();
       }
     });
-    // Each start of the on-device engine writes the bundled skills (dsh-go-ui,
-    // dsh-go-plugin) into its skills folder, while they are still the app's,
-    // and drops a skill the app no longer ships.
-    ref.listen(uiSkillAutoInstallProvider, (_, _) {});
     // The rootfs came or went: files read straight from it look again.
     ref.listen(localRuntimeProvider.select((s) => s.status.installedVersion), (prev, next) {
       if (prev != next) ref.invalidate(guestFsProvider);
     });
-    // The engine is up: write this run's diagnostics where its agent can read them
-    // (dsh-go-support does). A restart publishes the next snapshot.
+    // The engine is up: write this run's diagnostics where its agent can read them.
+    // A restart publishes the next snapshot.
     ref.listen(localRuntimeProvider.select((s) => s.status.phase), (_, next) {
       if (next == RuntimePhase.running) {
         _publishDiagnostics();

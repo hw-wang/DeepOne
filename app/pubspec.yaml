@@ -195,10 +195,7 @@ flutter:
     # 伙伴小屋's page (lib/ui/companion). Its Live2D runtime and models are a
     # separate download, see docs/design/companion.md.
     - assets/companion/
-    - assets/skills/dsh-go-ui/
-    - assets/skills/dsh-go-plugin/
     - assets/guide/
-    - assets/skills/dsh-go-support/
     # Test-stage self-signed CA for the IP+443 gateway (trustTestCA in the config).
     - assets/certs/
     # Deployment settings: relay, auth, CA trust, pre-install, Workshop,

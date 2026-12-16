@@ -85,13 +85,6 @@ python3 app/tool/guide_sync.py
 python3 app/tool/guide_sync.py --check
 ```
 
-**插件教学技能：** 修改 `runtime/plugin-kit/skill/` 或 SDK 对应输入，再同步：
-
-```bash
-node runtime/plugin-kit/scripts/sync-skill.mjs
-node runtime/plugin-kit/scripts/sync-skill.mjs --check
-```
-
 需要 APK 验证时，使用 README 中的构建入口。涉及 Android 进程、PRoot、直接启动、手机操控或更新安装的改动，应说明测试的 ABI、Android 版本、启动方式和设备；桌面测试结果不能替代真机结果。
 
 `services/` 和 `infra/` 的线上检查、部署和发布脚本不属于普通贡献检查。修改配套服务时，先确认测试目标是自己的本地环境；不要用生产凭据运行示例。
