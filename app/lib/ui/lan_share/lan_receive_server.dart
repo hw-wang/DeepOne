@@ -1,8 +1,8 @@
 // 扫码上传: a small HTTP server on the Pad that accepts files from a phone on
 // the same Wi-Fi. It answers the upload page at `/` and one file per POST at
 // `/u?t=<token>&name=<name>`, writes the body straight to a temp file (never
-// the whole file in memory), hands it to [save] (FilesChannel.saveToDownloads
-// → public Download root) and deletes the temp copy. A link or text is posted
+// the whole file in memory), hands it to [save] (FilesChannel.saveToAppDownload
+// → DeepOne/Download) and deletes the temp copy. A link or text is posted
 // to `/text?t=<token>` and handed to [onText] (inserted into the open chat).
 //
 // Only this session's token gets in: missing/wrong token 403, expired or
@@ -86,7 +86,7 @@ class LanReceivedFile {
   /// The cleaned name it was saved under.
   final String name;
 
-  /// Shown location from `FilesChannel.saveToDownloads` (e.g. `Download/a.png`).
+  /// Shown location from `FilesChannel.saveToAppDownload` (e.g. `DeepOne/Download/a.png`).
   final String where;
 
   final int bytes;

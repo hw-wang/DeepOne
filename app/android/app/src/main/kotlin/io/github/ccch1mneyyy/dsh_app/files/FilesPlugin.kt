@@ -44,6 +44,9 @@ import kotlin.concurrent.thread
  * - `saveToDownloads {path, name, mime}` → shown location (`Download/x.pdf`):
  *   MediaStore Downloads root on API 29+, the public Downloads directory root before
  *   (asks for the storage permission when needed).
+ * - `saveToAppDownload {path, name, mime}` → shown location (`DeepOne/Download/x.pdf`):
+ *   the app's own output folder on shared storage (asks for the storage permission
+ *   when needed). Used for files received from another phone (外部传入 / 扫码上传).
  *
  * - `pdfInfo {path}` → page sizes; `pdfPage {path, page, width}` → PNG bytes;
  *   `pdfClose` (in-app PDF preview, [PdfPages]).
@@ -98,6 +101,7 @@ class FilesPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
             "listOutputs" -> background(result) { listOutputs(call.argument<Int>("depth") ?: 3) }
             "open" -> open(call, result)
             "saveToDownloads" -> save(call, result)
+            "saveToAppDownload" -> saveAppDownload(call, result)
             "pdfInfo" -> pdf(result) { info(call.argument<String>("path") ?: "") }
             "pdfPage" -> pdf(result) {
                 render(call.argument<String>("path") ?: "", call.argument<Int>("page") ?: 0, call.argument<Int>("width") ?: 1080)
@@ -167,6 +171,42 @@ class FilesPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
         val name = safeName(call.argument<String>("name") ?: file.name)
         val mime = mimeOf(call.argument<String>("mime"), name)
         saveOrAsk(file, name, mime, result, asked = false)
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // Save into the app's own output folder (/sdcard/DeepOne/Download)
+
+    private fun saveAppDownload(call: MethodCall, result: MethodChannel.Result) {
+        val file = File(call.argument<String>("path") ?: "")
+        if (!file.isFile) return result.error("missing", "no such file", null)
+        val name = safeName(call.argument<String>("name") ?: file.name)
+        saveAppOrAsk(file, name, result, asked = false)
+    }
+
+    private fun saveAppOrAsk(file: File, name: String, result: MethodChannel.Result, asked: Boolean) {
+        val retry = { saveAppOrAsk(file, name, result, asked = true) }
+        if (!PhoneStorage.isGranted(context)) {
+            return if (asked) result.error("permission", "storage permission denied", null) else ask(result, retry)
+        }
+        thread(name = "dsh-files", isDaemon = true) {
+            val outcome = runCatching { saveAppNow(file, name) }
+            main.post {
+                val error = outcome.exceptionOrNull()
+                val refused = error is SecurityException || (error is FilesError && error.code == "permission")
+                when {
+                    error == null -> result.success(outcome.getOrNull())
+                    refused && !asked && activity != null -> ask(result, retry)
+                    else -> fail(result, error)
+                }
+            }
+        }
+    }
+
+    private fun saveAppNow(file: File, name: String): String {
+        val dir = PhoneStorage.appDownloadRoot()
+        if (!dir.isDirectory && !dir.mkdirs()) throw FilesError("failed", "cannot create ${dir.absolutePath}")
+        val target = file.inputStream().use { LegacyDownloads.copy(it, dir, name) }
+        return "DeepOne/Download/${target.name}"
     }
 
     /**

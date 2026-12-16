@@ -590,6 +590,13 @@ class FilesChannel {
       await channel.invokeMethod<String>('saveToDownloads', {'path': hostPath, 'name': name, 'mime': mime}) ??
       'Download/$name';
 
+  /// Copies an Android file into the app's own output folder
+  /// (`/sdcard/DeepOne/Download`); returns where it landed
+  /// (`DeepOne/Download/report.pdf`).
+  Future<String> saveToAppDownload(String hostPath, {required String name, String mime = ''}) async =>
+      await channel.invokeMethod<String>('saveToAppDownload', {'path': hostPath, 'name': name, 'mime': mime}) ??
+      'DeepOne/Download/$name';
+
   /// Page sizes (PDF points) of a PDF on this phone.
   Future<List<({int width, int height})>> pdfInfo(String hostPath) async {
     final raw = await channel.invokeListMethod<Object?>('pdfInfo', {'path': hostPath}) ?? const [];

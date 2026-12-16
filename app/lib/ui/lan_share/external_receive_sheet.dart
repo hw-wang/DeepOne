@@ -116,7 +116,7 @@ class _ExternalReceiveSheetState extends ConsumerState<ExternalReceiveSheet> {
   }
 
   Future<String> _save(File file, String name, String mime) async {
-    final where = await ref.read(filesChannelProvider).saveToDownloads(file.path, name: name, mime: mime);
+    final where = await ref.read(filesChannelProvider).saveToAppDownload(file.path, name: name, mime: mime);
     unawaited(ref.read(phoneOutputsProvider.notifier).refresh());
     final onPicked = widget.onPicked;
     if (onPicked != null) {

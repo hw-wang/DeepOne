@@ -121,10 +121,10 @@ class _LanReceiveSheetState extends ConsumerState<LanReceiveSheet> {
     }
   }
 
-  /// Saves the received temp file into the public Download root, refreshes the
+  /// Saves the received temp file into the app output folder (DeepOne/Download), refreshes the
   /// phone outputs, and hands the bytes to the chat as a composer attachment.
   Future<String> _save(File file, String name, String mime) async {
-    final where = await ref.read(filesChannelProvider).saveToDownloads(file.path, name: name, mime: mime);
+    final where = await ref.read(filesChannelProvider).saveToAppDownload(file.path, name: name, mime: mime);
     unawaited(ref.read(phoneOutputsProvider.notifier).refresh());
     final onPicked = widget.onPicked;
     if (onPicked != null) {

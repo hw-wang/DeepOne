@@ -82,7 +82,7 @@ void main() {
       save: (file, name, mime) async {
         final target = File('${into.path}/$name');
         await file.copy(target.path);
-        return 'Download/$name';
+        return 'DeepOne/Download/$name';
       },
     );
   }
@@ -117,7 +117,7 @@ void main() {
     final json = jsonDecode(utf8.decode(uploaded.body)) as Map;
     expect(json['ok'], isTrue);
     expect(json['name'], '中文 照片.png');
-    expect(json['where'], 'Download/中文 照片.png');
+    expect(json['where'], 'DeepOne/Download/中文 照片.png');
     expect(json['bytes'], _png.length);
     expect(File('${out.path}/中文 照片.png').readAsBytesSync(), _png);
 
@@ -199,7 +199,7 @@ void main() {
         got.add(text);
         return true;
       },
-      save: (file, name, mime) async => 'Download/$name',
+      save: (file, name, mime) async => 'DeepOne/Download/$name',
     );
     addTearDown(server.stop);
     final token = server.url.queryParameters['t']!;
