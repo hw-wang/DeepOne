@@ -28,7 +28,7 @@ void main() {
       expect([for (final i in _i) ?i.vendorWire], ['background', 'autostart', 'popup']);
       expect(
         [for (final i in _i) if (i.dialogOn('android')) i],
-        [AccessItem.mic, AccessItem.storage, AccessItem.battery],
+        [AccessItem.storage, AccessItem.battery],
       );
     });
   });
@@ -36,7 +36,6 @@ void main() {
   group('feature → items', () {
     test('on vivo', () {
       expect(accessItemsFor(AccessFeature.files, 'vivo'), [AccessItem.storage]);
-      expect(accessItemsFor(AccessFeature.pet, 'vivo'), [AccessItem.overlay]);
       expect(accessItemsFor(AccessFeature.phone, 'vivo'), [
         AccessItem.notifications,
         AccessItem.accessibility,
@@ -48,7 +47,6 @@ void main() {
         AccessItem.vendorBackground,
         AccessItem.autostart,
       ]);
-      expect(accessItemsFor(AccessFeature.voice, 'vivo'), [AccessItem.mic]);
     });
 
     test('on stock Android nothing of a maker\'s', () {
@@ -72,18 +70,12 @@ void main() {
         AccessItem.accessibility,
         AccessItem.popup,
       ]);
-      expect(accessWalk({AccessFeature.pet, AccessFeature.phone}, null), [
-        AccessItem.notifications,
-        AccessItem.accessibility,
-        AccessItem.overlay,
-      ]);
       expect(accessWalk(const [], 'vivo'), isEmpty);
     });
   });
 
   group('states', () {
     test('read from the phone; null when it can\'t tell', () {
-      expect(accessStateOf(AccessItem.mic, readingsWith(offPhone, mic: true), const {}), AccessState.on);
       expect(accessStateOf(AccessItem.storage, offPhone, const {}), AccessState.off);
       expect(accessStateOf(AccessItem.notifications, const AccessReadings(), const {}), isNull);
     });
@@ -140,37 +132,23 @@ void main() {
       return c;
     }
 
-    test('the picks and skips, and voice as true or false', () async {
+    test('the picks and skips', () async {
       SharedPreferences.setMockInitialValues({});
       var c = await container();
       expect(c.read(accessSetupProvider).loaded, isTrue);
       expect(c.read(accessSetupProvider).features, isNull);
 
-      await c.read(accessSetupProvider.notifier).choose({AccessFeature.voice, AccessFeature.phone});
+      await c.read(accessSetupProvider.notifier).choose({AccessFeature.files, AccessFeature.phone});
       await c.read(accessSetupProvider.notifier).skip(AccessItem.popup);
-      final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getBool(onboardingWantsVoiceKey), isTrue);
 
       // A new launch finds the same walk.
       c = await container();
-      expect(c.read(accessSetupProvider).features, {AccessFeature.voice, AccessFeature.phone});
+      expect(c.read(accessSetupProvider).features, {AccessFeature.files, AccessFeature.phone});
       expect(c.read(accessSetupProvider).skipped, {AccessItem.popup});
 
-      await c.read(accessSetupProvider.notifier).choose({AccessFeature.files});
-      expect(prefs.getBool(onboardingWantsVoiceKey), isFalse);
-
-      await c.read(accessSetupProvider.notifier).clear();
-      expect(prefs.getString(AccessSetupController.prefsKey), isNull);
-      // The answer about voice stays for the voice feature.
-      expect(prefs.getBool(onboardingWantsVoiceKey), isFalse);
-    });
-
-    test('nothing about voice while the page was never confirmed', () async {
-      SharedPreferences.setMockInitialValues({});
-      final c = await container();
       await c.read(accessSetupProvider.notifier).clear();
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.containsKey(onboardingWantsVoiceKey), isFalse);
+      expect(prefs.getString(AccessSetupController.prefsKey), isNull);
     });
 
     test('the makers\' switches the person said are set', () async {

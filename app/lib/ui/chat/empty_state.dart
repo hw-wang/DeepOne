@@ -2,7 +2,6 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
 import '../common/expand_reveal.dart';
@@ -20,11 +19,6 @@ class ChatSuggestion {
     : _label = label,
       _prompt = prompt,
       _defaultIndex = null;
-
-  const ChatSuggestion._default(this.icon, this._defaultIndex, this.tint)
-    : _label = null,
-      _prompt = null,
-      _detail = null;
 
   final IconData icon;
   final SuggestionTint tint;

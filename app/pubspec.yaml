@@ -101,7 +101,7 @@ dependencies:
   # logic lives in packages/dsh_remote. MIT, bundles libwebrtc (BSD-3).
   flutter_webrtc: ^1.6.3
   archive: ^4.6.0
-  # Full image decoding in the pet importer's background isolate. MIT.
+  # Full image decoding for archive validation. MIT.
   image: 4.12.0
   mobile_scanner: ^7.5.0
 
@@ -132,8 +132,6 @@ flutter:
   uses-material-design: true
 
   shaders:
-    # The voice ring's edge lens (lib/ui/fx/voice_ring/refract.dart).
-    - shaders/fx/voice_ring_refract.frag
     # Libraries.dev Metal's liquid-metal material (lib/ui/fx/metal/).
     - shaders/fx/metal_liquid.frag
     # Distortion waves (lib/ui/fx/waves); both include distortion_wave_field.glsl.
@@ -165,7 +163,7 @@ flutter:
     - assets/licenses/streaming-asr-model-APACHE-2.0.txt
     # Full upstream WebRTC Android release notices, shown by LicenseRegistry.
     - assets/licenses/webrtc-150.7871.04.md
-    # Unicode 15.0 tables used by pet archive filename normalization.
+    # Unicode 15.0 tables used by archive filename normalization.
     - assets/licenses/unicode-15.0.txt
     - assets/licenses/jquery-3.7.1-LICENSE.txt
     - assets/licenses/lodash-4.17.21-LICENSE.txt
@@ -184,15 +182,9 @@ flutter:
     # Glass-gradient feature tiles (lib/ui/common/feature_tile.dart), 288px WebP.
     # The vector styles' SVG masters in assets/tiles/ are not bundled.
     - assets/tiles/glassy/
-    - assets/pets/deepy-whale/
-    - assets/pets/whale-girl/
-    - assets/pets/pink-fish/
     - assets/islands/
     # 声音与触感 (lib/feel/feel.dart), made by tool/make_feel_sounds.py.
     - assets/sounds/
-    # 伙伴小屋's page (lib/ui/companion). Its Live2D runtime and models are a
-    # separate download.
-    - assets/companion/
     - assets/guide/
     # Test-stage self-signed CA for the IP+443 gateway (trustTestCA in the config).
     - assets/certs/

@@ -6,7 +6,8 @@ const workshopExpandedBytes = 256 * 1024 * 1024;
 const workshopPreviewSide = 512;
 const workshopPreviewPixels = 262144;
 const workshopPreviewBytes = 2 * 1024 * 1024;
-const workshopPreviewSources = {'pet': 'pet-idle', 'companion': 'companion-preview', 'theme': 'theme-preview'};
+const workshopSupportedKinds = {'theme'};
+const workshopPreviewSources = {'theme': 'theme-preview'};
 const workshopLicenses = {
   'CC0-1.0', 'CC-BY-4.0', 'CC-BY-SA-4.0', 'MIT', 'Apache-2.0',
   'BSD-2-Clause', 'BSD-3-Clause', 'LicenseRef-Author-Permission',
@@ -135,15 +136,14 @@ DateTime workshopTime(Object? value) {
 }
 
 class WorkshopFeatures {
-  const WorkshopFeatures({required this.uploads, required this.companion});
+  const WorkshopFeatures({required this.uploads});
   factory WorkshopFeatures.fromJson(Object? value) {
     final map = workshopMap(value);
-    if (map['uploads'] is! bool || map['companion'] is! bool) workshopInvalid();
-    return WorkshopFeatures(uploads: map['uploads'] as bool, companion: map['companion'] as bool);
+    if (map['uploads'] is! bool) workshopInvalid();
+    return WorkshopFeatures(uploads: map['uploads'] as bool);
   }
   final bool uploads;
-  final bool companion;
-  Map<String, Object?> toJson() => {'uploads': uploads, 'companion': companion};
+  Map<String, Object?> toJson() => {'uploads': uploads};
 }
 
 class WorkshopMetadata {
@@ -159,7 +159,7 @@ class WorkshopMetadata {
     final m = workshopMap(value), title = m['title'];
     final description = m.containsKey('description') ? m['description'] : '';
     final tags = m.containsKey('tags') ? m['tags'] : const <String>[];
-    final supported = const {'pet', 'companion', 'theme'}.contains(m['kind']);
+    final supported = workshopSupportedKinds.contains(m['kind']);
     // Unknown public kinds retain their existing unsupported-kind projection;
     // this client does not interpret their future preview source modes.
     final previewSource = supported ? m['previewSource'] : null;
@@ -186,7 +186,7 @@ class WorkshopMetadata {
   final String? previewSource;
   String get identity => '$kind/$id';
   String get release => '$identity/$version';
-  bool get supported => kind == 'pet' || kind == 'companion' || kind == 'theme';
+  bool get supported => workshopSupportedKinds.contains(kind);
   String get archivePath => '/market/workshop/$release/$sha256.zip';
   Map<String, Object?> toJson({bool submission = true}) => {
     'kind': kind, 'id': id, 'version': version, 'minApp': minApp, 'title': title,
@@ -277,7 +277,6 @@ class WorkshopCatalog {
   String? unavailable(WorkshopEntry entry, String appVersion) {
     final m = entry.metadata;
     if (!m.supported) return 'workshop_unsupported_kind';
-    if (m.kind == 'companion' && !features.companion) return 'workshop_companion_disabled';
     if (blocked(m.kind, m.id, m.version)) return 'workshop_version_withdrawn';
     final installedApp = WorkshopVersion.tryParse(appVersion.split('+').first);
     if (installedApp == null) return 'workshop_app_version_unknown';
@@ -291,7 +290,7 @@ class WorkshopCatalog {
 }
 
 class WorkshopPreviewCapabilities {
-  WorkshopPreviewCapabilities._(this.sources, this.petIdleDownscale);
+  WorkshopPreviewCapabilities._(this.sources);
   factory WorkshopPreviewCapabilities.fromJson(Object? value) {
     final m = workshopMap(value), sources = m['sources'];
     if (m['schema'] != 1 || m['format'] != 'png' ||
@@ -301,12 +300,9 @@ class WorkshopPreviewCapabilities {
         sources.toSet().length != sources.length) {
       workshopInvalid();
     }
-    return WorkshopPreviewCapabilities._(
-      Set.unmodifiable(sources.cast<String>()), m['petIdleDownscale'] == true,
-    );
+    return WorkshopPreviewCapabilities._(Set.unmodifiable(sources.cast<String>()));
   }
   final Set<String> sources;
-  final bool petIdleDownscale;
 }
 
 /// Where authors sign in. A null [clientId] means this deployment has not
@@ -329,24 +325,23 @@ class WorkshopAccountCapabilities {
 
 class WorkshopCapabilities {
   WorkshopCapabilities._(this.features, this.kinds, this.licenses, this.account, this.archiveBytes,
-    this.expandedBytes, this.maxMocVersion, this.preview);
+    this.expandedBytes, this.preview);
   factory WorkshopCapabilities.fromJson(Object? value) {
     final m = workshopMap(value), limits = workshopMap(m['limits']);
     final kinds = m['kinds'], licenses = m['licenses'];
     if (m['schema'] != 1 || kinds is! List || kinds.any((k) => !workshopId(k)) || licenses is! List ||
         licenses.any((k) => !workshopText(k, 100)) || limits['archiveBytes'] is! int ||
-        (limits['archiveBytes'] as int) < 1 || limits['expandedBytes'] is! int || (limits['expandedBytes'] as int) < 1 ||
-        m['maxMocVersion'] is! int || (m['maxMocVersion'] as int) < 1) {
+        (limits['archiveBytes'] as int) < 1 || limits['expandedBytes'] is! int || (limits['expandedBytes'] as int) < 1) {
       workshopInvalid();
     }
     return WorkshopCapabilities._(WorkshopFeatures.fromJson(m['features']), Set.unmodifiable(kinds.cast<String>()), Set.unmodifiable(licenses.cast<String>()),
-      WorkshopAccountCapabilities.fromJson(m['account']), limits['archiveBytes'] as int, limits['expandedBytes'] as int, m['maxMocVersion'] as int,
+      WorkshopAccountCapabilities.fromJson(m['account']), limits['archiveBytes'] as int, limits['expandedBytes'] as int,
       m.containsKey('preview') ? WorkshopPreviewCapabilities.fromJson(m['preview']) : null);
   }
   final WorkshopFeatures features;
   final Set<String> kinds, licenses;
   final WorkshopAccountCapabilities account;
-  final int archiveBytes, expandedBytes, maxMocVersion;
+  final int archiveBytes, expandedBytes;
   final WorkshopPreviewCapabilities? preview;
 }
 

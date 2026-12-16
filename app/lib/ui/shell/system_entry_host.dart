@@ -26,7 +26,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../companion/companion_state.dart' show companionSessionFilterProvider, companionSessionsProvider;
 import '../../l10n/l10n.dart';
 import '../../links/app_links.dart';
 import '../../links/launcher_entries.dart';
@@ -38,8 +37,6 @@ import '../../state/draft_store.dart';
 import '../../state/hosts_state.dart';
 import '../../state/sessions_state.dart';
 import '../common/discard_guard.dart';
-import '../companion/companion_page.dart';
-import '../companion/companion_tasks_page.dart';
 
 /// Draws nothing. Put it once in the home shell's stack, next to [LinkHost].
 class SystemEntryHost extends ConsumerStatefulWidget {
@@ -122,30 +119,9 @@ class _SystemEntryHostState extends ConsumerState<SystemEntryHost> {
 
   Future<void> _onEntry(LauncherEntry entry) async {
     final generation = ++_entryGeneration;
-    if (entry is OpenChatEntry) {
-      // A cold start may still be reading her saved sessions.
-      await ref.read(companionSessionsProvider.notifier).ready;
-      if (!mounted) return;
-      entry = entry.forCompanion(ref.read(companionSessionFilterProvider), active: ref.read(activeHostProvider));
-    }
     switch (entry) {
-      case NewChatEntry(:final voice, :final text):
-        // The microphone opens only for an app on screen; the shortcut's
-        // intent can arrive a beat before Flutter hears it is resumed.
-        if (voice) await _untilResumed();
-        if (mounted) await _compose(ComposeRequest(text: text, voice: voice));
-      case ScreenshotEntry(:final path):
-        final draft = ref.read(draftStoreProvider).drafts['new'];
-        // Reuse share intake's validation and cache cleanup; unlike an opened
-        // file, this copy belongs only to this pending attachment.
-        final request = await ComposeRequest.fromShare(
-          IncomingShare(
-            files: [SharedFile(path: path, name: path.split('/').last)],
-          ),
-          heldBytes: totalAttachmentBytes(draft?.attachments ?? const []),
-        );
-        await _untilResumed();
-        if (mounted) await _compose(request);
+      case NewChatEntry(:final text):
+        if (mounted) await _compose(ComposeRequest(text: text));
       case OpenChatEntry(:final host, :final sessionId):
         if (!await _showChat() || !mounted) return;
         if (host.kind == HostKind.ssh) {
@@ -164,36 +140,6 @@ class _SystemEntryHostState extends ConsumerState<SystemEntryHost> {
         // one from switching away on a cold start (as notification taps do).
         ref.read(activeHostProvider.notifier).select(host);
         ref.read(currentSessionProvider.notifier).select(sessionId);
-      case OpenCompanionTaskEntry(:final taskId, :final taskRev):
-        await _untilResumed();
-        if (mounted) {
-          await Navigator.of(context, rootNavigator: true).push(
-            MaterialPageRoute<void>(
-              builder: (_) => CompanionTasksPage(taskId: taskId, openedRevision: taskRev),
-            ),
-          );
-        }
-      case CompanionAssistantEntry():
-        if (mounted) await openCompanionAssistant(context, ref, entry);
-      case OpenCompanionEntry(:final room):
-        // Never _showChat: closing the room would end her turn, and she is no chat.
-        if (room && mounted) await showCompanionRoom(context, ref);
-    }
-  }
-
-  static Future<void> _untilResumed() async {
-    final state = WidgetsBinding.instance.lifecycleState;
-    if (state == null || state == AppLifecycleState.resumed) return;
-    final resumed = Completer<void>();
-    final listener = AppLifecycleListener(
-      onResume: () {
-        if (!resumed.isCompleted) resumed.complete();
-      },
-    );
-    try {
-      await resumed.future.timeout(const Duration(seconds: 3), onTimeout: () {});
-    } finally {
-      listener.dispose();
     }
   }
 
@@ -210,11 +156,8 @@ class _SystemEntryHostState extends ConsumerState<SystemEntryHost> {
   /// with unsaved edits open, it still lands there, ready for when they're
   /// back.
   Future<void> _compose(ComposeRequest request) async {
-    final revealed = await _showChat();
+    if (!await _showChat()) return;
     if (!mounted) return;
-    // Siri dictation needs the visible composer. Keeping an edit page open
-    // cancels this voice request; text and files may still wait in its draft.
-    if (!revealed && request.voice && ref.read(operatingSystemProvider) == 'ios') return;
     ref.read(composeInboxProvider.notifier).push(request);
   }
 

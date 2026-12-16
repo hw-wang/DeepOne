@@ -25,7 +25,7 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   testWidgets('a failed 继续 can be pressed again, and says so', (tester) async {
-    final driver = FlakyAccessDriver(offPhone, answer: (item, r) => item == AccessItem.mic ? readingsWith(r, mic: true) : r);
+    final driver = FlakyAccessDriver(offPhone, answer: (item, r) => item == AccessItem.storage ? readingsWith(r, storage: true) : r);
     var done = 0;
     usePhoneSurface(tester);
     await tester.pumpWidget(
@@ -37,7 +37,7 @@ void main() {
     );
     await _frames(tester);
     final c = ProviderScope.containerOf(tester.element(find.byType(MaterialApp)));
-    await c.read(accessSetupProvider.notifier).choose({AccessFeature.voice});
+    await c.read(accessSetupProvider.notifier).choose({AccessFeature.files});
     await _frames(tester);
     await tester.tap(find.byKey(const ValueKey('access-primary')));
     await _frames(tester, 20);
@@ -49,7 +49,7 @@ void main() {
     await _frames(tester);
     expect(done, 0);
     expect(find.text('没能完成设置'), findsOneWidget);
-    expect(c.read(accessSetupProvider).features, {AccessFeature.voice}, reason: 'the step is not over');
+    expect(c.read(accessSetupProvider).features, {AccessFeature.files}, reason: 'the step is not over');
     expect(tester.takeException(), isNull);
 
     await tester.tap(find.widgetWithText(SnackBarAction, '重试'));
@@ -60,7 +60,7 @@ void main() {
 
   testWidgets('…in English too', (tester) async {
     useEnglish();
-    final driver = FlakyAccessDriver(readingsWith(offPhone, mic: true));
+    final driver = FlakyAccessDriver(readingsWith(offPhone, storage: true));
     var done = 0;
     usePhoneSurface(tester);
     await tester.pumpWidget(
@@ -72,7 +72,7 @@ void main() {
     );
     await _frames(tester);
     final c = ProviderScope.containerOf(tester.element(find.byType(MaterialApp)));
-    await c.read(accessSetupProvider.notifier).choose({AccessFeature.voice});
+    await c.read(accessSetupProvider.notifier).choose({AccessFeature.files});
     await _frames(tester, 20);
     if (find.byKey(_done).evaluate().isEmpty) {
       await tester.tap(find.byKey(const ValueKey('access-primary')));

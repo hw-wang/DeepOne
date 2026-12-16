@@ -13,7 +13,6 @@ import 'package:dsh_app/state/connection_state.dart';
 import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/state/phone_state.dart';
 import 'package:dsh_app/state/settings_state.dart';
-import 'package:dsh_app/state/voice_settings.dart';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -59,8 +58,15 @@ class _Bridge extends RuntimeBridge {
 }
 
 class _Channel extends DiagnosticsChannel {
+  _Channel([this.hold]);
+  Completer<NativeDiagnostics>? hold;
+  int reads = 0;
+
   @override
-  Future<NativeDiagnostics> info() async => const NativeDiagnostics();
+  Future<NativeDiagnostics> info() {
+    reads++;
+    return hold?.future ?? Future.value(const NativeDiagnostics());
+  }
 
   @override
   Future<List<String>> engineLog({int maxBytes = 512 * 1024}) async => const [];
@@ -84,23 +90,8 @@ class _Phone extends PhoneChannel {
   Future<PhoneStatus> status() async => const PhoneStatus.notReady();
 }
 
-class _Voice extends VoiceSettingsController {
-  _Voice([this.hold]);
-  Completer<VoiceMode>? hold;
-  int reads = 0;
-
-  @override
-  VoiceMode build() => VoiceMode.auto;
-
-  @override
-  Future<VoiceMode> ready() {
-    reads++;
-    return hold?.future ?? Future.value(VoiceMode.auto);
-  }
-}
-
 class _Fixture {
-  _Fixture({List<Override> extra = const [], _Voice? voice}) {
+  _Fixture({List<Override> extra = const [], _Channel? channel}) {
     container = ProviderContainer(
       retry: (_, _) => null,
       overrides: [
@@ -108,9 +99,8 @@ class _Fixture {
         localConnectionProvider.overrideWith(() => _Local(ready)),
         localRuntimeProvider.overrideWith(() => runtime),
         settingsProvider.overrideWith(_Settings.new),
-        voiceSettingsProvider.overrideWith(() => voice ?? _Voice()),
+        diagnosticsChannelProvider.overrideWithValue(channel ?? _Channel()),
         runtimeBridgeProvider.overrideWithValue(_Bridge()),
-        diagnosticsChannelProvider.overrideWithValue(_Channel()),
         phoneChannelProvider.overrideWithValue(_Phone()),
         ...extra,
       ],
@@ -177,7 +167,7 @@ void main() {
         );
         if (manual == false) {
           final sections = arguments['sections'] as Map;
-          expectSync(sections.keys, ['summary', 'evidence', 'appErrors', 'voice', 'engine', 'failure']);
+          expectSync(sections.keys, ['summary', 'evidence', 'appErrors', 'engine', 'failure']);
           final collectedAt = arguments['collectedAt'] as String;
           expectSync(DateTime.tryParse(collectedAt), isNotNull);
           for (final section in sections.values) {
@@ -219,16 +209,16 @@ void main() {
   }
 
   testWidgets('a connection that settles during the first collection still gets a later report', (tester) async {
-    final hold = Completer<VoiceMode>();
-    final voice = _Voice(hold);
-    final f = _Fixture(voice: voice)..observe();
+    final hold = Completer<NativeDiagnostics>();
+    final channel = _Channel(hold);
+    final f = _Fixture(channel: channel)..observe();
     final first = f.publisher.publish();
     await _flush(tester);
-    expect(voice.reads, 1);
+    expect(channel.reads, 1);
     f.ready.complete(f.connected);
     await _flush(tester);
     expect(written, isEmpty);
-    hold.complete(VoiceMode.auto);
+    hold.complete(const NativeDiagnostics());
     await first;
     await _flush(tester);
     expect(written, hasLength(2));
@@ -239,17 +229,17 @@ void main() {
     testWidgets('a delayed automatic report is retired when its engine run ${restart ? 'restarts' : 'stops'}', (
       tester,
     ) async {
-      final voice = _Voice();
-      final f = _Fixture(voice: voice)..observe();
+      final channel = _Channel();
+      final f = _Fixture(channel: channel)..observe();
       await f.publisher.publish();
-      final hold = voice.hold = Completer<VoiceMode>();
+      final hold = channel.hold = Completer<NativeDiagnostics>();
       f.ready.complete(f.connected);
       await _flush(tester);
-      expect(voice.reads, 2, reason: 'the automatic replacement is collecting');
+      expect(channel.reads, 2, reason: 'the automatic replacement is collecting');
       f.runtime.phase(RuntimePhase.installed);
       if (restart) f.runtime.phase(RuntimePhase.running);
       final explicit = f.publisher.publish();
-      hold.complete(VoiceMode.auto);
+      hold.complete(const NativeDiagnostics());
       expect(await explicit, isA<PublishedDiagnostics>());
       await _flush(tester);
       expect(written, hasLength(2), reason: 'only the initial and later explicit report may write');
@@ -258,16 +248,16 @@ void main() {
   }
 
   testWidgets('a manual report coalesced with a queued refresh remains valid after engine stop', (tester) async {
-    final hold = Completer<VoiceMode>();
-    final voice = _Voice(hold);
-    final f = _Fixture(voice: voice)..observe();
+    final hold = Completer<NativeDiagnostics>();
+    final channel = _Channel(hold);
+    final f = _Fixture(channel: channel)..observe();
     final first = f.publisher.publish();
     await _flush(tester);
     f.ready.complete(f.connected);
     await _flush(tester);
     final explicit = f.publisher.publish();
     f.runtime.phase(RuntimePhase.installed);
-    hold.complete(VoiceMode.auto);
+    hold.complete(const NativeDiagnostics());
     await first;
     expect(await explicit, isA<PublishedDiagnostics>());
     await _flush(tester);
@@ -400,18 +390,18 @@ void main() {
   });
 
   testWidgets('a first manual collection still tracks connection changes during its await', (tester) async {
-    final hold = Completer<VoiceMode>();
+    final hold = Completer<NativeDiagnostics>();
     final evidence = SystemImeDiagnostics(_SystemChannel());
     addTearDown(evidence.dispose);
     await evidence.collect(isCurrent: () => true);
-    final f = _Fixture(voice: _Voice(hold), extra: [systemImeDiagnosticsProvider.overrideWithValue(evidence)])
+    final f = _Fixture(channel: _Channel(hold), extra: [systemImeDiagnosticsProvider.overrideWithValue(evidence)])
       ..observe();
     final manual = f.publisher.publish(includeSystemIme: true);
     await _flush(tester);
     expect(reports, isEmpty);
     f.ready.complete(f.connected);
     await _flush(tester);
-    hold.complete(VoiceMode.auto);
+    hold.complete(const NativeDiagnostics());
     await manual;
     await _flush(tester);
     expect(written, hasLength(2));
@@ -428,17 +418,17 @@ void main() {
   });
 
   testWidgets('clearing during manual collection cannot put old evidence in the eventual snapshot', (tester) async {
-    final hold = Completer<VoiceMode>();
+    final hold = Completer<NativeDiagnostics>();
     final evidence = SystemImeDiagnostics(_SystemChannel());
     addTearDown(evidence.dispose);
     await evidence.collect(isCurrent: () => true);
-    final voice = _Voice(hold);
-    final f = _Fixture(voice: voice, extra: [systemImeDiagnosticsProvider.overrideWithValue(evidence)]);
+    final channel = _Channel(hold);
+    final f = _Fixture(channel: channel, extra: [systemImeDiagnosticsProvider.overrideWithValue(evidence)]);
     final manual = f.publisher.publish(includeSystemIme: true);
     await _flush(tester);
-    expect(voice.reads, 1);
+    expect(channel.reads, 1);
     evidence.clear();
-    hold.complete(VoiceMode.auto);
+    hold.complete(const NativeDiagnostics());
     await manual;
     expect(written.single, isNot(contains('System IME evidence')));
     expect(reports.keys, ['diagnostics-manual.md'], reason: 'manual-only publication must not create a main report');
@@ -506,14 +496,14 @@ void main() {
   });
 
   testWidgets('disposing the publisher owner during the final collection await prevents a late write', (tester) async {
-    final hold = Completer<VoiceMode>();
-    final voice = _Voice(hold);
-    final f = _Fixture(voice: voice);
+    final hold = Completer<NativeDiagnostics>();
+    final channel = _Channel(hold);
+    final f = _Fixture(channel: channel);
     final result = f.publisher.publish();
     await _flush(tester);
-    expect(voice.reads, 1, reason: 'the report has reached its final asynchronous source');
+    expect(channel.reads, 1, reason: 'the report has reached its final asynchronous source');
     f.close();
-    hold.complete(VoiceMode.auto);
+    hold.complete(const NativeDiagnostics());
     expect(await result, isNull);
     expect(written, isEmpty);
   });

@@ -77,36 +77,27 @@ Widget _pick() => _beside(AccessPickPage(onPicked: (_, _) {}, onSkip: () {}));
 
 Widget _walk(List<AccessItem> items) => _beside(AccessWalk(items: items, onDone: () {}));
 
-final _vivoWalk = accessWalk({AccessFeature.voice, AccessFeature.background}, 'vivo');
+final _vivoWalk = accessWalk({AccessFeature.background}, 'vivo');
 
-final _summaryReadings = readingsWith(offPhone, mic: true, notifications: true, battery: true, accessibility: true);
+final _summaryReadings = readingsWith(offPhone, storage: true, notifications: true, battery: true, accessibility: true);
 
-Widget _summary() => _beside(AccessSummaryPage(items: accessWalk(AccessFeature.values, 'vivo'), voice: true, onDone: () {}));
+Widget _summary() => _beside(AccessSummaryPage(items: accessWalk(AccessFeature.values, 'vivo'), onDone: () {}));
 
 void main() {
   goldenBoth('access_pick', _pick, overrides: _with(offPhone));
   _light('access_pick', _pick, _with(offPhone), english: true);
-  _light(
-    'access_pick_voice_metered',
-    _pick,
-    _with(readingsWith(offPhone, metered: true)),
-    before: (tester) async {
-      await _tap(tester, find.byKey(const ValueKey('access-feature-voice')));
-      await _tap(tester, find.byKey(const ValueKey('access-feature-background')));
-    },
-  );
 
-  goldenBoth('access_walk', () => _walk(_vivoWalk), overrides: _with(readingsWith(offPhone, mic: true)));
+  goldenBoth('access_walk', () => _walk(_vivoWalk), overrides: _with(readingsWith(offPhone, storage: true)));
   _light(
     'access_walk_retry',
     () => _walk(_vivoWalk),
-    _with(readingsWith(offPhone, mic: true, notifications: true), answer: (_, r) => r),
+    _with(readingsWith(offPhone, storage: true, notifications: true), answer: (_, r) => r),
     before: (tester) => _tap(tester, find.byKey(const ValueKey('access-primary'))),
   );
   goldenBoth(
     'access_walk_vendor',
     () => _walk(_vivoWalk),
-    overrides: _with(readingsWith(offPhone, mic: true, notifications: true, battery: true), answer: (_, r) => r),
+    overrides: _with(readingsWith(offPhone, storage: true, notifications: true, battery: true), answer: (_, r) => r),
     before: (tester) async {
       await _tap(tester, find.byKey(const ValueKey('access-primary')));
       await awayAndBack(tester);
@@ -135,7 +126,7 @@ void main() {
     () => _beside(AccessStepPage(onDone: () {})),
     overrides: () {
       SharedPreferences.setMockInitialValues({});
-      flaky = FlakyAccessDriver(readingsWith(offPhone, mic: true));
+      flaky = FlakyAccessDriver(readingsWith(offPhone, storage: true));
       return [
         localRuntimeProvider.overrideWith(() => UnpackingRuntime(unpackingState(0.55))),
         settingsProvider.overrideWith(() => FakeSettings(const AppSettings(loaded: true))),
@@ -145,7 +136,7 @@ void main() {
     },
     before: (tester) async {
       final c = ProviderScope.containerOf(tester.element(find.byType(MaterialApp)));
-      await c.read(accessSetupProvider.notifier).choose({AccessFeature.voice});
+      await c.read(accessSetupProvider.notifier).choose({AccessFeature.files});
       for (var i = 0; i < 20 && find.byKey(const ValueKey('access-summary-done')).evaluate().isEmpty; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
@@ -157,6 +148,6 @@ void main() {
   goldenBoth(
     'system_access',
     () => const SystemAccessPage(),
-    overrides: _with(readingsWith(offPhone, notifications: true, mic: true), visited: {'autostart'}),
+    overrides: _with(readingsWith(offPhone, notifications: true, storage: true), visited: {'autostart'}),
   );
 }

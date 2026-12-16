@@ -382,30 +382,6 @@ abstract final class AppIcons {
   static const tool = DshGlyphs.wrench;
   static const tip = DshGlyphs.lightbulb;
 
-  /// 伙伴小屋: she now and then asks you to rest with her (companion_page.dart).
-  static const companionInvite = DshGlyphs.chatTeardropText;
-
-  /// 伙伴小屋: her words read aloud (companion_voice.dart). Not the microphone: that is the person's voice.
-  static const companionVoice = DshGlyphs.musicNote;
-
-  /// 朗读: a reply read aloud (speech/read_aloud.dart); also the loudspeaker during a call.
-  static const readAloud = DshGlyphs.speakerHigh;
-
-  /// 语音通话: start a call with the conversation (speech/call/).
-  static const call = DshGlyphs.phone;
-
-  /// 语音通话: hang up.
-  static const hangUp = DshGlyphs.phoneDisconnect;
-
-  /// 语音通话: the call's captions in full (as 回放's 全文).
-  static const callTranscript = DshGlyphs.article;
-
-  /// 语音通话: the microphone is muted.
-  static const micMuted = DshGlyphs.microphoneSlash;
-
-  /// 语音通话: the voice plays at the ear (earpiece), not on the loudspeaker.
-  static const earpiece = DshGlyphs.ear;
-
   /// 「问 AI」: a question about the app for the agent (ui/common/ask_ai.dart).
   static const askAi = DshGlyphs.sparkle;
 
@@ -421,9 +397,6 @@ abstract final class AppIcons {
   static const balance = DshGlyphs.wallet;
   static const shareConfig = DshGlyphs.export;
   static const chart = DshGlyphs.chartBar;
-
-  /// 设置 › 宠物.
-  static const pet = DshGlyphs.smiley;
 
   /// 模式 › 酒馆 (role play).
   static const tavern = DshGlyphs.bookOpen;

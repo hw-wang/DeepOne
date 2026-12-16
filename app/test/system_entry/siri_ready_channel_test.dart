@@ -32,7 +32,6 @@ void main() {
       expect(call.method, 'ready');
       await push({'kind': 'new', 'text': text});
       await push({'kind': 'new', 'text': text});
-      await push({'kind': 'voice'});
       await push({'kind': 'new'});
       ready.complete();
       return true;
@@ -47,12 +46,7 @@ void main() {
     final received = <LauncherEntry>[];
     final first = bridge.entries.listen(received.add);
     await Future<void>.delayed(Duration.zero);
-    expect(received.cast<NewChatEntry>().map((entry) => (entry.text, entry.voice)), [
-      (text, false),
-      (text, false),
-      ('', true),
-      ('', false),
-    ]);
+    expect(received.cast<NewChatEntry>().map((entry) => entry.text), [text, text, '']);
     await first.cancel();
 
     received.clear();

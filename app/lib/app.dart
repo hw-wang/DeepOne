@@ -6,13 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'companion/companion_initiative_owner.dart' show companionInitiativeProvider;
-import 'companion/companion_always_on.dart' show companionAlwaysOnOwnerProvider;
-import 'companion/companion_residency.dart' show companionResidencyProvider;
-import 'companion/companion_state.dart' show companionPhoneSessionsBridgeProvider;
 import 'state/phone_operator_state.dart' show phoneOperatorBridgeProvider;
-import 'pets/pet_overlay_bridge.dart' show petOverlayBridgeProvider;
-import 'pets/pet_sheets.dart';
 import 'l10n/l10n.dart';
 import 'performance/performance_state.dart';
 import 'performance/refresh_rate.dart';
@@ -85,8 +79,6 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
     // Anonymous usage statistics live as long as the app, in either 界面
     // (release builds: today is noted, and earlier days go out).
     ref.read(usageStatsProvider);
-    // 伙伴小屋: her invitation ledger is read now, so it is known before the room opens.
-    ref.read(companionInitiativeProvider);
     // 刷新率: some systems cap third-party apps at 60 Hz and then show their per-app
     // switch as an in-app setting; the app answers frames to run at the fastest rate
     // while it is actually drawing (see RefreshRateService).
@@ -116,7 +108,6 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
   /// own image cache does.
   @override
   void didHaveMemoryPressure() {
-    PetSheets.instance.trim();
     BotAvatar.clearStillCache();
   }
 
@@ -207,14 +198,8 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    ref.watch(companionAlwaysOnOwnerProvider);
     if (widget.home == null) ref.watch(remoteBackgroundProvider);
-    // Only Android's native phone control knows her sessions.
-    if (Platform.isAndroid) {
-      ref.watch(companionPhoneSessionsBridgeProvider);
-      ref.watch(phoneOperatorBridgeProvider);
-    }
-    if (ref.watch(companionResidencyProvider).enabled) ref.watch(petOverlayBridgeProvider);
+    if (Platform.isAndroid) ref.watch(phoneOperatorBridgeProvider);
     // 刷新率设置改动时告诉原生;setMode 对同一个值不做任何事。
     unawaited(RefreshRateService.instance.setMode(ref.watch(performancePrefsProvider.select((p) => p.refreshRate))));
     final themeMode = ref.watch(uiThemeModeProvider.select((s) => s.value));

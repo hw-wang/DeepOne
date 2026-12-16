@@ -259,7 +259,7 @@ void main() {
     test('without 手机操控 among the picks, no mode is written', () async {
       final native = FakePhoneNative()..install();
       final c = container();
-      await c.read(accessSetupProvider.notifier).choose({AccessFeature.voice}, phoneMode: PhoneConfirmMode.always);
+      await c.read(accessSetupProvider.notifier).choose({AccessFeature.background}, phoneMode: PhoneConfirmMode.always);
       expect(native.callsOf('setPolicies'), isEmpty);
       expect(await _pending(), isNull);
     });

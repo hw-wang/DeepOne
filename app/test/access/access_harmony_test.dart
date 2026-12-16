@@ -9,7 +9,6 @@ import 'package:dsh_app/runtime/runtime_state.dart';
 import 'package:dsh_app/state/access_state.dart';
 import 'package:dsh_app/state/android_features.dart';
 import 'package:dsh_app/state/system_actions_state.dart';
-import 'package:dsh_app/state/voice_model_state.dart';
 import 'package:dsh_app/ui/access/access_walk.dart';
 import 'package:dsh_app/ui/access/phone_mode_sheet.dart';
 import 'package:dsh_app/ui/phone/phone_disclosure_sheet.dart';
@@ -53,7 +52,6 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   const notify = MethodChannel('dsh/notify');
-  const voice = MethodChannel('dsh/voice');
   final calls = <String>[];
   late Future<Object?> Function(MethodCall) answer;
 
@@ -68,7 +66,6 @@ void main() {
   });
   tearDown(() {
     messenger.setMockMethodCallHandler(notify, null);
-    messenger.setMockMethodCallHandler(voice, null);
   });
 
   group('the channel\'s permission dialog', () {
@@ -191,27 +188,19 @@ void main() {
     test('Android: exactly what it always had, in that order, never 回复提醒', () {
       expect(accessFeaturesFor('android'), [
         AccessFeature.files,
-        AccessFeature.pet,
         AccessFeature.phone,
         AccessFeature.background,
-        AccessFeature.voice,
       ]);
       expect(accessFeaturesFor('linux'), accessFeaturesFor('android'));
     });
 
-    test('HarmonyOS: 回复提醒 and 语音输入, which ask for notifications and the microphone, and 系统操作', () {
-      expect(accessFeaturesFor('ohos'), [AccessFeature.alerts, AccessFeature.systemActions, AccessFeature.voice]);
-      expect(accessFeaturesFor('ios'), [AccessFeature.alerts, AccessFeature.voice]);
+    test('HarmonyOS: 回复提醒 and 系统操作', () {
+      expect(accessFeaturesFor('ohos'), [AccessFeature.alerts, AccessFeature.systemActions]);
+      expect(accessFeaturesFor('ios'), [AccessFeature.alerts]);
       expect(accessItemsFor(AccessFeature.alerts, null), [AccessItem.notifications]);
       expect(accessItemsFor(AccessFeature.systemActions, null), isEmpty, reason: 'no permission of its own');
       // A maker's name changes nothing: none of its switches belong to these.
-      expect(accessWalk(accessFeaturesFor('ohos'), 'huawei'), [AccessItem.mic, AccessItem.notifications]);
-    });
-
-    test('only Android\'s voice input downloads a model', () {
-      expect(accessVoiceDownloads('android'), isTrue);
-      expect(accessVoiceDownloads('ohos'), isFalse);
-      expect(accessVoiceDownloads('ios'), isFalse);
+      expect(accessWalk(accessFeaturesFor('ohos'), 'huawei'), [AccessItem.notifications]);
     });
   });
 
@@ -226,8 +215,8 @@ void main() {
     }
 
     testWidgets('回复提醒 comes back', (tester) async {
-      final setup = await reload(tester, '{"features":["alerts","voice"],"skipped":[]}');
-      expect(setup.features, {AccessFeature.alerts, AccessFeature.voice});
+      final setup = await reload(tester, '{"features":["alerts"],"skipped":[]}');
+      expect(setup.features, {AccessFeature.alerts});
     });
 
     testWidgets('a name this build doesn\'t know is passed over', (tester) async {
@@ -238,7 +227,6 @@ void main() {
 
   group('the readings on HarmonyOS', () {
     test('only the two it offers: the runtime\'s no and its error are not asked for', () async {
-      messenger.setMockMethodCallHandler(voice, (call) async => call.method == 'permission' ? 'denied' : null);
       answer = (call) async => {'enabled': false, 'done': false, 'attention': false};
       final bridge = _HarmonyBridge();
       final container = ProviderContainer(
@@ -246,10 +234,9 @@ void main() {
       );
       addTearDown(container.dispose);
       final r = await container.read(accessDriverProvider).read();
-      expect(r.mic, isFalse);
       expect(r.notifications, isFalse);
       for (final item in AccessItem.values.where(
-        (i) => !i.vendor && i != AccessItem.mic && i != AccessItem.notifications,
+        (i) => !i.vendor && i != AccessItem.notifications,
       )) {
         expect(accessStateOf(item, r, const {}), isNull, reason: item.name);
       }
@@ -258,22 +245,20 @@ void main() {
 
     test('no answer from a channel is no reading, not an off', () async {
       messenger.setMockMethodCallHandler(notify, null);
-      messenger.setMockMethodCallHandler(voice, (call) async => throw PlatformException(code: 'no_ability'));
       final container = ProviderContainer(overrides: [operatingSystemProvider.overrideWithValue('ohos')]);
       addTearDown(container.dispose);
       final r = await container.read(accessDriverProvider).read();
       expect(accessStateOf(AccessItem.notifications, r, const {}), isNull);
-      expect(accessStateOf(AccessItem.mic, r, const {}), isNull);
     });
   });
 
   group('first run\'s pick', () {
     Future<FakeAccessDriver> pick(WidgetTester tester, String os, {bool metered = false}) async {
       final phone = FakeAccessDriver(
-        const AccessReadings(mic: false, notifications: false).copyMetered(metered),
-        answer: (item, r) => item == AccessItem.mic
-            ? const AccessReadings(mic: true, notifications: false)
-            : const AccessReadings(mic: true, notifications: true),
+        const AccessReadings(notifications: false).copyMetered(metered),
+        answer: (item, r) => item == AccessItem.notifications
+            ? const AccessReadings(notifications: true)
+            : r,
       );
       usePhoneSurface(tester);
       await tester.pumpWidget(
@@ -287,24 +272,19 @@ void main() {
       return phone;
     }
 
-    testWidgets('on HarmonyOS: three rows, and no model promised', (tester) async {
+    testWidgets('on HarmonyOS: 回复提醒 and 系统操作, no other features', (tester) async {
       await pick(tester, 'ohos', metered: true);
       expect(find.text(_zh.accessFeatureAlerts), findsOneWidget);
       expect(find.text(_zh.accessFeatureAlertsNeeds), findsOneWidget);
       expect(find.text(_zh.systemActionsTitle), findsOneWidget);
       expect(find.text(_zh.catalogSystemActionsSummary), findsOneWidget);
-      expect(find.text(_zh.accessFeatureVoice), findsOneWidget);
-      expect(find.text(_zh.accessFeatureVoiceNeeds), findsOneWidget);
       for (final other in [
         _zh.accessFeatureFiles,
-        _zh.accessFeaturePet,
         _zh.accessFeaturePhone,
         _zh.accessFeatureBackground,
       ]) {
         expect(find.text(other), findsNothing, reason: other);
       }
-      expect(find.text(_zh.accessVoiceModel(voiceModelApproxMb)), findsNothing);
-      expect(find.text(_zh.accessVoiceMetered), findsNothing);
     });
 
     testWidgets('on HarmonyOS: 系统操作 shows its disclosure; turned down, the box stays empty', (tester) async {
@@ -336,51 +316,26 @@ void main() {
       expect(prefs.getBool(SystemActionsController.disclosureKey), isTrue);
     });
 
-    testWidgets('on Android: voice still says its download, and never 回复提醒', (tester) async {
+    testWidgets('on Android: files, phone control and background, never 回复提醒', (tester) async {
       await pick(tester, 'android', metered: true);
-      expect(find.text(_zh.accessVoiceModel(voiceModelApproxMb)), findsOneWidget);
-      expect(find.text(_zh.accessVoiceMetered), findsOneWidget);
       expect(find.text(_zh.accessFeatureAlerts), findsNothing);
       expect(find.text(_zh.systemActionsTitle), findsNothing);
       expect(find.text(_zh.accessFeatureFiles), findsOneWidget);
     });
 
-    testWidgets('on HarmonyOS: picked, walked, summed up, and nothing set to download', (tester) async {
+    testWidgets('on HarmonyOS: picked, walked and summed up', (tester) async {
       final phone = await pick(tester, 'ohos');
-      await tester.tap(find.text(_zh.accessFeatureVoice));
-      await _frames(tester);
       await tester.tap(find.text(_zh.accessFeatureAlerts));
       await _frames(tester);
       await tester.tap(find.byKey(_primary));
       await _frames(tester);
 
-      // Microphone, then notifications, each answered by its dialog.
-      expect(find.text(_zh.accessMicTitle), findsOneWidget);
-      await tester.tap(find.byKey(_primary));
-      await _frames(tester, 12);
       expect(find.text(_zh.accessNotifyTitle), findsOneWidget);
       await tester.tap(find.byKey(_primary));
       await _frames(tester, 12);
-      expect(phone.opened, ['mic', 'notifications']);
+      expect(phone.opened, ['notifications']);
 
       expect(find.byKey(const ValueKey('access-summary-card')), findsOneWidget);
-      expect(find.byKey(const ValueKey('access-voice')), findsNothing);
-      final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getBool(onboardingWantsVoiceKey), isFalse);
-      expect(prefs.getBool(VoiceModelController.wantedKey), isNull);
-    });
-
-    testWidgets('on Android: the same pick writes the wish and says so', (tester) async {
-      await pick(tester, 'android');
-      await tester.tap(find.text(_zh.accessFeatureVoice));
-      await _frames(tester);
-      await tester.tap(find.byKey(_primary));
-      await _frames(tester);
-      await tester.tap(find.byKey(_primary));
-      await _frames(tester, 12);
-      expect(find.byKey(const ValueKey('access-voice')), findsOneWidget);
-      final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getBool(onboardingWantsVoiceKey), isTrue);
     });
   });
 
@@ -392,7 +347,7 @@ void main() {
           home: const SystemAccessPage(),
           brightness: Brightness.light,
           overrides: [
-            ...accessOverrides(FakeAccessDriver(const AccessReadings(mic: true, notifications: false))),
+            ...accessOverrides(FakeAccessDriver(const AccessReadings(notifications: false))),
             operatingSystemProvider.overrideWithValue(os),
           ],
         ),
@@ -400,20 +355,15 @@ void main() {
       await _frames(tester);
     }
 
-    testWidgets('on HarmonyOS: 回复提醒 and 语音输入 with their states, nothing falsely off', (tester) async {
+    testWidgets('on HarmonyOS: 回复提醒 with its state, nothing falsely off', (tester) async {
       await page(tester, 'ohos');
       expect(find.byKey(const ValueKey('access-section-alerts')), findsOneWidget);
-      expect(find.byKey(const ValueKey('access-section-voice')), findsOneWidget);
       // 系统操作 included: it has no permission to list here.
-      for (final other in ['files', 'pet', 'phone', 'background', 'systemActions']) {
+      for (final other in ['files', 'phone', 'background', 'systemActions']) {
         expect(find.byKey(ValueKey('access-section-$other')), findsNothing, reason: other);
       }
       expect(
         find.descendant(of: find.byKey(const ValueKey('access-item-notifications')), matching: find.text('未开启')),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: find.byKey(const ValueKey('access-item-mic')), matching: find.text('已开启')),
         findsOneWidget,
       );
       expect(find.text('未开启'), findsOneWidget);
@@ -460,5 +410,5 @@ void main() {
 }
 
 extension on AccessReadings {
-  AccessReadings copyMetered(bool metered) => AccessReadings(mic: mic, notifications: notifications, metered: metered);
+  AccessReadings copyMetered(bool metered) => AccessReadings(notifications: notifications, metered: metered);
 }

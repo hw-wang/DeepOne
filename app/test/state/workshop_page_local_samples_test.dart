@@ -111,7 +111,7 @@ void main() {
   _sample('browseFilteredByKind', browseFilteredByKind, (state) {
     _catalog(state);
     expect(state.items, hasLength(4));
-    expect(state.kind, WorkshopKindFilter.companion);
+    expect(state.kind, WorkshopKindFilter.theme);
     expect(state.visibleItems.single.entry.metadata.identity, 'companion/cloud-traveller');
   });
   _sample('browseFilteredByName', browseFilteredByName, (state) {
@@ -131,8 +131,7 @@ void main() {
   _sample('browseCompanionDisabled', browseCompanionDisabled, (state) {
     _catalog(state);
     expect(state.snapshot!.stale, isFalse);
-    expect(state.snapshot!.catalog.features.companion, isFalse);
-    expect(state.items.every((item) => item.entry.metadata.kind == 'pet'), isTrue);
+        expect(state.items.every((item) => item.entry.metadata.kind == 'pet'), isTrue);
     expect(state.visibleItems, isEmpty);
   });
   _sample('browseRefreshErrorKeepsContent', browseRefreshErrorKeepsContent, (state) {
@@ -213,7 +212,6 @@ void main() {
   _sample('detailCompanionDisabledAbsent', detailCompanionDisabledAbsent, (sample) {
     expect(sample.item, isNull);
     expect(sample.catalog.items, isEmpty);
-    expect(sample.catalog.snapshot!.catalog.features.companion, isFalse);
   });
 
   final installPhases = <(String, Future<WorkshopInstallSample> Function(), WorkshopInstallPhase, int, int?)>[

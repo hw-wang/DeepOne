@@ -14,8 +14,6 @@ import 'package:dsh_app/ui/chat/composer.dart';
 import 'package:dsh_app/ui/chat/empty_state.dart' show chatClock;
 import 'package:dsh_app/ui/chat/mention/mention_text_controller.dart';
 import 'package:dsh_app/ui/chat/model_sheet.dart';
-import 'package:dsh_app/ui/chat/voice/voice_bridge.dart';
-import 'package:dsh_app/ui/chat/voice/voice_controller.dart';
 import 'package:dsh_app/ui/chat/widgets/attachments.dart' show AttachButton;
 import 'package:dsh_app/ui/session/conversation_overview.dart';
 import 'package:dsh_app/ui/session/conversation_panel.dart';
@@ -31,7 +29,6 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../chat/support/composer_fakes.dart';
 import '../chat/support/harness.dart';
 import '../chat/support/sample_chat.dart';
 
@@ -561,63 +558,6 @@ void main() {
       },
     );
 
-    testWidgets('long voice dictation opens onto the top row without showing the footer until dictation stops', (
-      tester,
-    ) async {
-      usePhoneView(tester);
-      final input = MentionTextController();
-      final focus = FocusNode();
-      final bridge = FakeVoiceBridge();
-      final voice = VoiceInputController(input: input, bridge: bridge, client: () => null, observeLifecycle: false);
-      addTearDown(input.dispose);
-      addTearDown(focus.dispose);
-      addTearDown(voice.dispose);
-      await tester.pumpWidget(
-        testApp(
-          Scaffold(
-            body: Align(
-              alignment: Alignment.bottomCenter,
-              child: Composer(
-                controller: input,
-                focusNode: focus,
-                connected: true,
-                running: false,
-                onSend: () {},
-                onStop: () {},
-                leading: AttachButton(onPressed: () {}),
-                voice: voice,
-                footer: const SizedBox(key: Key('pill'), width: 100, height: 36),
-              ),
-            ),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      final restingWidth = tester.getSize(find.byType(TextField)).width;
-
-      await voice.start();
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 350));
-      bridge.emit(const VoicePartial('这是一段通过语音听写输入的长内容，用来验证听写超出单行以后输入框也会自动把文字抬到上面一整行显示'));
-      await tester.pump();
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 350));
-      expect(tester.getSize(find.byType(TextField)).width, greaterThan(restingWidth + 40));
-      expect(find.byKey(const Key('pill')), findsNothing, reason: 'footer stays hidden while dictating');
-
-      bridge.emit(const VoiceFinal('这是一段通过语音听写输入的长内容，用来验证听写超出单行以后输入框也会自动把文字抬到上面一整行显示'));
-      bridge.emit(const VoiceEnd());
-      await tester.pump();
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 350));
-      expect(tester.getSize(find.byType(TextField)).width, greaterThan(restingWidth + 40));
-      expect(find.byKey(const Key('pill')), findsOneWidget, reason: 'footer returns once dictation finishes');
-      expect(
-        tester.getRect(find.byType(TextField)).bottom,
-        lessThanOrEqualTo(tester.getRect(find.byType(AttachButton)).top),
-      );
-      expect(tester.takeException(), isNull);
-    });
   });
 
   testWidgets('glass over a web page does not blur what it cannot see', (tester) async {

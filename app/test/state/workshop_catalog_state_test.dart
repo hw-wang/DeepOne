@@ -152,7 +152,7 @@ void main() {
       expect(container.read(workshopCatalogProvider).visibleItems, contains(original));
       controller.setQuery('golden');
       expect(container.read(workshopCatalogProvider).visibleItems, [original]);
-      controller.setKind(WorkshopKindFilter.companion);
+      controller.setKind(WorkshopKindFilter.theme);
       expect(container.read(workshopCatalogProvider).visibleItems, isEmpty);
       controller.setQuery('');
       expect(container.read(workshopCatalogProvider).visibleItems.single.entry.metadata.kind, 'companion');

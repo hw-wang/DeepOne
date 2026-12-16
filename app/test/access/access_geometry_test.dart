@@ -127,7 +127,7 @@ void main() {
 
   group('a step', () {
     testWidgets('the counter is level with the tile, as far in on the right as the tile on the left', (tester) async {
-      await _pump(tester, _walk([AccessItem.mic, AccessItem.notifications]), FakeAccessDriver(offPhone));
+      await _pump(tester, _walk([AccessItem.storage, AccessItem.notifications]), FakeAccessDriver(offPhone));
       final tile = tester.getRect(find.byKey(const ValueKey('access-tile')));
       final counter = tester.getRect(find.byKey(const ValueKey('access-counter')));
       expect(counter.center.dy, moreOrLessEquals(tile.center.dy, epsilon: 0.01));
@@ -137,7 +137,7 @@ void main() {
     });
 
     testWidgets('one quiet way on: full width under the main key, both centred', (tester) async {
-      await _pump(tester, _walk([AccessItem.mic]), FakeAccessDriver(offPhone));
+      await _pump(tester, _walk([AccessItem.storage]), FakeAccessDriver(offPhone));
       final primary = tester.getRect(find.byKey(const ValueKey('access-primary')));
       final skip = tester.getRect(find.byKey(const ValueKey('access-secondary-0')));
       expect(primary.left, moreOrLessEquals(390 - primary.right, epsilon: 0.01));
@@ -211,8 +211,8 @@ void main() {
       ),
       'restricted': (() => _walk([AccessItem.accessibility]), _restricted, null),
       'summary': (
-        () => AccessSummaryPage(items: accessWalk(AccessFeature.values, 'vivo'), voice: true, onDone: () {}),
-        readingsWith(offPhone, mic: true, notifications: true),
+        () => AccessSummaryPage(items: accessWalk(AccessFeature.values, 'vivo'), onDone: () {}),
+        readingsWith(offPhone, storage: true, notifications: true),
         null,
       ),
       'settings': (() => const SystemAccessPage(), offPhone, null),

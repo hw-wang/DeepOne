@@ -20,7 +20,7 @@ void _access(WorkshopAccessState state) {
   if (state.canSubmit('companion')) {
     expect(state.canAuthenticate, isTrue);
     expect(state.accountId, isNotNull);
-    expect(state.uploadsEnabled && state.companionEnabled, isTrue);
+    expect(state.uploadsEnabled, isTrue);
   }
   if (state.disclosure != null) {
     expect(state.disclosure!.worker, state.worker);
