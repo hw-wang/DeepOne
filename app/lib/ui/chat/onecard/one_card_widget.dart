@@ -392,34 +392,21 @@ class _SnapshotColumn extends StatelessWidget {
           ),
           const SizedBox(height: 12),
         ],
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: _Metric(label: '最新 ⊙ne', value: OneCardText.ptoNum(card.latestValue), palette: palette),
-            ),
-            Expanded(
-              child: _Metric(label: '当日最高', value: OneCardText.ptoNum(card.dailyMaxValue), palette: palette),
-            ),
-          ],
-        ),
+        _Metric(label: '快照时间', value: card.updateTime.isEmpty ? '—' : card.updateTime, palette: palette),
         const SizedBox(height: 10),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: _Metric(label: '当日最大回撤', value: _pct(card.dailyMaxDrawdown), palette: palette),
-            ),
-            Expanded(
-              child: _Metric(label: '当日最大涨幅', value: _pct(card.dailyMaxGain), palette: palette),
-            ),
-          ],
+        _Metric(label: '最新 ⊙ne', value: OneCardText.ptoNum(card.latestValue), palette: palette),
+        const SizedBox(height: 10),
+        _Metric(
+          label: '最大回撤/上涨',
+          value: '回撤 ${_points(card.dailyMaxDrawdown)} / 上涨 ${_points(card.dailyMaxGain)}',
+          palette: palette,
         ),
       ],
     );
   }
 
-  static String _pct(double? value) => value == null ? '—' : '${value.toStringAsFixed(1)}%';
+  /// 回撤/涨幅为 ⊙ne 分值绝对差值（不是百分比）。
+  static String _points(double? value) => OneCardText.ptoNum(value);
 }
 
 class _Metric extends StatelessWidget {

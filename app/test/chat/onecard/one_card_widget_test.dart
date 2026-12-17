@@ -72,13 +72,13 @@ void main() {
 
     expect(find.text('000729.SZ'), findsOneWidget);
     expect(find.text('燕京啤酒'), findsOneWidget);
-    expect(find.text('2026-12-17 15:05'), findsOneWidget);
+    expect(find.text('2026-12-17 15:05'), findsNWidgets(2)); // 第一列更新时间 + 第二列快照时间
     expect(find.text('收盘后'), findsOneWidget);
+    expect(find.text('快照时间'), findsOneWidget);
     expect(find.text('最新 ⊙ne'), findsOneWidget);
     expect(find.text('20'), findsOneWidget); // latest_value = 20
-    expect(find.text('当日最大回撤'), findsOneWidget);
-    expect(find.text('20.0%'), findsOneWidget);
-    expect(find.text('当日最大涨幅'), findsOneWidget);
+    expect(find.text('最大回撤/上涨'), findsOneWidget);
+    expect(find.text('回撤 5 / 上涨 0'), findsOneWidget);
 
     for (final label in ['1月', '3月', '100日', '半年', '1年', '2年', '3年']) {
       expect(find.text(label), findsOneWidget);

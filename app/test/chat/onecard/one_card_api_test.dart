@@ -34,7 +34,8 @@ void main() {
     expect(card.securityCode, '000729');
     expect(card.securityName, '燕京啤酒');
     expect(card.latestValue, 20);
-    expect(card.dailyMaxDrawdown, 20);
+    expect(card.dailyMaxDrawdown, 5);
+    expect(card.dailyMaxGain, 0);
     expect(card.snapshotAlertStatus, 10);
     expect(card.updateTime, '2026-12-17 15:05');
   });
