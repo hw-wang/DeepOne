@@ -1956,7 +1956,7 @@ class ThemePack {
       heroStyle: ThemeHeroStyle.hidden,
       showConnectedSubtitle: true,
       suggestionsDisplay: ThemeSuggestionsDisplay.collapsible,
-      greeting: ThemeLocalizedText(zh: '画龙点睛，Vibe Thinking'),
+      greeting: ThemeLocalizedText(zh: 'Vibe Thinking，画龙点睛'),
       subtitle: ThemeLocalizedText(zh: '想您所想，成您所成'),
     ),
   );
