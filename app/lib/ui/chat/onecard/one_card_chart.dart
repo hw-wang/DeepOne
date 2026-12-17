@@ -212,10 +212,8 @@ class _OneCardChartState extends State<OneCardChart> {
   }
 }
 
-/// 图表下方的 3 行图例：
-///   最新日期 12-17
-///   ⊙ne拟合 1.05  原标的 0.98
-///   ⊙ne值 20
+/// 图表下方一行图例（V2 静观版原始样式）：
+///   最新 12-17  ⊙ne拟合 1.05  原标的 0.98  ⊙ne 20%
 class _LegendRow extends StatelessWidget {
   const _LegendRow({required this.palette, required this.point, required this.latest});
 
@@ -225,31 +223,26 @@ class _LegendRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final base = TextStyle(fontSize: OneCardText.fs2xs, height: 1.5, fontFeatures: OneCardText.tabular);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
+    final base = TextStyle(fontSize: OneCardText.fs2xs, height: 1.4, fontFeatures: OneCardText.tabular);
+    return Wrap(
+      spacing: 12,
+      runSpacing: 2,
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Text(
-          latest ? '最新日期 ${OneCardText.mmdd(point.date)}' : OneCardText.mmdd(point.date),
+          latest ? '最新 ${OneCardText.mmdd(point.date)}' : OneCardText.mmdd(point.date),
           style: base.copyWith(color: palette.ink2, fontWeight: FontWeight.w700),
         ),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              '⊙ne拟合 ${OneCardText.n2(point.ptoNav)}',
-              style: base.copyWith(color: palette.ink, fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(width: 12),
-            Text(
-              '原标的 ${OneCardText.n2(point.baselineNav)}',
-              style: base.copyWith(color: palette.counterReadout, fontWeight: FontWeight.w400),
-            ),
-          ],
+        Text(
+          '⊙ne拟合 ${OneCardText.n2(point.ptoNav)}',
+          style: base.copyWith(color: palette.ink, fontWeight: FontWeight.w700),
         ),
         Text(
-          '⊙ne值 ${OneCardText.ptoNum(point.ptoPercentile)}',
+          '原标的 ${OneCardText.n2(point.baselineNav)}',
+          style: base.copyWith(color: palette.counterReadout, fontWeight: FontWeight.w400),
+        ),
+        Text(
+          '⊙ne ${OneCardText.ptoNum(point.ptoPercentile)}%',
           style: base.copyWith(color: palette.gold, fontWeight: FontWeight.w700),
         ),
       ],
