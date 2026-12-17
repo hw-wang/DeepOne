@@ -32,6 +32,8 @@ import 'math_syntax.dart';
 import 'stream_repair.dart';
 import 'table_syntax.dart';
 import 'windows_markdown_paths.dart';
+import '../onecard/one_card_parser.dart';
+import '../onecard/one_card_widget.dart';
 
 /// 流式光标的占位符(私用区码位)。拼在正文末尾,由 [InlinePattern] 换成
 /// 光标 —— 这样光标跟着最后一段文字走,而不是孤零零掉到正文下面。
@@ -520,6 +522,10 @@ class MarkdownBody extends StatefulWidget {
         closed: closed,
       );
     }
+    // One Card：模型只输出 `one_card` 指令，前端解析后拉取数据画原生卡片。
+    if (language == 'one_card') {
+      return OneCardBlock(source: code.replaceAll(_cursorSentinel, ''), closed: closed);
+    }
     // A display formula still streaming in ([normalizeMath]): its source,
     // muted, until the closing `$$` arrives and it can be drawn whole.
     if (language == pendingMathLanguage) {
@@ -606,7 +612,8 @@ class MarkdownBody extends StatefulWidget {
   /// formulas are left to the library's own hold, while table headers become
   /// bold as their delimiter arrives, so columns do not change on completion.
   static String _prepareMarkdown(String text, {required bool repairBareViews, bool streaming = false}) {
-    final repaired = repairBareViews ? fenceBareDshUiViews(text) : text;
+    final deduped = dedupeOneCardBlocks(text);
+    final repaired = repairBareViews ? fenceBareDshUiViews(deduped) : deduped;
     String prepareSyntax(String source) => prepareTables(normalizeMath(source, streaming: streaming));
     return prepareSyntax(normalizeWindowsMarkdownPaths(repaired, prepare: prepareSyntax, html: _markdownHtml));
   }

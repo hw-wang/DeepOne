@@ -1,4 +1,5 @@
 {
   "user": "<gateway basic auth user>",
-  "pass": "<gateway basic auth password>"
+  "pass": "<gateway basic auth password>",
+  "ptoToken": "<pto-skill-api bearer token>"
 }

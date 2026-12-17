@@ -31,6 +31,10 @@ abstract final class ServerConfig {
   static String communityFeed = '';
   static String usageEndpoint = '';
 
+  /// One Card read-only API base (`ptoApiBaseUrl`, e.g. `https://<host>/pto`
+  /// or `https://<host>`). Empty derives the origin from [apiBaseUrl].
+  static String ptoApiBaseUrl = '';
+
   /// Font family for all sans-serif UI text. Empty in JSON falls back to
   /// [defaultUiFont]; it is a UI preference, so a missing value is not an error.
   static const defaultUiFont = 'HarmonyOS_Sans';
@@ -41,6 +45,10 @@ abstract final class ServerConfig {
   /// client no longer fetches them. Empty means no Authorization header.
   static String skillAuthUser = '';
   static String skillAuthPass = '';
+
+  /// Bearer token for the One Card API (`pto-skill-api`). Deployment secret:
+  /// read from the git-ignored `skill_auth.json` (`ptoToken`), never `server.json`.
+  static String ptoToken = '';
 
   /// The Pad's first-run permission picks, as [AccessFeature] names, and the
   /// phone confirm mode applied with them. Empty leaves the walk untouched.
@@ -60,6 +68,7 @@ abstract final class ServerConfig {
     workshopOrigin = text('workshopOrigin');
     communityFeed = text('communityFeed');
     usageEndpoint = text('usageEndpoint');
+    ptoApiBaseUrl = text('ptoApiBaseUrl');
     uiFont = text('uiFont');
     if (uiFont.isEmpty) uiFont = defaultUiFont;
     padAccessDefaults = [
@@ -71,11 +80,13 @@ abstract final class ServerConfig {
     // Deployment secret, git-ignored; its absence is not a build failure.
     skillAuthUser = '';
     skillAuthPass = '';
+    ptoToken = '';
     try {
       final authRaw = await (bundle ?? rootBundle).loadString(skillAuthAsset);
       final auth = (jsonDecode(authRaw) as Map).cast<String, dynamic>();
       skillAuthUser = (auth['user'] as String? ?? '').trim();
       skillAuthPass = (auth['pass'] as String? ?? '').trim();
+      ptoToken = (auth['ptoToken'] as String? ?? '').trim();
     } on Object {
       // No secret file: the engine sends no Authorization header.
     }

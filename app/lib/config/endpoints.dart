@@ -13,3 +13,9 @@ String get authBaseUrl => ServerConfig.authBaseUrl;
 
 /// Whether to trust the relay's self-signed test CA.
 bool get trustTestCA => ServerConfig.trustTestCA;
+
+/// One Card API base (`ptoApiBaseUrl` from `assets/config/server.json`).
+String get ptoApiBaseUrl => ServerConfig.ptoApiBaseUrl;
+
+/// Bearer token for the One Card API (from the git-ignored `skill_auth.json`).
+String get ptoToken => ServerConfig.ptoToken;
