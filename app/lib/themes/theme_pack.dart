@@ -1950,14 +1950,14 @@ class ThemePack {
       suggestionCardStyle: ThemeSuggestionCardStyle.paper,
       turnDivider: ThemeTurnDivider.hairline,
       headingStyle: ThemeHeadingStyle.underline,
-      composerHint: ThemeLocalizedText(zh: '推荐您使用默认输入法的语音输入，畅所欲言…', en: 'Use keyboard voice input…'),
+      composerHint: ThemeLocalizedText(zh: '推荐您使用默认输入法的语音输入，畅所欲言…'),
     ),
     emptyState: ThemeEmptyStateSpec(
       heroStyle: ThemeHeroStyle.hidden,
       showConnectedSubtitle: true,
       suggestionsDisplay: ThemeSuggestionsDisplay.collapsible,
-      greeting: ThemeLocalizedText(zh: '画龙点睛，Vibe Thinking', en: 'Vibe Thinking'),
-      subtitle: ThemeLocalizedText(zh: '想您所想，成您所成', en: 'Think it, make it so'),
+      greeting: ThemeLocalizedText(zh: '画龙点睛，Vibe Thinking'),
+      subtitle: ThemeLocalizedText(zh: '想您所想，成您所成'),
     ),
   );
 

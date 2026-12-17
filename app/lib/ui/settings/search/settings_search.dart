@@ -140,11 +140,12 @@ class SettingsSearchIndex {
     required Iterable<SettingSpot> spots,
     required List<FeatureSection> features,
     required L10n zh,
-    required L10n en,
+    L10n? en,
     bool androidFeatures = true,
     bool ios = false,
   }) {
     final harmony = !androidFeatures && !ios;
+    final enL = en ?? zh;
     for (final spot in spots) {
       if (!androidFeatures && SettingsIndex.androidOnly(spot) && !(ios && spot.iosToo)) continue;
       if ((androidFeatures || ios) && spot.ohosOnly) continue;
@@ -152,7 +153,7 @@ class SettingsSearchIndex {
       _spots.add((
         spot: spot,
         langs: [
-          for (final l in [zh, en])
+          for (final l in [zh, enL])
             _Words(spot.titleOn(harmony: harmony)(l), [
               ..._split((harmony ? spot.ohosKeywords ?? spot.keywords : spot.keywords)?.call(l)),
               ?spot.altTitle?.call(l),
@@ -170,7 +171,7 @@ class SettingsSearchIndex {
           item: item,
           section: section,
           langs: [
-            for (final l in [zh, en]) _Words(item.titleIn(l), const [], section.titleIn(l)),
+            for (final l in [zh, enL]) _Words(item.titleIn(l), const [], section.titleIn(l)),
           ],
         ));
       }

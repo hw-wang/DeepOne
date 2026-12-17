@@ -7,7 +7,7 @@
 
 Checks, all fatal (exit 1, nothing written):
   - every part is a JSON object with no duplicate keys, identifiers are lowerCamel;
-  - a key appears in only one part, and in both languages of that part;
+  - a key appears in only one part;
   - the placeholders of a key are the same in zh and en, and match its
     "@key" metadata when placeholders are declared (including an empty map);
   - plural / select blocks have unique cases and an `other` case;
@@ -41,7 +41,7 @@ from collections import OrderedDict
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 L10N = os.path.join(APP, 'lib', 'l10n')
 PARTS = os.path.join(L10N, 'parts')
-LANGS = ('zh', 'en')
+LANGS = ('zh',)
 KEY_RE = re.compile(r'^[a-z][a-zA-Z0-9]*$')
 IDENT = re.compile(r'[A-Za-z_][A-Za-z0-9_]*')
 PLURAL_CASES = frozenset(('zero', 'one', 'two', 'few', 'many', 'other'))

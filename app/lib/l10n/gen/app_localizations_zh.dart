@@ -8557,9 +8557,6 @@ class L10nZh extends L10n {
   String get localeZh => '简体中文';
 
   @override
-  String get localeEn => 'English';
-
-  @override
   String get localEnvChooseTitle => 'Deep⊙ne 在哪里运行？';
 
   @override
