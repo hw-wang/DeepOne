@@ -16241,10 +16241,13 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get storagePermissionRequiredTitle => '存储权限未开启';
+  String get storagePermissionPromptTitle => '需要存储权限';
 
   @override
-  String get storagePermissionRequiredBody => '无法读取本机历史对话。请联系技术支持处理（需通过安装脚本或系统镜像授予存储权限）。';
+  String get storagePermissionPromptBody => '允许 Deep⊙ne 访问手机存储，用于读取历史对话和附件。';
+
+  @override
+  String get storagePermissionPromptAllow => '去授权';
 
   @override
   String get hubStartPage => '起始页';

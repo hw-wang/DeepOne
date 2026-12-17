@@ -29539,17 +29539,23 @@ abstract class L10n {
   /// **'在「{path}」里调整'**
   String shellQuickPanelHint(String path);
 
-  /// No description provided for @storagePermissionRequiredTitle.
+  /// No description provided for @storagePermissionPromptTitle.
   ///
   /// In zh, this message translates to:
-  /// **'存储权限未开启'**
-  String get storagePermissionRequiredTitle;
+  /// **'需要存储权限'**
+  String get storagePermissionPromptTitle;
 
-  /// No description provided for @storagePermissionRequiredBody.
+  /// No description provided for @storagePermissionPromptBody.
   ///
   /// In zh, this message translates to:
-  /// **'无法读取本机历史对话。请联系技术支持处理（需通过安装脚本或系统镜像授予存储权限）。'**
-  String get storagePermissionRequiredBody;
+  /// **'允许 Deep⊙ne 访问手机存储，用于读取历史对话和附件。'**
+  String get storagePermissionPromptBody;
+
+  /// No description provided for @storagePermissionPromptAllow.
+  ///
+  /// In zh, this message translates to:
+  /// **'去授权'**
+  String get storagePermissionPromptAllow;
 
   /// No description provided for @hubStartPage.
   ///

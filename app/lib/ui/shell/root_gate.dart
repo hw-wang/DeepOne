@@ -22,6 +22,7 @@ import '../../state/preinstalled_key.dart';
 import '../../state/settings_state.dart';
 import '../onboarding/device_activation_page.dart';
 import '../onboarding/setup_progress.dart';
+import '../common/app_dialog.dart';
 import '../theme/theme.dart';
 import '../web/mode_home.dart';
 import 'brand_mark.dart';
@@ -56,6 +57,7 @@ class _RootGateState extends ConsumerState<RootGate> with WidgetsBindingObserver
   bool _storageChecked = false;
   bool _storageGranted = true;
   bool _storageChecking = false;
+  bool _storagePrompting = false;
 
   @override
   void initState() {
@@ -123,7 +125,7 @@ class _RootGateState extends ConsumerState<RootGate> with WidgetsBindingObserver
   /// the primary grant. If it is still missing, ask the system once at startup
   /// automatically, with no app-side prompt; only when that fails does the
   /// startup show an explicit error with a retry.
-  Future<void> _checkStorageAccess() async {
+  Future<void> _checkStorageAccess({bool manual = false}) async {
     if (_storageChecking) return;
     _storageChecking = true;
     var granted = true;
@@ -137,8 +139,9 @@ class _RootGateState extends ConsumerState<RootGate> with WidgetsBindingObserver
           } catch (_) {
             access = await bridge.storageStatus();
           }
-          if (!access.granted && access.permission && !access.legacy) {
-            // Device ignores legacy storage: the all-files page is the way.
+          if (!access.granted && (manual || (access.permission && !access.legacy))) {
+            // Legacy storage unavailable or the dialog was already refused:
+            // send to the all-files page; returning re-checks on resume.
             try {
               await bridge.openAllFilesAccess();
             } catch (_) {}
@@ -157,7 +160,43 @@ class _RootGateState extends ConsumerState<RootGate> with WidgetsBindingObserver
     _storageChecked = true;
     _storageGranted = granted;
     if (changed) setState(() {});
-    if (granted) _maybeAutoStart();
+    if (granted) {
+      _maybeAutoStart();
+    } else {
+      unawaited(_promptStoragePermission());
+    }
+  }
+
+  /// The automatic request did not get access (often a refused system dialog):
+  /// ask again in an app dialog and keep asking until the grant lands. Nothing
+  /// here is an "error": it is only the next permission request.
+  Future<void> _promptStoragePermission() async {
+    if (_storagePrompting || _storageGranted || !mounted) return;
+    _storagePrompting = true;
+    try {
+      final retry = await showAppDialog<bool>(
+        context: context,
+        barrierDismissible: false,
+        builder: (dialog) => PopScope(
+          canPop: false,
+          child: AlertDialog(
+            title: Text(context.l10n.storagePermissionPromptTitle),
+            content: Text(context.l10n.storagePermissionPromptBody),
+            actions: [
+              FilledButton(
+                onPressed: () => Navigator.pop(dialog, true),
+                child: Text(context.l10n.storagePermissionPromptAllow),
+              ),
+            ],
+          ),
+        ),
+      );
+      if (retry != true || !mounted) return;
+      await _checkStorageAccess(manual: true);
+    } finally {
+      _storagePrompting = false;
+    }
+    if (!_storageGranted && mounted) unawaited(_promptStoragePermission());
   }
 
   /// No-page first run: silently turn on background protection, create the
@@ -233,7 +272,7 @@ class _RootGateState extends ConsumerState<RootGate> with WidgetsBindingObserver
         if (mounted) _startSilentDefaults();
       });
       if (_storageChecked && !_storageGranted) {
-        child = _StoragePermissionError(onRetry: () => unawaited(_checkStorageAccess()));
+        child = const _Splash();
       } else if (!settings.hasApiKey) {
         // Device verification is the only startup gate.
         child = DeviceActivationPage(onDone: () {});
@@ -263,44 +302,6 @@ class _RootGateState extends ConsumerState<RootGate> with WidgetsBindingObserver
       child: KeyedSubtree(
         key: ValueKey(child is _Splash ? 'splash' : (settings.hasApiKey ? 'home' : 'activation')),
         child: child,
-      ),
-    );
-  }
-}
-
-/// Shared storage was not granted by provisioning: there is no runtime prompt,
-/// so say plainly what is wrong and who fixes it.
-class _StoragePermissionError extends StatelessWidget {
-  const _StoragePermissionError({required this.onRetry});
-
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 32),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const BrandMark(size: 64, tile: true),
-                const SizedBox(height: 24),
-                Text(l10n.storagePermissionRequiredTitle, style: Theme.of(context).textTheme.titleLarge, textAlign: TextAlign.center),
-                const SizedBox(height: 12),
-                Text(
-                  l10n.storagePermissionRequiredBody,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 24),
-                OutlinedButton(onPressed: onRetry, child: Text(l10n.commonRetry)),
-              ],
-            ),
-          ),
-        ),
       ),
     );
   }
