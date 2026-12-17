@@ -65,6 +65,9 @@ class MainActivity : FlutterActivity() {
             intent.replaceExtras(Bundle())
         }
         super.onCreate(savedInstanceState)
+        // Device owner (factory provisioning): keep the app from being uninstalled
+        // so the device-identification app op and its data survive upgrades only.
+        DeviceOwner.blockUninstallIfOwner(applicationContext)
         // Fully transparent system bars, no OEM scrim behind the gesture handle.
         window.statusBarColor = Color.TRANSPARENT
         window.navigationBarColor = Color.TRANSPARENT

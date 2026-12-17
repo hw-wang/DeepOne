@@ -12,5 +12,6 @@
     "background"
   ],
   "padPhoneConfirmMode": "always",
-  "uiFont": "HarmonyOS_Sans"
+  "uiFont": "HarmonyOS_Sans",
+  "ptoApiBaseUrl": "https://14.103.26.104/pto"
 }

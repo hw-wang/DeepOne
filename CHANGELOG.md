@@ -16,6 +16,39 @@ tags: [deepone, changelog, 版本]
 
 分类：新增 / 改进 / 修复 / 删除。
 
+## [1.1.8] - 2026-12-17
+
+构建号：12171631（2026-12-17 16:31）
+
+### 新增
+
+- 设备验证：支持 Device Owner 工厂预置（`tooling/install-apk.sh --device-owner`），Device Owner 下阻止卸载，保留 `READ_DEVICE_IDENTIFIERS` app op 与数据。
+- 安装脚本 `tooling/install-apk.sh` 统一预授予运行时权限与 app op（存储、通知、日历、相机、定位、安全设置、设备序列号、所有文件访问、使用情况统计、安装应用），并逐项校验。
+
+### 删除
+
+- Bot/群聊：删除 `ui/bots`、`bots_state` 及抽屉、通知、功能目录入口。
+- 远程功能：删除 `ui/remote`、`lib/remote`、远程状态与配对/SSH/中继/远程会话备份，主机模型精简为本机单主机。
+- 模型渠道管理：删除渠道/订阅页面与 provider/subscription 状态、订阅配额、自定义渠道入口；保留 token 用量、账号余额、模型列表、设备验证。
+- 分享链接托管：删除 `share_hosted` 目录及分享面板链接、链接宿主与管理页。
+- 回复偏好：删除页面、入口与测试。
+- 合规阻断页：删除阻断页面与启动阻断分支，校验失败只记录日志，保留发送校验。
+- Android Shell：删除 Dart 页面、通道、入口与测试。
+- 清理 l10n 中 Remote/远程主机/SSH 与 API Key 残留文案，删除远程专用 arb 文件。
+
+### 修复
+
+- 存储权限：启动时检查共享存储权限，未授权自动请求，失败后弹窗继续请求；授权后自动启动/重启引擎挂载 `/sdcard/DeepOne` 会话。
+- Runtime：应用 `jsonl-portable-lease-fallback.diff`，修复 Android 共享存储 FUSE 上 `flock` 返回 ENOSYS 导致新会话创建报错。
+- 性能：Pad 交付改为 release APK，修复 debug 构建交互卡顿；待机 CPU 0%。
+- 设备验证与安装脚本保证覆盖安装后权限与数据保留。
+
+### 改进
+
+- 思考深度默认改为「低」，选择模型时显示「DeepOne 推荐使用低档」。
+- 欢迎页文案顺序改为「Vibe Thinking，画龙点睛」。
+- 设置首页账号卡片改为「Deep⊙ne 账号」，不再显示 API Key 与掩码 token。
+
 ## [1.1.7] - 2026-12-10
 
 构建号：12101510（2026-12-10 15:10）
