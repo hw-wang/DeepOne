@@ -361,33 +361,31 @@ class _SettingsOverviewState extends ConsumerState<SettingsOverview> {
     final String title;
     final String subtitle;
     var warn = false;
-    var mono = false;
     switch (account.phase) {
       case AccountPhase.signedIn:
         leading = AccountAvatar(profile: account.profile, size: OverviewCard.avatarSize);
         title = account.profile?.displayName ?? l10n.hubSettingsAccount;
         subtitle = balanceLine ?? account.profile?.contact ?? l10n.commonSignedIn;
       case AccountPhase.signingIn:
-        leading = const OverviewGlyph(AppIcons.apiKey);
+        leading = const OverviewGlyph(AppIcons.account);
         title = l10n.hubSettingsAccount;
         subtitle = l10n.hubSettingsSigningIn;
       case _ when settings.hasApiKey:
-        leading = const OverviewGlyph(AppIcons.apiKey);
-        title = l10n.hubSettingsApiKey;
+        leading = const OverviewGlyph(AppIcons.account);
+        title = l10n.hubSettingsAccount;
         if (balance.status == BalanceStatus.invalidKey) {
           subtitle = l10n.hubSettingsInvalidKey;
           warn = true;
         } else {
-          subtitle = balanceLine ?? maskCredential(settings.apiKey);
-          mono = balanceLine == null;
+          subtitle = balanceLine ?? '';
           warn = low;
         }
       case AccountPhase.unsupported:
-        leading = const OverviewGlyph(AppIcons.apiKey);
+        leading = const OverviewGlyph(AppIcons.account);
         title = l10n.hubSettingsNoApiKey;
         subtitle = l10n.hubSettingsApiKeyHint;
       case AccountPhase.signedOut || AccountPhase.unknown:
-        leading = const OverviewGlyph(AppIcons.apiKey);
+        leading = const OverviewGlyph(AppIcons.account);
         title = l10n.hubSettingsSignInAccount;
         subtitle = l10n.hubSettingsOrApiKey;
     }
@@ -400,13 +398,9 @@ class _SettingsOverviewState extends ConsumerState<SettingsOverview> {
         title: Text(title),
         subtitle: Text(
           subtitle,
-          style: mono
-              ? AppType.monoLabel(color: Theme.of(context).colorScheme.onSurfaceVariant).copyWith(fontSize: 13)
-              : warn
-              ? TextStyle(color: colors.warning)
-              : null,
+          style: warn ? TextStyle(color: colors.warning) : null,
         ),
-        semanticLabel: l10n.hubSettingsAccountSemantics(title, subtitle),
+        semanticLabel: subtitle.isEmpty ? title : l10n.hubSettingsAccountSemantics(title, subtitle),
         onTap: () => _push(const AccountPage()),
         footer: OverviewFooter(
           tone: engine.tone,

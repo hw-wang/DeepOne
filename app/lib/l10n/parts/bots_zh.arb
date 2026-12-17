@@ -393,8 +393,6 @@
   },
   "botsChooseMember": "选择成员",
   "botsMentionMember": "提到成员",
-  "botsRelayUnavailable": "经中转连接时用不了 Bot",
-  "botsUseSsh": "用 SSH 连接这台电脑即可使用",
   "botsTeamLoadFailed": "没能读取 Bot 团队",
   "botsBotCount": "{count} 个 Bot",
   "@botsBotCount": {
@@ -867,7 +865,7 @@
   },
   "botsTerminalCloseBody": "里面的进程会结束",
   "botsTerminalUnsupported": "这个连接用不了终端",
-  "botsTerminalSupportedHosts": "在本机、SSH 主机或 Remote 电脑上可用",
+  "botsTerminalSupportedHosts": "在本机可用",
   "botsTerminalOpening": "正在打开终端…",
   "botsTerminalNone": "没有打开的终端",
   "botsTerminalNew": "新建终端",
@@ -1041,19 +1039,6 @@
     }
   },
   "botsEffortXhigh": "超高",
-  "botsRelayLimit": "Bot 互叫上限",
-  "botsRelayLimitHint": "从你最近一次发言起，Bot 之间互叫达到此次数后暂停。填写 1–200 的整数，留空使用默认值。",
-  "botsRelayLimitDefault": "默认：{count}",
-  "botsRelayLimitInvalid": "请填写 1–200 的整数",
-  "botsRelayLimitRestore": "恢复默认",
-  "botsRelayLimitConnectionChanged": "连接已变化，请关闭后重新打开。",
-  "@botsRelayLimitDefault": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "botsMobileUnsupportedTitle": "DS Bot 暂不支持手机端",
   "botsMobileApiRequired": "可先在网页版中使用",
   "botsMobileApiMissing": "手机端暂不支持，可先在网页版中使用",

@@ -62,7 +62,7 @@
   "stateRestartEngineRetry": "在「引擎」页重启后重试",
   "stateEngineStartingRetry": "引擎正在启动，稍后再试",
   "stateEngineDisconnectedSignIn": "引擎连接已断开，重新登录",
-  "stateUpdateRuntimeOrKey": "更新运行环境，或改用 API Key",
+  "stateUpdateRuntimeOrKey": "更新运行环境后重试",
   "stateEngineDisconnected": "引擎未连接",
   "stateAgentError": "出错",
   "stateNotRunning": "未运行",
@@ -201,7 +201,6 @@
   "stateGoalChatNotReady": "对话未就绪，稍后再试",
   "stateGoalTurnsExhausted": "轮次已用完",
   "stateGoalStateChanged": "目标状态已变化",
-  "stateSshHost": "SSH 主机",
   "stateHostBrowserFailed": "打不开浏览器，请复制登录链接后手动打开。",
   "stateSignInFailed": "没能登录",
   "stateMarketTooLarge": "插件目录太大，已停止下载",
@@ -249,8 +248,8 @@
   "statePluginInvalidAddress": "安装地址无效",
   "statePluginCatalogInvalidAddress": "插件目录的安装地址不正确",
   "statePluginOperationIncomplete": "操作没有完成",
-  "statePluginRemoteForbidden": "这台主机不允许远程安装",
-  "statePluginRelayToggleOnly": "经中转连接只能开关插件",
+  "statePluginRemoteForbidden": "这台主机不允许安装插件",
+  "statePluginRelayToggleOnly": "当前连接只能开关插件",
   "statePluginManagementUnsupported": "主机不支持插件管理",
   "statePluginEngineUnsupported": "当前引擎不支持插件管理",
   "statePluginResultMissing": "没能拿到安装结果",
@@ -308,7 +307,7 @@
   "stateSubscriptionDisconnected": "和引擎的连接断开了，稍后重试",
   "stateTerminalLimit": "终端数量已达上限",
   "stateTerminalStartFailed": "没能启动终端",
-  "stateTerminalDisabledOnHost": "电脑关闭了远程终端。请在电脑 Remote 设置里开启「终端」后重试",
+  "stateTerminalDisabledOnHost": "当前主机已关闭终端，请在设置里开启「终端」后重试",
   "stateTileDuotone": "扁平双色",
   "stateTileGeometric": "极简几何",
   "stateTileGlassy": "玻璃渐变",
@@ -582,14 +581,6 @@
   "@stateGoalActionOffline": {
     "placeholders": {
       "action": {
-        "type": "String"
-      }
-    }
-  },
-  "stateHostRemoteLabel": "{name} · 远程",
-  "@stateHostRemoteLabel": {
-    "placeholders": {
-      "name": {
         "type": "String"
       }
     }

@@ -71,8 +71,8 @@
   "viewBalanceUnavailableSuffix": " · 已不能调用",
   "viewBalanceTopUp": "充值",
   "viewBalanceTitle": "DeepSeek 余额",
-  "viewBalanceKeyRequired": "填写 API Key 后可查询余额",
-  "viewBalanceKeyInvalid": "API Key 无效，无法查询余额",
+  "viewBalanceKeyRequired": "登录 Deep⊙ne 账号后可查询余额",
+  "viewBalanceKeyInvalid": "登录凭据无效，暂时无法查询余额",
   "viewBalancePaid": "充值 {value}",
   "@viewBalancePaid": {
     "placeholders": {

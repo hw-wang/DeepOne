@@ -535,7 +535,7 @@
   "pluginsAllowNotifications": "允许通知",
   "pluginsNotificationsAndBanners": "系统通知与顶部横幅",
   "pluginsAlerts": "提醒",
-  "pluginsRemoteAlertsRequirement": "接收远程主机提醒，需保持 App 运行且在线",
+  "pluginsRemoteAlertsRequirement": "接收通知，需保持 App 运行且在线",
   "pluginsTurnComplete": "一轮完成",
   "pluginsReplyPreview": "附带回复的开头",
   "pluginsErrorOrStopped": "出错或被停下",
@@ -732,7 +732,7 @@
       }
     }
   },
-  "pluginsRelayCommandInstruction": "经 Deep⊙ne Remote 中转时仅支持开关插件，请在{host}终端运行：",
+  "pluginsRelayCommandInstruction": "请在{host}终端运行以下命令：",
   "@pluginsRelayCommandInstruction": {
     "placeholders": {
       "host": {
@@ -740,10 +740,10 @@
       }
     }
   },
-  "pluginsPermissionLocalThirdParty": "插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n由第三方提供，Deep⊙ne 官方未审核。",
-  "pluginsPermissionLocalTrusted": "插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n请只安装你信任的插件。",
-  "pluginsPermissionRemoteThirdParty": "插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n由第三方提供，Deep⊙ne 官方未审核。",
-  "pluginsPermissionRemoteTrusted": "插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n请只安装你信任的插件。",
+  "pluginsPermissionLocalThirdParty": "插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取账号凭据与已授权手机存储。\n由第三方提供，Deep⊙ne 官方未审核。",
+  "pluginsPermissionLocalTrusted": "插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取账号凭据与已授权手机存储。\n请只安装你信任的插件。",
+  "pluginsPermissionRemoteThirdParty": "插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取账号凭据。\n由第三方提供，Deep⊙ne 官方未审核。",
+  "pluginsPermissionRemoteTrusted": "插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取账号凭据。\n请只安装你信任的插件。",
   "pluginsSelectedQrCount": "已选 {count} 项 · 可生成二维码",
   "@pluginsSelectedQrCount": {
     "placeholders": {

@@ -566,8 +566,7 @@
       }
     }
   },
-  "chatProviderKeyMissing": "该渠道还没填 API Key",
-  "chatDeepSeekKeyMissing": "还没有 Deep⊙ne API Key",
+  "chatDeepSeekKeyMissing": "还没有登录 Deep⊙ne 账号",
   "chatOutputLimitReached": "已达单次输出上限",
   "chatTurnBlocked": "本轮已被拦截",
   "chatTurnEngineRestarted": "引擎重启过，本轮已中断",
@@ -673,7 +672,7 @@
   "chatOutputCopied": "已复制全文",
   "chatOutputToEnd": "跳到末尾",
   "chatOutputToStart": "回到开头",
-  "chatErrApiKey": "API Key 无效或已过期",
+  "chatErrApiKey": "登录凭据无效或已过期",
   "chatErrForbidden": "凭据不可用或权限不足",
   "chatErrBalance": "余额不足",
   "chatErrAccountQuota": "账号额度已用完",

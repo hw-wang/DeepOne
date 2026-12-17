@@ -67,11 +67,11 @@
   "hubSettingsLicenses": "开源许可",
   "hubSettingsAccount": "Deep⊙ne 账号",
   "hubSettingsSigningIn": "正在登录…",
-  "hubSettingsInvalidKey": "Key 无效，查不到余额",
-  "hubSettingsNoApiKey": "未设置 API Key",
-  "hubSettingsApiKeyHint": "填写 Key 后即可对话",
+  "hubSettingsInvalidKey": "暂时无法查询余额",
+  "hubSettingsNoApiKey": "Deep⊙ne 账号",
+  "hubSettingsApiKeyHint": "登录后即可对话",
   "hubSettingsSignInAccount": "登录 Deep⊙ne 账号",
-  "hubSettingsOrApiKey": "或填写 API Key",
+  "hubSettingsOrApiKey": "登录后即可开始对话",
   "hubPluginShare": "分享插件",
   "hubPluginDetails": "插件详情",
   "hubPluginFeatured": "dshfind 推荐",
@@ -220,18 +220,6 @@
       }
     }
   },
-  "hubSettingsHostSemantics": "远程主机：{name}，{status}",
-  "@hubSettingsHostSemantics": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "status": {
-        "type": "String"
-      }
-    }
-  },
-  "hubSettingsApiKey": "Deep⊙ne API Key",
   "hubPluginBrowserFailed": "没能打开浏览器，请手动访问 {address}",
   "@hubPluginBrowserFailed": {
     "placeholders": {

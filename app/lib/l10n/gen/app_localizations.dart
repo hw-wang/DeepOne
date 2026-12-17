@@ -2134,7 +2134,7 @@ abstract class L10n {
   /// No description provided for @backgroundProtectionLocationRestricted.
   ///
   /// In zh, this message translates to:
-  /// **'系统限制了定位权限，无法开启。长任务建议留前台或用远程主机。'**
+  /// **'系统限制了定位权限，无法开启。长任务建议留前台。'**
   String get backgroundProtectionLocationRestricted;
 
   /// No description provided for @backgroundProtectionNeedsAlways.
@@ -2152,13 +2152,13 @@ abstract class L10n {
   /// No description provided for @backgroundProtectionTaskUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'当前版本不支持系统连续任务。长任务建议留前台或用远程主机。'**
+  /// **'当前版本不支持系统连续任务。长任务建议留前台。'**
   String get backgroundProtectionTaskUnavailable;
 
   /// No description provided for @backgroundProtectionUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'保活暂不可用，回 App 再试；长任务建议留前台或用远程主机。'**
+  /// **'保活暂不可用，回 App 再试；长任务建议留前台。'**
   String get backgroundProtectionUnavailable;
 
   /// No description provided for @backgroundProtectionCleanup.
@@ -2172,30 +2172,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'后台保护更新失败，请查看状态后重试。'**
   String get backgroundProtectionUpdateFailed;
-
-  /// No description provided for @remoteBackgroundProtectionTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'远程连接保活'**
-  String get remoteBackgroundProtectionTitle;
-
-  /// No description provided for @remoteBackgroundAudioHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'切后台时播静音保活，略增耗电；系统仍可能暂停连接。'**
-  String get remoteBackgroundAudioHint;
-
-  /// No description provided for @remoteBackgroundLocationHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'仅用粗略定位保活，需后台授权，略增耗电；不存也不发坐标。'**
-  String get remoteBackgroundLocationHint;
-
-  /// No description provided for @remoteBackgroundLocationPermission.
-  ///
-  /// In zh, this message translates to:
-  /// **'请先给后台位置权限再开启。'**
-  String get remoteBackgroundLocationPermission;
 
   /// No description provided for @botsFolderGone.
   ///
@@ -3078,18 +3054,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'提到成员'**
   String get botsMentionMember;
-
-  /// No description provided for @botsRelayUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'经中转连接时用不了 Bot'**
-  String get botsRelayUnavailable;
-
-  /// No description provided for @botsUseSsh.
-  ///
-  /// In zh, this message translates to:
-  /// **'用 SSH 连接这台电脑即可使用'**
-  String get botsUseSsh;
 
   /// No description provided for @botsTeamLoadFailed.
   ///
@@ -4420,7 +4384,7 @@ abstract class L10n {
   /// No description provided for @botsTerminalSupportedHosts.
   ///
   /// In zh, this message translates to:
-  /// **'在本机、SSH 主机或 Remote 电脑上可用'**
+  /// **'在本机可用'**
   String get botsTerminalSupportedHosts;
 
   /// No description provided for @botsTerminalOpening.
@@ -4734,42 +4698,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'超高'**
   String get botsEffortXhigh;
-
-  /// No description provided for @botsRelayLimit.
-  ///
-  /// In zh, this message translates to:
-  /// **'Bot 互叫上限'**
-  String get botsRelayLimit;
-
-  /// No description provided for @botsRelayLimitHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'从你最近一次发言起，Bot 之间互叫达到此次数后暂停。填写 1–200 的整数，留空使用默认值。'**
-  String get botsRelayLimitHint;
-
-  /// No description provided for @botsRelayLimitDefault.
-  ///
-  /// In zh, this message translates to:
-  /// **'默认：{count}'**
-  String botsRelayLimitDefault(int count);
-
-  /// No description provided for @botsRelayLimitInvalid.
-  ///
-  /// In zh, this message translates to:
-  /// **'请填写 1–200 的整数'**
-  String get botsRelayLimitInvalid;
-
-  /// No description provided for @botsRelayLimitRestore.
-  ///
-  /// In zh, this message translates to:
-  /// **'恢复默认'**
-  String get botsRelayLimitRestore;
-
-  /// No description provided for @botsRelayLimitConnectionChanged.
-  ///
-  /// In zh, this message translates to:
-  /// **'连接已变化，请关闭后重新打开。'**
-  String get botsRelayLimitConnectionChanged;
 
   /// No description provided for @botsMobileUnsupportedTitle.
   ///
@@ -5262,12 +5190,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'登录、余额与充值'**
   String get catalogAccountSummary;
-
-  /// No description provided for @catalogRemoteSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'连接电脑或服务器'**
-  String get catalogRemoteSummary;
 
   /// No description provided for @catalogPhoneControl.
   ///
@@ -6985,16 +6907,10 @@ abstract class L10n {
   /// **'{name} 登录已失效'**
   String chatSubscriptionExpired(String name);
 
-  /// No description provided for @chatProviderKeyMissing.
-  ///
-  /// In zh, this message translates to:
-  /// **'该渠道还没填 API Key'**
-  String get chatProviderKeyMissing;
-
   /// No description provided for @chatDeepSeekKeyMissing.
   ///
   /// In zh, this message translates to:
-  /// **'还没有 Deep⊙ne API Key'**
+  /// **'还没有登录 Deep⊙ne 账号'**
   String get chatDeepSeekKeyMissing;
 
   /// No description provided for @chatOutputLimitReached.
@@ -7246,7 +7162,7 @@ abstract class L10n {
   /// No description provided for @chatErrApiKey.
   ///
   /// In zh, this message translates to:
-  /// **'API Key 无效或已过期'**
+  /// **'登录凭据无效或已过期'**
   String get chatErrApiKey;
 
   /// No description provided for @chatErrForbidden.
@@ -7684,7 +7600,7 @@ abstract class L10n {
   /// No description provided for @commonRemoteHost.
   ///
   /// In zh, this message translates to:
-  /// **'远程主机'**
+  /// **'本机'**
   String get commonRemoteHost;
 
   /// No description provided for @commonWeb.
@@ -8218,7 +8134,7 @@ abstract class L10n {
   /// No description provided for @engineAccountSignOutBody.
   ///
   /// In zh, this message translates to:
-  /// **'退出后账号模型不可用；对话、文件和 API Key 均会保留，随时可重登。'**
+  /// **'退出后账号模型不可用；对话、文件和设置均会保留，随时可重登。'**
   String get engineAccountSignOutBody;
 
   /// No description provided for @engineAccountSignOutUnknown.
@@ -8308,7 +8224,7 @@ abstract class L10n {
   /// No description provided for @engineAccountNoKeyNeeded.
   ///
   /// In zh, this message translates to:
-  /// **'登录后无需 API Key'**
+  /// **'登录后即可使用'**
   String get engineAccountNoKeyNeeded;
 
   /// No description provided for @engineAccountUnsupported.
@@ -10324,7 +10240,7 @@ abstract class L10n {
   /// No description provided for @featuresCordisRemoteUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'经 Deep⊙ne Remote 中转时不可用'**
+  /// **'当前主机暂不支持此功能'**
   String get featuresCordisRemoteUnavailable;
 
   /// No description provided for @featuresCordisReadFailed.
@@ -12040,7 +11956,7 @@ abstract class L10n {
   /// No description provided for @featuresExportRemoteHint.
   ///
   /// In zh, this message translates to:
-  /// **'经 Deep⊙ne Remote 中转时拿不到日志，可以在电脑上导出'**
+  /// **'当前主机暂不支持导出'**
   String get featuresExportRemoteHint;
 
   /// No description provided for @featuresExportShareHint.
@@ -12493,18 +12409,6 @@ abstract class L10n {
   /// **'进行中的对话短暂运行后会随应用暂停（时长由系统决定），切回 App 后会尽量续跑'**
   String get harmonyBackgroundLocal;
 
-  /// No description provided for @harmonyBackgroundRemoteTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'已连接的远程主机'**
-  String get harmonyBackgroundRemoteTitle;
-
-  /// No description provided for @harmonyBackgroundRemote.
-  ///
-  /// In zh, this message translates to:
-  /// **'上面的回复继续跑，不受影响'**
-  String get harmonyBackgroundRemote;
-
   /// No description provided for @harmonyBackgroundLong.
   ///
   /// In zh, this message translates to:
@@ -12516,12 +12420,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'把应用留在屏幕上'**
   String get harmonyBackgroundStay;
-
-  /// No description provided for @harmonyBackgroundUseRemote.
-  ///
-  /// In zh, this message translates to:
-  /// **'或者放到已连接的远程主机上跑'**
-  String get harmonyBackgroundUseRemote;
 
   /// No description provided for @harmonyEngineBackgroundHint.
   ///
@@ -12604,7 +12502,7 @@ abstract class L10n {
   /// No description provided for @harmonyCredentialsClearBody.
   ///
   /// In zh, this message translates to:
-  /// **'重试无法恢复，必须清除重来。\n\n将删除本机保存的 API Key、Deep⊙ne Remote 登录、SSH 密码/私钥和论坛登录（需重填重登）；已发分享链接仍在，但本机无法再删除。对话与主机列表保留。此操作不可撤销。'**
+  /// **'重试无法恢复，必须清除重来。\n\n将删除本机保存的登录凭据和论坛登录（需重填重登）。对话与设置保留。此操作不可撤销。'**
   String get harmonyCredentialsClearBody;
 
   /// No description provided for @harmonyCredentialsClearAction.
@@ -12862,13 +12760,13 @@ abstract class L10n {
   /// No description provided for @harmonyTerminalNoPty.
   ///
   /// In zh, this message translates to:
-  /// **'这个引擎没有交互终端，可连 SSH 主机'**
+  /// **'这个引擎没有交互终端'**
   String get harmonyTerminalNoPty;
 
   /// No description provided for @harmonyTerminalSupportedHosts.
   ///
   /// In zh, this message translates to:
-  /// **'在 SSH 主机上可用'**
+  /// **'在本机可用'**
   String get harmonyTerminalSupportedHosts;
 
   /// No description provided for @harmonyPluginRemoveRefused.
@@ -12930,18 +12828,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'系统语音识别不可用'**
   String get harmonyVoiceSystemUnavailable;
-
-  /// No description provided for @harmonyNetworkRelayOnly.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前版本走 Relay 中继，全程端到端加密。'**
-  String get harmonyNetworkRelayOnly;
-
-  /// No description provided for @harmonyNetworkFallbackRelayOnly.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前版本只走 Relay 中继'**
-  String get harmonyNetworkFallbackRelayOnly;
 
   /// No description provided for @harmonySetupStay.
   ///
@@ -13110,12 +12996,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'连接方式'**
   String get hostDetailsConnectionType;
-
-  /// No description provided for @hostDetailsSshNetworkHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'通过 SSH 隧道连接。此连接不提供 LAN / P2P 路径检测或延迟测量。'**
-  String get hostDetailsSshNetworkHint;
 
   /// No description provided for @hubSessionDetails.
   ///
@@ -13528,19 +13408,19 @@ abstract class L10n {
   /// No description provided for @hubSettingsInvalidKey.
   ///
   /// In zh, this message translates to:
-  /// **'Key 无效，查不到余额'**
+  /// **'暂时无法查询余额'**
   String get hubSettingsInvalidKey;
 
   /// No description provided for @hubSettingsNoApiKey.
   ///
   /// In zh, this message translates to:
-  /// **'未设置 API Key'**
+  /// **'Deep⊙ne 账号'**
   String get hubSettingsNoApiKey;
 
   /// No description provided for @hubSettingsApiKeyHint.
   ///
   /// In zh, this message translates to:
-  /// **'填写 Key 后即可对话'**
+  /// **'登录后即可对话'**
   String get hubSettingsApiKeyHint;
 
   /// No description provided for @hubSettingsSignInAccount.
@@ -13552,7 +13432,7 @@ abstract class L10n {
   /// No description provided for @hubSettingsOrApiKey.
   ///
   /// In zh, this message translates to:
-  /// **'或填写 API Key'**
+  /// **'登录后即可开始对话'**
   String get hubSettingsOrApiKey;
 
   /// No description provided for @hubPluginShare.
@@ -13800,18 +13680,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'账号：{title}，{subtitle}'**
   String hubSettingsAccountSemantics(String title, String subtitle);
-
-  /// No description provided for @hubSettingsHostSemantics.
-  ///
-  /// In zh, this message translates to:
-  /// **'远程主机：{name}，{status}'**
-  String hubSettingsHostSemantics(String name, String status);
-
-  /// No description provided for @hubSettingsApiKey.
-  ///
-  /// In zh, this message translates to:
-  /// **'Deep⊙ne API Key'**
-  String get hubSettingsApiKey;
 
   /// No description provided for @hubPluginBrowserFailed.
   ///
@@ -14128,13 +13996,13 @@ abstract class L10n {
   /// No description provided for @iosPluginsPermissionLocalThirdParty.
   ///
   /// In zh, this message translates to:
-  /// **'插件与 Deep⊙ne 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n第三方提供，未经 Deep⊙ne 官方审核。'**
+  /// **'插件与 Deep⊙ne 同权：可读写文件、执行命令、读取账号凭据，不受工作区沙箱限制。\n\n第三方提供，未经 Deep⊙ne 官方审核。'**
   String get iosPluginsPermissionLocalThirdParty;
 
   /// No description provided for @iosPluginsPermissionLocalTrusted.
   ///
   /// In zh, this message translates to:
-  /// **'插件与 Deep⊙ne 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n请只装你信任的插件。'**
+  /// **'插件与 Deep⊙ne 同权：可读写文件、执行命令、读取账号凭据，不受工作区沙箱限制。\n\n请只装你信任的插件。'**
   String get iosPluginsPermissionLocalTrusted;
 
   /// No description provided for @iosIconChanged.
@@ -14350,7 +14218,7 @@ abstract class L10n {
   /// No description provided for @iosPhoneLinkPairingHint.
   ///
   /// In zh, this message translates to:
-  /// **'用 Mac 或 Windows 电脑生成的远程配对文件（.plist）'**
+  /// **'用 Mac 或 Windows 电脑生成的配对文件（.plist）'**
   String get iosPhoneLinkPairingHint;
 
   /// No description provided for @iosPhoneLinkPairingDevice.
@@ -14572,7 +14440,7 @@ abstract class L10n {
   /// No description provided for @iosPhoneLinkErrorPairingInvalid.
   ///
   /// In zh, this message translates to:
-  /// **'这个文件不是可用的远程配对凭据。'**
+  /// **'这个文件不是可用的配对凭据。'**
   String get iosPhoneLinkErrorPairingInvalid;
 
   /// No description provided for @iosPhoneLinkErrorStorage.
@@ -14592,18 +14460,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'连不上本机服务。请确认 LocalDevVPN 已接通且开发者模式已开启，再重新检查。'**
   String get iosPhoneLinkErrorTunnel;
-
-  /// No description provided for @iosSpeechCallEndNoRecognizer.
-  ///
-  /// In zh, this message translates to:
-  /// **'尚无可用的语音识别方式：请登录 Deep⊙ne 账号、填 API Key 或配置其他云端识别。\n\niOS 暂不支持下载本地语音模型。'**
-  String get iosSpeechCallEndNoRecognizer;
-
-  /// No description provided for @iosSpeechCallEndNoRecognizerSignedIn.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前连接无法用已登录账号识别录音（如经 Deep⊙ne Remote 中继）。\n\n请填 Deep⊙ne API Key 或配置其他云端识别（iOS 暂不支持本地语音模型）。'**
-  String get iosSpeechCallEndNoRecognizerSignedIn;
 
   /// No description provided for @iosPhoneLinkErrorPairingRejected.
   ///
@@ -15775,12 +15631,6 @@ abstract class L10n {
   /// **'存储空间不足，需要约 {needed} MB'**
   String localEnvLowStorage(int needed);
 
-  /// No description provided for @localEnvRemoteDetail.
-  ///
-  /// In zh, this message translates to:
-  /// **'连接电脑或服务器上的 Deep⊙ne'**
-  String get localEnvRemoteDetail;
-
   /// No description provided for @localEnvUnavailable.
   ///
   /// In zh, this message translates to:
@@ -15826,7 +15676,7 @@ abstract class L10n {
   /// No description provided for @localEnvUseRemote.
   ///
   /// In zh, this message translates to:
-  /// **'改用远程主机'**
+  /// **'暂不可用'**
   String get localEnvUseRemote;
 
   /// No description provided for @localEnvNotInstalled.
@@ -17527,12 +17377,6 @@ abstract class L10n {
   /// **'效果跟随性能模式'**
   String get performanceFollowMode;
 
-  /// No description provided for @performanceRemoteHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'推荐连接电脑或服务器，减少本机负担'**
-  String get performanceRemoteHint;
-
   /// No description provided for @performanceRefresh.
   ///
   /// In zh, this message translates to:
@@ -19105,12 +18949,6 @@ abstract class L10n {
   /// **'安全模式不加载插件，恢复正常模式后可用'**
   String get phoneControlSafeModeHint;
 
-  /// No description provided for @phoneControlRemoteHost.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前连的是远程主机'**
-  String get phoneControlRemoteHost;
-
   /// No description provided for @phoneControlCapabilities.
   ///
   /// In zh, this message translates to:
@@ -19546,7 +19384,7 @@ abstract class L10n {
   /// No description provided for @phoneFailureLaunchHint.
   ///
   /// In zh, this message translates to:
-  /// **'查看日志了解原因，或连接远程主机继续使用'**
+  /// **'查看日志了解原因'**
   String get phoneFailureLaunchHint;
 
   /// No description provided for @phoneFailureTawcHint.
@@ -19980,12 +19818,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'{denied} 个不碰 · {confirmed} 个每步确认'**
   String phoneControlPolicySummary(int denied, int confirmed);
-
-  /// No description provided for @phoneControlRemoteHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'「{host}」上的 Deep⊙ne 操作不了这台手机，切回「本机」后可用'**
-  String phoneControlRemoteHint(String host);
 
   /// No description provided for @phoneRestrictedSubtitle.
   ///
@@ -20848,7 +20680,7 @@ abstract class L10n {
   /// No description provided for @phoneLocalOcrDetails.
   ///
   /// In zh, this message translates to:
-  /// **'默认开启。关闭后不会加载或初始化文字识别 SDK，也不再发起新识别（进行中的可能继续收尾）；Remote 扫码配对仅按需独立初始化共用 SDK，不会开启文字识别。\n\n截图和识别文字可能发给你配置的模型。关闭不会卸载 SDK，也不承诺清除或停发此前已积累的 SDK 统计。'**
+  /// **'默认开启。关闭后不会加载或初始化文字识别 SDK，也不再发起新识别（进行中的可能继续收尾）。\n\n截图和识别文字可能发给你配置的模型。关闭不会卸载 SDK，也不承诺清除或停发此前已积累的 SDK 统计。'**
   String get phoneLocalOcrDetails;
 
   /// No description provided for @phoneBackgroundParallelTitle.
@@ -24262,7 +24094,7 @@ abstract class L10n {
   /// No description provided for @pluginsRemoteAlertsRequirement.
   ///
   /// In zh, this message translates to:
-  /// **'接收远程主机提醒，需保持 App 运行且在线'**
+  /// **'接收通知，需保持 App 运行且在线'**
   String get pluginsRemoteAlertsRequirement;
 
   /// No description provided for @pluginsTurnComplete.
@@ -24778,31 +24610,31 @@ abstract class L10n {
   /// No description provided for @pluginsRelayCommandInstruction.
   ///
   /// In zh, this message translates to:
-  /// **'经 Deep⊙ne Remote 中转时仅支持开关插件，请在{host}终端运行：'**
+  /// **'请在{host}终端运行以下命令：'**
   String pluginsRelayCommandInstruction(String host);
 
   /// No description provided for @pluginsPermissionLocalThirdParty.
   ///
   /// In zh, this message translates to:
-  /// **'插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n由第三方提供，Deep⊙ne 官方未审核。'**
+  /// **'插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取账号凭据与已授权手机存储。\n由第三方提供，Deep⊙ne 官方未审核。'**
   String get pluginsPermissionLocalThirdParty;
 
   /// No description provided for @pluginsPermissionLocalTrusted.
   ///
   /// In zh, this message translates to:
-  /// **'插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n请只安装你信任的插件。'**
+  /// **'插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取账号凭据与已授权手机存储。\n请只安装你信任的插件。'**
   String get pluginsPermissionLocalTrusted;
 
   /// No description provided for @pluginsPermissionRemoteThirdParty.
   ///
   /// In zh, this message translates to:
-  /// **'插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n由第三方提供，Deep⊙ne 官方未审核。'**
+  /// **'插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取账号凭据。\n由第三方提供，Deep⊙ne 官方未审核。'**
   String get pluginsPermissionRemoteThirdParty;
 
   /// No description provided for @pluginsPermissionRemoteTrusted.
   ///
   /// In zh, this message translates to:
-  /// **'插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n请只安装你信任的插件。'**
+  /// **'插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取账号凭据。\n请只安装你信任的插件。'**
   String get pluginsPermissionRemoteTrusted;
 
   /// No description provided for @pluginsSelectedQrCount.
@@ -25975,665 +25807,11 @@ abstract class L10n {
   /// **'未更新 · 上次结果'**
   String get readListFailed;
 
-  /// No description provided for @remoteDshMode.
-  ///
-  /// In zh, this message translates to:
-  /// **'实例管理'**
-  String get remoteDshMode;
-
-  /// No description provided for @remoteManaged.
-  ///
-  /// In zh, this message translates to:
-  /// **'托管启动'**
-  String get remoteManaged;
-
-  /// No description provided for @remoteAttachOnly.
-  ///
-  /// In zh, this message translates to:
-  /// **'只连接'**
-  String get remoteAttachOnly;
-
-  /// No description provided for @remoteManagedHelp.
-  ///
-  /// In zh, this message translates to:
-  /// **'自动启动或复用托管 Deep⊙ne；若已有实例无法复用，不会自动替换。'**
-  String get remoteManagedHelp;
-
-  /// No description provided for @remoteAttachOnlyHelp.
-  ///
-  /// In zh, this message translates to:
-  /// **'仅转发到远端 127.0.0.1 指定端口，不启停或重启 Deep⊙ne。'**
-  String get remoteAttachOnlyHelp;
-
-  /// No description provided for @remoteDshPort.
-  ///
-  /// In zh, this message translates to:
-  /// **'远端 Deep⊙ne 端口'**
-  String get remoteDshPort;
-
-  /// No description provided for @remoteDshToken.
-  ///
-  /// In zh, this message translates to:
-  /// **'Deep⊙ne 登录令牌'**
-  String get remoteDshToken;
-
-  /// No description provided for @remoteDshTokenHelp.
-  ///
-  /// In zh, this message translates to:
-  /// **'填入既有实例启动链接中的 token，仅存于本机安全存储。'**
-  String get remoteDshTokenHelp;
-
-  /// No description provided for @remoteAttachWorkingDirectoryHelp.
-  ///
-  /// In zh, this message translates to:
-  /// **'既有实例不自动探测目录；请填远端绝对路径，留空则用 Deep⊙ne 默认目录。'**
-  String get remoteAttachWorkingDirectoryHelp;
-
-  /// No description provided for @remoteSshCompression.
-  ///
-  /// In zh, this message translates to:
-  /// **'SSH 压缩'**
-  String get remoteSshCompression;
-
-  /// No description provided for @remoteSshCompressionHelp.
-  ///
-  /// In zh, this message translates to:
-  /// **'默认开启；认证后协商压缩，服务器不支持时自动回退无压缩。'**
-  String get remoteSshCompressionHelp;
-
-  /// No description provided for @remoteRestartManaged.
-  ///
-  /// In zh, this message translates to:
-  /// **'重启托管 Deep⊙ne'**
-  String get remoteRestartManaged;
-
-  /// No description provided for @remoteRestartManagedWarning.
-  ///
-  /// In zh, this message translates to:
-  /// **'将停止并重启 App 记录的远端 Deep⊙ne，可能中断其他客户端和进行中的对话。\n\n请确认无人使用后再继续。普通测试连接不会触发此操作。'**
-  String get remoteRestartManagedWarning;
-
-  /// No description provided for @remoteErrSharedInstance.
-  ///
-  /// In zh, this message translates to:
-  /// **'远端托管 Deep⊙ne 仍在运行，但启动命令不一致或缺少启动日志。\n\n为保护共享实例未自动重启。请核对配置、改用「只连接」，或在「编辑主机」中手动选择「重启托管 Deep⊙ne」。'**
-  String get remoteErrSharedInstance;
-
-  /// No description provided for @remoteErrAttachSettings.
-  ///
-  /// In zh, this message translates to:
-  /// **'请填写有效的远端 Deep⊙ne 端口和登录令牌'**
-  String get remoteErrAttachSettings;
-
-  /// No description provided for @remoteDshAttached.
-  ///
-  /// In zh, this message translates to:
-  /// **'已连接既有 Deep⊙ne'**
-  String get remoteDshAttached;
-
-  /// No description provided for @remoteConnectionSettings.
-  ///
-  /// In zh, this message translates to:
-  /// **'连接设置'**
-  String get remoteConnectionSettings;
-
-  /// No description provided for @remoteAutoConnectOnStartup.
-  ///
-  /// In zh, this message translates to:
-  /// **'连接上次使用的主机'**
-  String get remoteAutoConnectOnStartup;
-
-  /// No description provided for @remoteAutoConnectOnStartupHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'关闭后从本机开始'**
-  String get remoteAutoConnectOnStartupHint;
-
-  /// No description provided for @remoteStepConnect.
-  ///
-  /// In zh, this message translates to:
-  /// **'连接服务器'**
-  String get remoteStepConnect;
-
-  /// No description provided for @remoteStepVerifyHostKey.
-  ///
-  /// In zh, this message translates to:
-  /// **'验证主机指纹'**
-  String get remoteStepVerifyHostKey;
-
-  /// No description provided for @remoteStepStartDsh.
-  ///
-  /// In zh, this message translates to:
-  /// **'启动 Deep⊙ne'**
-  String get remoteStepStartDsh;
-
-  /// No description provided for @remoteStepTunnel.
-  ///
-  /// In zh, this message translates to:
-  /// **'建立隧道'**
-  String get remoteStepTunnel;
-
-  /// No description provided for @remoteConnecting.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在连接'**
-  String get remoteConnecting;
-
-  /// No description provided for @remoteConnected.
-  ///
-  /// In zh, this message translates to:
-  /// **'已连接'**
-  String get remoteConnected;
-
-  /// No description provided for @remoteReconnecting.
-  ///
-  /// In zh, this message translates to:
-  /// **'重新连接中'**
-  String get remoteReconnecting;
-
-  /// No description provided for @remoteReconnectAttempt.
-  ///
-  /// In zh, this message translates to:
-  /// **'重新连接中 · 第 {count} 次'**
-  String remoteReconnectAttempt(int count);
-
-  /// No description provided for @remoteErrInvalidServer.
-  ///
-  /// In zh, this message translates to:
-  /// **'服务器地址无效'**
-  String get remoteErrInvalidServer;
-
-  /// No description provided for @remoteErrEmailPassword.
-  ///
-  /// In zh, this message translates to:
-  /// **'邮箱或密码不对'**
-  String get remoteErrEmailPassword;
-
-  /// No description provided for @remoteErrHostNotInAccount.
-  ///
-  /// In zh, this message translates to:
-  /// **'账号下找不到这台主机'**
-  String get remoteErrHostNotInAccount;
-
-  /// No description provided for @remoteHostFallback.
-  ///
-  /// In zh, this message translates to:
-  /// **'这台主机'**
-  String get remoteHostFallback;
-
-  /// No description provided for @remoteErrHostOffline.
-  ///
-  /// In zh, this message translates to:
-  /// **'主机现在不在线'**
-  String get remoteErrHostOffline;
-
-  /// No description provided for @remoteErrHostRemoved.
-  ///
-  /// In zh, this message translates to:
-  /// **'{name} 已不在你的 Deep⊙ne Remote 账号下'**
-  String remoteErrHostRemoved(String name);
-
-  /// No description provided for @remoteErrRelaySignInExpired.
-  ///
-  /// In zh, this message translates to:
-  /// **'Deep⊙ne Remote 登录已失效'**
-  String get remoteErrRelaySignInExpired;
-
-  /// No description provided for @remoteErrIdentityKeyChanged.
-  ///
-  /// In zh, this message translates to:
-  /// **'主机身份密钥和上次不一致'**
-  String get remoteErrIdentityKeyChanged;
-
-  /// No description provided for @remoteErrIdentityUnconfirmed.
-  ///
-  /// In zh, this message translates to:
-  /// **'还没有确认主机身份指纹'**
-  String get remoteErrIdentityUnconfirmed;
-
-  /// No description provided for @remoteErrConnectionReplaced.
-  ///
-  /// In zh, this message translates to:
-  /// **'远程连接已被替换'**
-  String get remoteErrConnectionReplaced;
-
-  /// No description provided for @remoteErrHostRejected.
-  ///
-  /// In zh, this message translates to:
-  /// **'主机拒绝了连接'**
-  String get remoteErrHostRejected;
-
-  /// No description provided for @remoteErrHostNotOwned.
-  ///
-  /// In zh, this message translates to:
-  /// **'主机不在你的 Deep⊙ne Remote 账号下'**
-  String get remoteErrHostNotOwned;
-
-  /// No description provided for @remoteErrUpdateNeeded.
-  ///
-  /// In zh, this message translates to:
-  /// **'版本不匹配，请更新 Deep⊙ne 和主机上的远程插件'**
-  String get remoteErrUpdateNeeded;
-
-  /// No description provided for @remoteErrVersionIncompatible.
-  ///
-  /// In zh, this message translates to:
-  /// **'主机上的 Deep⊙ne 或远程插件需要更新'**
-  String get remoteErrVersionIncompatible;
-
-  /// No description provided for @remoteErrSignInTimeout.
-  ///
-  /// In zh, this message translates to:
-  /// **'登录超时'**
-  String get remoteErrSignInTimeout;
-
-  /// No description provided for @remoteSignInCancelled.
-  ///
-  /// In zh, this message translates to:
-  /// **'已取消登录'**
-  String get remoteSignInCancelled;
-
-  /// No description provided for @remoteErrBrowserSignInUnsupported.
-  ///
-  /// In zh, this message translates to:
-  /// **'服务器不支持浏览器登录'**
-  String get remoteErrBrowserSignInUnsupported;
-
-  /// No description provided for @remoteErrTooManyRequests.
-  ///
-  /// In zh, this message translates to:
-  /// **'请求太频繁'**
-  String get remoteErrTooManyRequests;
-
-  /// No description provided for @remoteErrHostUnreachable.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能连上远程主机'**
-  String get remoteErrHostUnreachable;
-
-  /// No description provided for @remoteErrRemoteConnection.
-  ///
-  /// In zh, this message translates to:
-  /// **'远程连接失败'**
-  String get remoteErrRemoteConnection;
-
-  /// No description provided for @remoteOnline.
-  ///
-  /// In zh, this message translates to:
-  /// **'在线'**
-  String get remoteOnline;
-
-  /// No description provided for @remoteOffline.
-  ///
-  /// In zh, this message translates to:
-  /// **'离线'**
-  String get remoteOffline;
-
   /// No description provided for @remoteUnavailable.
   ///
   /// In zh, this message translates to:
   /// **'暂不可用'**
   String get remoteUnavailable;
-
-  /// No description provided for @remoteErrHostNotFound.
-  ///
-  /// In zh, this message translates to:
-  /// **'找不到这台主机'**
-  String get remoteErrHostNotFound;
-
-  /// No description provided for @remoteConnectionStopped.
-  ///
-  /// In zh, this message translates to:
-  /// **'远程连接已停止'**
-  String get remoteConnectionStopped;
-
-  /// No description provided for @remoteBootstrapReusePort.
-  ///
-  /// In zh, this message translates to:
-  /// **'复用已在运行的 Deep⊙ne（端口 {port}）'**
-  String remoteBootstrapReusePort(int port);
-
-  /// No description provided for @remoteBootstrapStarting.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在远端启动 Deep⊙ne…'**
-  String get remoteBootstrapStarting;
-
-  /// No description provided for @remoteErrCommandNotFound.
-  ///
-  /// In zh, this message translates to:
-  /// **'远端找不到「{command}」'**
-  String remoteErrCommandNotFound(String command);
-
-  /// No description provided for @remoteErrDshMissing.
-  ///
-  /// In zh, this message translates to:
-  /// **'主机未安装 dsh，请安装后重试，或在启动命令填完整路径'**
-  String get remoteErrDshMissing;
-
-  /// No description provided for @remoteStartCommandExample.
-  ///
-  /// In zh, this message translates to:
-  /// **'启动命令示例：~/.nvm/versions/node/v22.0.0/bin/dsh web'**
-  String get remoteStartCommandExample;
-
-  /// No description provided for @remoteErrDshStartTimeout.
-  ///
-  /// In zh, this message translates to:
-  /// **'远端 Deep⊙ne 启动超时'**
-  String get remoteErrDshStartTimeout;
-
-  /// No description provided for @remoteErrDshExited.
-  ///
-  /// In zh, this message translates to:
-  /// **'远端 Deep⊙ne 启动后立即退出'**
-  String get remoteErrDshExited;
-
-  /// No description provided for @remoteErrDshStart.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能在远端启动 Deep⊙ne'**
-  String get remoteErrDshStart;
-
-  /// No description provided for @remoteExitCode.
-  ///
-  /// In zh, this message translates to:
-  /// **'退出码 {code}'**
-  String remoteExitCode(int code);
-
-  /// No description provided for @remoteErrNoShell.
-  ///
-  /// In zh, this message translates to:
-  /// **'主机上没有 sh，只支持 Linux 和 macOS'**
-  String get remoteErrNoShell;
-
-  /// No description provided for @remoteErrFingerprintChanged.
-  ///
-  /// In zh, this message translates to:
-  /// **'主机指纹和上次不一致，已断开'**
-  String get remoteErrFingerprintChanged;
-
-  /// No description provided for @remoteErrFingerprintUnconfirmed.
-  ///
-  /// In zh, this message translates to:
-  /// **'还没有确认主机指纹'**
-  String get remoteErrFingerprintUnconfirmed;
-
-  /// No description provided for @remoteHostTrustCancelled.
-  ///
-  /// In zh, this message translates to:
-  /// **'已取消信任主机'**
-  String get remoteHostTrustCancelled;
-
-  /// No description provided for @remoteCheckingDsh.
-  ///
-  /// In zh, this message translates to:
-  /// **'检查远端的 Deep⊙ne…'**
-  String get remoteCheckingDsh;
-
-  /// No description provided for @remoteErrDshPort.
-  ///
-  /// In zh, this message translates to:
-  /// **'远端 Deep⊙ne 端口连不上'**
-  String get remoteErrDshPort;
-
-  /// No description provided for @remoteDshReused.
-  ///
-  /// In zh, this message translates to:
-  /// **'复用了远端已在运行的 Deep⊙ne'**
-  String get remoteDshReused;
-
-  /// No description provided for @remoteDshStarted.
-  ///
-  /// In zh, this message translates to:
-  /// **'已在远端启动 Deep⊙ne'**
-  String get remoteDshStarted;
-
-  /// No description provided for @remoteErrDshTokenRejected.
-  ///
-  /// In zh, this message translates to:
-  /// **'远端 Deep⊙ne 拒绝了登录令牌，未自动重启。请检查令牌，或在「编辑主机」中手动重启托管实例'**
-  String get remoteErrDshTokenRejected;
-
-  /// No description provided for @remoteErrDshSignIn.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能登录远端 Deep⊙ne'**
-  String get remoteErrDshSignIn;
-
-  /// No description provided for @remoteErrDshTunnel.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能通过隧道连接 Deep⊙ne'**
-  String get remoteErrDshTunnel;
-
-  /// No description provided for @remoteErrDshSignInExpired.
-  ///
-  /// In zh, this message translates to:
-  /// **'远端 Deep⊙ne 登录已失效'**
-  String get remoteErrDshSignInExpired;
-
-  /// No description provided for @remoteErrDshStopped.
-  ///
-  /// In zh, this message translates to:
-  /// **'远端 Deep⊙ne 已停止运行'**
-  String get remoteErrDshStopped;
-
-  /// No description provided for @remoteErrSshDisconnected.
-  ///
-  /// In zh, this message translates to:
-  /// **'SSH 连接已断开'**
-  String get remoteErrSshDisconnected;
-
-  /// No description provided for @remoteErrSshUnresponsive.
-  ///
-  /// In zh, this message translates to:
-  /// **'SSH 连接没有响应'**
-  String get remoteErrSshUnresponsive;
-
-  /// No description provided for @remoteRetryCount.
-  ///
-  /// In zh, this message translates to:
-  /// **'已重试 {count} 次'**
-  String remoteRetryCount(int count);
-
-  /// No description provided for @remoteErrSshNetworkChanged.
-  ///
-  /// In zh, this message translates to:
-  /// **'网络变化后 SSH 连接已断开'**
-  String get remoteErrSshNetworkChanged;
-
-  /// No description provided for @remoteErrReadFingerprint.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能读到主机指纹'**
-  String get remoteErrReadFingerprint;
-
-  /// No description provided for @remoteErrNoFingerprint.
-  ///
-  /// In zh, this message translates to:
-  /// **'服务器没有提供主机指纹'**
-  String get remoteErrNoFingerprint;
-
-  /// No description provided for @remoteErrPasswordMissing.
-  ///
-  /// In zh, this message translates to:
-  /// **'还没有填写密码'**
-  String get remoteErrPasswordMissing;
-
-  /// No description provided for @remoteErrAddressUnresponsive.
-  ///
-  /// In zh, this message translates to:
-  /// **'{host}:{port} 没有响应'**
-  String remoteErrAddressUnresponsive(String host, int port);
-
-  /// No description provided for @remoteErrPrivateKeyMissing.
-  ///
-  /// In zh, this message translates to:
-  /// **'还没有填写私钥'**
-  String get remoteErrPrivateKeyMissing;
-
-  /// No description provided for @remoteErrKeyNeedsPassword.
-  ///
-  /// In zh, this message translates to:
-  /// **'这把私钥需要密码'**
-  String get remoteErrKeyNeedsPassword;
-
-  /// No description provided for @remoteErrKeyPassword.
-  ///
-  /// In zh, this message translates to:
-  /// **'私钥密码不对'**
-  String get remoteErrKeyPassword;
-
-  /// No description provided for @remoteErrKeyUnreadable.
-  ///
-  /// In zh, this message translates to:
-  /// **'私钥无法读取'**
-  String get remoteErrKeyUnreadable;
-
-  /// No description provided for @remotePrivateKeyFormats.
-  ///
-  /// In zh, this message translates to:
-  /// **'支持 OpenSSH 与 PEM 格式的 Ed25519、RSA、ECDSA 私钥。\n{error}'**
-  String remotePrivateKeyFormats(String error);
-
-  /// No description provided for @remoteErrAddressRejected.
-  ///
-  /// In zh, this message translates to:
-  /// **'{address} 拒绝了连接'**
-  String remoteErrAddressRejected(String address);
-
-  /// No description provided for @remoteErrSshHostNotFound.
-  ///
-  /// In zh, this message translates to:
-  /// **'找不到主机 {host}'**
-  String remoteErrSshHostNotFound(String host);
-
-  /// No description provided for @remoteErrSshAddressUnresponsive.
-  ///
-  /// In zh, this message translates to:
-  /// **'{address} 没有响应'**
-  String remoteErrSshAddressUnresponsive(String address);
-
-  /// No description provided for @remoteErrUsernamePassword.
-  ///
-  /// In zh, this message translates to:
-  /// **'用户名或密码不对'**
-  String get remoteErrUsernamePassword;
-
-  /// No description provided for @remoteErrPrivateKeyRejected.
-  ///
-  /// In zh, this message translates to:
-  /// **'服务器不接受这把私钥'**
-  String get remoteErrPrivateKeyRejected;
-
-  /// No description provided for @remoteAuthorizedKeysHelp.
-  ///
-  /// In zh, this message translates to:
-  /// **'确认公钥已加入 {username} 的 ~/.ssh/authorized_keys。\n{error}'**
-  String remoteAuthorizedKeysHelp(String username, String error);
-
-  /// No description provided for @remoteErrFingerprintUntrusted.
-  ///
-  /// In zh, this message translates to:
-  /// **'主机指纹未被信任'**
-  String get remoteErrFingerprintUntrusted;
-
-  /// No description provided for @remoteErrSshHandshakeTimeout.
-  ///
-  /// In zh, this message translates to:
-  /// **'SSH 握手超时'**
-  String get remoteErrSshHandshakeTimeout;
-
-  /// No description provided for @remoteErrSshInterrupted.
-  ///
-  /// In zh, this message translates to:
-  /// **'SSH 连接已中断'**
-  String get remoteErrSshInterrupted;
-
-  /// No description provided for @remoteErrSshConnection.
-  ///
-  /// In zh, this message translates to:
-  /// **'SSH 连接失败'**
-  String get remoteErrSshConnection;
-
-  /// No description provided for @remoteErrCommandTimeout.
-  ///
-  /// In zh, this message translates to:
-  /// **'远端命令超时'**
-  String get remoteErrCommandTimeout;
-
-  /// No description provided for @remoteHostedErrNetwork.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能连上分享服务，检查网络后重试'**
-  String get remoteHostedErrNetwork;
-
-  /// No description provided for @remoteHostedErrTooLarge.
-  ///
-  /// In zh, this message translates to:
-  /// **'对话太大，生成不了链接'**
-  String get remoteHostedErrTooLarge;
-
-  /// No description provided for @remoteHostedErrRateLimited.
-  ///
-  /// In zh, this message translates to:
-  /// **'分享太频繁，稍后再试'**
-  String get remoteHostedErrRateLimited;
-
-  /// No description provided for @remoteHostedErrCreate.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能生成链接'**
-  String get remoteHostedErrCreate;
-
-  /// No description provided for @remoteHostedErrUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'分享服务暂时不可用，稍后再试'**
-  String get remoteHostedErrUnavailable;
-
-  /// No description provided for @remoteHostedErrGone.
-  ///
-  /// In zh, this message translates to:
-  /// **'链接已过期或被删除'**
-  String get remoteHostedErrGone;
-
-  /// No description provided for @remoteHostedErrForbidden.
-  ///
-  /// In zh, this message translates to:
-  /// **'没有权限删除这个链接'**
-  String get remoteHostedErrForbidden;
-
-  /// No description provided for @remoteHostedErrBroken.
-  ///
-  /// In zh, this message translates to:
-  /// **'链接不完整或已损坏'**
-  String get remoteHostedErrBroken;
-
-  /// No description provided for @remoteChat.
-  ///
-  /// In zh, this message translates to:
-  /// **'对话'**
-  String get remoteChat;
-
-  /// No description provided for @remoteHostedTtlWeek.
-  ///
-  /// In zh, this message translates to:
-  /// **'7 天'**
-  String get remoteHostedTtlWeek;
-
-  /// No description provided for @remoteHostedTtlMonth.
-  ///
-  /// In zh, this message translates to:
-  /// **'30 天'**
-  String get remoteHostedTtlMonth;
-
-  /// No description provided for @remoteHostedTtlForever.
-  ///
-  /// In zh, this message translates to:
-  /// **'永久'**
-  String get remoteHostedTtlForever;
 
   /// No description provided for @remoteForumSignIn.
   ///
@@ -27301,731 +26479,11 @@ abstract class L10n {
   /// **'没有更多了'**
   String get remoteForumNoMore;
 
-  /// No description provided for @remoteHostKeyTrustTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'信任这台主机？'**
-  String get remoteHostKeyTrustTitle;
-
-  /// No description provided for @remoteHostKeyFirstConnection.
-  ///
-  /// In zh, this message translates to:
-  /// **'首次连接「{name}」（{address}），请核对指纹确认是你的主机。'**
-  String remoteHostKeyFirstConnection(String name, String address);
-
-  /// No description provided for @remoteHostKeyTrustConnect.
-  ///
-  /// In zh, this message translates to:
-  /// **'信任并连接'**
-  String get remoteHostKeyTrustConnect;
-
-  /// No description provided for @remoteHostKeyChangedTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'身份指纹变了'**
-  String get remoteHostKeyChangedTitle;
-
-  /// No description provided for @remoteRelayKeyChangedBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'「{name}」的身份密钥已变化。\n\n仅在确认主机重装过远程插件时继续，否则可能存在冒充风险。'**
-  String remoteRelayKeyChangedBody(String name);
-
-  /// No description provided for @remoteRelayKeyFirstBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'首次连接「{name}」，请核对指纹与主机远程插件上一致再继续。'**
-  String remoteRelayKeyFirstBody(String name);
-
-  /// No description provided for @remoteHostKeyChangeWarning.
-  ///
-  /// In zh, this message translates to:
-  /// **'之后指纹一旦变化，App 会拒绝连接。'**
-  String get remoteHostKeyChangeWarning;
-
-  /// No description provided for @remoteHostKeyTrustAgain.
-  ///
-  /// In zh, this message translates to:
-  /// **'重新信任'**
-  String get remoteHostKeyTrustAgain;
-
-  /// No description provided for @remoteHostKeyReading.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在读取主机指纹…'**
-  String get remoteHostKeyReading;
-
-  /// No description provided for @remoteHostSwitcherSemantics.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前主机：{name}，{status}。切换主机'**
-  String remoteHostSwitcherSemantics(String name, String status);
-
-  /// No description provided for @remoteSwitchHost.
-  ///
-  /// In zh, this message translates to:
-  /// **'切换主机'**
-  String get remoteSwitchHost;
-
-  /// No description provided for @remoteThisPhoneDsh.
-  ///
-  /// In zh, this message translates to:
-  /// **'这台手机上的 Deep⊙ne'**
-  String get remoteThisPhoneDsh;
-
-  /// No description provided for @remoteRemoteLabel.
-  ///
-  /// In zh, this message translates to:
-  /// **'远程'**
-  String get remoteRemoteLabel;
-
-  /// No description provided for @remoteRemotePlatform.
-  ///
-  /// In zh, this message translates to:
-  /// **'远程 · {platform}'**
-  String remoteRemotePlatform(String platform);
-
-  /// No description provided for @remoteRelaySwitchWarning.
-  ///
-  /// In zh, this message translates to:
-  /// **'Deep⊙ne Remote 一次只连一台主机，切换会断开上一台'**
-  String get remoteRelaySwitchWarning;
-
-  /// No description provided for @remoteConnectComputer.
-  ///
-  /// In zh, this message translates to:
-  /// **'连接电脑或服务器'**
-  String get remoteConnectComputer;
-
-  /// No description provided for @remoteManageHosts.
-  ///
-  /// In zh, this message translates to:
-  /// **'管理远程主机'**
-  String get remoteManageHosts;
-
-  /// No description provided for @remoteConnectionMethods.
-  ///
-  /// In zh, this message translates to:
-  /// **'通过 SSH 或 Deep⊙ne Remote'**
-  String get remoteConnectionMethods;
-
-  /// No description provided for @remoteRelayLoginRequired.
-  ///
-  /// In zh, this message translates to:
-  /// **'填写服务器地址、邮箱和密码'**
-  String get remoteRelayLoginRequired;
-
-  /// No description provided for @remoteErrSignIn.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能登录'**
-  String get remoteErrSignIn;
-
-  /// No description provided for @remoteSelfHostedServer.
-  ///
-  /// In zh, this message translates to:
-  /// **'自建服务器'**
-  String get remoteSelfHostedServer;
-
-  /// No description provided for @remoteSelfHostedSignInHelp.
-  ///
-  /// In zh, this message translates to:
-  /// **'填入服务器地址后，可直接用邮箱密码登录，或先切到该服务器再选其他登录方式。'**
-  String get remoteSelfHostedSignInHelp;
-
-  /// No description provided for @remoteUseServer.
-  ///
-  /// In zh, this message translates to:
-  /// **'使用此服务器'**
-  String get remoteUseServer;
-
-  /// No description provided for @remoteServerAddress.
-  ///
-  /// In zh, this message translates to:
-  /// **'服务器地址'**
-  String get remoteServerAddress;
-
-  /// No description provided for @remoteEmail.
-  ///
-  /// In zh, this message translates to:
-  /// **'邮箱'**
-  String get remoteEmail;
-
-  /// No description provided for @remotePassword.
-  ///
-  /// In zh, this message translates to:
-  /// **'密码'**
-  String get remotePassword;
-
-  /// No description provided for @remoteRestoreServer.
-  ///
-  /// In zh, this message translates to:
-  /// **'改回默认服务器 dsh.r2049.cn'**
-  String get remoteRestoreServer;
-
-  /// No description provided for @remoteConsole.
-  ///
-  /// In zh, this message translates to:
-  /// **'远程控制台'**
-  String get remoteConsole;
-
-  /// No description provided for @remoteHostsIntro.
-  ///
-  /// In zh, this message translates to:
-  /// **'在手机上接着用电脑或服务器上的 Deep⊙ne'**
-  String get remoteHostsIntro;
-
-  /// No description provided for @remoteSshHosts.
-  ///
-  /// In zh, this message translates to:
-  /// **'SSH 主机'**
-  String get remoteSshHosts;
-
-  /// No description provided for @remoteSshRequirements.
-  ///
-  /// In zh, this message translates to:
-  /// **'需要那台主机开着 SSH，并装好 Deep⊙ne'**
-  String get remoteSshRequirements;
-
-  /// No description provided for @remoteAddSshHost.
-  ///
-  /// In zh, this message translates to:
-  /// **'添加 SSH 主机'**
-  String get remoteAddSshHost;
-
-  /// No description provided for @remoteSshDirect.
-  ///
-  /// In zh, this message translates to:
-  /// **'不经过第三方服务器'**
-  String get remoteSshDirect;
-
-  /// No description provided for @remoteWebConsole.
-  ///
-  /// In zh, this message translates to:
-  /// **'远程控制台'**
-  String get remoteWebConsole;
-
-  /// No description provided for @remoteWebConsoleProvider.
-  ///
-  /// In zh, this message translates to:
-  /// **'dsh.r2049.cn · 第三方页面'**
-  String get remoteWebConsoleProvider;
-
-  /// No description provided for @remoteActiveHost.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在使用「{name}」'**
-  String remoteActiveHost(String name);
-
-  /// No description provided for @remoteSwitchToPhone.
-  ///
-  /// In zh, this message translates to:
-  /// **'切回本机'**
-  String get remoteSwitchToPhone;
-
-  /// No description provided for @remoteSignInAgain.
-  ///
-  /// In zh, this message translates to:
-  /// **'重新登录'**
-  String get remoteSignInAgain;
-
-  /// No description provided for @remoteHostSettings.
-  ///
-  /// In zh, this message translates to:
-  /// **'主机设置'**
-  String get remoteHostSettings;
-
-  /// No description provided for @remoteReconnect.
-  ///
-  /// In zh, this message translates to:
-  /// **'重新连接'**
-  String get remoteReconnect;
-
-  /// No description provided for @remoteReconnectingEllipsis.
-  ///
-  /// In zh, this message translates to:
-  /// **'重新连接中…'**
-  String get remoteReconnectingEllipsis;
-
-  /// No description provided for @remoteReconnectReason.
-  ///
-  /// In zh, this message translates to:
-  /// **'重新连接中 · {reason}'**
-  String remoteReconnectReason(String reason);
-
-  /// No description provided for @remoteConnectedEncrypted.
-  ///
-  /// In zh, this message translates to:
-  /// **'已连接 · 端到端加密'**
-  String get remoteConnectedEncrypted;
-
-  /// No description provided for @remoteConnectedVia.
-  ///
-  /// In zh, this message translates to:
-  /// **'已连接 · {path} · 端到端加密'**
-  String remoteConnectedVia(String path);
-
-  /// No description provided for @remotePathDirect.
-  ///
-  /// In zh, this message translates to:
-  /// **'直连'**
-  String get remotePathDirect;
-
-  /// No description provided for @remotePathTurn.
-  ///
-  /// In zh, this message translates to:
-  /// **'TURN'**
-  String get remotePathTurn;
-
-  /// No description provided for @remotePathRelay.
-  ///
-  /// In zh, this message translates to:
-  /// **'Relay 中继'**
-  String get remotePathRelay;
-
-  /// No description provided for @remoteConnectedSsh.
-  ///
-  /// In zh, this message translates to:
-  /// **'已连接 · SSH {address}'**
-  String remoteConnectedSsh(String address);
-
-  /// No description provided for @remoteErrRefreshHosts.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能刷新主机列表'**
-  String get remoteErrRefreshHosts;
-
-  /// No description provided for @remoteSwitchWarning.
-  ///
-  /// In zh, this message translates to:
-  /// **'一次只连一台主机，切换会断开上一台'**
-  String get remoteSwitchWarning;
-
-  /// No description provided for @remoteHostOfflineHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'「{name}」离线中，请在电脑上启动 Deep⊙ne 后重试'**
-  String remoteHostOfflineHint(String name);
-
-  /// No description provided for @remoteRefreshHosts.
-  ///
-  /// In zh, this message translates to:
-  /// **'刷新主机列表'**
-  String get remoteRefreshHosts;
-
-  /// No description provided for @remoteSignOut.
-  ///
-  /// In zh, this message translates to:
-  /// **'退出'**
-  String get remoteSignOut;
-
-  /// No description provided for @remoteErrHostsRetry.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能获取主机列表 · 轻点重试'**
-  String get remoteErrHostsRetry;
-
-  /// No description provided for @remoteNoHosts.
-  ///
-  /// In zh, this message translates to:
-  /// **'还没有主机'**
-  String get remoteNoHosts;
-
-  /// No description provided for @remoteRelaySetupHelp.
-  ///
-  /// In zh, this message translates to:
-  /// **'在主机的 Deep⊙ne 里装好远程插件并登录'**
-  String get remoteRelaySetupHelp;
-
-  /// No description provided for @remoteRelaySignOutTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'退出 Deep⊙ne Remote？'**
-  String get remoteRelaySignOutTitle;
-
-  /// No description provided for @remoteRelaySignOutBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'将从账号移除这台手机；主机上的 Deep⊙ne 和对话不受影响，随时可重登。'**
-  String get remoteRelaySignOutBody;
-
-  /// No description provided for @remoteRelaySignInTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'登录 Deep⊙ne Remote'**
-  String get remoteRelaySignInTitle;
-
-  /// No description provided for @remoteRelaySignInHelp.
-  ///
-  /// In zh, this message translates to:
-  /// **'无需配置网络，连接端到端加密'**
-  String get remoteRelaySignInHelp;
-
-  /// No description provided for @remoteBrowserSignIn.
-  ///
-  /// In zh, this message translates to:
-  /// **'在浏览器中登录'**
-  String get remoteBrowserSignIn;
-
-  /// No description provided for @remoteSignInWithProvider.
-  ///
-  /// In zh, this message translates to:
-  /// **'使用 {provider} 登录'**
-  String remoteSignInWithProvider(String provider);
-
-  /// No description provided for @remoteComingSoon.
-  ///
-  /// In zh, this message translates to:
-  /// **'即将接入'**
-  String get remoteComingSoon;
-
-  /// No description provided for @remoteSelfHostedEmailSignIn.
-  ///
-  /// In zh, this message translates to:
-  /// **'自建服务器 · 邮箱登录'**
-  String get remoteSelfHostedEmailSignIn;
-
-  /// No description provided for @remoteBrowserSignInPending.
-  ///
-  /// In zh, this message translates to:
-  /// **'在浏览器里完成登录…'**
-  String get remoteBrowserSignInPending;
-
-  /// No description provided for @remoteCopySignInLink.
-  ///
-  /// In zh, this message translates to:
-  /// **'复制登录链接'**
-  String get remoteCopySignInLink;
-
-  /// No description provided for @remoteSshAddressRequired.
-  ///
-  /// In zh, this message translates to:
-  /// **'填写主机地址（IP 或域名）'**
-  String get remoteSshAddressRequired;
-
-  /// No description provided for @remoteSshUsernameRequired.
-  ///
-  /// In zh, this message translates to:
-  /// **'填写登录用户名'**
-  String get remoteSshUsernameRequired;
-
-  /// No description provided for @remoteSshPasswordRequired.
-  ///
-  /// In zh, this message translates to:
-  /// **'填写 SSH 密码，或改用私钥'**
-  String get remoteSshPasswordRequired;
-
-  /// No description provided for @remoteSshKeyRequired.
-  ///
-  /// In zh, this message translates to:
-  /// **'粘贴私钥（以 -----BEGIN 开头的整段文本）'**
-  String get remoteSshKeyRequired;
-
-  /// No description provided for @remoteHostKeyResetTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'重置主机指纹？'**
-  String get remoteHostKeyResetTitle;
-
-  /// No description provided for @remoteHostKeyResetBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'仅在主机重装或更换后使用；下次连接将重新核对指纹。'**
-  String get remoteHostKeyResetBody;
-
-  /// No description provided for @remoteReset.
-  ///
-  /// In zh, this message translates to:
-  /// **'重置'**
-  String get remoteReset;
-
-  /// No description provided for @remoteDeleteHostTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'删除「{name}」？'**
-  String remoteDeleteHostTitle(String name);
-
-  /// No description provided for @remoteDeleteHostBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'将删除这台主机的配置及手机上保存的密码与私钥；主机上的 Deep⊙ne 和对话不受影响。'**
-  String get remoteDeleteHostBody;
-
-  /// No description provided for @remoteErrReadKey.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能读取：{error}'**
-  String remoteErrReadKey(String error);
-
-  /// No description provided for @remoteErrPublicKeyFile.
-  ///
-  /// In zh, this message translates to:
-  /// **'这不是私钥文件，请选不带 .pub 的那个（例如 id_ed25519）'**
-  String get remoteErrPublicKeyFile;
-
-  /// No description provided for @remotePrivateKeyImported.
-  ///
-  /// In zh, this message translates to:
-  /// **'已导入私钥，原文件可以删掉了'**
-  String get remotePrivateKeyImported;
-
-  /// No description provided for @remoteEditHost.
-  ///
-  /// In zh, this message translates to:
-  /// **'编辑主机'**
-  String get remoteEditHost;
-
-  /// No description provided for @remoteSshHostIntro.
-  ///
-  /// In zh, this message translates to:
-  /// **'连接你电脑或服务器上的 Deep⊙ne'**
-  String get remoteSshHostIntro;
-
-  /// No description provided for @remoteHostBasicInfo.
-  ///
-  /// In zh, this message translates to:
-  /// **'基本信息'**
-  String get remoteHostBasicInfo;
-
-  /// No description provided for @remoteHostNameHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'比如：电脑、家里的 Mac'**
-  String get remoteHostNameHint;
-
   /// No description provided for @remoteHost.
   ///
   /// In zh, this message translates to:
   /// **'主机'**
   String get remoteHost;
-
-  /// No description provided for @remoteHostAddressHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'192.168.1.20 或 example.com'**
-  String get remoteHostAddressHint;
-
-  /// No description provided for @remoteUsername.
-  ///
-  /// In zh, this message translates to:
-  /// **'用户名'**
-  String get remoteUsername;
-
-  /// No description provided for @remotePort.
-  ///
-  /// In zh, this message translates to:
-  /// **'端口'**
-  String get remotePort;
-
-  /// No description provided for @remoteAuthentication.
-  ///
-  /// In zh, this message translates to:
-  /// **'登录方式'**
-  String get remoteAuthentication;
-
-  /// No description provided for @remotePasswordStorageHelp.
-  ///
-  /// In zh, this message translates to:
-  /// **'只保存在这台手机上，由 Android Keystore 加密'**
-  String get remotePasswordStorageHelp;
-
-  /// No description provided for @remoteKeyStorageHelp.
-  ///
-  /// In zh, this message translates to:
-  /// **'只保存在这台手机上，由 Android Keystore 加密。支持 Ed25519、RSA、ECDSA'**
-  String get remoteKeyStorageHelp;
-
-  /// No description provided for @remotePasswordStorageHelpIos.
-  ///
-  /// In zh, this message translates to:
-  /// **'只保存在这台手机上，由系统钥匙串加密'**
-  String get remotePasswordStorageHelpIos;
-
-  /// No description provided for @remoteKeyStorageHelpIos.
-  ///
-  /// In zh, this message translates to:
-  /// **'只保存在这台手机上，由系统钥匙串加密。支持 Ed25519、RSA、ECDSA'**
-  String get remoteKeyStorageHelpIos;
-
-  /// No description provided for @remotePrivateKey.
-  ///
-  /// In zh, this message translates to:
-  /// **'私钥'**
-  String get remotePrivateKey;
-
-  /// No description provided for @remoteShow.
-  ///
-  /// In zh, this message translates to:
-  /// **'显示'**
-  String get remoteShow;
-
-  /// No description provided for @remoteImportKeyFile.
-  ///
-  /// In zh, this message translates to:
-  /// **'从文件导入'**
-  String get remoteImportKeyFile;
-
-  /// No description provided for @remotePrivateKeyPassword.
-  ///
-  /// In zh, this message translates to:
-  /// **'私钥密码（可选）'**
-  String get remotePrivateKeyPassword;
-
-  /// No description provided for @remoteStartCommand.
-  ///
-  /// In zh, this message translates to:
-  /// **'启动命令'**
-  String get remoteStartCommand;
-
-  /// No description provided for @remoteStartCommandHelp.
-  ///
-  /// In zh, this message translates to:
-  /// **'用 nvm 安装的可以填完整路径'**
-  String get remoteStartCommandHelp;
-
-  /// No description provided for @remoteWorkingDirectory.
-  ///
-  /// In zh, this message translates to:
-  /// **'工作目录（可选）'**
-  String get remoteWorkingDirectory;
-
-  /// No description provided for @remoteWorkingDirectoryHelp.
-  ///
-  /// In zh, this message translates to:
-  /// **'新对话默认在这里，支持 ~/'**
-  String get remoteWorkingDirectoryHelp;
-
-  /// No description provided for @remoteHostFingerprint.
-  ///
-  /// In zh, this message translates to:
-  /// **'主机指纹'**
-  String get remoteHostFingerprint;
-
-  /// No description provided for @remoteHostKeyNotConfirmed.
-  ///
-  /// In zh, this message translates to:
-  /// **'还没有确认'**
-  String get remoteHostKeyNotConfirmed;
-
-  /// No description provided for @remoteHostKeyFirstCheck.
-  ///
-  /// In zh, this message translates to:
-  /// **'首次连接时会请你核对指纹'**
-  String get remoteHostKeyFirstCheck;
-
-  /// No description provided for @remoteDeleteHost.
-  ///
-  /// In zh, this message translates to:
-  /// **'删除这台主机'**
-  String get remoteDeleteHost;
-
-  /// No description provided for @remoteTesting.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在测试'**
-  String get remoteTesting;
-
-  /// No description provided for @remoteTestConnection.
-  ///
-  /// In zh, this message translates to:
-  /// **'测试连接'**
-  String get remoteTestConnection;
-
-  /// No description provided for @remoteHostedUpdateRequired.
-  ///
-  /// In zh, this message translates to:
-  /// **'需要更新 App 才能打开'**
-  String get remoteHostedUpdateRequired;
-
-  /// No description provided for @remoteHostedCannotOpen.
-  ///
-  /// In zh, this message translates to:
-  /// **'这个链接无法打开'**
-  String get remoteHostedCannotOpen;
-
-  /// No description provided for @remoteOpening.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在打开…'**
-  String get remoteOpening;
-
-  /// No description provided for @remoteHostedNeverExpires.
-  ///
-  /// In zh, this message translates to:
-  /// **'永久有效'**
-  String get remoteHostedNeverExpires;
-
-  /// No description provided for @remoteHostedExpired.
-  ///
-  /// In zh, this message translates to:
-  /// **'已过期'**
-  String get remoteHostedExpired;
-
-  /// No description provided for @remoteHostedExpiresToday.
-  ///
-  /// In zh, this message translates to:
-  /// **'今天到期'**
-  String get remoteHostedExpiresToday;
-
-  /// No description provided for @remoteHostedExpiresTomorrow.
-  ///
-  /// In zh, this message translates to:
-  /// **'明天到期'**
-  String get remoteHostedExpiresTomorrow;
-
-  /// No description provided for @remoteHostedExpiresOn.
-  ///
-  /// In zh, this message translates to:
-  /// **'{date}到期'**
-  String remoteHostedExpiresOn(String date);
-
-  /// No description provided for @remoteHostedDeleteTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'删除这个链接？'**
-  String get remoteHostedDeleteTitle;
-
-  /// No description provided for @remoteHostedDeleteBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'「{title}」的链接会立即失效'**
-  String remoteHostedDeleteBody(String title);
-
-  /// No description provided for @remoteHostedLinkDeleted.
-  ///
-  /// In zh, this message translates to:
-  /// **'已删除链接'**
-  String get remoteHostedLinkDeleted;
-
-  /// No description provided for @remoteUndo.
-  ///
-  /// In zh, this message translates to:
-  /// **'撤销'**
-  String get remoteUndo;
-
-  /// No description provided for @remoteHostedMyLinks.
-  ///
-  /// In zh, this message translates to:
-  /// **'我的分享链接'**
-  String get remoteHostedMyLinks;
-
-  /// No description provided for @remoteHostedNoLinks.
-  ///
-  /// In zh, this message translates to:
-  /// **'还没有分享链接'**
-  String get remoteHostedNoLinks;
-
-  /// No description provided for @remoteHostedErrDeleteNetwork.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能删除，检查网络后重试'**
-  String get remoteHostedErrDeleteNetwork;
-
-  /// No description provided for @remoteHostedErrDelete.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能删除，稍后再试'**
-  String get remoteHostedErrDelete;
 
   /// No description provided for @remoteDirectoryPickerTitle.
   ///
@@ -28399,12 +26857,6 @@ abstract class L10n {
   /// **'{action}「{name}」'**
   String remoteDirectoryConfirmFolder(String action, String name);
 
-  /// No description provided for @remoteHostKeyMismatchDetail.
-  ///
-  /// In zh, this message translates to:
-  /// **'确认主机重装或更换后，可在主机设置中重置指纹。\n已记住：{saved}\n这次收到：{received}（{type}）'**
-  String remoteHostKeyMismatchDetail(String saved, String received, String type);
-
   /// No description provided for @remoteForumCompactReplies.
   ///
   /// In zh, this message translates to:
@@ -28423,18 +26875,6 @@ abstract class L10n {
   /// **'{year}年{month}月{day}日'**
   String remoteForumYearDate(int year, String month, int day);
 
-  /// No description provided for @remoteHostedMonthDate.
-  ///
-  /// In zh, this message translates to:
-  /// **'{month} 月 {day} 日'**
-  String remoteHostedMonthDate(String month, int day);
-
-  /// No description provided for @remoteHostedYearDate.
-  ///
-  /// In zh, this message translates to:
-  /// **'{year} 年 {month} 月 {day} 日'**
-  String remoteHostedYearDate(int year, String month, int day);
-
   /// No description provided for @remoteForumTenThousands.
   ///
   /// In zh, this message translates to:
@@ -28446,600 +26886,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'，'**
   String get remoteForumSemanticsSeparator;
-
-  /// No description provided for @remoteHostKeyVerifyCommand.
-  ///
-  /// In zh, this message translates to:
-  /// **'在主机运行 {command} 可核对同一指纹。此后指纹若有变化，App 会拒绝连接。'**
-  String remoteHostKeyVerifyCommand(String command);
-
-  /// No description provided for @remoteSshInstallCommand.
-  ///
-  /// In zh, this message translates to:
-  /// **'还没装 Deep⊙ne？在主机上运行 {command}'**
-  String remoteSshInstallCommand(String command);
-
-  /// Under the DSH Remote card; project is the upstream GitHub project (liguobao/ds-harness-remote), drawn as a link.
-  ///
-  /// In zh, this message translates to:
-  /// **'服务由 {project} 提供'**
-  String remoteRelayProvider(String project);
-
-  /// No description provided for @remoteRelayProviderServer.
-  ///
-  /// In zh, this message translates to:
-  /// **'服务由 {project} 提供 · 当前服务器 {server}'**
-  String remoteRelayProviderServer(String project, String server);
-
-  /// No description provided for @remoteQuotedHostName.
-  ///
-  /// In zh, this message translates to:
-  /// **'「{name}」'**
-  String remoteQuotedHostName(String name);
-
-  /// No description provided for @remoteErrorDetail.
-  ///
-  /// In zh, this message translates to:
-  /// **'{message}（{detail}）'**
-  String remoteErrorDetail(String message, String detail);
-
-  /// No description provided for @remotePathLan.
-  ///
-  /// In zh, this message translates to:
-  /// **'LAN 局域网'**
-  String get remotePathLan;
-
-  /// No description provided for @remotePathP2p.
-  ///
-  /// In zh, this message translates to:
-  /// **'P2P 点对点'**
-  String get remotePathP2p;
-
-  /// No description provided for @remoteNetworkDetails.
-  ///
-  /// In zh, this message translates to:
-  /// **'网络详情'**
-  String get remoteNetworkDetails;
-
-  /// No description provided for @remoteNetworkAutomatic.
-  ///
-  /// In zh, this message translates to:
-  /// **'自动依次尝试 LAN → P2P → TURN → Relay，连接全程端到端加密。'**
-  String get remoteNetworkAutomatic;
-
-  /// No description provided for @remoteNetworkCurrentPath.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前路径'**
-  String get remoteNetworkCurrentPath;
-
-  /// No description provided for @remoteNetworkConnectDuration.
-  ///
-  /// In zh, this message translates to:
-  /// **'连接耗时'**
-  String get remoteNetworkConnectDuration;
-
-  /// No description provided for @remoteNetworkRoundTripTime.
-  ///
-  /// In zh, this message translates to:
-  /// **'往返延迟（RTT）'**
-  String get remoteNetworkRoundTripTime;
-
-  /// No description provided for @remoteNetworkUnmeasured.
-  ///
-  /// In zh, this message translates to:
-  /// **'未测量'**
-  String get remoteNetworkUnmeasured;
-
-  /// No description provided for @remoteNetworkUnknownPath.
-  ///
-  /// In zh, this message translates to:
-  /// **'尚未确认'**
-  String get remoteNetworkUnknownPath;
-
-  /// No description provided for @remoteNetworkMilliseconds.
-  ///
-  /// In zh, this message translates to:
-  /// **'{value} 毫秒'**
-  String remoteNetworkMilliseconds(int value);
-
-  /// No description provided for @remoteNetworkMeasure.
-  ///
-  /// In zh, this message translates to:
-  /// **'刷新网络信息 / 测量延迟'**
-  String get remoteNetworkMeasure;
-
-  /// No description provided for @remoteNetworkMeasuring.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在测量…'**
-  String get remoteNetworkMeasuring;
-
-  /// No description provided for @remoteNetworkMeasureFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'暂时无法测量，可以稍后重试'**
-  String get remoteNetworkMeasureFailed;
-
-  /// No description provided for @remoteNetworkDisconnected.
-  ///
-  /// In zh, this message translates to:
-  /// **'连接已断开，重新连接后可测量'**
-  String get remoteNetworkDisconnected;
-
-  /// No description provided for @remoteNetworkFallback.
-  ///
-  /// In zh, this message translates to:
-  /// **'回落原因'**
-  String get remoteNetworkFallback;
-
-  /// No description provided for @remoteNetworkFallbackUnknown.
-  ///
-  /// In zh, this message translates to:
-  /// **'直连未成功，已自动切到可用路径'**
-  String get remoteNetworkFallbackUnknown;
-
-  /// No description provided for @remoteNetworkFallbackWebrtcUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'设备暂不支持 WebRTC，已使用 Relay 中继'**
-  String get remoteNetworkFallbackWebrtcUnavailable;
-
-  /// No description provided for @remoteNetworkFallbackDirectFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'LAN / P2P 直连失败，已尝试备用路径'**
-  String get remoteNetworkFallbackDirectFailed;
-
-  /// No description provided for @remoteNetworkFallbackDirectTimeout.
-  ///
-  /// In zh, this message translates to:
-  /// **'LAN / P2P 直连超时，已尝试备用路径'**
-  String get remoteNetworkFallbackDirectTimeout;
-
-  /// No description provided for @remoteNetworkFallbackDirectRecentlyFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'近期直连失败，本次先走可用中继'**
-  String get remoteNetworkFallbackDirectRecentlyFailed;
-
-  /// No description provided for @remoteNetworkFallbackTurnUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'TURN 服务暂不可用，已使用 Relay 中继'**
-  String get remoteNetworkFallbackTurnUnavailable;
-
-  /// No description provided for @remoteNetworkFallbackTurnFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'TURN 未能连接，已使用 Relay 中继'**
-  String get remoteNetworkFallbackTurnFailed;
-
-  /// No description provided for @remoteNetworkFallbackTurnTimeout.
-  ///
-  /// In zh, this message translates to:
-  /// **'TURN 连接超时，已使用 Relay 中继'**
-  String get remoteNetworkFallbackTurnTimeout;
-
-  /// No description provided for @remoteNetworkFallbackPathUnverified.
-  ///
-  /// In zh, this message translates to:
-  /// **'尚未确认 WebRTC 路径类型'**
-  String get remoteNetworkFallbackPathUnverified;
-
-  /// No description provided for @remoteNetworkSnapshotHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'显示上次检测的路径与延迟，刷新可重测'**
-  String get remoteNetworkSnapshotHint;
-
-  /// No description provided for @remoteNetworkObservedAt.
-  ///
-  /// In zh, this message translates to:
-  /// **'最近观测'**
-  String get remoteNetworkObservedAt;
-
-  /// No description provided for @remoteHostedLoadFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'读不到已保存的分享链接，请重试'**
-  String get remoteHostedLoadFailed;
-
-  /// No description provided for @remoteHostedSaveFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'分享链接改动未保存，请重试'**
-  String get remoteHostedSaveFailed;
-
-  /// No description provided for @remoteHostedDeleteSaveFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'删除未生效，链接依然有效，请重试'**
-  String get remoteHostedDeleteSaveFailed;
-
-  /// No description provided for @remoteHostedUndoUnsaved.
-  ///
-  /// In zh, this message translates to:
-  /// **'本次删除已取消，但撤销未保存，重启后可能继续删除。请到「我的分享链接」重试保存。'**
-  String get remoteHostedUndoUnsaved;
-
-  /// No description provided for @remoteHostedUndoFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'无法恢复分享，删除可能已启动，请查看「我的分享链接」。'**
-  String get remoteHostedUndoFailed;
-
-  /// No description provided for @remoteHostedCreatedUnsaved.
-  ///
-  /// In zh, this message translates to:
-  /// **'链接已生成可用，但未存入本机。请先保存好链接，并到「我的分享链接」重试保存。'**
-  String get remoteHostedCreatedUnsaved;
-
-  /// No description provided for @remoteHostedStopFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能停止分享，链接依然有效，请重试'**
-  String get remoteHostedStopFailed;
-
-  /// No description provided for @remoteNetworkLocalIpVersion.
-  ///
-  /// In zh, this message translates to:
-  /// **'手机 ICE IP 版本'**
-  String get remoteNetworkLocalIpVersion;
-
-  /// No description provided for @remoteNetworkRemoteIpVersion.
-  ///
-  /// In zh, this message translates to:
-  /// **'主机 ICE IP 版本'**
-  String get remoteNetworkRemoteIpVersion;
-
-  /// No description provided for @remoteNetworkIceProtocol.
-  ///
-  /// In zh, this message translates to:
-  /// **'ICE 协议'**
-  String get remoteNetworkIceProtocol;
-
-  /// No description provided for @remoteCompactHistory.
-  ///
-  /// In zh, this message translates to:
-  /// **'精简历史'**
-  String get remoteCompactHistory;
-
-  /// No description provided for @remoteErrHistoryModeChanged.
-  ///
-  /// In zh, this message translates to:
-  /// **'主机不再支持精简历史。请切到别的主机再切回，或重启 App 重新加载'**
-  String get remoteErrHistoryModeChanged;
-
-  /// No description provided for @remoteCompactHistoryHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'精简历史消息里的工具详情，实时回复和审批不受影响。\n\n切换主机或重启 App 后生效；旧版主机仍传完整历史。'**
-  String get remoteCompactHistoryHint;
-
-  /// No description provided for @searchKwRemoteCompactHistory.
-  ///
-  /// In zh, this message translates to:
-  /// **'精简 简洁 历史 工具 传输 流量 远程 compact slim lite'**
-  String get searchKwRemoteCompactHistory;
-
-  /// No description provided for @remotePairEntry.
-  ///
-  /// In zh, this message translates to:
-  /// **'扫码配对电脑'**
-  String get remotePairEntry;
-
-  /// No description provided for @remotePairEntryHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'扫电脑上 Remote 插件的二维码，免注册 Remote 账号（需先登录 Deep⊙ne）'**
-  String get remotePairEntryHint;
-
-  /// No description provided for @remotePairAddComputer.
-  ///
-  /// In zh, this message translates to:
-  /// **'扫码添加电脑'**
-  String get remotePairAddComputer;
-
-  /// No description provided for @remotePairTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'扫码配对电脑'**
-  String get remotePairTitle;
-
-  /// No description provided for @remotePairSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'免注册 Remote 账号，不传 Deep⊙ne 密码或登录凭据'**
-  String get remotePairSubtitle;
-
-  /// No description provided for @remotePairNeedsDeepSeek.
-  ///
-  /// In zh, this message translates to:
-  /// **'先登录 Deep⊙ne 账号'**
-  String get remotePairNeedsDeepSeek;
-
-  /// No description provided for @remotePairNeedsDeepSeekBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'请先登录 Deep⊙ne 账号。\n\n配对只附带账号 ID 来标记这台手机，不传密码、Cookie 或 Token。'**
-  String get remotePairNeedsDeepSeekBody;
-
-  /// No description provided for @remotePairScanHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'对准电脑 Remote 插件上的配对二维码'**
-  String get remotePairScanHint;
-
-  /// No description provided for @remotePairPasteLink.
-  ///
-  /// In zh, this message translates to:
-  /// **'粘贴配对链接'**
-  String get remotePairPasteLink;
-
-  /// No description provided for @remotePairPasteEmpty.
-  ///
-  /// In zh, this message translates to:
-  /// **'剪贴板里没有配对链接'**
-  String get remotePairPasteEmpty;
-
-  /// No description provided for @remotePairScannerFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'扫码器不可用，可以粘贴配对链接继续'**
-  String get remotePairScannerFailed;
-
-  /// No description provided for @remotePairFromImage.
-  ///
-  /// In zh, this message translates to:
-  /// **'从相册识别'**
-  String get remotePairFromImage;
-
-  /// No description provided for @remotePairImageNoCode.
-  ///
-  /// In zh, this message translates to:
-  /// **'这张图里没找到二维码'**
-  String get remotePairImageNoCode;
-
-  /// No description provided for @remotePairCameraDenied.
-  ///
-  /// In zh, this message translates to:
-  /// **'没有相机权限。请在系统设置开启，或改用「从相册识别」「粘贴配对链接」'**
-  String get remotePairCameraDenied;
-
-  /// No description provided for @remotePairCameraFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'相机打不开，请改用「从相册识别」或「粘贴配对链接」'**
-  String get remotePairCameraFailed;
-
-  /// No description provided for @remotePairSystemScan.
-  ///
-  /// In zh, this message translates to:
-  /// **'扫码'**
-  String get remotePairSystemScan;
-
-  /// No description provided for @remotePairSystemScanHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'用系统扫码，也支持从相册选截图'**
-  String get remotePairSystemScanHint;
-
-  /// No description provided for @remotePairReading.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在读取配对信息…'**
-  String get remotePairReading;
-
-  /// No description provided for @remotePairConfirmTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'要连接这台电脑吗？'**
-  String get remotePairConfirmTitle;
-
-  /// No description provided for @remotePairComputer.
-  ///
-  /// In zh, this message translates to:
-  /// **'电脑'**
-  String get remotePairComputer;
-
-  /// No description provided for @remotePairServer.
-  ///
-  /// In zh, this message translates to:
-  /// **'服务器'**
-  String get remotePairServer;
-
-  /// No description provided for @remotePairFingerprint.
-  ///
-  /// In zh, this message translates to:
-  /// **'电脑指纹'**
-  String get remotePairFingerprint;
-
-  /// No description provided for @remotePairFingerprintHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'请核对与电脑 Remote 插件上的指纹一致后再继续'**
-  String get remotePairFingerprintHint;
-
-  /// No description provided for @remotePairConfirm.
-  ///
-  /// In zh, this message translates to:
-  /// **'是这台电脑，开始配对'**
-  String get remotePairConfirm;
-
-  /// No description provided for @remotePairNotThis.
-  ///
-  /// In zh, this message translates to:
-  /// **'不是这台，重新扫'**
-  String get remotePairNotThis;
-
-  /// No description provided for @remotePairClaiming.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在生成验证码…'**
-  String get remotePairClaiming;
-
-  /// No description provided for @remotePairCodeTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'在电脑上输入这 8 位验证码'**
-  String get remotePairCodeTitle;
-
-  /// No description provided for @remotePairCodeSemantics.
-  ///
-  /// In zh, this message translates to:
-  /// **'验证码 {digits}'**
-  String remotePairCodeSemantics(String digits);
-
-  /// No description provided for @remotePairCodeHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'在电脑 Remote 插件输入后点「确认绑定」，手机这边等着就行'**
-  String get remotePairCodeHint;
-
-  /// No description provided for @remotePairOneAttempt.
-  ///
-  /// In zh, this message translates to:
-  /// **'仅一次机会：输错即作废，需在电脑重新生成二维码再扫'**
-  String get remotePairOneAttempt;
-
-  /// No description provided for @remotePairWaiting.
-  ///
-  /// In zh, this message translates to:
-  /// **'等电脑确认 · 剩余 {countdown}'**
-  String remotePairWaiting(String countdown);
-
-  /// No description provided for @remotePairApproved.
-  ///
-  /// In zh, this message translates to:
-  /// **'电脑已确认，正在完成绑定…'**
-  String get remotePairApproved;
-
-  /// No description provided for @remotePairCodeExpired.
-  ///
-  /// In zh, this message translates to:
-  /// **'验证码已过期，请在电脑上重新生成二维码'**
-  String get remotePairCodeExpired;
-
-  /// No description provided for @remotePairConnecting.
-  ///
-  /// In zh, this message translates to:
-  /// **'配对完成，正在连接 {name}…'**
-  String remotePairConnecting(String name);
-
-  /// No description provided for @remotePairFailedTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能配对'**
-  String get remotePairFailedTitle;
-
-  /// No description provided for @remotePairOtherServerBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'二维码来自 {server}，与当前 Remote 服务器不同。\n\n要切过去继续配对吗？两边登录各自保留。'**
-  String remotePairOtherServerBody(String server);
-
-  /// No description provided for @remotePairSwitchServer.
-  ///
-  /// In zh, this message translates to:
-  /// **'切换服务器并继续'**
-  String get remotePairSwitchServer;
-
-  /// No description provided for @remotePairScanAgain.
-  ///
-  /// In zh, this message translates to:
-  /// **'重新扫码'**
-  String get remotePairScanAgain;
-
-  /// No description provided for @remotePairErrInvalidCode.
-  ///
-  /// In zh, this message translates to:
-  /// **'这不是 Deep⊙ne 的配对二维码'**
-  String get remotePairErrInvalidCode;
-
-  /// No description provided for @remotePairErrOtherServer.
-  ///
-  /// In zh, this message translates to:
-  /// **'这个二维码来自另一个 Remote 服务器'**
-  String get remotePairErrOtherServer;
-
-  /// No description provided for @remotePairErrUnsupported.
-  ///
-  /// In zh, this message translates to:
-  /// **'这个 Remote 服务器还不支持扫码配对'**
-  String get remotePairErrUnsupported;
-
-  /// No description provided for @remotePairErrExpired.
-  ///
-  /// In zh, this message translates to:
-  /// **'二维码已过期或已使用，请在电脑重新生成'**
-  String get remotePairErrExpired;
-
-  /// No description provided for @remotePairErrCodeRejected.
-  ///
-  /// In zh, this message translates to:
-  /// **'验证码输错，本次配对已作废。请在电脑重新生成二维码再扫'**
-  String get remotePairErrCodeRejected;
-
-  /// No description provided for @remotePairErrCancelled.
-  ///
-  /// In zh, this message translates to:
-  /// **'配对已取消'**
-  String get remotePairErrCancelled;
-
-  /// No description provided for @remotePairErrAccountConflict.
-  ///
-  /// In zh, this message translates to:
-  /// **'手机已登录另一个 Remote 账号，与这台电脑不一致。\n\n原有登录会保留；如需换绑，请先退出当前 Remote 账号。'**
-  String get remotePairErrAccountConflict;
-
-  /// No description provided for @remotePairErrIdentity.
-  ///
-  /// In zh, this message translates to:
-  /// **'设备校验不一致，配对已停止。请在电脑重新生成二维码'**
-  String get remotePairErrIdentity;
-
-  /// No description provided for @remotePairErrHostLimit.
-  ///
-  /// In zh, this message translates to:
-  /// **'该账号绑定的电脑数量已达上限'**
-  String get remotePairErrHostLimit;
-
-  /// No description provided for @remotePairErrNetwork.
-  ///
-  /// In zh, this message translates to:
-  /// **'连不上 Remote 服务器，检查网络后重试'**
-  String get remotePairErrNetwork;
-
-  /// No description provided for @remotePairErrFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'配对没有完成，请重新扫码'**
-  String get remotePairErrFailed;
-
-  /// No description provided for @remotePairSwitchFailedTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'已和 {name} 配对'**
-  String remotePairSwitchFailedTitle(String name);
-
-  /// No description provided for @remotePairSwitchFailedBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'但没能切过去。请重试，或在「远程主机」里手动点选'**
-  String get remotePairSwitchFailedBody;
-
-  /// No description provided for @remotePairDone.
-  ///
-  /// In zh, this message translates to:
-  /// **'完成'**
-  String get remotePairDone;
-
-  /// No description provided for @remotePairErrPinSave.
-  ///
-  /// In zh, this message translates to:
-  /// **'已配对，但电脑指纹保存失败。请在电脑重新生成二维码再扫一次'**
-  String get remotePairErrPinSave;
 
   /// No description provided for @stateWorkspaceFilesHint.
   ///
@@ -29074,98 +26920,14 @@ abstract class L10n {
   /// No description provided for @stateRemoteUploadUnsupported.
   ///
   /// In zh, this message translates to:
-  /// **'这台主机不支持文件上传，请更新主机上的 Remote 插件后重连'**
+  /// **'这台主机不支持文件上传，请更新后重连'**
   String get stateRemoteUploadUnsupported;
 
   /// No description provided for @stateRemoteUploadTooLarge.
   ///
   /// In zh, this message translates to:
-  /// **'文件超过远程上传协议的大小上限'**
+  /// **'文件超过上传大小上限'**
   String get stateRemoteUploadTooLarge;
-
-  /// No description provided for @remoteWebTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'Deep⊙ne Web'**
-  String get remoteWebTitle;
-
-  /// No description provided for @remoteWebOpening.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在打开 Deep⊙ne Web…'**
-  String get remoteWebOpening;
-
-  /// No description provided for @remoteWebFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'没能打开 Deep⊙ne Web'**
-  String get remoteWebFailed;
-
-  /// No description provided for @remoteWebRefresh.
-  ///
-  /// In zh, this message translates to:
-  /// **'刷新首页'**
-  String get remoteWebRefresh;
-
-  /// No description provided for @remoteWebBusy.
-  ///
-  /// In zh, this message translates to:
-  /// **'人太多了，请稍后重试'**
-  String get remoteWebBusy;
-
-  /// No description provided for @remoteWebPairingRequired.
-  ///
-  /// In zh, this message translates to:
-  /// **'连接授权失效，请重新连接或配对主机。'**
-  String get remoteWebPairingRequired;
-
-  /// No description provided for @remoteWebHostNotReady.
-  ///
-  /// In zh, this message translates to:
-  /// **'主机网页版尚未就绪。请启动 Deep⊙ne Web，并将 Remote 插件更新到 0.6.6 或更新版本。'**
-  String get remoteWebHostNotReady;
-
-  /// No description provided for @remoteWebReconnect.
-  ///
-  /// In zh, this message translates to:
-  /// **'连接已断开，请重新连接主机后再打开。'**
-  String get remoteWebReconnect;
-
-  /// No description provided for @remoteWebUnsafeUrl.
-  ///
-  /// In zh, this message translates to:
-  /// **'网页地址无法验证，已停止打开。请检查主机配置。'**
-  String get remoteWebUnsafeUrl;
-
-  /// No description provided for @remoteWebExchangeRejected.
-  ///
-  /// In zh, this message translates to:
-  /// **'访问验证没有通过，请重试。'**
-  String get remoteWebExchangeRejected;
-
-  /// No description provided for @remoteWebSessionExpired.
-  ///
-  /// In zh, this message translates to:
-  /// **'网页连接已过期，请重试。'**
-  String get remoteWebSessionExpired;
-
-  /// No description provided for @remoteWebPlatformUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前平台暂不支持此网页入口。请使用原生远程界面。'**
-  String get remoteWebPlatformUnavailable;
-
-  /// No description provided for @remoteWebTryAgain.
-  ///
-  /// In zh, this message translates to:
-  /// **'暂时无法打开网页，请检查主机连接后重试。'**
-  String get remoteWebTryAgain;
-
-  /// No description provided for @remoteWebUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'暂时无法打开，请稍后重试'**
-  String get remoteWebUnavailable;
 
   /// No description provided for @riskDontShowAgain.
   ///
@@ -29548,7 +27310,7 @@ abstract class L10n {
   /// No description provided for @searchKwWebSearch.
   ///
   /// In zh, this message translates to:
-  /// **'搜索,上网,联网,API Key'**
+  /// **'搜索,上网,联网'**
   String get searchKwWebSearch;
 
   /// No description provided for @searchKwPluginInventory.
@@ -29572,14 +27334,8 @@ abstract class L10n {
   /// No description provided for @searchKwAccount.
   ///
   /// In zh, this message translates to:
-  /// **'账号,余额,充值,登录,退出登录,API Key,用量,DeepSeek'**
+  /// **'账号,余额,充值,登录,退出登录,用量,DeepSeek'**
   String get searchKwAccount;
-
-  /// No description provided for @searchKwRemote.
-  ///
-  /// In zh, this message translates to:
-  /// **'远程,SSH,电脑,服务器,Deep⊙ne Remote,连接电脑'**
-  String get searchKwRemote;
 
   /// No description provided for @searchKwPermission.
   ///
@@ -29893,18 +27649,6 @@ abstract class L10n {
   /// **'隐私,日志,上传日志,对话日志'**
   String get searchKwChatLogUpload;
 
-  /// No description provided for @searchKwAddSshHost.
-  ///
-  /// In zh, this message translates to:
-  /// **'SSH,添加主机,连接电脑'**
-  String get searchKwAddSshHost;
-
-  /// No description provided for @searchKwRemoteAutoConnect.
-  ///
-  /// In zh, this message translates to:
-  /// **'自动连接,启动时连接'**
-  String get searchKwRemoteAutoConnect;
-
   /// No description provided for @searchKwPermissionCurrent.
   ///
   /// In zh, this message translates to:
@@ -30030,174 +27774,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'宠物,小鲸,桌宠,悬浮,鲸鱼'**
   String get searchKwPets;
-
-  /// No description provided for @backupRecordFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'本地没存下恢复记录。请记好上面的对话 ID，先去目标主机核对，别重复导入。'**
-  String get backupRecordFailed;
-
-  /// No description provided for @backupSearchKeywords.
-  ///
-  /// In zh, this message translates to:
-  /// **'备份,恢复,迁移,复制对话,同步,backup,restore'**
-  String get backupSearchKeywords;
-
-  /// No description provided for @backupTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'对话备份'**
-  String get backupTitle;
-
-  /// No description provided for @backupHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'把对话存到手机，换台主机也能恢复到已有工作区。恢复时会新建对话，不含附件、源码和关联关系。'**
-  String get backupHint;
-
-  /// No description provided for @backupCancelled.
-  ///
-  /// In zh, this message translates to:
-  /// **'已取消，此前存好的备份照常可用。'**
-  String get backupCancelled;
-
-  /// No description provided for @backupUnknown.
-  ///
-  /// In zh, this message translates to:
-  /// **'恢复结果未知，不会自动重导。请连回目标主机查询，或直接去目标端确认。'**
-  String get backupUnknown;
-
-  /// No description provided for @backupFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'操作失败（{code}），请检查网络和存储空间后重试。'**
-  String backupFailed(String code);
-
-  /// No description provided for @backupSaved.
-  ///
-  /// In zh, this message translates to:
-  /// **'已保存 {count} 条备份。'**
-  String backupSaved(int count);
-
-  /// No description provided for @backupSavedCloseFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'已存好 {count} 条备份。源主机导出会话未及时关闭，断线或闲置后会自动释放。'**
-  String backupSavedCloseFailed(int count);
-
-  /// No description provided for @backupRestoreConfirm.
-  ///
-  /// In zh, this message translates to:
-  /// **'把「{title}」恢复到「{workspace}」？将新建对话，不会覆盖原有记录。'**
-  String backupRestoreConfirm(String title, String workspace);
-
-  /// No description provided for @backupRestored.
-  ///
-  /// In zh, this message translates to:
-  /// **'已恢复，新对话：{id}'**
-  String backupRestored(String id);
-
-  /// No description provided for @backupRestoredDetached.
-  ///
-  /// In zh, this message translates to:
-  /// **'历史已恢复，但未挂进工作区（ID：{id}）。请直接去目标端找，别重复导入。'**
-  String backupRestoredDetached(String id);
-
-  /// No description provided for @backupOriginalDevice.
-  ///
-  /// In zh, this message translates to:
-  /// **'请用原来的 Remote 设备身份连回目标主机再查询。'**
-  String get backupOriginalDevice;
-
-  /// No description provided for @backupStorageFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'读取备份失败，请检查存储和系统密钥。原有备份完好，不会被清空。'**
-  String get backupStorageFailed;
-
-  /// No description provided for @backupConnectHost.
-  ///
-  /// In zh, this message translates to:
-  /// **'连上已配对的 Remote 主机就能备份或恢复。'**
-  String get backupConnectHost;
-
-  /// No description provided for @backupNoWorkspace.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在拉取工作区…如果还没有，先在主机上建一个。'**
-  String get backupNoWorkspace;
-
-  /// No description provided for @backupWorkspace.
-  ///
-  /// In zh, this message translates to:
-  /// **'整个工作区'**
-  String get backupWorkspace;
-
-  /// No description provided for @backupToPhone.
-  ///
-  /// In zh, this message translates to:
-  /// **'备份到手机'**
-  String get backupToPhone;
-
-  /// No description provided for @backupExportUnsupported.
-  ///
-  /// In zh, this message translates to:
-  /// **'这台主机暂不支持导出，请先更新它的 Remote 插件。'**
-  String get backupExportUnsupported;
-
-  /// No description provided for @backupImportUnsupported.
-  ///
-  /// In zh, this message translates to:
-  /// **'这台主机暂不支持恢复，请先更新它的 Remote 插件。'**
-  String get backupImportUnsupported;
-
-  /// No description provided for @backupPending.
-  ///
-  /// In zh, this message translates to:
-  /// **'待核对的恢复'**
-  String get backupPending;
-
-  /// No description provided for @backupCheck.
-  ///
-  /// In zh, this message translates to:
-  /// **'查询'**
-  String get backupCheck;
-
-  /// No description provided for @backupAcknowledge.
-  ///
-  /// In zh, this message translates to:
-  /// **'已在目标端核对'**
-  String get backupAcknowledge;
-
-  /// No description provided for @backupAcknowledgeConfirm.
-  ///
-  /// In zh, this message translates to:
-  /// **'确认已经在目标端核对好了？清掉这条待确认记录后可以再手动导入，但可能产生重复对话。'**
-  String get backupAcknowledgeConfirm;
-
-  /// No description provided for @backupOnPhone.
-  ///
-  /// In zh, this message translates to:
-  /// **'手机上的备份'**
-  String get backupOnPhone;
-
-  /// No description provided for @backupEmpty.
-  ///
-  /// In zh, this message translates to:
-  /// **'这里空空的，还没有备份。备份只存在这台手机上，卸载 App 会一起丢掉。'**
-  String get backupEmpty;
-
-  /// No description provided for @backupRestore.
-  ///
-  /// In zh, this message translates to:
-  /// **'恢复到当前工作区'**
-  String get backupRestore;
-
-  /// No description provided for @backupDeleteConfirm.
-  ///
-  /// In zh, this message translates to:
-  /// **'删掉手机上这条备份及恢复记录？主机上的原对话不会受影响。'**
-  String get backupDeleteConfirm;
 
   /// No description provided for @shellDeletePermanently.
   ///
@@ -30538,7 +28114,7 @@ abstract class L10n {
   /// No description provided for @shellUsageTermsBody.
   ///
   /// In zh, this message translates to:
-  /// **'Deep⊙ne 是基于 DeepSeek Harness 的非官方开源应用（AGPL-3.0）。你所选的模型、远程主机和插件适用各自条款。'**
+  /// **'Deep⊙ne 是基于 DeepSeek Harness 的非官方开源应用（AGPL-3.0）。你所选的模型和插件适用各自条款。'**
   String get shellUsageTermsBody;
 
   /// No description provided for @shellUsageDisclaimerTitle.
@@ -30562,7 +28138,7 @@ abstract class L10n {
   /// No description provided for @shellUsagePrivacyBody.
   ///
   /// In zh, this message translates to:
-  /// **'引擎跑在本机不代表模型离线。云模型、远程主机和第三方插件可能由对应服务处理数据；开启读屏等功能后，相关内容也可能发给当前模型。'**
+  /// **'引擎跑在本机不代表模型离线。云模型和第三方插件可能由对应服务处理数据；开启读屏等功能后，相关内容也可能发给当前模型。'**
   String get shellUsagePrivacyBody;
 
   /// No description provided for @shellUsagePrivacyStats.
@@ -31108,7 +28684,7 @@ abstract class L10n {
   /// No description provided for @shellCurrentHostLabel.
   ///
   /// In zh, this message translates to:
-  /// **'当前主机：{name}，{view}。切换主机'**
+  /// **'当前主机：{name}，{view}'**
   String shellCurrentHostLabel(String name, String view);
 
   /// No description provided for @shellChatGone.
@@ -32392,7 +29968,7 @@ abstract class L10n {
   /// No description provided for @stateUpdateRuntimeOrKey.
   ///
   /// In zh, this message translates to:
-  /// **'更新运行环境，或改用 API Key'**
+  /// **'更新运行环境后重试'**
   String get stateUpdateRuntimeOrKey;
 
   /// No description provided for @stateEngineDisconnected.
@@ -33223,12 +30799,6 @@ abstract class L10n {
   /// **'目标状态已变化'**
   String get stateGoalStateChanged;
 
-  /// No description provided for @stateSshHost.
-  ///
-  /// In zh, this message translates to:
-  /// **'SSH 主机'**
-  String get stateSshHost;
-
   /// No description provided for @stateHostBrowserFailed.
   ///
   /// In zh, this message translates to:
@@ -33514,13 +31084,13 @@ abstract class L10n {
   /// No description provided for @statePluginRemoteForbidden.
   ///
   /// In zh, this message translates to:
-  /// **'这台主机不允许远程安装'**
+  /// **'这台主机不允许安装插件'**
   String get statePluginRemoteForbidden;
 
   /// No description provided for @statePluginRelayToggleOnly.
   ///
   /// In zh, this message translates to:
-  /// **'经中转连接只能开关插件'**
+  /// **'当前连接只能开关插件'**
   String get statePluginRelayToggleOnly;
 
   /// No description provided for @statePluginManagementUnsupported.
@@ -33868,7 +31438,7 @@ abstract class L10n {
   /// No description provided for @stateTerminalDisabledOnHost.
   ///
   /// In zh, this message translates to:
-  /// **'电脑关闭了远程终端。请在电脑 Remote 设置里开启「终端」后重试'**
+  /// **'当前主机已关闭终端，请在设置里开启「终端」后重试'**
   String get stateTerminalDisabledOnHost;
 
   /// No description provided for @stateTileDuotone.
@@ -34117,12 +31687,6 @@ abstract class L10n {
   /// **'{action}：没能连上引擎'**
   String stateGoalActionOffline(String action);
 
-  /// No description provided for @stateHostRemoteLabel.
-  ///
-  /// In zh, this message translates to:
-  /// **'{name} · 远程'**
-  String stateHostRemoteLabel(String name);
-
   /// No description provided for @stateMarketHttpError.
   ///
   /// In zh, this message translates to:
@@ -34350,18 +31914,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'没能保存，再试一次'**
   String get systemActionsToggleFailed;
-
-  /// No description provided for @systemActionsRemoteTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前连的是远程主机'**
-  String get systemActionsRemoteTitle;
-
-  /// No description provided for @systemActionsRemoteHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'系统操作只在本机引擎的对话里有效'**
-  String get systemActionsRemoteHint;
 
   /// No description provided for @systemActionsOnScreenTitle.
   ///
@@ -34966,13 +32518,13 @@ abstract class L10n {
   /// No description provided for @viewBalanceKeyRequired.
   ///
   /// In zh, this message translates to:
-  /// **'填写 API Key 后可查询余额'**
+  /// **'登录 Deep⊙ne 账号后可查询余额'**
   String get viewBalanceKeyRequired;
 
   /// No description provided for @viewBalanceKeyInvalid.
   ///
   /// In zh, this message translates to:
-  /// **'API Key 无效，无法查询余额'**
+  /// **'登录凭据无效，暂时无法查询余额'**
   String get viewBalanceKeyInvalid;
 
   /// No description provided for @viewBalancePaid.
@@ -37981,24 +35533,6 @@ abstract class L10n {
   /// **'Deep⊙ne 网页版'**
   String get webTitle;
 
-  /// No description provided for @webSshAppOnly.
-  ///
-  /// In zh, this message translates to:
-  /// **'经 SSH 隧道的地址只能在 App 内打开'**
-  String get webSshAppOnly;
-
-  /// No description provided for @webRelayUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'经 Deep⊙ne Remote 中转时打不开网页版，请在那台电脑上打开'**
-  String get webRelayUnavailable;
-
-  /// No description provided for @webSshHost.
-  ///
-  /// In zh, this message translates to:
-  /// **'SSH 主机'**
-  String get webSshHost;
-
   /// No description provided for @webLocalAppOnly.
   ///
   /// In zh, this message translates to:
@@ -38082,12 +35616,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'App 设置'**
   String get webAppSettings;
-
-  /// No description provided for @webSwitchHost.
-  ///
-  /// In zh, this message translates to:
-  /// **'切换主机'**
-  String get webSwitchHost;
 
   /// No description provided for @webAttachmentTooLarge.
   ///

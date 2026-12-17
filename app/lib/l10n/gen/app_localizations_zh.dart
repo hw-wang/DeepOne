@@ -1154,7 +1154,7 @@ class L10nZh extends L10n {
   String get backgroundProtectionTaskActive => '系统连续任务保护正在运行';
 
   @override
-  String get backgroundProtectionLocationRestricted => '系统限制了定位权限，无法开启。长任务建议留前台或用远程主机。';
+  String get backgroundProtectionLocationRestricted => '系统限制了定位权限，无法开启。长任务建议留前台。';
 
   @override
   String get backgroundProtectionNeedsAlways => '定位保护还没生效。点此去系统设置将位置改为「始终允许」。';
@@ -1163,28 +1163,16 @@ class L10nZh extends L10n {
   String get backgroundProtectionLocationServicesOff => '系统定位开关没开，点此去检查。';
 
   @override
-  String get backgroundProtectionTaskUnavailable => '当前版本不支持系统连续任务。长任务建议留前台或用远程主机。';
+  String get backgroundProtectionTaskUnavailable => '当前版本不支持系统连续任务。长任务建议留前台。';
 
   @override
-  String get backgroundProtectionUnavailable => '保活暂不可用，回 App 再试；长任务建议留前台或用远程主机。';
+  String get backgroundProtectionUnavailable => '保活暂不可用，回 App 再试；长任务建议留前台。';
 
   @override
   String get backgroundProtectionCleanup => '上次后台保护正在收尾，稍等片刻。';
 
   @override
   String get backgroundProtectionUpdateFailed => '后台保护更新失败，请查看状态后重试。';
-
-  @override
-  String get remoteBackgroundProtectionTitle => '远程连接保活';
-
-  @override
-  String get remoteBackgroundAudioHint => '切后台时播静音保活，略增耗电；系统仍可能暂停连接。';
-
-  @override
-  String get remoteBackgroundLocationHint => '仅用粗略定位保活，需后台授权，略增耗电；不存也不发坐标。';
-
-  @override
-  String get remoteBackgroundLocationPermission => '请先给后台位置权限再开启。';
 
   @override
   String get botsFolderGone => '这个文件夹已经不在了';
@@ -1696,12 +1684,6 @@ class L10nZh extends L10n {
 
   @override
   String get botsMentionMember => '提到成员';
-
-  @override
-  String get botsRelayUnavailable => '经中转连接时用不了 Bot';
-
-  @override
-  String get botsUseSsh => '用 SSH 连接这台电脑即可使用';
 
   @override
   String get botsTeamLoadFailed => '没能读取 Bot 团队';
@@ -2435,7 +2417,7 @@ class L10nZh extends L10n {
   String get botsTerminalUnsupported => '这个连接用不了终端';
 
   @override
-  String get botsTerminalSupportedHosts => '在本机、SSH 主机或 Remote 电脑上可用';
+  String get botsTerminalSupportedHosts => '在本机可用';
 
   @override
   String get botsTerminalOpening => '正在打开终端…';
@@ -2624,26 +2606,6 @@ class L10nZh extends L10n {
 
   @override
   String get botsEffortXhigh => '超高';
-
-  @override
-  String get botsRelayLimit => 'Bot 互叫上限';
-
-  @override
-  String get botsRelayLimitHint => '从你最近一次发言起，Bot 之间互叫达到此次数后暂停。填写 1–200 的整数，留空使用默认值。';
-
-  @override
-  String botsRelayLimitDefault(int count) {
-    return '默认：$count';
-  }
-
-  @override
-  String get botsRelayLimitInvalid => '请填写 1–200 的整数';
-
-  @override
-  String get botsRelayLimitRestore => '恢复默认';
-
-  @override
-  String get botsRelayLimitConnectionChanged => '连接已变化，请关闭后重新打开。';
 
   @override
   String get botsMobileUnsupportedTitle => 'DS Bot 暂不支持手机端';
@@ -2890,9 +2852,6 @@ class L10nZh extends L10n {
 
   @override
   String get catalogAccountSummary => '登录、余额与充值';
-
-  @override
-  String get catalogRemoteSummary => '连接电脑或服务器';
 
   @override
   String get catalogPhoneControl => '手机操控';
@@ -3839,10 +3798,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get chatProviderKeyMissing => '该渠道还没填 API Key';
-
-  @override
-  String get chatDeepSeekKeyMissing => '还没有 Deep⊙ne API Key';
+  String get chatDeepSeekKeyMissing => '还没有登录 Deep⊙ne 账号';
 
   @override
   String get chatOutputLimitReached => '已达单次输出上限';
@@ -3984,7 +3940,7 @@ class L10nZh extends L10n {
   String get chatOutputToStart => '回到开头';
 
   @override
-  String get chatErrApiKey => 'API Key 无效或已过期';
+  String get chatErrApiKey => '登录凭据无效或已过期';
 
   @override
   String get chatErrForbidden => '凭据不可用或权限不足';
@@ -4223,7 +4179,7 @@ class L10nZh extends L10n {
   String get commonThisPhone => '本机';
 
   @override
-  String get commonRemoteHost => '远程主机';
+  String get commonRemoteHost => '本机';
 
   @override
   String get commonWeb => '网页版';
@@ -4495,7 +4451,7 @@ class L10nZh extends L10n {
   String get engineAccountSignOutBusy => '退出会立即中断正在使用账号模型的任务，对话和文件会保留。';
 
   @override
-  String get engineAccountSignOutBody => '退出后账号模型不可用；对话、文件和 API Key 均会保留，随时可重登。';
+  String get engineAccountSignOutBody => '退出后账号模型不可用；对话、文件和设置均会保留，随时可重登。';
 
   @override
   String get engineAccountSignOutUnknown => '无法确认是否有运行中的账号模型任务；若有，退出会立即中断。';
@@ -4540,7 +4496,7 @@ class L10nZh extends L10n {
   String get engineAccountBalanceUnavailable => '余额暂时读不到';
 
   @override
-  String get engineAccountNoKeyNeeded => '登录后无需 API Key';
+  String get engineAccountNoKeyNeeded => '登录后即可使用';
 
   @override
   String get engineAccountUnsupported => '当前引擎不支持账号登录';
@@ -5646,7 +5602,7 @@ class L10nZh extends L10n {
   String get featuresCordisUnavailable => '这个连接看不到 Cordis';
 
   @override
-  String get featuresCordisRemoteUnavailable => '经 Deep⊙ne Remote 中转时不可用';
+  String get featuresCordisRemoteUnavailable => '当前主机暂不支持此功能';
 
   @override
   String get featuresCordisReadFailed => '没能读取插件';
@@ -6580,7 +6536,7 @@ class L10nZh extends L10n {
   String get featuresExportUnavailable => '这个连接导不了';
 
   @override
-  String get featuresExportRemoteHint => '经 Deep⊙ne Remote 中转时拿不到日志，可以在电脑上导出';
+  String get featuresExportRemoteHint => '当前主机暂不支持导出';
 
   @override
   String get featuresExportShareHint => '附在问题反馈里，或发给自己';
@@ -6856,19 +6812,10 @@ class L10nZh extends L10n {
   String get harmonyBackgroundLocal => '进行中的对话短暂运行后会随应用暂停（时长由系统决定），切回 App 后会尽量续跑';
 
   @override
-  String get harmonyBackgroundRemoteTitle => '已连接的远程主机';
-
-  @override
-  String get harmonyBackgroundRemote => '上面的回复继续跑，不受影响';
-
-  @override
   String get harmonyBackgroundLong => '长任务';
 
   @override
   String get harmonyBackgroundStay => '把应用留在屏幕上';
-
-  @override
-  String get harmonyBackgroundUseRemote => '或者放到已连接的远程主机上跑';
 
   @override
   String get harmonyEngineBackgroundHint => '离开屏幕后本机引擎很快会暂停';
@@ -6910,8 +6857,7 @@ class L10nZh extends L10n {
   String get harmonyCredentialsClear => '清除已保存的密钥';
 
   @override
-  String get harmonyCredentialsClearBody =>
-      '重试无法恢复，必须清除重来。\n\n将删除本机保存的 API Key、Deep⊙ne Remote 登录、SSH 密码/私钥和论坛登录（需重填重登）；已发分享链接仍在，但本机无法再删除。对话与主机列表保留。此操作不可撤销。';
+  String get harmonyCredentialsClearBody => '重试无法恢复，必须清除重来。\n\n将删除本机保存的登录凭据和论坛登录（需重填重登）。对话与设置保留。此操作不可撤销。';
 
   @override
   String get harmonyCredentialsClearAction => '清除密钥';
@@ -7040,10 +6986,10 @@ class L10nZh extends L10n {
   String get harmonyKwNotifyLive => '进度通知,通知栏进度,状态栏进度';
 
   @override
-  String get harmonyTerminalNoPty => '这个引擎没有交互终端，可连 SSH 主机';
+  String get harmonyTerminalNoPty => '这个引擎没有交互终端';
 
   @override
-  String get harmonyTerminalSupportedHosts => '在 SSH 主机上可用';
+  String get harmonyTerminalSupportedHosts => '在本机可用';
 
   @override
   String get harmonyPluginRemoveRefused => '这个引擎不能卸载插件';
@@ -7074,12 +7020,6 @@ class L10nZh extends L10n {
 
   @override
   String get harmonyVoiceSystemUnavailable => '系统语音识别不可用';
-
-  @override
-  String get harmonyNetworkRelayOnly => '当前版本走 Relay 中继，全程端到端加密。';
-
-  @override
-  String get harmonyNetworkFallbackRelayOnly => '当前版本只走 Relay 中继';
 
   @override
   String get harmonySetupStay => '安装时请留在这个页面';
@@ -7166,9 +7106,6 @@ class L10nZh extends L10n {
 
   @override
   String get hostDetailsConnectionType => '连接方式';
-
-  @override
-  String get hostDetailsSshNetworkHint => '通过 SSH 隧道连接。此连接不提供 LAN / P2P 路径检测或延迟测量。';
 
   @override
   String get hubSessionDetails => '对话详情';
@@ -7375,19 +7312,19 @@ class L10nZh extends L10n {
   String get hubSettingsSigningIn => '正在登录…';
 
   @override
-  String get hubSettingsInvalidKey => 'Key 无效，查不到余额';
+  String get hubSettingsInvalidKey => '暂时无法查询余额';
 
   @override
-  String get hubSettingsNoApiKey => '未设置 API Key';
+  String get hubSettingsNoApiKey => 'Deep⊙ne 账号';
 
   @override
-  String get hubSettingsApiKeyHint => '填写 Key 后即可对话';
+  String get hubSettingsApiKeyHint => '登录后即可对话';
 
   @override
   String get hubSettingsSignInAccount => '登录 Deep⊙ne 账号';
 
   @override
-  String get hubSettingsOrApiKey => '或填写 API Key';
+  String get hubSettingsOrApiKey => '登录后即可开始对话';
 
   @override
   String get hubPluginShare => '分享插件';
@@ -7539,14 +7476,6 @@ class L10nZh extends L10n {
   String hubSettingsAccountSemantics(String title, String subtitle) {
     return '账号：$title，$subtitle';
   }
-
-  @override
-  String hubSettingsHostSemantics(String name, String status) {
-    return '远程主机：$name，$status';
-  }
-
-  @override
-  String get hubSettingsApiKey => 'Deep⊙ne API Key';
 
   @override
   String hubPluginBrowserFailed(String address) {
@@ -7720,10 +7649,10 @@ class L10nZh extends L10n {
 
   @override
   String get iosPluginsPermissionLocalThirdParty =>
-      '插件与 Deep⊙ne 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n第三方提供，未经 Deep⊙ne 官方审核。';
+      '插件与 Deep⊙ne 同权：可读写文件、执行命令、读取账号凭据，不受工作区沙箱限制。\n\n第三方提供，未经 Deep⊙ne 官方审核。';
 
   @override
-  String get iosPluginsPermissionLocalTrusted => '插件与 Deep⊙ne 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n请只装你信任的插件。';
+  String get iosPluginsPermissionLocalTrusted => '插件与 Deep⊙ne 同权：可读写文件、执行命令、读取账号凭据，不受工作区沙箱限制。\n\n请只装你信任的插件。';
 
   @override
   String get iosIconChanged => '桌面图标已更换';
@@ -7832,7 +7761,7 @@ class L10nZh extends L10n {
   String get iosPhoneLinkStepPairing => '导入配对凭据';
 
   @override
-  String get iosPhoneLinkPairingHint => '用 Mac 或 Windows 电脑生成的远程配对文件（.plist）';
+  String get iosPhoneLinkPairingHint => '用 Mac 或 Windows 电脑生成的配对文件（.plist）';
 
   @override
   String get iosPhoneLinkPairingDevice => '已记住在这台手机上';
@@ -7946,7 +7875,7 @@ class L10nZh extends L10n {
   String get iosPhoneLinkErrorForeground => '要在 App 打开、手机解锁时操作。';
 
   @override
-  String get iosPhoneLinkErrorPairingInvalid => '这个文件不是可用的远程配对凭据。';
+  String get iosPhoneLinkErrorPairingInvalid => '这个文件不是可用的配对凭据。';
 
   @override
   String get iosPhoneLinkErrorStorage => '保存失败：「记住在这台手机上」需设手机锁屏密码。';
@@ -7956,13 +7885,6 @@ class L10nZh extends L10n {
 
   @override
   String get iosPhoneLinkErrorTunnel => '连不上本机服务。请确认 LocalDevVPN 已接通且开发者模式已开启，再重新检查。';
-
-  @override
-  String get iosSpeechCallEndNoRecognizer => '尚无可用的语音识别方式：请登录 Deep⊙ne 账号、填 API Key 或配置其他云端识别。\n\niOS 暂不支持下载本地语音模型。';
-
-  @override
-  String get iosSpeechCallEndNoRecognizerSignedIn =>
-      '当前连接无法用已登录账号识别录音（如经 Deep⊙ne Remote 中继）。\n\n请填 Deep⊙ne API Key 或配置其他云端识别（iOS 暂不支持本地语音模型）。';
 
   @override
   String get iosPhoneLinkErrorPairingRejected => '手机不认这份配对凭据。重新生成一份再导入。';
@@ -8578,9 +8500,6 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get localEnvRemoteDetail => '连接电脑或服务器上的 Deep⊙ne';
-
-  @override
   String get localEnvUnavailable => '这台设备暂时不能在本机运行 Deep⊙ne';
 
   @override
@@ -8606,7 +8525,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get localEnvUseRemote => '改用远程主机';
+  String get localEnvUseRemote => '暂不可用';
 
   @override
   String get localEnvNotInstalled => '本机未安装运行环境';
@@ -9517,9 +9436,6 @@ class L10nZh extends L10n {
   String get performanceFollowMode => '效果跟随性能模式';
 
   @override
-  String get performanceRemoteHint => '推荐连接电脑或服务器，减少本机负担';
-
-  @override
   String get performanceRefresh => '刷新率';
 
   @override
@@ -10308,9 +10224,6 @@ class L10nZh extends L10n {
   String get phoneControlSafeModeHint => '安全模式不加载插件，恢复正常模式后可用';
 
   @override
-  String get phoneControlRemoteHost => '当前连的是远程主机';
-
-  @override
   String get phoneControlCapabilities => '开启后能做什么';
 
   @override
@@ -10527,7 +10440,7 @@ class L10nZh extends L10n {
   String get phoneFailureLaunch => '本机运行环境未能启动';
 
   @override
-  String get phoneFailureLaunchHint => '查看日志了解原因，或连接远程主机继续使用';
+  String get phoneFailureLaunchHint => '查看日志了解原因';
 
   @override
   String get phoneFailureTawcHint => 'PRoot 启动本机引擎失败，可改用 tawcroot 启动，原有运行环境和数据不受影响。';
@@ -10787,11 +10700,6 @@ class L10nZh extends L10n {
   @override
   String phoneControlPolicySummary(int denied, int confirmed) {
     return '$denied 个不碰 · $confirmed 个每步确认';
-  }
-
-  @override
-  String phoneControlRemoteHint(String host) {
-    return '「$host」上的 Deep⊙ne 操作不了这台手机，切回「本机」后可用';
   }
 
   @override
@@ -11363,7 +11271,7 @@ class L10nZh extends L10n {
 
   @override
   String get phoneLocalOcrDetails =>
-      '默认开启。关闭后不会加载或初始化文字识别 SDK，也不再发起新识别（进行中的可能继续收尾）；Remote 扫码配对仅按需独立初始化共用 SDK，不会开启文字识别。\n\n截图和识别文字可能发给你配置的模型。关闭不会卸载 SDK，也不承诺清除或停发此前已积累的 SDK 统计。';
+      '默认开启。关闭后不会加载或初始化文字识别 SDK，也不再发起新识别（进行中的可能继续收尾）。\n\n截图和识别文字可能发给你配置的模型。关闭不会卸载 SDK，也不承诺清除或停发此前已积累的 SDK 统计。';
 
   @override
   String get phoneBackgroundParallelTitle => '后台任务上限';
@@ -13255,7 +13163,7 @@ class L10nZh extends L10n {
   String get pluginsAlerts => '提醒';
 
   @override
-  String get pluginsRemoteAlertsRequirement => '接收远程主机提醒，需保持 App 运行且在线';
+  String get pluginsRemoteAlertsRequirement => '接收通知，需保持 App 运行且在线';
 
   @override
   String get pluginsTurnComplete => '一轮完成';
@@ -13544,22 +13452,22 @@ class L10nZh extends L10n {
 
   @override
   String pluginsRelayCommandInstruction(String host) {
-    return '经 Deep⊙ne Remote 中转时仅支持开关插件，请在$host终端运行：';
+    return '请在$host终端运行以下命令：';
   }
 
   @override
   String get pluginsPermissionLocalThirdParty =>
-      '插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n由第三方提供，Deep⊙ne 官方未审核。';
+      '插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取账号凭据与已授权手机存储。\n由第三方提供，Deep⊙ne 官方未审核。';
 
   @override
-  String get pluginsPermissionLocalTrusted => '插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n请只安装你信任的插件。';
+  String get pluginsPermissionLocalTrusted => '插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取账号凭据与已授权手机存储。\n请只安装你信任的插件。';
 
   @override
   String get pluginsPermissionRemoteThirdParty =>
-      '插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n由第三方提供，Deep⊙ne 官方未审核。';
+      '插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取账号凭据。\n由第三方提供，Deep⊙ne 官方未审核。';
 
   @override
-  String get pluginsPermissionRemoteTrusted => '插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n请只安装你信任的插件。';
+  String get pluginsPermissionRemoteTrusted => '插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取账号凭据。\n请只安装你信任的插件。';
 
   @override
   String pluginsSelectedQrCount(int count) {
@@ -14262,359 +14170,7 @@ class L10nZh extends L10n {
   String get readListFailed => '未更新 · 上次结果';
 
   @override
-  String get remoteDshMode => '实例管理';
-
-  @override
-  String get remoteManaged => '托管启动';
-
-  @override
-  String get remoteAttachOnly => '只连接';
-
-  @override
-  String get remoteManagedHelp => '自动启动或复用托管 Deep⊙ne；若已有实例无法复用，不会自动替换。';
-
-  @override
-  String get remoteAttachOnlyHelp => '仅转发到远端 127.0.0.1 指定端口，不启停或重启 Deep⊙ne。';
-
-  @override
-  String get remoteDshPort => '远端 Deep⊙ne 端口';
-
-  @override
-  String get remoteDshToken => 'Deep⊙ne 登录令牌';
-
-  @override
-  String get remoteDshTokenHelp => '填入既有实例启动链接中的 token，仅存于本机安全存储。';
-
-  @override
-  String get remoteAttachWorkingDirectoryHelp => '既有实例不自动探测目录；请填远端绝对路径，留空则用 Deep⊙ne 默认目录。';
-
-  @override
-  String get remoteSshCompression => 'SSH 压缩';
-
-  @override
-  String get remoteSshCompressionHelp => '默认开启；认证后协商压缩，服务器不支持时自动回退无压缩。';
-
-  @override
-  String get remoteRestartManaged => '重启托管 Deep⊙ne';
-
-  @override
-  String get remoteRestartManagedWarning => '将停止并重启 App 记录的远端 Deep⊙ne，可能中断其他客户端和进行中的对话。\n\n请确认无人使用后再继续。普通测试连接不会触发此操作。';
-
-  @override
-  String get remoteErrSharedInstance =>
-      '远端托管 Deep⊙ne 仍在运行，但启动命令不一致或缺少启动日志。\n\n为保护共享实例未自动重启。请核对配置、改用「只连接」，或在「编辑主机」中手动选择「重启托管 Deep⊙ne」。';
-
-  @override
-  String get remoteErrAttachSettings => '请填写有效的远端 Deep⊙ne 端口和登录令牌';
-
-  @override
-  String get remoteDshAttached => '已连接既有 Deep⊙ne';
-
-  @override
-  String get remoteConnectionSettings => '连接设置';
-
-  @override
-  String get remoteAutoConnectOnStartup => '连接上次使用的主机';
-
-  @override
-  String get remoteAutoConnectOnStartupHint => '关闭后从本机开始';
-
-  @override
-  String get remoteStepConnect => '连接服务器';
-
-  @override
-  String get remoteStepVerifyHostKey => '验证主机指纹';
-
-  @override
-  String get remoteStepStartDsh => '启动 Deep⊙ne';
-
-  @override
-  String get remoteStepTunnel => '建立隧道';
-
-  @override
-  String get remoteConnecting => '正在连接';
-
-  @override
-  String get remoteConnected => '已连接';
-
-  @override
-  String get remoteReconnecting => '重新连接中';
-
-  @override
-  String remoteReconnectAttempt(int count) {
-    return '重新连接中 · 第 $count 次';
-  }
-
-  @override
-  String get remoteErrInvalidServer => '服务器地址无效';
-
-  @override
-  String get remoteErrEmailPassword => '邮箱或密码不对';
-
-  @override
-  String get remoteErrHostNotInAccount => '账号下找不到这台主机';
-
-  @override
-  String get remoteHostFallback => '这台主机';
-
-  @override
-  String get remoteErrHostOffline => '主机现在不在线';
-
-  @override
-  String remoteErrHostRemoved(String name) {
-    return '$name 已不在你的 Deep⊙ne Remote 账号下';
-  }
-
-  @override
-  String get remoteErrRelaySignInExpired => 'Deep⊙ne Remote 登录已失效';
-
-  @override
-  String get remoteErrIdentityKeyChanged => '主机身份密钥和上次不一致';
-
-  @override
-  String get remoteErrIdentityUnconfirmed => '还没有确认主机身份指纹';
-
-  @override
-  String get remoteErrConnectionReplaced => '远程连接已被替换';
-
-  @override
-  String get remoteErrHostRejected => '主机拒绝了连接';
-
-  @override
-  String get remoteErrHostNotOwned => '主机不在你的 Deep⊙ne Remote 账号下';
-
-  @override
-  String get remoteErrUpdateNeeded => '版本不匹配，请更新 Deep⊙ne 和主机上的远程插件';
-
-  @override
-  String get remoteErrVersionIncompatible => '主机上的 Deep⊙ne 或远程插件需要更新';
-
-  @override
-  String get remoteErrSignInTimeout => '登录超时';
-
-  @override
-  String get remoteSignInCancelled => '已取消登录';
-
-  @override
-  String get remoteErrBrowserSignInUnsupported => '服务器不支持浏览器登录';
-
-  @override
-  String get remoteErrTooManyRequests => '请求太频繁';
-
-  @override
-  String get remoteErrHostUnreachable => '没能连上远程主机';
-
-  @override
-  String get remoteErrRemoteConnection => '远程连接失败';
-
-  @override
-  String get remoteOnline => '在线';
-
-  @override
-  String get remoteOffline => '离线';
-
-  @override
   String get remoteUnavailable => '暂不可用';
-
-  @override
-  String get remoteErrHostNotFound => '找不到这台主机';
-
-  @override
-  String get remoteConnectionStopped => '远程连接已停止';
-
-  @override
-  String remoteBootstrapReusePort(int port) {
-    return '复用已在运行的 Deep⊙ne（端口 $port）';
-  }
-
-  @override
-  String get remoteBootstrapStarting => '正在远端启动 Deep⊙ne…';
-
-  @override
-  String remoteErrCommandNotFound(String command) {
-    return '远端找不到「$command」';
-  }
-
-  @override
-  String get remoteErrDshMissing => '主机未安装 dsh，请安装后重试，或在启动命令填完整路径';
-
-  @override
-  String get remoteStartCommandExample => '启动命令示例：~/.nvm/versions/node/v22.0.0/bin/dsh web';
-
-  @override
-  String get remoteErrDshStartTimeout => '远端 Deep⊙ne 启动超时';
-
-  @override
-  String get remoteErrDshExited => '远端 Deep⊙ne 启动后立即退出';
-
-  @override
-  String get remoteErrDshStart => '没能在远端启动 Deep⊙ne';
-
-  @override
-  String remoteExitCode(int code) {
-    return '退出码 $code';
-  }
-
-  @override
-  String get remoteErrNoShell => '主机上没有 sh，只支持 Linux 和 macOS';
-
-  @override
-  String get remoteErrFingerprintChanged => '主机指纹和上次不一致，已断开';
-
-  @override
-  String get remoteErrFingerprintUnconfirmed => '还没有确认主机指纹';
-
-  @override
-  String get remoteHostTrustCancelled => '已取消信任主机';
-
-  @override
-  String get remoteCheckingDsh => '检查远端的 Deep⊙ne…';
-
-  @override
-  String get remoteErrDshPort => '远端 Deep⊙ne 端口连不上';
-
-  @override
-  String get remoteDshReused => '复用了远端已在运行的 Deep⊙ne';
-
-  @override
-  String get remoteDshStarted => '已在远端启动 Deep⊙ne';
-
-  @override
-  String get remoteErrDshTokenRejected => '远端 Deep⊙ne 拒绝了登录令牌，未自动重启。请检查令牌，或在「编辑主机」中手动重启托管实例';
-
-  @override
-  String get remoteErrDshSignIn => '没能登录远端 Deep⊙ne';
-
-  @override
-  String get remoteErrDshTunnel => '没能通过隧道连接 Deep⊙ne';
-
-  @override
-  String get remoteErrDshSignInExpired => '远端 Deep⊙ne 登录已失效';
-
-  @override
-  String get remoteErrDshStopped => '远端 Deep⊙ne 已停止运行';
-
-  @override
-  String get remoteErrSshDisconnected => 'SSH 连接已断开';
-
-  @override
-  String get remoteErrSshUnresponsive => 'SSH 连接没有响应';
-
-  @override
-  String remoteRetryCount(int count) {
-    return '已重试 $count 次';
-  }
-
-  @override
-  String get remoteErrSshNetworkChanged => '网络变化后 SSH 连接已断开';
-
-  @override
-  String get remoteErrReadFingerprint => '没能读到主机指纹';
-
-  @override
-  String get remoteErrNoFingerprint => '服务器没有提供主机指纹';
-
-  @override
-  String get remoteErrPasswordMissing => '还没有填写密码';
-
-  @override
-  String remoteErrAddressUnresponsive(String host, int port) {
-    return '$host:$port 没有响应';
-  }
-
-  @override
-  String get remoteErrPrivateKeyMissing => '还没有填写私钥';
-
-  @override
-  String get remoteErrKeyNeedsPassword => '这把私钥需要密码';
-
-  @override
-  String get remoteErrKeyPassword => '私钥密码不对';
-
-  @override
-  String get remoteErrKeyUnreadable => '私钥无法读取';
-
-  @override
-  String remotePrivateKeyFormats(String error) {
-    return '支持 OpenSSH 与 PEM 格式的 Ed25519、RSA、ECDSA 私钥。\n$error';
-  }
-
-  @override
-  String remoteErrAddressRejected(String address) {
-    return '$address 拒绝了连接';
-  }
-
-  @override
-  String remoteErrSshHostNotFound(String host) {
-    return '找不到主机 $host';
-  }
-
-  @override
-  String remoteErrSshAddressUnresponsive(String address) {
-    return '$address 没有响应';
-  }
-
-  @override
-  String get remoteErrUsernamePassword => '用户名或密码不对';
-
-  @override
-  String get remoteErrPrivateKeyRejected => '服务器不接受这把私钥';
-
-  @override
-  String remoteAuthorizedKeysHelp(String username, String error) {
-    return '确认公钥已加入 $username 的 ~/.ssh/authorized_keys。\n$error';
-  }
-
-  @override
-  String get remoteErrFingerprintUntrusted => '主机指纹未被信任';
-
-  @override
-  String get remoteErrSshHandshakeTimeout => 'SSH 握手超时';
-
-  @override
-  String get remoteErrSshInterrupted => 'SSH 连接已中断';
-
-  @override
-  String get remoteErrSshConnection => 'SSH 连接失败';
-
-  @override
-  String get remoteErrCommandTimeout => '远端命令超时';
-
-  @override
-  String get remoteHostedErrNetwork => '没能连上分享服务，检查网络后重试';
-
-  @override
-  String get remoteHostedErrTooLarge => '对话太大，生成不了链接';
-
-  @override
-  String get remoteHostedErrRateLimited => '分享太频繁，稍后再试';
-
-  @override
-  String get remoteHostedErrCreate => '没能生成链接';
-
-  @override
-  String get remoteHostedErrUnavailable => '分享服务暂时不可用，稍后再试';
-
-  @override
-  String get remoteHostedErrGone => '链接已过期或被删除';
-
-  @override
-  String get remoteHostedErrForbidden => '没有权限删除这个链接';
-
-  @override
-  String get remoteHostedErrBroken => '链接不完整或已损坏';
-
-  @override
-  String get remoteChat => '对话';
-
-  @override
-  String get remoteHostedTtlWeek => '7 天';
-
-  @override
-  String get remoteHostedTtlMonth => '30 天';
-
-  @override
-  String get remoteHostedTtlForever => '永久';
 
   @override
   String get remoteForumSignIn => '登录论坛';
@@ -15008,397 +14564,7 @@ class L10nZh extends L10n {
   String get remoteForumNoMore => '没有更多了';
 
   @override
-  String get remoteHostKeyTrustTitle => '信任这台主机？';
-
-  @override
-  String remoteHostKeyFirstConnection(String name, String address) {
-    return '首次连接「$name」（$address），请核对指纹确认是你的主机。';
-  }
-
-  @override
-  String get remoteHostKeyTrustConnect => '信任并连接';
-
-  @override
-  String get remoteHostKeyChangedTitle => '身份指纹变了';
-
-  @override
-  String remoteRelayKeyChangedBody(String name) {
-    return '「$name」的身份密钥已变化。\n\n仅在确认主机重装过远程插件时继续，否则可能存在冒充风险。';
-  }
-
-  @override
-  String remoteRelayKeyFirstBody(String name) {
-    return '首次连接「$name」，请核对指纹与主机远程插件上一致再继续。';
-  }
-
-  @override
-  String get remoteHostKeyChangeWarning => '之后指纹一旦变化，App 会拒绝连接。';
-
-  @override
-  String get remoteHostKeyTrustAgain => '重新信任';
-
-  @override
-  String get remoteHostKeyReading => '正在读取主机指纹…';
-
-  @override
-  String remoteHostSwitcherSemantics(String name, String status) {
-    return '当前主机：$name，$status。切换主机';
-  }
-
-  @override
-  String get remoteSwitchHost => '切换主机';
-
-  @override
-  String get remoteThisPhoneDsh => '这台手机上的 Deep⊙ne';
-
-  @override
-  String get remoteRemoteLabel => '远程';
-
-  @override
-  String remoteRemotePlatform(String platform) {
-    return '远程 · $platform';
-  }
-
-  @override
-  String get remoteRelaySwitchWarning => 'Deep⊙ne Remote 一次只连一台主机，切换会断开上一台';
-
-  @override
-  String get remoteConnectComputer => '连接电脑或服务器';
-
-  @override
-  String get remoteManageHosts => '管理远程主机';
-
-  @override
-  String get remoteConnectionMethods => '通过 SSH 或 Deep⊙ne Remote';
-
-  @override
-  String get remoteRelayLoginRequired => '填写服务器地址、邮箱和密码';
-
-  @override
-  String get remoteErrSignIn => '没能登录';
-
-  @override
-  String get remoteSelfHostedServer => '自建服务器';
-
-  @override
-  String get remoteSelfHostedSignInHelp => '填入服务器地址后，可直接用邮箱密码登录，或先切到该服务器再选其他登录方式。';
-
-  @override
-  String get remoteUseServer => '使用此服务器';
-
-  @override
-  String get remoteServerAddress => '服务器地址';
-
-  @override
-  String get remoteEmail => '邮箱';
-
-  @override
-  String get remotePassword => '密码';
-
-  @override
-  String get remoteRestoreServer => '改回默认服务器 dsh.r2049.cn';
-
-  @override
-  String get remoteConsole => '远程控制台';
-
-  @override
-  String get remoteHostsIntro => '在手机上接着用电脑或服务器上的 Deep⊙ne';
-
-  @override
-  String get remoteSshHosts => 'SSH 主机';
-
-  @override
-  String get remoteSshRequirements => '需要那台主机开着 SSH，并装好 Deep⊙ne';
-
-  @override
-  String get remoteAddSshHost => '添加 SSH 主机';
-
-  @override
-  String get remoteSshDirect => '不经过第三方服务器';
-
-  @override
-  String get remoteWebConsole => '远程控制台';
-
-  @override
-  String get remoteWebConsoleProvider => 'dsh.r2049.cn · 第三方页面';
-
-  @override
-  String remoteActiveHost(String name) {
-    return '正在使用「$name」';
-  }
-
-  @override
-  String get remoteSwitchToPhone => '切回本机';
-
-  @override
-  String get remoteSignInAgain => '重新登录';
-
-  @override
-  String get remoteHostSettings => '主机设置';
-
-  @override
-  String get remoteReconnect => '重新连接';
-
-  @override
-  String get remoteReconnectingEllipsis => '重新连接中…';
-
-  @override
-  String remoteReconnectReason(String reason) {
-    return '重新连接中 · $reason';
-  }
-
-  @override
-  String get remoteConnectedEncrypted => '已连接 · 端到端加密';
-
-  @override
-  String remoteConnectedVia(String path) {
-    return '已连接 · $path · 端到端加密';
-  }
-
-  @override
-  String get remotePathDirect => '直连';
-
-  @override
-  String get remotePathTurn => 'TURN';
-
-  @override
-  String get remotePathRelay => 'Relay 中继';
-
-  @override
-  String remoteConnectedSsh(String address) {
-    return '已连接 · SSH $address';
-  }
-
-  @override
-  String get remoteErrRefreshHosts => '没能刷新主机列表';
-
-  @override
-  String get remoteSwitchWarning => '一次只连一台主机，切换会断开上一台';
-
-  @override
-  String remoteHostOfflineHint(String name) {
-    return '「$name」离线中，请在电脑上启动 Deep⊙ne 后重试';
-  }
-
-  @override
-  String get remoteRefreshHosts => '刷新主机列表';
-
-  @override
-  String get remoteSignOut => '退出';
-
-  @override
-  String get remoteErrHostsRetry => '没能获取主机列表 · 轻点重试';
-
-  @override
-  String get remoteNoHosts => '还没有主机';
-
-  @override
-  String get remoteRelaySetupHelp => '在主机的 Deep⊙ne 里装好远程插件并登录';
-
-  @override
-  String get remoteRelaySignOutTitle => '退出 Deep⊙ne Remote？';
-
-  @override
-  String get remoteRelaySignOutBody => '将从账号移除这台手机；主机上的 Deep⊙ne 和对话不受影响，随时可重登。';
-
-  @override
-  String get remoteRelaySignInTitle => '登录 Deep⊙ne Remote';
-
-  @override
-  String get remoteRelaySignInHelp => '无需配置网络，连接端到端加密';
-
-  @override
-  String get remoteBrowserSignIn => '在浏览器中登录';
-
-  @override
-  String remoteSignInWithProvider(String provider) {
-    return '使用 $provider 登录';
-  }
-
-  @override
-  String get remoteComingSoon => '即将接入';
-
-  @override
-  String get remoteSelfHostedEmailSignIn => '自建服务器 · 邮箱登录';
-
-  @override
-  String get remoteBrowserSignInPending => '在浏览器里完成登录…';
-
-  @override
-  String get remoteCopySignInLink => '复制登录链接';
-
-  @override
-  String get remoteSshAddressRequired => '填写主机地址（IP 或域名）';
-
-  @override
-  String get remoteSshUsernameRequired => '填写登录用户名';
-
-  @override
-  String get remoteSshPasswordRequired => '填写 SSH 密码，或改用私钥';
-
-  @override
-  String get remoteSshKeyRequired => '粘贴私钥（以 -----BEGIN 开头的整段文本）';
-
-  @override
-  String get remoteHostKeyResetTitle => '重置主机指纹？';
-
-  @override
-  String get remoteHostKeyResetBody => '仅在主机重装或更换后使用；下次连接将重新核对指纹。';
-
-  @override
-  String get remoteReset => '重置';
-
-  @override
-  String remoteDeleteHostTitle(String name) {
-    return '删除「$name」？';
-  }
-
-  @override
-  String get remoteDeleteHostBody => '将删除这台主机的配置及手机上保存的密码与私钥；主机上的 Deep⊙ne 和对话不受影响。';
-
-  @override
-  String remoteErrReadKey(String error) {
-    return '没能读取：$error';
-  }
-
-  @override
-  String get remoteErrPublicKeyFile => '这不是私钥文件，请选不带 .pub 的那个（例如 id_ed25519）';
-
-  @override
-  String get remotePrivateKeyImported => '已导入私钥，原文件可以删掉了';
-
-  @override
-  String get remoteEditHost => '编辑主机';
-
-  @override
-  String get remoteSshHostIntro => '连接你电脑或服务器上的 Deep⊙ne';
-
-  @override
-  String get remoteHostBasicInfo => '基本信息';
-
-  @override
-  String get remoteHostNameHint => '比如：电脑、家里的 Mac';
-
-  @override
   String get remoteHost => '主机';
-
-  @override
-  String get remoteHostAddressHint => '192.168.1.20 或 example.com';
-
-  @override
-  String get remoteUsername => '用户名';
-
-  @override
-  String get remotePort => '端口';
-
-  @override
-  String get remoteAuthentication => '登录方式';
-
-  @override
-  String get remotePasswordStorageHelp => '只保存在这台手机上，由 Android Keystore 加密';
-
-  @override
-  String get remoteKeyStorageHelp => '只保存在这台手机上，由 Android Keystore 加密。支持 Ed25519、RSA、ECDSA';
-
-  @override
-  String get remotePasswordStorageHelpIos => '只保存在这台手机上，由系统钥匙串加密';
-
-  @override
-  String get remoteKeyStorageHelpIos => '只保存在这台手机上，由系统钥匙串加密。支持 Ed25519、RSA、ECDSA';
-
-  @override
-  String get remotePrivateKey => '私钥';
-
-  @override
-  String get remoteShow => '显示';
-
-  @override
-  String get remoteImportKeyFile => '从文件导入';
-
-  @override
-  String get remotePrivateKeyPassword => '私钥密码（可选）';
-
-  @override
-  String get remoteStartCommand => '启动命令';
-
-  @override
-  String get remoteStartCommandHelp => '用 nvm 安装的可以填完整路径';
-
-  @override
-  String get remoteWorkingDirectory => '工作目录（可选）';
-
-  @override
-  String get remoteWorkingDirectoryHelp => '新对话默认在这里，支持 ~/';
-
-  @override
-  String get remoteHostFingerprint => '主机指纹';
-
-  @override
-  String get remoteHostKeyNotConfirmed => '还没有确认';
-
-  @override
-  String get remoteHostKeyFirstCheck => '首次连接时会请你核对指纹';
-
-  @override
-  String get remoteDeleteHost => '删除这台主机';
-
-  @override
-  String get remoteTesting => '正在测试';
-
-  @override
-  String get remoteTestConnection => '测试连接';
-
-  @override
-  String get remoteHostedUpdateRequired => '需要更新 App 才能打开';
-
-  @override
-  String get remoteHostedCannotOpen => '这个链接无法打开';
-
-  @override
-  String get remoteOpening => '正在打开…';
-
-  @override
-  String get remoteHostedNeverExpires => '永久有效';
-
-  @override
-  String get remoteHostedExpired => '已过期';
-
-  @override
-  String get remoteHostedExpiresToday => '今天到期';
-
-  @override
-  String get remoteHostedExpiresTomorrow => '明天到期';
-
-  @override
-  String remoteHostedExpiresOn(String date) {
-    return '$date到期';
-  }
-
-  @override
-  String get remoteHostedDeleteTitle => '删除这个链接？';
-
-  @override
-  String remoteHostedDeleteBody(String title) {
-    return '「$title」的链接会立即失效';
-  }
-
-  @override
-  String get remoteHostedLinkDeleted => '已删除链接';
-
-  @override
-  String get remoteUndo => '撤销';
-
-  @override
-  String get remoteHostedMyLinks => '我的分享链接';
-
-  @override
-  String get remoteHostedNoLinks => '还没有分享链接';
-
-  @override
-  String get remoteHostedErrDeleteNetwork => '没能删除，检查网络后重试';
-
-  @override
-  String get remoteHostedErrDelete => '没能删除，稍后再试';
 
   @override
   String get remoteDirectoryPickerTitle => '选择文件夹';
@@ -15607,11 +14773,6 @@ class L10nZh extends L10n {
   }
 
   @override
-  String remoteHostKeyMismatchDetail(String saved, String received, String type) {
-    return '确认主机重装或更换后，可在主机设置中重置指纹。\n已记住：$saved\n这次收到：$received（$type）';
-  }
-
-  @override
   String remoteForumCompactReplies(int count, String label) {
     String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$label 回复');
     return '$_temp0';
@@ -15629,343 +14790,12 @@ class L10nZh extends L10n {
   }
 
   @override
-  String remoteHostedMonthDate(String month, int day) {
-    return '$month 月 $day 日';
-  }
-
-  @override
-  String remoteHostedYearDate(int year, String month, int day) {
-    return '$year 年 $month 月 $day 日';
-  }
-
-  @override
   String remoteForumTenThousands(String value) {
     return '$value万';
   }
 
   @override
   String get remoteForumSemanticsSeparator => '，';
-
-  @override
-  String remoteHostKeyVerifyCommand(String command) {
-    return '在主机运行 $command 可核对同一指纹。此后指纹若有变化，App 会拒绝连接。';
-  }
-
-  @override
-  String remoteSshInstallCommand(String command) {
-    return '还没装 Deep⊙ne？在主机上运行 $command';
-  }
-
-  @override
-  String remoteRelayProvider(String project) {
-    return '服务由 $project 提供';
-  }
-
-  @override
-  String remoteRelayProviderServer(String project, String server) {
-    return '服务由 $project 提供 · 当前服务器 $server';
-  }
-
-  @override
-  String remoteQuotedHostName(String name) {
-    return '「$name」';
-  }
-
-  @override
-  String remoteErrorDetail(String message, String detail) {
-    return '$message（$detail）';
-  }
-
-  @override
-  String get remotePathLan => 'LAN 局域网';
-
-  @override
-  String get remotePathP2p => 'P2P 点对点';
-
-  @override
-  String get remoteNetworkDetails => '网络详情';
-
-  @override
-  String get remoteNetworkAutomatic => '自动依次尝试 LAN → P2P → TURN → Relay，连接全程端到端加密。';
-
-  @override
-  String get remoteNetworkCurrentPath => '当前路径';
-
-  @override
-  String get remoteNetworkConnectDuration => '连接耗时';
-
-  @override
-  String get remoteNetworkRoundTripTime => '往返延迟（RTT）';
-
-  @override
-  String get remoteNetworkUnmeasured => '未测量';
-
-  @override
-  String get remoteNetworkUnknownPath => '尚未确认';
-
-  @override
-  String remoteNetworkMilliseconds(int value) {
-    return '$value 毫秒';
-  }
-
-  @override
-  String get remoteNetworkMeasure => '刷新网络信息 / 测量延迟';
-
-  @override
-  String get remoteNetworkMeasuring => '正在测量…';
-
-  @override
-  String get remoteNetworkMeasureFailed => '暂时无法测量，可以稍后重试';
-
-  @override
-  String get remoteNetworkDisconnected => '连接已断开，重新连接后可测量';
-
-  @override
-  String get remoteNetworkFallback => '回落原因';
-
-  @override
-  String get remoteNetworkFallbackUnknown => '直连未成功，已自动切到可用路径';
-
-  @override
-  String get remoteNetworkFallbackWebrtcUnavailable => '设备暂不支持 WebRTC，已使用 Relay 中继';
-
-  @override
-  String get remoteNetworkFallbackDirectFailed => 'LAN / P2P 直连失败，已尝试备用路径';
-
-  @override
-  String get remoteNetworkFallbackDirectTimeout => 'LAN / P2P 直连超时，已尝试备用路径';
-
-  @override
-  String get remoteNetworkFallbackDirectRecentlyFailed => '近期直连失败，本次先走可用中继';
-
-  @override
-  String get remoteNetworkFallbackTurnUnavailable => 'TURN 服务暂不可用，已使用 Relay 中继';
-
-  @override
-  String get remoteNetworkFallbackTurnFailed => 'TURN 未能连接，已使用 Relay 中继';
-
-  @override
-  String get remoteNetworkFallbackTurnTimeout => 'TURN 连接超时，已使用 Relay 中继';
-
-  @override
-  String get remoteNetworkFallbackPathUnverified => '尚未确认 WebRTC 路径类型';
-
-  @override
-  String get remoteNetworkSnapshotHint => '显示上次检测的路径与延迟，刷新可重测';
-
-  @override
-  String get remoteNetworkObservedAt => '最近观测';
-
-  @override
-  String get remoteHostedLoadFailed => '读不到已保存的分享链接，请重试';
-
-  @override
-  String get remoteHostedSaveFailed => '分享链接改动未保存，请重试';
-
-  @override
-  String get remoteHostedDeleteSaveFailed => '删除未生效，链接依然有效，请重试';
-
-  @override
-  String get remoteHostedUndoUnsaved => '本次删除已取消，但撤销未保存，重启后可能继续删除。请到「我的分享链接」重试保存。';
-
-  @override
-  String get remoteHostedUndoFailed => '无法恢复分享，删除可能已启动，请查看「我的分享链接」。';
-
-  @override
-  String get remoteHostedCreatedUnsaved => '链接已生成可用，但未存入本机。请先保存好链接，并到「我的分享链接」重试保存。';
-
-  @override
-  String get remoteHostedStopFailed => '没能停止分享，链接依然有效，请重试';
-
-  @override
-  String get remoteNetworkLocalIpVersion => '手机 ICE IP 版本';
-
-  @override
-  String get remoteNetworkRemoteIpVersion => '主机 ICE IP 版本';
-
-  @override
-  String get remoteNetworkIceProtocol => 'ICE 协议';
-
-  @override
-  String get remoteCompactHistory => '精简历史';
-
-  @override
-  String get remoteErrHistoryModeChanged => '主机不再支持精简历史。请切到别的主机再切回，或重启 App 重新加载';
-
-  @override
-  String get remoteCompactHistoryHint => '精简历史消息里的工具详情，实时回复和审批不受影响。\n\n切换主机或重启 App 后生效；旧版主机仍传完整历史。';
-
-  @override
-  String get searchKwRemoteCompactHistory => '精简 简洁 历史 工具 传输 流量 远程 compact slim lite';
-
-  @override
-  String get remotePairEntry => '扫码配对电脑';
-
-  @override
-  String get remotePairEntryHint => '扫电脑上 Remote 插件的二维码，免注册 Remote 账号（需先登录 Deep⊙ne）';
-
-  @override
-  String get remotePairAddComputer => '扫码添加电脑';
-
-  @override
-  String get remotePairTitle => '扫码配对电脑';
-
-  @override
-  String get remotePairSubtitle => '免注册 Remote 账号，不传 Deep⊙ne 密码或登录凭据';
-
-  @override
-  String get remotePairNeedsDeepSeek => '先登录 Deep⊙ne 账号';
-
-  @override
-  String get remotePairNeedsDeepSeekBody => '请先登录 Deep⊙ne 账号。\n\n配对只附带账号 ID 来标记这台手机，不传密码、Cookie 或 Token。';
-
-  @override
-  String get remotePairScanHint => '对准电脑 Remote 插件上的配对二维码';
-
-  @override
-  String get remotePairPasteLink => '粘贴配对链接';
-
-  @override
-  String get remotePairPasteEmpty => '剪贴板里没有配对链接';
-
-  @override
-  String get remotePairScannerFailed => '扫码器不可用，可以粘贴配对链接继续';
-
-  @override
-  String get remotePairFromImage => '从相册识别';
-
-  @override
-  String get remotePairImageNoCode => '这张图里没找到二维码';
-
-  @override
-  String get remotePairCameraDenied => '没有相机权限。请在系统设置开启，或改用「从相册识别」「粘贴配对链接」';
-
-  @override
-  String get remotePairCameraFailed => '相机打不开，请改用「从相册识别」或「粘贴配对链接」';
-
-  @override
-  String get remotePairSystemScan => '扫码';
-
-  @override
-  String get remotePairSystemScanHint => '用系统扫码，也支持从相册选截图';
-
-  @override
-  String get remotePairReading => '正在读取配对信息…';
-
-  @override
-  String get remotePairConfirmTitle => '要连接这台电脑吗？';
-
-  @override
-  String get remotePairComputer => '电脑';
-
-  @override
-  String get remotePairServer => '服务器';
-
-  @override
-  String get remotePairFingerprint => '电脑指纹';
-
-  @override
-  String get remotePairFingerprintHint => '请核对与电脑 Remote 插件上的指纹一致后再继续';
-
-  @override
-  String get remotePairConfirm => '是这台电脑，开始配对';
-
-  @override
-  String get remotePairNotThis => '不是这台，重新扫';
-
-  @override
-  String get remotePairClaiming => '正在生成验证码…';
-
-  @override
-  String get remotePairCodeTitle => '在电脑上输入这 8 位验证码';
-
-  @override
-  String remotePairCodeSemantics(String digits) {
-    return '验证码 $digits';
-  }
-
-  @override
-  String get remotePairCodeHint => '在电脑 Remote 插件输入后点「确认绑定」，手机这边等着就行';
-
-  @override
-  String get remotePairOneAttempt => '仅一次机会：输错即作废，需在电脑重新生成二维码再扫';
-
-  @override
-  String remotePairWaiting(String countdown) {
-    return '等电脑确认 · 剩余 $countdown';
-  }
-
-  @override
-  String get remotePairApproved => '电脑已确认，正在完成绑定…';
-
-  @override
-  String get remotePairCodeExpired => '验证码已过期，请在电脑上重新生成二维码';
-
-  @override
-  String remotePairConnecting(String name) {
-    return '配对完成，正在连接 $name…';
-  }
-
-  @override
-  String get remotePairFailedTitle => '没能配对';
-
-  @override
-  String remotePairOtherServerBody(String server) {
-    return '二维码来自 $server，与当前 Remote 服务器不同。\n\n要切过去继续配对吗？两边登录各自保留。';
-  }
-
-  @override
-  String get remotePairSwitchServer => '切换服务器并继续';
-
-  @override
-  String get remotePairScanAgain => '重新扫码';
-
-  @override
-  String get remotePairErrInvalidCode => '这不是 Deep⊙ne 的配对二维码';
-
-  @override
-  String get remotePairErrOtherServer => '这个二维码来自另一个 Remote 服务器';
-
-  @override
-  String get remotePairErrUnsupported => '这个 Remote 服务器还不支持扫码配对';
-
-  @override
-  String get remotePairErrExpired => '二维码已过期或已使用，请在电脑重新生成';
-
-  @override
-  String get remotePairErrCodeRejected => '验证码输错，本次配对已作废。请在电脑重新生成二维码再扫';
-
-  @override
-  String get remotePairErrCancelled => '配对已取消';
-
-  @override
-  String get remotePairErrAccountConflict => '手机已登录另一个 Remote 账号，与这台电脑不一致。\n\n原有登录会保留；如需换绑，请先退出当前 Remote 账号。';
-
-  @override
-  String get remotePairErrIdentity => '设备校验不一致，配对已停止。请在电脑重新生成二维码';
-
-  @override
-  String get remotePairErrHostLimit => '该账号绑定的电脑数量已达上限';
-
-  @override
-  String get remotePairErrNetwork => '连不上 Remote 服务器，检查网络后重试';
-
-  @override
-  String get remotePairErrFailed => '配对没有完成，请重新扫码';
-
-  @override
-  String remotePairSwitchFailedTitle(String name) {
-    return '已和 $name 配对';
-  }
-
-  @override
-  String get remotePairSwitchFailedBody => '但没能切过去。请重试，或在「远程主机」里手动点选';
-
-  @override
-  String get remotePairDone => '完成';
-
-  @override
-  String get remotePairErrPinSave => '已配对，但电脑指纹保存失败。请在电脑重新生成二维码再扫一次';
 
   @override
   String get stateWorkspaceFilesHint => '已上传到当前工作区的文件：';
@@ -15983,52 +14813,10 @@ class L10nZh extends L10n {
   String get stateRemoteUploadLimit => '主机拒绝了上传，请检查文件大小或稍后重试';
 
   @override
-  String get stateRemoteUploadUnsupported => '这台主机不支持文件上传，请更新主机上的 Remote 插件后重连';
+  String get stateRemoteUploadUnsupported => '这台主机不支持文件上传，请更新后重连';
 
   @override
-  String get stateRemoteUploadTooLarge => '文件超过远程上传协议的大小上限';
-
-  @override
-  String get remoteWebTitle => 'Deep⊙ne Web';
-
-  @override
-  String get remoteWebOpening => '正在打开 Deep⊙ne Web…';
-
-  @override
-  String get remoteWebFailed => '没能打开 Deep⊙ne Web';
-
-  @override
-  String get remoteWebRefresh => '刷新首页';
-
-  @override
-  String get remoteWebBusy => '人太多了，请稍后重试';
-
-  @override
-  String get remoteWebPairingRequired => '连接授权失效，请重新连接或配对主机。';
-
-  @override
-  String get remoteWebHostNotReady => '主机网页版尚未就绪。请启动 Deep⊙ne Web，并将 Remote 插件更新到 0.6.6 或更新版本。';
-
-  @override
-  String get remoteWebReconnect => '连接已断开，请重新连接主机后再打开。';
-
-  @override
-  String get remoteWebUnsafeUrl => '网页地址无法验证，已停止打开。请检查主机配置。';
-
-  @override
-  String get remoteWebExchangeRejected => '访问验证没有通过，请重试。';
-
-  @override
-  String get remoteWebSessionExpired => '网页连接已过期，请重试。';
-
-  @override
-  String get remoteWebPlatformUnavailable => '当前平台暂不支持此网页入口。请使用原生远程界面。';
-
-  @override
-  String get remoteWebTryAgain => '暂时无法打开网页，请检查主机连接后重试。';
-
-  @override
-  String get remoteWebUnavailable => '暂时无法打开，请稍后重试';
+  String get stateRemoteUploadTooLarge => '文件超过上传大小上限';
 
   @override
   String get riskDontShowAgain => '不再提示';
@@ -16228,7 +15016,7 @@ class L10nZh extends L10n {
   String get searchKwShell => '命令,超时,输出,终端,Shell';
 
   @override
-  String get searchKwWebSearch => '搜索,上网,联网,API Key';
+  String get searchKwWebSearch => '搜索,上网,联网';
 
   @override
   String get searchKwPluginInventory => '插件清单,已装插件';
@@ -16240,10 +15028,7 @@ class L10nZh extends L10n {
   String get searchKwAllFeatures => '功能,目录,所有功能';
 
   @override
-  String get searchKwAccount => '账号,余额,充值,登录,退出登录,API Key,用量,DeepSeek';
-
-  @override
-  String get searchKwRemote => '远程,SSH,电脑,服务器,Deep⊙ne Remote,连接电脑';
+  String get searchKwAccount => '账号,余额,充值,登录,退出登录,用量,DeepSeek';
 
   @override
   String get searchKwPermission => '权限,别问我,确认,审批,自动允许,只读,完全权限,自动执行命令';
@@ -16402,12 +15187,6 @@ class L10nZh extends L10n {
   String get searchKwChatLogUpload => '隐私,日志,上传日志,对话日志';
 
   @override
-  String get searchKwAddSshHost => 'SSH,添加主机,连接电脑';
-
-  @override
-  String get searchKwRemoteAutoConnect => '自动连接,启动时连接';
-
-  @override
   String get searchKwPermissionCurrent => '本对话都允许,这个对话,当前权限';
 
   @override
@@ -16471,102 +15250,6 @@ class L10nZh extends L10n {
 
   @override
   String get searchKwPets => '宠物,小鲸,桌宠,悬浮,鲸鱼';
-
-  @override
-  String get backupRecordFailed => '本地没存下恢复记录。请记好上面的对话 ID，先去目标主机核对，别重复导入。';
-
-  @override
-  String get backupSearchKeywords => '备份,恢复,迁移,复制对话,同步,backup,restore';
-
-  @override
-  String get backupTitle => '对话备份';
-
-  @override
-  String get backupHint => '把对话存到手机，换台主机也能恢复到已有工作区。恢复时会新建对话，不含附件、源码和关联关系。';
-
-  @override
-  String get backupCancelled => '已取消，此前存好的备份照常可用。';
-
-  @override
-  String get backupUnknown => '恢复结果未知，不会自动重导。请连回目标主机查询，或直接去目标端确认。';
-
-  @override
-  String backupFailed(String code) {
-    return '操作失败（$code），请检查网络和存储空间后重试。';
-  }
-
-  @override
-  String backupSaved(int count) {
-    return '已保存 $count 条备份。';
-  }
-
-  @override
-  String backupSavedCloseFailed(int count) {
-    return '已存好 $count 条备份。源主机导出会话未及时关闭，断线或闲置后会自动释放。';
-  }
-
-  @override
-  String backupRestoreConfirm(String title, String workspace) {
-    return '把「$title」恢复到「$workspace」？将新建对话，不会覆盖原有记录。';
-  }
-
-  @override
-  String backupRestored(String id) {
-    return '已恢复，新对话：$id';
-  }
-
-  @override
-  String backupRestoredDetached(String id) {
-    return '历史已恢复，但未挂进工作区（ID：$id）。请直接去目标端找，别重复导入。';
-  }
-
-  @override
-  String get backupOriginalDevice => '请用原来的 Remote 设备身份连回目标主机再查询。';
-
-  @override
-  String get backupStorageFailed => '读取备份失败，请检查存储和系统密钥。原有备份完好，不会被清空。';
-
-  @override
-  String get backupConnectHost => '连上已配对的 Remote 主机就能备份或恢复。';
-
-  @override
-  String get backupNoWorkspace => '正在拉取工作区…如果还没有，先在主机上建一个。';
-
-  @override
-  String get backupWorkspace => '整个工作区';
-
-  @override
-  String get backupToPhone => '备份到手机';
-
-  @override
-  String get backupExportUnsupported => '这台主机暂不支持导出，请先更新它的 Remote 插件。';
-
-  @override
-  String get backupImportUnsupported => '这台主机暂不支持恢复，请先更新它的 Remote 插件。';
-
-  @override
-  String get backupPending => '待核对的恢复';
-
-  @override
-  String get backupCheck => '查询';
-
-  @override
-  String get backupAcknowledge => '已在目标端核对';
-
-  @override
-  String get backupAcknowledgeConfirm => '确认已经在目标端核对好了？清掉这条待确认记录后可以再手动导入，但可能产生重复对话。';
-
-  @override
-  String get backupOnPhone => '手机上的备份';
-
-  @override
-  String get backupEmpty => '这里空空的，还没有备份。备份只存在这台手机上，卸载 App 会一起丢掉。';
-
-  @override
-  String get backupRestore => '恢复到当前工作区';
-
-  @override
-  String get backupDeleteConfirm => '删掉手机上这条备份及恢复记录？主机上的原对话不会受影响。';
 
   @override
   String get shellDeletePermanently => '永久删除';
@@ -16755,7 +15438,7 @@ class L10nZh extends L10n {
   String get shellUsageTermsTitle => '开源许可与使用';
 
   @override
-  String get shellUsageTermsBody => 'Deep⊙ne 是基于 DeepSeek Harness 的非官方开源应用（AGPL-3.0）。你所选的模型、远程主机和插件适用各自条款。';
+  String get shellUsageTermsBody => 'Deep⊙ne 是基于 DeepSeek Harness 的非官方开源应用（AGPL-3.0）。你所选的模型和插件适用各自条款。';
 
   @override
   String get shellUsageDisclaimerTitle => '风险提示与免责声明';
@@ -16767,7 +15450,7 @@ class L10nZh extends L10n {
   String get shellUsagePrivacyTitle => '隐私说明';
 
   @override
-  String get shellUsagePrivacyBody => '引擎跑在本机不代表模型离线。云模型、远程主机和第三方插件可能由对应服务处理数据；开启读屏等功能后，相关内容也可能发给当前模型。';
+  String get shellUsagePrivacyBody => '引擎跑在本机不代表模型离线。云模型和第三方插件可能由对应服务处理数据；开启读屏等功能后，相关内容也可能发给当前模型。';
 
   @override
   String get shellUsagePrivacyStats => '匿名统计默认开启，不含对话、文件和账号信息，可在「设置 › 隐私与分享」关闭。';
@@ -17080,7 +15763,7 @@ class L10nZh extends L10n {
 
   @override
   String shellCurrentHostLabel(String name, String view) {
-    return '当前主机：$name，$view。切换主机';
+    return '当前主机：$name，$view';
   }
 
   @override
@@ -17773,7 +16456,7 @@ class L10nZh extends L10n {
   String get stateEngineDisconnectedSignIn => '引擎连接已断开，重新登录';
 
   @override
-  String get stateUpdateRuntimeOrKey => '更新运行环境，或改用 API Key';
+  String get stateUpdateRuntimeOrKey => '更新运行环境后重试';
 
   @override
   String get stateEngineDisconnected => '引擎未连接';
@@ -18190,9 +16873,6 @@ class L10nZh extends L10n {
   String get stateGoalStateChanged => '目标状态已变化';
 
   @override
-  String get stateSshHost => 'SSH 主机';
-
-  @override
   String get stateHostBrowserFailed => '打不开浏览器，请复制登录链接后手动打开。';
 
   @override
@@ -18334,10 +17014,10 @@ class L10nZh extends L10n {
   String get statePluginOperationIncomplete => '操作没有完成';
 
   @override
-  String get statePluginRemoteForbidden => '这台主机不允许远程安装';
+  String get statePluginRemoteForbidden => '这台主机不允许安装插件';
 
   @override
-  String get statePluginRelayToggleOnly => '经中转连接只能开关插件';
+  String get statePluginRelayToggleOnly => '当前连接只能开关插件';
 
   @override
   String get statePluginManagementUnsupported => '主机不支持插件管理';
@@ -18511,7 +17191,7 @@ class L10nZh extends L10n {
   String get stateTerminalStartFailed => '没能启动终端';
 
   @override
-  String get stateTerminalDisabledOnHost => '电脑关闭了远程终端。请在电脑 Remote 设置里开启「终端」后重试';
+  String get stateTerminalDisabledOnHost => '当前主机已关闭终端，请在设置里开启「终端」后重试';
 
   @override
   String get stateTileDuotone => '扁平双色';
@@ -18701,11 +17381,6 @@ class L10nZh extends L10n {
   }
 
   @override
-  String stateHostRemoteLabel(String name) {
-    return '$name · 远程';
-  }
-
-  @override
   String stateMarketHttpError(int status) {
     return '插件目录暂时打不开（HTTP $status）';
   }
@@ -18858,12 +17533,6 @@ class L10nZh extends L10n {
 
   @override
   String get systemActionsToggleFailed => '没能保存，再试一次';
-
-  @override
-  String get systemActionsRemoteTitle => '当前连的是远程主机';
-
-  @override
-  String get systemActionsRemoteHint => '系统操作只在本机引擎的对话里有效';
 
   @override
   String get systemActionsOnScreenTitle => '只在 Deep⊙ne 在屏幕上时有效';
@@ -19178,10 +17847,10 @@ class L10nZh extends L10n {
   String get viewBalanceTitle => 'DeepSeek 余额';
 
   @override
-  String get viewBalanceKeyRequired => '填写 API Key 后可查询余额';
+  String get viewBalanceKeyRequired => '登录 Deep⊙ne 账号后可查询余额';
 
   @override
-  String get viewBalanceKeyInvalid => 'API Key 无效，无法查询余额';
+  String get viewBalanceKeyInvalid => '登录凭据无效，暂时无法查询余额';
 
   @override
   String viewBalancePaid(String value) {
@@ -20961,15 +19630,6 @@ class L10nZh extends L10n {
   String get webTitle => 'Deep⊙ne 网页版';
 
   @override
-  String get webSshAppOnly => '经 SSH 隧道的地址只能在 App 内打开';
-
-  @override
-  String get webRelayUnavailable => '经 Deep⊙ne Remote 中转时打不开网页版，请在那台电脑上打开';
-
-  @override
-  String get webSshHost => 'SSH 主机';
-
-  @override
   String get webLocalAppOnly => '本机地址带启动令牌，只能在 App 内打开';
 
   @override
@@ -21010,9 +19670,6 @@ class L10nZh extends L10n {
 
   @override
   String get webAppSettings => 'App 设置';
-
-  @override
-  String get webSwitchHost => '切换主机';
 
   @override
   String get webAttachmentTooLarge => '附件太大，没能带进网页版';
