@@ -41,7 +41,7 @@ class RootGate extends ConsumerStatefulWidget {
   ConsumerState<RootGate> createState() => _RootGateState();
 }
 
-class _RootGateState extends ConsumerState<RootGate> {
+class _RootGateState extends ConsumerState<RootGate> with WidgetsBindingObserver {
   /// Published this engine run's diagnostics snapshot (the agent reads it on demand).
   bool _publishedDiagnostics = false;
   bool _launchReady = false;
@@ -49,6 +49,29 @@ class _RootGateState extends ConsumerState<RootGate> {
 
   /// Silent first-launch defaults were started once this launch.
   bool _defaultsStarted = false;
+
+  /// Storage permission was checked on this launch, and whether it was granted.
+  bool _storageChecked = false;
+  bool _storageGranted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Back from the system storage / all-files page: re-check and restart the
+    // engine so the shared sessions mount without another launch.
+    if (state == AppLifecycleState.resumed && _storageChecked) unawaited(_ensureStorageAccess(ask: false));
+  }
 
   /// The unpack, through the one entry (a second request is the first one).
   void _startUnpack() {
@@ -89,6 +112,37 @@ class _RootGateState extends ConsumerState<RootGate> {
       }
     } catch (_) {
       // No preferences backend (tests): nothing to write.
+    }
+    await _ensureStorageAccess(ask: true);
+  }
+
+  /// Asks the system for shared-storage access when the Pad has not granted it
+  /// yet: without this the engine cannot mount /sdcard/DeepOne/sessions and old
+  /// conversations look lost. A grant after the engine started restarts it so
+  /// the mounts apply immediately.
+  Future<void> _ensureStorageAccess({required bool ask}) async {
+    if (!Platform.isAndroid || Platform.environment.containsKey('FLUTTER_TEST')) return;
+    try {
+      final bridge = ref.read(runtimeBridgeProvider);
+      var access = await bridge.storageStatus();
+      if (!access.granted && ask && !_storageChecked) {
+        _storageChecked = true;
+        access = await bridge.requestStorage();
+        if (!access.granted && access.permission && !access.legacy) {
+          // The device ignores legacy storage: 「所有文件访问」 is the way.
+          await bridge.openAllFilesAccess();
+          return;
+        }
+      }
+      if (!access.granted) return;
+      final wasGranted = _storageGranted;
+      _storageGranted = true;
+      _storageChecked = true;
+      if (!wasGranted && ref.read(localRuntimeProvider).status.phase == RuntimePhase.running) {
+        await EngineControl.restart(ProviderScope.containerOf(context, listen: false));
+      }
+    } catch (_) {
+      // Missing native side or a disappearing activity: nothing to grant.
     }
   }
 
