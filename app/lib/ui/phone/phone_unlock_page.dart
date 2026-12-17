@@ -31,7 +31,7 @@ import '../../state/phone_state.dart';
 import '../common/brief_notice.dart';
 import '../common/list_page_row.dart';
 import '../features/feature_kit.dart';
-import '../providers/provider_widgets.dart' show FormBottomBar;
+import '../common/form_widgets.dart' show FormBottomBar;
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';

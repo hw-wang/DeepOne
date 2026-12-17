@@ -10,7 +10,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
-import '../../state/bots_state.dart';
 import '../../state/sessions_state.dart';
 import '../common/app_sheet.dart' show groupTitleStyle;
 import '../common/feature_tile.dart';
@@ -160,7 +159,6 @@ class FeatureTileFor extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final unread = item.id == 'ds-bot' ? ref.watch(dsBotInboxProvider.select((inbox) => inbox.total)) : 0;
     return FeatureCard(
       icon: item.icon,
       art: switch (item.tile) {
@@ -171,7 +169,6 @@ class FeatureTileFor extends ConsumerWidget {
       title: item.title,
       subtitle: enabled ? item.summary : l10n.catalogOpenChatFirst,
       enabled: enabled,
-      badge: unread > 0 ? (unread > 99 ? '99+' : '$unread') : null,
       onTap: onOpen,
     );
   }

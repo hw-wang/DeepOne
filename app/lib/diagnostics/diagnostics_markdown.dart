@@ -142,7 +142,7 @@ void _environment(StringBuffer b, DiagnosticsSnapshot s) {
     ..writeln()
     ..writeln('## 设置')
     ..writeln(
-      '- API Key：${s.settings.hasApiKey ? '已设置' : '未设置'} · 自定义服务商 ${s.settings.customProviderIds.length}'
+      '- API Key：${s.settings.hasApiKey ? '已设置' : '未设置'}'
       ' · 主题 ${s.settings.themeMode.name} · 对话字号 ${s.settings.chatTextScale}',
     )
     ..writeln(

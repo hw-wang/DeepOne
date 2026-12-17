@@ -8,9 +8,7 @@ import '../../l10n/l10n.dart';
 import '../../runtime/local_footprint.dart';
 import '../../runtime/runtime_bridge.dart';
 import '../../runtime/runtime_state.dart';
-import '../../state/connection_state.dart';
 import '../../state/android_features.dart';
-import '../../state/hosts_state.dart';
 import '../../state/ios_phone_link_state.dart';
 import '../../state/phone_overlay_prefs.dart';
 import '../../state/phone_skills_state.dart';
@@ -31,7 +29,6 @@ import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'action_log_page.dart';
-import 'android_shell_page.dart';
 import 'a11y_restore_sheet.dart';
 import 'always_allow_page.dart';
 import 'app_rules_page.dart';
@@ -568,17 +565,6 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
               gap,
               _localOcr(state),
               gap,
-              ListPageCard(
-                children: [
-                  ListPageRow(
-                    key: const ValueKey('android-shell-entry'),
-                    icon: AppIcons.terminal,
-                    spot: SettingsIndex.entry(SettingsPageId.phoneAndroidShell),
-                    onTap: () => _push(const AndroidShellPage()),
-                  ),
-                ],
-              ),
-              gap,
               _recentActions(state),
             ],
           ),
@@ -694,7 +680,6 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
     if (blocker == PhoneBlocker.notReady) return context.l10n.phoneControlNotReady;
     if (!s.enabled) return context.l10n.phoneControlNotEnabled;
     if (blocker == PhoneBlocker.safeMode) return context.l10n.phoneControlSafeModeNotLoaded;
-    if (blocker == PhoneBlocker.remoteHost) return context.l10n.phoneControlLocalOnly;
     if (runtime.runtimeMissing) return context.l10n.localEnvPhoneNeedsRuntime;
     if (runtime.phase != RuntimePhase.running) return context.l10n.phoneControlAfterEngineStarts;
     if (!s.a11y.enabled) return context.l10n.phoneControlNeedsAccessibility;
@@ -978,8 +963,6 @@ class _BlockerNote extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final host = ref.watch(activeHostProvider);
-    final hostName = ref.watch(hostNameProvider(host));
     return switch (blocker) {
       PhoneBlocker.notReady => PhoneNote(
         tone: NoteTone.warn,
@@ -991,11 +974,6 @@ class _BlockerNote extends ConsumerWidget {
         icon: AppIcons.safeMode,
         title: l10n.phoneControlSafeModeUnavailable,
         text: l10n.phoneControlSafeModeHint,
-      ),
-      PhoneBlocker.remoteHost => PhoneNote(
-        icon: AppIcons.remoteHost,
-        title: l10n.phoneControlRemoteHost,
-        text: l10n.phoneControlRemoteHint(hostName ?? l10n.commonRemoteHost),
       ),
     };
   }

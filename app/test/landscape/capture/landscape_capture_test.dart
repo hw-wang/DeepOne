@@ -33,7 +33,7 @@ import 'package:dsh_app/ui/terminal/terminal_page.dart';
 import 'package:dsh_app/ui/remote/remote_screen.dart';
 import 'package:dsh_app/state/session_search.dart';
 import 'package:dsh_app/state/sessions_state.dart';
-import 'package:dsh_app/ui/bots/bot_sheets.dart' show confirmDelete;
+import 'package:dsh_app/ui/common/confirm_delete.dart' show confirmDelete;
 import 'package:dsh_app/ui/replay/replay_page.dart';
 import 'package:dsh_app/ui/share/share_panel.dart';
 import 'package:dsh_app/ui/shell/session_search_page.dart';

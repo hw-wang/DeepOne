@@ -5,7 +5,6 @@ import 'dart:convert';
 import 'package:dsh_client/dsh_client.dart';
 
 import 'plugins_state.dart' show BundleGroup, bundleGroup;
-import 'providers_state.dart' show ProvidersSnapshot, ProviderHealth;
 
 /// Only these closed projections can be admitted to the display cache. A
 /// rejected projection leaves the live/authoritative response untouched.
@@ -125,49 +124,6 @@ final class CachedModels extends ReadListData {
   };
 }
 
-class CachedProvider {
-  const CachedProvider({
-    required this.id,
-    required this.name,
-    required this.api,
-    required this.models,
-    required this.health,
-  });
-  final String id;
-  final String name;
-  final ProviderApi? api;
-  final int models;
-  final ProviderHealth health;
-  Map<String, Object?> toJson() => {'id': id, 'name': name, 'api': api?.name, 'models': models, 'health': health.name};
-}
-
-final class CachedProviders extends ReadListData {
-  CachedProviders(ProvidersSnapshot source) : supported = source.supported, rows = _copy(source);
-  final bool supported;
-  final List<CachedProvider> rows;
-
-  static List<CachedProvider> _copy(ProvidersSnapshot source) {
-    final budget = _DisplayBudget();
-    ReadListData.rows(source.providers.length, 512);
-    return List.unmodifiable([
-      for (final p in source.providers)
-        CachedProvider(
-          id: budget.text(p.id, 256),
-          name: budget.text(p.displayName, 512),
-          api: p.api,
-          models: p.models.length,
-          health: source.healthOf(p),
-        ),
-    ]);
-  }
-
-  @override
-  Map<String, Object?> toJson() => {
-    'supported': supported,
-    'rows': [for (final row in rows) row.toJson()],
-  };
-}
-
 class CachedPlugin {
   const CachedPlugin(this.bundle, this.group);
   // A display-only copy: no source, rows, overrides, install target or error.
@@ -262,18 +218,15 @@ String? readWorkspaceVersion(Workspace workspace) {
 final class CachedSessions extends ReadListData {
   CachedSessions({
     required List<SessionSummary> sessions,
-    required List<SessionSummary> bots,
     required this.workspaceVersion,
     required this.scoped,
     String? workspaceLabel,
   }) : sessions = _copy(sessions),
-       bots = _copy(bots),
        workspaceLabel = ReadListData.optional(workspaceLabel, 512) {
-    ReadListData.rows(sessions.length + bots.length);
+    ReadListData.rows(sessions.length);
   }
 
   final List<SessionSummary> sessions;
-  final List<SessionSummary> bots;
   final String? workspaceVersion;
   final bool scoped;
   final String? workspaceLabel;
@@ -301,9 +254,6 @@ final class CachedSessions extends ReadListData {
     'workspaceLabel': workspaceLabel,
     'sessions': [
       for (final s in sessions) {'id': s.sessionId, 'title': s.title, 'updated': s.updatedAt.millisecondsSinceEpoch},
-    ],
-    'bots': [
-      for (final s in bots) {'id': s.sessionId, 'title': s.title, 'updated': s.updatedAt.millisecondsSinceEpoch},
     ],
   };
 }

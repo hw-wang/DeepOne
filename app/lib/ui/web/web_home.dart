@@ -32,15 +32,10 @@ import '../../state/android_features.dart';
 import '../../state/compose_inbox.dart';
 import '../../state/hosts_state.dart';
 import '../../state/sessions_state.dart';
-import '../../state/settings_state.dart';
 import '../../state/ui_mode_state.dart';
 import '../common/discard_guard.dart';
-import '../common/empty_view.dart';
 import '../forum/forum_link_host.dart';
 import '../notify/chat_alert_host.dart';
-import '../remote/remote_web/remote_web_page.dart';
-import '../shell/page_frame.dart';
-import '../theme/app_icons.dart';
 import 'dsh_web_launcher.dart';
 import 'local_web_screen.dart';
 import 'web_handle.dart';
@@ -66,7 +61,7 @@ class WebHome extends ConsumerStatefulWidget {
 class _WebHomeState extends ConsumerState<WebHome> {
   var _link = DshWebLink();
 
-  bool get _scripted => ref.read(activeHostProvider).kind != HostKind.relay;
+  bool get _scripted => true;
 
   /// The conversation the page last reported (or was sent to).
   String? _webSession;
@@ -173,71 +168,16 @@ class _WebHomeState extends ConsumerState<WebHome> {
   @override
   Widget build(BuildContext context) {
     final access = ref.watch(dshWebAccessProvider);
-    final phoneLayout = ref.watch(settingsProvider.select((s) => s.webPhoneLayout));
     final link = _link;
     void onSession(String? id) => _onSession(link, id);
     final Widget page = switch (access) {
       LocalDshWeb() => LocalWebScreen(key: ObjectKey(link), handle: _handle, link: link, onSession: onSession),
-      SshDshWeb(:final url, :final hostName) => WebViewPage(
-        // A new forward (reconnect) or layout switch: a new page.
-        key: ValueKey((link, url, phoneLayout)),
-        url: url,
-        title: context.l10n.webTitle,
-        subtitle: hostName,
-        externalDisabledReason: context.l10n.webSshAppOnly,
-        // Android suspends the page in the background and its socket drops.
-        reloadAfterBackground: const Duration(seconds: 60),
-        dshWeb: true,
-        phoneLayout: phoneLayout,
-        leading: _handle,
-        root: true,
-        link: link,
-        onSession: onSession,
-      ),
-      // A new Noise session (a reconnect): a new page and lease.
-      RelayDshWeb(:final carrier, :final session) => RemoteWebPage(
-        key: ObjectKey(session),
-        carrier: carrier,
-        session: session,
-        leading: _handle(44),
-      ),
-      NoDshWeb(:final reason) => _NoWeb(reason: reason, handle: _handle),
     };
     return ChatAlertHost(
       child: Stack(
         fit: StackFit.expand,
         children: [page, const LinkHost(), const WebEntryHost(), const ForumLinkHost()],
       ),
-    );
-  }
-}
-
-/// The active host has no web page the app can reach right now (not yet
-/// connected, a DSH Remote host without DSH Web, HarmonyOS over DSH Remote):
-/// say so, with the handle's ways out at hand.
-class _NoWeb extends StatelessWidget {
-  const _NoWeb({required this.reason, required this.handle});
-
-  final String reason;
-  final Widget Function(double size) handle;
-
-  @override
-  Widget build(BuildContext context) {
-    return AppPage(
-      title: context.l10n.commonWeb,
-      showLargeTitle: false,
-      actions: [handle(44)],
-      slivers: [
-        SliverFillRemaining(
-          hasScrollBody: false,
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: 80),
-            child: Center(
-              child: EmptyView(icon: AppIcons.webApp, title: context.l10n.webHostUnavailable, message: reason),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }
@@ -255,7 +195,6 @@ class _WebEntryHostState extends ConsumerState<WebEntryHost> {
   StreamSubscription<IncomingShare>? _shares;
   StreamSubscription<LauncherEntry>? _entries;
   VoidCallback? _offFiles;
-  int _entryGeneration = 0;
 
   @override
   void initState() {
@@ -282,10 +221,6 @@ class _WebEntryHostState extends ConsumerState<WebEntryHost> {
       ref.read(appLinksProvider).add(Uri.file(file.path));
       return;
     }
-    if (share.hostedLink case final link?) {
-      ref.read(appLinksProvider).add(link);
-      return;
-    }
     if (share.shareLink case final link?) {
       ref.read(appLinksProvider).add(link.appLink);
       return;
@@ -305,7 +240,6 @@ class _WebEntryHostState extends ConsumerState<WebEntryHost> {
   }
 
   Future<void> _onEntry(LauncherEntry entry) async {
-    final generation = ++_entryGeneration;
     switch (entry) {
       case NewChatEntry(:final text):
         // Siri's supplied text belongs in the web composer, without sending it.
@@ -317,18 +251,6 @@ class _WebEntryHostState extends ConsumerState<WebEntryHost> {
         }
       case OpenChatEntry(:final host, :final sessionId):
         if (!mounted || !await DiscardGuard.confirmLeave(context) || !mounted) return;
-        if (host.kind == HostKind.ssh) {
-          final selection = ref.read(currentSessionProvider.notifier).selectionRevision;
-          await ref.read(hostsProvider.notifier).ready;
-          if (!mounted || generation != _entryGeneration) return;
-          if (ref.read(currentSessionProvider.notifier).selectionRevision != selection) return;
-          final hosts = ref.read(hostsProvider);
-          if (hosts.sshById(host.id) == null) {
-            final problem = hosts.loaded ? context.l10n.webChatGone : context.l10n.commonFailedTryAgain;
-            ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(problem)));
-            return;
-          }
-        }
         Navigator.of(context, rootNavigator: true).popUntil((route) => route.isFirst);
         // The page follows the current conversation (WebHome).
         ref.read(activeHostProvider.notifier).select(host);

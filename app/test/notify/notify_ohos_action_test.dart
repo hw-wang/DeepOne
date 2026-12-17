@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:dsh_app/state/android_features.dart';
-import 'package:dsh_app/state/bots_state.dart';
 import 'package:dsh_app/state/connection_state.dart';
 import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/state/notify_state.dart';
@@ -169,11 +168,10 @@ void main() {
     late FakeNotifyChannel channel;
     late ProviderContainer container;
     late StreamSubscription<HostEvent> hostEvents;
-    var filtered = false, disposed = false;
+    var disposed = false;
 
     setUp(() async {
       SharedPreferences.setMockInitialValues({});
-      filtered = false;
       disposed = false;
       host = await FakeDsh.start();
       final connection = DshConnection(host.baseUri);
@@ -193,7 +191,6 @@ void main() {
       container = ProviderContainer(
         overrides: [
           operatingSystemProvider.overrideWithValue('ohos'),
-          dsBotSessionFilterProvider.overrideWithValue((_, _) => filtered),
           notifyChannelProvider.overrideWithValue(channel),
           alertSourceFactoryProvider.overrideWithValue((_) => source),
           alertTimingProvider.overrideWithValue((announce: Duration.zero, reconcile: const Duration(milliseconds: 30))),
@@ -270,20 +267,6 @@ void main() {
       expect(calls(), isEmpty);
       expect(await answer(_action(channel.shown.last)), NotifyActionResult.handled);
       expect(calls(), hasLength(1));
-    });
-
-    test('reannouncement preserves DS Bot filter and never creates foreground banners', () async {
-      await announce();
-      filtered = true;
-      source.emit(const HostReadyEvent('filtered', '/root'));
-      await announce();
-      expect(channel.shown, hasLength(1));
-      filtered = false;
-      container.read(appForegroundProvider.notifier).set(true);
-      source.emit(const HostReadyEvent('foreground', '/root'));
-      await announce();
-      expect(channel.shown, hasLength(1));
-      expect(container.read(chatAlertsProvider), isNull);
     });
 
     test('stale stream rejection makes one RPC and never retries in a new generation', () async {

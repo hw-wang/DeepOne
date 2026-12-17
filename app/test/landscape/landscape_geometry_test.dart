@@ -12,7 +12,7 @@ import 'package:dsh_app/state/chat_state.dart';
 import 'package:dsh_app/state/session_search.dart';
 import 'package:dsh_app/state/sessions_state.dart';
 import 'package:dsh_app/state/settings_state.dart';
-import 'package:dsh_app/ui/bots/bot_sheets.dart' show confirmDelete;
+import 'package:dsh_app/ui/common/confirm_delete.dart' show confirmDelete;
 import 'package:dsh_app/ui/chat/chat_screen.dart';
 import 'package:dsh_app/ui/chat/composer.dart';
 import 'package:dsh_app/ui/chat/dock/dock_stack.dart';

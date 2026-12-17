@@ -321,10 +321,7 @@ class _RingPainter extends CustomPainter {
 /// hidden. Hidden or not, it keeps its size, so nothing around it moves.
 /// Tap: [showSetupStatusSheet].
 class SetupProgressCapsule extends ConsumerStatefulWidget {
-  const SetupProgressCapsule({super.key, this.onRemote});
-
-  /// 「改用远程主机」 in the status sheet when the unpack failed.
-  final VoidCallback? onRemote;
+  const SetupProgressCapsule({super.key});
 
   static const inset = 10.0;
   static const gap = 8.0;
@@ -405,7 +402,7 @@ class _SetupProgressCapsuleState extends ConsumerState<SetupProgressCapsule> {
       key: const ValueKey('setup-capsule'),
       tier: GlassTier.pill,
       stadium: true,
-      onTap: visible ? () => unawaited(showSetupStatusSheet(context, onRemote: widget.onRemote)) : null,
+      onTap: visible ? () => unawaited(showSetupStatusSheet(context)) : null,
       padding: const EdgeInsets.all(SetupProgressCapsule.inset),
       child: Row(
         key: const ValueKey('setup-capsule-content'),
@@ -442,16 +439,14 @@ class _SetupProgressCapsuleState extends ConsumerState<SetupProgressCapsule> {
 /// Where the unpack stands, from the capsule: progress and time left, or what
 /// went wrong with 重试 / 改用远程主机; the log one tap away. A glance, not a
 /// task: it sizes to its content and closes by its handle (drag or tap).
-Future<void> showSetupStatusSheet(BuildContext context, {VoidCallback? onRemote}) => showAppSheet<void>(
+Future<void> showSetupStatusSheet(BuildContext context) => showAppSheet<void>(
   context,
   dismissal: SheetDismissal.drag,
-  builder: (_) => _SetupStatusSheet(onRemote: onRemote),
+  builder: (_) => const _SetupStatusSheet(),
 );
 
 class _SetupStatusSheet extends ConsumerWidget {
-  const _SetupStatusSheet({this.onRemote});
-
-  final VoidCallback? onRemote;
+  const _SetupStatusSheet();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -533,13 +528,6 @@ class _SetupStatusSheet extends ConsumerWidget {
             if (failed) ...[
               _FailedActions(
                 onRetry: () => unawaited(ref.read(runtimeInstallProvider.notifier).install()),
-                onRemote: switch (onRemote) {
-                  final remote? => () {
-                    navigator.pop();
-                    remote();
-                  },
-                  null => null,
-                },
               ),
               const SizedBox(height: 8),
             ],
@@ -562,73 +550,16 @@ class _SetupStatusSheet extends ConsumerWidget {
   }
 }
 
-/// What to do about a stopped unpack: 「改用远程主机」 and 「重试」 as twins
-/// side by side when both names fit on one line, as the platform's own
-/// dialogs do; else stacked full width, 重试 on top. Without a remote way,
-/// just 重试.
+/// What to do about a stopped unpack: 重试.
 class _FailedActions extends StatelessWidget {
-  const _FailedActions({required this.onRetry, this.onRemote});
-
-  static const gap = 12.0;
-
-  /// Between stacked buttons, as on the first-run pages.
-  static const stackGap = 10.0;
+  const _FailedActions({required this.onRetry});
 
   final VoidCallback onRetry;
-  final VoidCallback? onRemote;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final retry = FilledButton(
-      key: const ValueKey('setup-retry'),
-      onPressed: onRetry,
-      child: Text(l10n.commonRetry, textAlign: TextAlign.center),
-    );
-    final onRemote = this.onRemote;
-    if (onRemote == null) return retry;
-    final remote = OutlinedButton(
-      key: const ValueKey('setup-use-remote'),
-      onPressed: onRemote,
-      child: Text(l10n.localEnvUseRemote, textAlign: TextAlign.center),
-    );
-    final theme = Theme.of(context);
-    final filledStyle = theme.filledButtonTheme.style;
-    final outlinedStyle = theme.outlinedButtonTheme.style;
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final half = (constraints.maxWidth - gap) / 2;
-        // Label width plus the button's own side padding (app_theme).
-        bool fits(String label, ButtonStyle? style) {
-          final painter = TextPainter(
-            text: TextSpan(
-              text: label,
-              style: style?.textStyle?.resolve(const {}) ?? theme.textTheme.labelLarge,
-            ),
-            textDirection: Directionality.of(context),
-            textScaler: MediaQuery.textScalerOf(context),
-            maxLines: 1,
-          )..layout();
-          final width = painter.width;
-          painter.dispose();
-          final padding = style?.padding?.resolve(const {})?.horizontal ?? 48;
-          return width + padding <= half;
-        }
-
-        if (fits(l10n.localEnvUseRemote, outlinedStyle) && fits(l10n.commonRetry, filledStyle)) {
-          return Row(
-            children: [
-              Expanded(child: remote),
-              const SizedBox(width: gap),
-              Expanded(child: retry),
-            ],
-          );
-        }
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [retry, const SizedBox(height: stackGap), remote],
-        );
-      },
-    );
-  }
+  Widget build(BuildContext context) => FilledButton(
+    key: const ValueKey('setup-retry'),
+    onPressed: onRetry,
+    child: Text(context.l10n.commonRetry, textAlign: TextAlign.center),
+  );
 }

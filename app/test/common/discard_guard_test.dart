@@ -9,7 +9,6 @@ import 'package:dsh_app/state/settings_state.dart';
 import 'package:dsh_app/ui/common/status_dot.dart';
 import 'package:dsh_app/ui/shell/home_shell.dart';
 import 'package:dsh_app/ui/theme/theme.dart';
-import 'package:dsh_app/ui/bots/new_bot_page.dart';
 import 'package:dsh_app/ui/common/discard_guard.dart';
 import 'package:dsh_app/ui/features/schedule_editor/schedule_editor_page.dart';
 import 'package:dsh_app/ui/providers/provider_form_page.dart';
@@ -20,7 +19,6 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../bots/support.dart' as bots;
 import '../chat/support/harness.dart';
 import '../providers/support.dart' as providers;
 import '../remote/support/fake_ssh.dart';
@@ -77,10 +75,6 @@ void main() {
       findsOneWidget,
     );
     await leave(tester, navigator);
-  });
-
-  testWidgets('新建 Bot 刚打开直接返回', (tester) async {
-    await leave(tester, await open(tester, const NewBotPage(), bots.dsBotOverrides(bots.FakeDsBotTransport())));
   });
 
   testWidgets('关闭抽屉暂停运行圆点，打开后继续呼吸', (tester) async {

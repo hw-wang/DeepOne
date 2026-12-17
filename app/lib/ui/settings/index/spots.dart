@@ -62,14 +62,11 @@ enum SpotCondition {
 /// The settings pages, each with one home: its [SettingsPageMeta.parent].
 enum SettingsPageId {
   hub,
-  models,
   permission,
   personalization,
-  replyPrefs,
   phone,
   phoneAppRules,
   phoneAlwaysAllow,
-  phoneAndroidShell,
   phoneDnd,
   phoneSkills,
   phoneUnlocks,
@@ -83,9 +80,7 @@ enum SettingsPageId {
   notifications,
   performance,
   privacy,
-  sharedLinks,
   engine,
-  remote,
   engineParams,
   subagent,
   agentLoop,
@@ -377,14 +372,6 @@ final _pages = <SettingsPageMeta>[
   SettingsPageMeta(SettingsPageId.hub, title: (l) => l.commonSettings, parent: null, links: const ['settings']),
   // AI
   SettingsPageMeta(
-    SettingsPageId.models,
-    title: (l) => l.hubSettingsProviders,
-    group: _ai,
-    keywords: (l) => l.searchKwModels,
-    freq: Freq.medium,
-    links: const ['models'],
-  ),
-  SettingsPageMeta(
     SettingsPageId.permission,
     title: (l) => l.featuresPermissions,
     group: _ai,
@@ -398,13 +385,6 @@ final _pages = <SettingsPageMeta>[
     group: _ai,
     keywords: (l) => l.searchKwPersonalization,
     links: const ['personalization'],
-  ),
-  SettingsPageMeta(
-    SettingsPageId.replyPrefs,
-    title: (l) => l.hubSettingsPreferences,
-    parent: SettingsPageId.personalization,
-    keywords: (l) => l.searchKwReplyPrefs,
-    condition: SpotCondition.localHost,
   ),
   // 能力
   SettingsPageMeta(
@@ -446,12 +426,6 @@ final _pages = <SettingsPageMeta>[
     title: (l) => l.phoneAlwaysAllowTitle,
     parent: SettingsPageId.phone,
     keywords: (l) => l.phoneAlwaysAllowSwitchHint,
-  ),
-  SettingsPageMeta(
-    SettingsPageId.phoneAndroidShell,
-    title: (l) => l.androidShellTitle,
-    parent: SettingsPageId.phone,
-    keywords: (l) => l.androidShellEntryHint,
   ),
   SettingsPageMeta(
     SettingsPageId.phoneDnd,
@@ -538,13 +512,6 @@ final _pages = <SettingsPageMeta>[
     keywords: (l) => l.searchKwPrivacy,
     links: const ['privacy'],
   ),
-  SettingsPageMeta(
-    SettingsPageId.sharedLinks,
-    title: (l) => l.remoteHostedMyLinks,
-    parent: SettingsPageId.privacy,
-    keywords: (l) => l.searchKwSharedLinks,
-    links: const ['shared-links'],
-  ),
   // 主机
   SettingsPageMeta(
     SettingsPageId.engine,
@@ -553,14 +520,6 @@ final _pages = <SettingsPageMeta>[
     keywords: (l) => l.searchKwEngine,
     freq: Freq.medium,
     links: const ['engine'],
-  ),
-  SettingsPageMeta(
-    SettingsPageId.remote,
-    title: (l) => l.commonRemoteHost,
-    group: _hosts,
-    keywords: (l) => l.searchKwRemote,
-    freq: Freq.medium,
-    links: const ['remote'],
   ),
   SettingsPageMeta(
     SettingsPageId.engineParams,
@@ -681,14 +640,6 @@ abstract final class Spots {
     group: _help,
     title: (l) => l.hubSettingsCommunity,
     keywords: (l) => l.searchKwCommunity,
-  );
-
-  // 模型.
-  static final addProvider = SettingSpot(
-    'add-provider',
-    page: SettingsPageId.models,
-    title: (l) => l.engineProviderAdd,
-    keywords: (l) => l.searchKwAddProvider,
   );
 
   // 权限.
@@ -1016,33 +967,6 @@ abstract final class Spots {
     ohosKeywords: (l) => l.harmonyKwEngineUninstall,
   );
 
-  // 远程主机.
-  static final addSshHost = SettingSpot(
-    'add-ssh-host',
-    page: SettingsPageId.remote,
-    title: (l) => l.remoteAddSshHost,
-    keywords: (l) => l.searchKwAddSshHost,
-  );
-  static final remoteAutoConnect = SettingSpot(
-    'remote-auto-connect',
-    page: SettingsPageId.remote,
-    title: (l) => l.remoteAutoConnectOnStartup,
-    keywords: (l) => l.searchKwRemoteAutoConnect,
-  );
-
-  static final remoteSessionBackup = SettingSpot(
-    'remote-session-backup',
-    page: SettingsPageId.remote,
-    title: (l) => l.backupTitle,
-    keywords: (l) => l.backupSearchKeywords,
-  );
-
-  static final remoteCompactHistory = SettingSpot(
-    'remote-compact-history',
-    page: SettingsPageId.remote,
-    title: (l) => l.remoteCompactHistory,
-    keywords: (l) => l.searchKwRemoteCompactHistory,
-  );
 
   // 引擎参数 and its pages (drawn from the engine's schema).
   static final subagentDepth = SettingSpot(
@@ -1091,7 +1015,6 @@ final _rows = <SettingSpot>[
   Spots.language,
   Spots.askAi,
   Spots.community,
-  Spots.addProvider,
   Spots.permissionCurrent,
   Spots.permissionDefault,
   Spots.phoneFiles,
@@ -1136,10 +1059,6 @@ final _rows = <SettingSpot>[
   Spots.workspaceRecovery,
   Spots.engineReset,
   Spots.engineUninstall,
-  Spots.addSshHost,
-  Spots.remoteAutoConnect,
-  Spots.remoteCompactHistory,
-  Spots.remoteSessionBackup,
   Spots.subagentDepth,
   Spots.parallelCalls,
   Spots.commandTimeout,

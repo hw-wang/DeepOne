@@ -4,12 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
 import '../../phone/operator/phone_operator_session_model.dart';
-import '../../state/hosts_state.dart';
 import '../../state/phone_operator_settings.dart';
-import '../../state/read_list_identity.dart';
 import '../common/app_sheet.dart';
 import '../common/list_page_row.dart';
-import '../providers/providers_page.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 
@@ -74,30 +71,6 @@ class PhoneOperatorModelPicker extends ConsumerWidget {
                           ListPageRow(title: l10n.viewModelLoadFailed, onTap: () => ref.invalidate(_localModels)),
                         ],
                         data: (items) => [
-                          if (items.isEmpty) ...[
-                            if (ref.watch(activeHostProvider).isLocal)
-                              ListPageRow(
-                                title: l10n.viewModelManageProviders,
-                                subtitle: l10n.commonThisPhone,
-                                onTap: ref.watch(readListLiveConnectionProvider)?.isLocal == true
-                                    ? () async {
-                                        if (!ref.read(activeHostProvider).isLocal ||
-                                            ref.read(readListLiveConnectionProvider)?.isLocal != true) {
-                                          return;
-                                        }
-                                        await Navigator.of(context)
-                                            .push(MaterialPageRoute<void>(builder: (_) => const ProvidersPage()));
-                                        if (context.mounted) ref.invalidate(_localModels);
-                                      }
-                                    : null,
-                              )
-                            else
-                              ListPageRow(
-                                title: l10n.remoteSwitchToPhone,
-                                subtitle: l10n.viewModelManageProviders,
-                                onTap: () => ref.read(activeHostProvider.notifier).select(HostRef.local),
-                              ),
-                          ],
                           for (final item in items)
                             option(item.name, ModelSelection(provider: item.provider, model: item.id)),
                         ],

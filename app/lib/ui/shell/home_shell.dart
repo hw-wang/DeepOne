@@ -17,7 +17,6 @@ import '../../state/android_features.dart';
 import '../../state/drawer_view_state.dart' show drawerSelectionProvider;
 import '../../state/quick_panel_state.dart';
 import '../../state/sessions_state.dart' show currentSessionProvider;
-import '../bots/bot_alerts.dart';
 import '../chat/chat_screen.dart';
 import '../chat/composer_toast.dart' show composerToastGap;
 import '../engine/engine_screen.dart';
@@ -29,8 +28,6 @@ import '../notify/chat_alert_host.dart';
 import '../plugins/plugins_screen.dart';
 import '../phone/phone_stop_watcher.dart';
 import '../phone/system_actions_host.dart';
-import '../remote/host_switcher.dart' show showHostSheet;
-import '../remote/remote_screen.dart';
 import '../safe_mode/safe_mode_notice_listener.dart';
 import '../session/session_detail_page.dart';
 import '../settings/search/settings_search_page.dart';
@@ -218,7 +215,6 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
 
   void _openDestination(DrawerDestination destination) {
     final page = switch (destination) {
-      DrawerDestination.remote => const RemoteScreen(),
       DrawerDestination.plugins => const PluginsScreen(),
       DrawerDestination.engine => const EngineScreen(),
       DrawerDestination.settings => const SettingsScreen(),
@@ -346,8 +342,6 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
                       SystemEntryHost(onReveal: _revealChat),
                       // Forum links (sign-in return, topics): registers them with the router.
                       const ForumLinkHost(),
-                      // DS Bot: keeps its feed and notifications alive with the shell.
-                      const BotAlertsHost(),
                       ExcludeSemantics(
                         excluding: _open || _quickPanelOpen,
                         child: _SideParallax(
@@ -378,8 +372,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
                               onMenu: _onMenu,
                               menuTooltip: AdaptiveChrome.menuTooltipFor(layout),
                               onSearch: _search,
-                              onHost: () =>
-                                  showHostSheet(context, onManage: () => _openDestination(DrawerDestination.remote)),
+                              onHost: () => _openDestination(DrawerDestination.engine),
                               onSettings: () => _openDestination(DrawerDestination.settings),
                             ),
                             panel: layout.panelAvailable && sessionId != null

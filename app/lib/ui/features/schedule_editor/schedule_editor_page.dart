@@ -28,7 +28,7 @@ import '../../chat/model_sheet.dart';
 import '../../chat/widgets/question_card.dart';
 import '../../common/discard_guard.dart';
 import '../../common/smooth_size.dart';
-import '../../providers/provider_widgets.dart';
+import '../../common/form_widgets.dart';
 import '../../settings/settings_widgets.dart';
 import '../../shell/page_frame.dart';
 import '../../theme/app_icons.dart';

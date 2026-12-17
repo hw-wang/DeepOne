@@ -222,8 +222,7 @@ void main() {
       tester,
       SettingsPageId.personalization,
       () => _app(tester, const PersonalizationPage(), _running()),
-      // Only with this phone's engine files at hand.
-      absent: {'page:replyPrefs'},
+      absent: {},
     );
   });
 

@@ -613,11 +613,6 @@ class _Basics extends ConsumerWidget {
             onTap: readOnly ? null : () => unawaited(showPermissionSheet(context, sessionId)),
           ),
         if (!readOnly) PlanModeRow(key: const ValueKey('overview-plan'), sessionId: sessionId, icon: AppIcons.planMode),
-        setting(
-          icon: AppIcons.remoteHosts,
-          title: l10n.shellPanelHost,
-          value: connection?.label ?? l10n.commonThisPhone,
-        ),
         if (version != null)
           setting(
             key: const ValueKey('overview-version'),

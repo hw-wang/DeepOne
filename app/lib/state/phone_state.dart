@@ -9,7 +9,6 @@ import '../runtime/runtime_bridge.dart';
 import '../runtime/runtime_state.dart';
 import 'connection_state.dart';
 import 'engine_control.dart';
-import 'hosts_state.dart';
 
 export '../phone/phone_channel.dart';
 
@@ -485,8 +484,6 @@ enum PhoneBlocker {
   /// The local engine runs (or will start) the rescue profile, which loads no plugins.
   safeMode,
 
-  /// The chat is on a remote host; phone tools exist only in the local engine.
-  remoteHost,
 }
 
 final phoneBlockerProvider = Provider<PhoneBlocker?>((ref) {
@@ -495,7 +492,6 @@ final phoneBlockerProvider = Provider<PhoneBlocker?>((ref) {
   if (ref.watch(localRuntimeProvider.select((s) => s.status.inSafeMode))) {
     return PhoneBlocker.safeMode;
   }
-  if (!ref.watch(activeHostProvider).isLocal) return PhoneBlocker.remoteHost;
   return null;
 });
 

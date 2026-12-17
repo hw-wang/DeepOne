@@ -36,7 +36,7 @@ import '../../state/drawer_view_state.dart';
 import '../../state/engine_control.dart';
 import '../../state/engine_settings_state.dart' show engineSettingsProvider;
 import '../../state/features_state.dart' show jobsProvider, permissionStateProvider;
-import '../../state/hosts_state.dart' show HostKind, HostRef, activeHostProvider, hostLabel;
+import '../../state/hosts_state.dart' show HostRef, activeHostProvider;
 import '../../state/media_generation.dart';
 import '../../state/mention_state.dart';
 import '../../state/models_state.dart';
@@ -65,7 +65,6 @@ import '../plugins/native/composer_strip.dart' show ComposerStripSlot;
 import '../plugins/native/native_composer_bar.dart';
 import '../plugins/native/native_taps.dart' show NativeComposerHost, NativeComposerScope;
 import '../plugins/seats/plugin_overlay_layer.dart';
-import '../remote/host_status.dart';
 import '../safe_mode/engine_failure_card.dart';
 import '../safe_mode/safe_mode_banner.dart';
 import '../session/session_detail_page.dart';
@@ -1490,12 +1489,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
 
   /// The engine could not be reached: try again.
   void _reconnect() {
-    final host = ref.read(activeHostProvider);
-    if (host.kind == HostKind.local) {
-      ref.invalidate(localConnectionProvider);
-    } else {
-      ref.read(remoteConnectionProvider(host).notifier).retry();
-    }
+    ref.invalidate(localConnectionProvider);
   }
 
   void _onSuggestion(ChatSuggestion suggestion) {
@@ -1733,18 +1727,15 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     };
     final approval = chat?.approval;
     final question = chat?.question;
-    final remoteStatus = local ? null : watchHostStatus(ref, host, showRelayPath: true);
-    // The link and the conversation recover separately, even on the same client.
-    final linkReady = remoteStatus?.tone == StatusTone.ok;
     // The live region reads out what is waiting, or how the turn ended.
     final spoken = approval != null
         ? approvalText(approval)
         : question != null
         ? questionText(question)
         : _spoken;
-    final sessionStatus = connected && (local || linkReady)
+    final sessionStatus = connected
         ? _sessionStatus(
-            remote: !local,
+            remote: false,
             streamLost: chat?.streamLost ?? false,
             syncing: chat?.syncing ?? false,
             connection: chat?.connection,
@@ -1758,14 +1749,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
             spoken: spoken,
           )
         : null;
-    final status = switch (remoteStatus) {
-      final remote? => HeaderStatus(
-        remote.tone,
-        remote.label,
-        spoken: linkReady && sessionStatus == null ? spoken : null,
-      ),
-      null when sessionStatus != null => sessionStatus,
-      null when conn != null => HeaderStatus(StatusTone.ok, conn.label, spoken: spoken),
+    final status = switch (sessionStatus) {
+      final session? => session,
+      _ when conn != null => HeaderStatus(StatusTone.ok, conn.label, spoken: spoken),
       _ => _localOfflineStatus(
         starting: starting,
         connecting: connAsync.isLoading,
@@ -1795,7 +1781,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
         ? 0
         : ref.watch(jobsProvider(sessionId).select((jobs) => jobs.value?.where((job) => job.live).length ?? 0));
     final headerDetails = [
-      if (!local) hostLabel(host.kind, ref.watch(hostNameProvider(host))),
       if (liveJobs > 0) l10n.chatHeaderJobs(liveJobs),
       if (narrow && !isChild)
         ?folderLabel(

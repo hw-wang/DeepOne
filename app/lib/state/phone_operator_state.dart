@@ -48,7 +48,7 @@ final phoneOperatorBridgeProvider = Provider<void>((ref) {
   ref.onDispose(() => unawaited(states.cancel()));
   // The local HTTP client may be published before the first mux welcome establishes its generation.
   if (generation == null) return;
-  ref.watch(settingsProvider.select((s) => (s.apiKey, s.customProviderIds)));
+  ref.watch(settingsProvider.select((s) => s.apiKey));
   final preference = ref.watch(phoneOperatorModelPreferenceProvider);
   if (preference.isLoading || preference.hasError) return;
 
@@ -67,8 +67,8 @@ final phoneOperatorBridgeProvider = Provider<void>((ref) {
     final changed = switch (event) {
       CredentialUpdatedEvent() || HostReadyEvent() => true,
       SettingsUpdatedEvent(:final namespace) =>
-        namespace == piAiSettingsNs || namespace == defaultModelSettingsNs || namespace == 'llm-deepseek',
-      UnknownHostEvent(:final event) => event == 'llm/adapters-updated',
+        namespace == defaultModelSettingsNs || namespace == 'llm-deepseek',
+      UnknownHostEvent() => false,
       _ => false,
     };
     if (changed) invalidate();

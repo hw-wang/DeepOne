@@ -5,7 +5,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../l10n/l10n.dart';
 import '../performance/performance_state.dart';
 import '../secrets/secure_storage.dart';
-import 'provider_keys.dart';
 import 'read_list_epoch.dart';
 
 /// Short masked form for display: `sk-…a3f9`.
@@ -17,9 +16,8 @@ String maskCredential(String key) {
   return '$head…${k.substring(k.length - 4)}';
 }
 
-/// User settings: the DeepSeek API key (and custom-provider keys, see
-/// [ProviderKeyVault]) live in the Android Keystore-backed secure storage;
-/// plain preferences go to SharedPreferences.
+/// User settings: the DeepOne activation token lives in the Android
+/// Keystore-backed secure storage; plain preferences go to SharedPreferences.
 class AppSettings {
   const AppSettings({
     this.apiKey = '',
@@ -35,7 +33,6 @@ class AppSettings {
     this.chatTextScale = 1.0,
     this.foldCompletedTurns = true,
     this.visualReplies = true,
-    this.customProviderIds = const {},
     this.loaded = false,
   });
 
@@ -84,17 +81,9 @@ class AppSettings {
   /// Off only drops the instructions; views that arrive are still drawn.
   final bool visualReplies;
 
-  /// Custom providers created on the local engine whose key is kept on the
-  /// phone ([ProviderKeyVault]). Known at launch, before the engine runs, so
-  /// the first-run gate can tell "has a model to talk to" without it.
-  final Set<String> customProviderIds;
   final bool loaded;
 
   bool get hasApiKey => apiKey.trim().isNotEmpty;
-
-
-  /// A DeepSeek key or a custom provider on the local engine.
-  bool get hasModelAccess => hasApiKey || customProviderIds.isNotEmpty;
 
   AppSettings copyWith({
     String? apiKey,
@@ -110,7 +99,6 @@ class AppSettings {
     double? chatTextScale,
     bool? foldCompletedTurns,
     bool? visualReplies,
-    Set<String>? customProviderIds,
     bool? loaded,
   }) => AppSettings(
     apiKey: apiKey ?? this.apiKey,
@@ -126,7 +114,6 @@ class AppSettings {
     chatTextScale: chatTextScale ?? this.chatTextScale,
     foldCompletedTurns: foldCompletedTurns ?? this.foldCompletedTurns,
     visualReplies: visualReplies ?? this.visualReplies,
-    customProviderIds: customProviderIds ?? this.customProviderIds,
     loaded: loaded ?? this.loaded,
   );
 }
@@ -176,13 +163,6 @@ class SettingsController extends Notifier<AppSettings> {
       // Keystore unavailable or corrupted; the user can re-enter the key.
     }
     if (!ref.mounted) return;
-    var providerIds = const <String>{};
-    try {
-      providerIds = (await ref.read(providerKeyVaultProvider).readAll()).keys.toSet();
-    } catch (_) {
-      // Same: the providers still work, only the self-heal copy is gone.
-    }
-    if (!ref.mounted) return;
     try {
       if (prefs.getBool(_phoneStorageKey) != true) await prefs.setBool(_phoneStorageKey, true);
     } catch (_) {}
@@ -203,7 +183,6 @@ class SettingsController extends Notifier<AppSettings> {
       chatTextScale: _knownScale(prefs.getDouble(_chatTextScaleKey)),
       foldCompletedTurns: prefs.getBool(_foldTurnsKey) ?? true,
       visualReplies: prefs.getBool(_visualRepliesKey) ?? true,
-      customProviderIds: providerIds,
       loaded: true,
     );
   }
@@ -215,29 +194,13 @@ class SettingsController extends Notifier<AppSettings> {
     await _loaded;
     if (!ref.mounted) return;
     var apiKey = '';
-    var providerIds = const <String>{};
     try {
       apiKey = await _secure.read(key: _apiKeyKey) ?? '';
-      providerIds = (await ref.read(providerKeyVaultProvider).readAll()).keys.toSet();
     } catch (_) {
-      // As in [_load]: the user can re-enter them.
+      // As in [_load]: activation can be retried.
     }
     if (!ref.mounted) return;
-    state = state.copyWith(apiKey: apiKey, customProviderIds: providerIds);
-  }
-
-  /// Keeps [key] for the local engine's custom provider [id] (see
-  /// [ProviderKeyVault]).
-  Future<void> saveProviderKey(String id, String key) async {
-    ref.read(readListCredentialEpochProvider.notifier).advance();
-    await ref.read(providerKeyVaultProvider).write(id, key);
-    state = state.copyWith(customProviderIds: {...state.customProviderIds, id});
-  }
-
-  Future<void> removeProviderKey(String id) async {
-    ref.read(readListCredentialEpochProvider.notifier).advance();
-    await ref.read(providerKeyVaultProvider).delete(id);
-    state = state.copyWith(customProviderIds: {...state.customProviderIds}..remove(id));
+    state = state.copyWith(apiKey: apiKey);
   }
 
   Future<void> setApiKey(String key) async {

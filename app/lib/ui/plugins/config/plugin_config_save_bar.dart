@@ -14,7 +14,7 @@ import 'package:flutter/material.dart';
 
 import '../../../l10n/l10n.dart';
 import '../../../state/plugin_config/plugin_config_state.dart';
-import '../../providers/provider_widgets.dart' show FormBottomBar;
+import '../../common/form_widgets.dart' show FormBottomBar;
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 

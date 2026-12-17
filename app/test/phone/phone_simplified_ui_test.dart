@@ -23,7 +23,6 @@ void main() {
     expect(find.text(appL10n.phoneControlAccessibilityService), findsOneWidget);
     expect(find.text(appL10n.phoneControlNotifications), findsNothing);
     expect(find.byType(PhoneSelfCheckPanel), findsNothing);
-    expect(find.byKey(const ValueKey('android-shell-entry')), findsNothing);
     expect(find.byKey(const Key('phone-a11y-restore')), findsNothing);
 
     native.push(phoneStatus(a11y: true, notifications: false));
@@ -40,7 +39,6 @@ void main() {
     await openPhoneFold(tester, 'phone-more-options');
     expect(find.byType(PhoneSelfCheckPanel), findsNothing);
     expect(find.byKey(const ValueKey('phone-self-check-entry')), findsOneWidget);
-    expect(find.byKey(const ValueKey('android-shell-entry')), findsOneWidget);
     expect(find.byKey(const Key('phone-a11y-restore')), findsOneWidget);
     expect(native.calls, isEmpty);
     final entry = find.byKey(const ValueKey('phone-self-check-entry'));

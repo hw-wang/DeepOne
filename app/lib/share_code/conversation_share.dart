@@ -5,9 +5,8 @@
 //
 // The body is a share code like any other (`v: 2`, `kind: conversation`).
 // Pictures travel next to the code in the `.dshgo` envelope (`assets`), each
-// named by its own hash. The same file goes out three ways: as a `.dshgo`
-// file, inside a self-contained `.html`, or encrypted on the share host
-// behind a link (`app/lib/share_hosted/`).
+// named by its own hash. The same file goes out as a `.dshgo` file, inside a
+// self-contained `.html`, or as Markdown.
 
 import 'dart:convert';
 

@@ -58,7 +58,6 @@ const _pages = {
   'page:phone',
   'page:phoneAppRules',
   'page:phoneAlwaysAllow',
-  'page:phoneAndroidShell',
   'page:phoneDnd',
   'page:phoneSkills',
   'page:phoneUnlocks',

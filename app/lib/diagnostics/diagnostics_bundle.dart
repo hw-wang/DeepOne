@@ -126,7 +126,6 @@ abstract final class DiagnosticsBundle {
   /// The app's settings; the API key only as whether one is set.
   static Map<String, Object?> settingsSummary(AppSettings s) => {
     'hasApiKey': s.hasApiKey,
-    'customProviders': s.customProviderIds.length,
     'themeMode': s.themeMode.name,
     'chatTextScale': s.chatTextScale,
     'autoStartLocal': s.autoStartLocal,

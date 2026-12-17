@@ -26,7 +26,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../l10n/l10n.dart';
 import '../../links/app_links.dart';
 import '../../links/launcher_entries.dart';
 import '../../links/share_intake.dart';
@@ -53,7 +52,6 @@ class _SystemEntryHostState extends ConsumerState<SystemEntryHost> {
   StreamSubscription<IncomingShare>? _shares;
   StreamSubscription<LauncherEntry>? _entries;
   VoidCallback? _offFiles;
-  int _entryGeneration = 0;
 
   @override
   void initState() {
@@ -80,10 +78,6 @@ class _SystemEntryHostState extends ConsumerState<SystemEntryHost> {
     // A share code goes to its importer, the same way as when it's opened.
     if (share.shareCodeFile case final file?) {
       ref.read(appLinksProvider).add(Uri.file(file.path));
-      return;
-    }
-    if (share.hostedLink case final link?) {
-      ref.read(appLinksProvider).add(link);
       return;
     }
     if (share.shareLink case final link?) {
@@ -118,24 +112,11 @@ class _SystemEntryHostState extends ConsumerState<SystemEntryHost> {
   }
 
   Future<void> _onEntry(LauncherEntry entry) async {
-    final generation = ++_entryGeneration;
     switch (entry) {
       case NewChatEntry(:final text):
         if (mounted) await _compose(ComposeRequest(text: text));
       case OpenChatEntry(:final host, :final sessionId):
         if (!await _showChat() || !mounted) return;
-        if (host.kind == HostKind.ssh) {
-          final selection = ref.read(currentSessionProvider.notifier).selectionRevision;
-          await ref.read(hostsProvider.notifier).ready;
-          if (!mounted || generation != _entryGeneration) return;
-          if (ref.read(currentSessionProvider.notifier).selectionRevision != selection) return;
-          final hosts = ref.read(hostsProvider);
-          if (hosts.sshById(host.id) == null) {
-            final problem = hosts.loaded ? appL10n.shellChatGone : appL10n.commonFailedTryAgain;
-            ref.read(composeInboxProvider.notifier).push(ComposeRequest(problems: [problem]));
-            return;
-          }
-        }
         // Always select the host: it also stops a pending restore of the last
         // one from switching away on a cold start (as notification taps do).
         ref.read(activeHostProvider.notifier).select(host);

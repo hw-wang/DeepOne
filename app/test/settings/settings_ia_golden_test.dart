@@ -16,7 +16,6 @@ import 'package:dsh_app/ui/settings/about_page.dart';
 import 'package:dsh_app/ui/settings/interface_page.dart';
 import 'package:dsh_app/ui/settings/personalization_page.dart';
 import 'package:dsh_app/ui/settings/privacy_page.dart';
-import 'package:dsh_app/ui/settings/reply_prefs_page.dart';
 import 'package:dsh_app/ui/settings/settings_screen.dart';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
@@ -82,7 +81,6 @@ void main() {
     overrides: () => [
       ..._local(),
       guestFsProvider.overrideWith((ref) async => fs),
-      replyPrefsProvider.overrideWith((ref) async => '回答简洁，先给结论。\n用中文。'),
     ],
   );
 

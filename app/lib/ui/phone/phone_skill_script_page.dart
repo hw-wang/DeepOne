@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../l10n/l10n.dart';
 import '../../phone/phone_channel.dart';
 import '../../state/phone_skills_state.dart';
-import '../bots/bot_sheets.dart';
+import '../common/text_edit_sheet.dart';
 import '../common/brief_notice.dart';
 import '../common/list_page_row.dart';
 import '../features/feature_kit.dart';

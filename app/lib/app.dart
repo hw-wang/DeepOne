@@ -10,7 +10,6 @@ import 'state/phone_operator_state.dart' show phoneOperatorBridgeProvider;
 import 'l10n/l10n.dart';
 import 'performance/performance_state.dart';
 import 'performance/refresh_rate.dart';
-import 'remote/remote_background.dart';
 import 'runtime/skill_cache_cleanup.dart' show purgeCloudSkillCache;
 import 'state/app_info.dart';
 import 'state/appearance_state.dart';
@@ -198,7 +197,6 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.home == null) ref.watch(remoteBackgroundProvider);
     if (Platform.isAndroid) ref.watch(phoneOperatorBridgeProvider);
     // 刷新率设置改动时告诉原生;setMode 对同一个值不做任何事。
     unawaited(RefreshRateService.instance.setMode(ref.watch(performancePrefsProvider.select((p) => p.refreshRate))));

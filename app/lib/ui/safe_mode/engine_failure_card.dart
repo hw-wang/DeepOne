@@ -11,7 +11,6 @@ import '../../state/safe_mode_state.dart';
 import '../common/status_chip.dart';
 import '../engine/diagnostics_export_card.dart';
 import '../engine/engine_status.dart';
-import '../remote/remote_screen.dart';
 import '../theme/theme.dart';
 import 'recovery_actions.dart';
 import 'safe_mode_actions.dart';
@@ -68,7 +67,6 @@ class FailureCardModel {
             if (tawcRecoveryAvailable) FailureAction.retry,
             // HarmonyOS: a safe run that couldn't launch can still go back to the person's own configuration.
             if (f.safeMode && f.causeUnknown) FailureAction.startNormal,
-            FailureAction.remote,
             FailureAction.showLog,
           ],
         );
@@ -142,7 +140,6 @@ enum FailureAction {
   retry,
   retryWithTawcroot,
   startNormal,
-  remote,
   showLog;
 
   String get label => switch (this) {
@@ -151,7 +148,6 @@ enum FailureAction {
     FailureAction.retry => appL10n.commonRetry,
     FailureAction.retryWithTawcroot => appL10n.phoneFailureRetryWithTawcroot,
     FailureAction.startNormal => appL10n.phoneFailureStartNormal,
-    FailureAction.remote => appL10n.commonRemoteHost,
     FailureAction.showLog => appL10n.commonViewLogs,
   };
 }
@@ -205,8 +201,6 @@ class EngineFailureCard extends ConsumerWidget {
           unawaited(SafeModeActions.startNormal(context));
         case FailureAction.showLog:
           unawaited(SafeModeActions.showFailureLog(context, summary: model.detail));
-        case FailureAction.remote:
-          unawaited(Navigator.of(context).push<void>(MaterialPageRoute(builder: (_) => const RemoteScreen())));
       }
     }
 

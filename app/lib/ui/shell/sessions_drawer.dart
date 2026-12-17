@@ -14,18 +14,15 @@ import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../runtime/runtime_bridge.dart';
 import '../../runtime/runtime_state.dart';
+import '../engine/engine_status.dart';
 import '../../runtime/local_footprint.dart';
-import '../../state/bots_state.dart';
-import '../../state/connection_state.dart';
 import '../../state/engine_control.dart';
-import '../../state/hosts_state.dart';
 import '../../state/drawer_view_state.dart';
 import '../../state/session_attention_state.dart';
 import '../../state/session_deletion_state.dart';
 import '../../state/sessions_state.dart';
 import '../../state/read_list_identity.dart';
 import '../../state/workspaces_state.dart';
-import '../bots/bots_page.dart' show BotsPage, UnreadBadge;
 import '../chat/media/media_format.dart' show chatTitleShown;
 import '../common/app_sheet.dart';
 import '../common/empty_view.dart';
@@ -35,9 +32,6 @@ import '../common/smooth_size.dart';
 import '../common/read_list_status.dart';
 import '../common/status_dot.dart';
 import '../onboarding/local_install.dart';
-import '../remote/host_status.dart';
-import '../remote/host_switcher.dart' show showHostSheet;
-import '../remote/network_details_sheet.dart' show showRemoteNetworkDetails;
 import '../safe_mode/engine_failure_card.dart';
 import '../safe_mode/safe_mode_banner.dart';
 import '../share/share_entry.dart';
@@ -251,7 +245,6 @@ class SessionsDrawer extends ConsumerWidget {
                       child: ExcludeSemantics(
                         excluding: selecting,
                         child: IdentityBar(
-                          onHost: () => showHostSheet(context, onManage: () => onOpen(DrawerDestination.remote)),
                           onLocalDetails: () => onOpen(DrawerDestination.engine),
                           onFeatures: () => onOpen(DrawerDestination.features),
                           onSettings: () => onOpen(DrawerDestination.settings),
@@ -464,11 +457,7 @@ class _SessionList extends ConsumerWidget {
       }
       return const _SkeletonList();
     }
-    // DS Bot's conversations (its Bots' chats, groups, members' sessions)
-    // fold into one row that opens the Bot pages.
-    final botReady = ref.watch(dsBotProvider.select((s) => s.ready));
-    final showBots = scope.bots.isNotEmpty || (workspace == null && botReady);
-    if (scope.sessions.isEmpty && !showBots && ref.watch(drawerViewProvider).folders.isEmpty) {
+    if (scope.sessions.isEmpty && ref.watch(drawerViewProvider).folders.isEmpty) {
       if (scope.readOnly) return _Centered(child: Text(readListStatusText(scope.status)));
       return workspace == null ? const _EmptyState() : const _WorkspaceEmptyState();
     }
@@ -476,16 +465,6 @@ class _SessionList extends ConsumerWidget {
       now: now,
       onNewChat: onClose,
       readOnly: scope.readOnly,
-      leading: showBots
-          ? DsBotDrawerRow(
-              running: scope.bots.any((s) => s.running),
-              onTap: () {
-                Navigator.of(context).push(BotsPage.route());
-                // Close once the page covers us, so "back" lands on the chat.
-                Future<void>.delayed(AppMotion.slow, onClose);
-              },
-            )
-          : null,
       onOpen: (id) {
         if (ref.read(readListIdentityProvider) != identity ||
             ref.read(drawerScopeProvider)?.sessions.any((s) => s.sessionId == id) != true) {
@@ -638,74 +617,6 @@ class _SessionList extends ConsumerWidget {
   }
 }
 
-/// DS Bot's conversations as one row above the list: the glyph on the 20
-/// text line, 「DS Bot」, then a breathing dot while a Bot works and the
-/// unread count. Opens the Bot pages.
-class DsBotDrawerRow extends ConsumerWidget {
-  const DsBotDrawerRow({super.key, required this.running, required this.onTap});
-
-  final bool running;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final unread = ref.watch(dsBotInboxProvider.select((i) => i.total));
-    final shape = Squircle.border(AppShape.md);
-    return Semantics(
-      button: true,
-      label: [
-        'DS Bot',
-        if (running) l10n.shellCurrentlyRunning,
-        if (unread > 0) l10n.shellUnreadCount(unread),
-      ].join(l10n.shellSemanticsSeparator),
-      onTap: onTap,
-      excludeSemantics: true,
-      child: Pressable(
-        scale: 0.985,
-        behavior: HitTestBehavior.translucent,
-        child: Material(
-          type: MaterialType.transparency,
-          child: InkWell(
-            onTap: onTap,
-            splashFactory: rowSplash(context),
-            customBorder: shape,
-            child: SizedBox(
-              height: 44,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: Row(
-                  children: [
-                    Icon(AppIcons.bot, size: 20, color: scheme.onSurfaceVariant),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        'DS Bot',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodyLarge?.copyWith(
-                          fontSize: 15,
-                          height: 1.4,
-                          color: scheme.onSurface,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ),
-                    if (running) ...[const SizedBox(width: 10), const StatusDot(tone: StatusTone.busy, size: 7)],
-                    if (unread > 0) ...[const SizedBox(width: 10), UnreadBadge(unread)],
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 /// Loading: a few quiet placeholder rows on the same grid as the real ones,
 /// breathing slowly (still under reduced motion).
 class _SkeletonList extends StatefulWidget {
@@ -826,8 +737,6 @@ class _EmptyState extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final host = ref.watch(activeHostProvider);
-    if (!host.isLocal) return _RemoteEmptyState(host: host);
     final status = ref.watch(localRuntimeProvider.select((s) => s.status));
     if (EngineFailureCard.visibleFor(status)) {
       return const SingleChildScrollView(padding: EdgeInsets.fromLTRB(10, 8, 10, 16), child: EngineFailureCard());
@@ -876,66 +785,16 @@ class _EmptyState extends ConsumerWidget {
   }
 }
 
-/// Empty list on a remote host: connecting, failed (with the reason and a
-/// retry), or connected with no conversations yet.
-class _RemoteEmptyState extends ConsumerWidget {
-  const _RemoteEmptyState({required this.host});
-
-  final HostRef host;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final name = ref.watch(hostNameProvider(host)) ?? l10n.commonRemoteHost;
-    final status = ref.watch(hostLinkStatusProvider(host)).value ?? HostLinkStatus.idle;
-    void retry() => ref.read(remoteConnectionProvider(host).notifier).retry();
-    final view = switch (status.phase) {
-      HostLinkPhase.connected => EmptyView(
-        compact: true,
-        icon: AppIcons.chat,
-        title: l10n.shellNoChatsYet,
-        message: l10n.shellNewChatsHint,
-      ),
-      HostLinkPhase.failed => EmptyView(
-        compact: true,
-        icon: AppIcons.disconnected,
-        title: l10n.shellHostUnreachable(name),
-        message: status.error?.message ?? l10n.commonConnectionFailed,
-        actionLabel: status.error?.retryable ?? true ? l10n.commonRetry : null,
-        onAction: retry,
-      ),
-      HostLinkPhase.reconnecting => EmptyView(
-        compact: true,
-        icon: AppIcons.reconnecting,
-        title: l10n.shellHostReconnecting(name),
-        message: status.error?.message,
-        actionLabel: l10n.shellRetryNow,
-        onAction: retry,
-      ),
-      _ => EmptyView(
-        compact: true,
-        icon: AppIcons.reconnecting,
-        title: l10n.shellHostConnecting(name),
-        message: status.step == null ? l10n.shellHostChatsAfterConnecting : '${status.step!.label}…',
-      ),
-    };
-    return _Centered(child: view);
-  }
-}
-
 /// The drawer's footer: the host icon opens its details; the name and dropdown
 /// switch hosts. 全部功能 and 设置 follow as two equal round buttons.
 class IdentityBar extends ConsumerWidget {
   const IdentityBar({
     super.key,
-    required this.onHost,
     required this.onFeatures,
     required this.onSettings,
     this.onSettingsHold,
     this.onLocalDetails,
   });
-
-  final VoidCallback onHost;
 
   /// Local hosts have engine details, not a remote network path.
   final VoidCallback? onLocalDetails;
@@ -956,11 +815,10 @@ class IdentityBar extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final colors = DshColors.of(context);
-    final host = ref.watch(activeHostProvider);
-    final name = ref.watch(hostNameProvider(host)) ?? (host.isLocal ? l10n.commonThisPhone : l10n.commonRemoteHost);
-    final view = watchHostStatus(ref, host, showRelayPath: true);
+    final name = l10n.commonThisPhone;
+    final view = EngineStatusView.of(ref.watch(localRuntimeProvider));
     final statusLabel = view.label;
-    final tint = hostKindTint(host.kind);
+    const tint = 0;
     return Padding(
       // Same 10 / 20 grid as the rows above: the highlight's edge at 10, the
       // avatar on the 20 text line, the last button's edge at 10. The host
@@ -976,8 +834,8 @@ class IdentityBar extends ConsumerWidget {
                 const SizedBox(width: 6),
                 IconButton(
                   key: const ValueKey('identity-host-details'),
-                  tooltip: host.isLocal ? l10n.phoneEngineTitle : l10n.remoteNetworkDetails,
-                  onPressed: host.isLocal ? onLocalDetails : () => showRemoteNetworkDetails(context, host),
+                  tooltip: l10n.phoneEngineTitle,
+                  onPressed: onLocalDetails,
                   padding: const EdgeInsets.all(4),
                   constraints: const BoxConstraints.tightFor(width: keySize, height: keySize),
                   style: IconButton.styleFrom(tapTargetSize: MaterialTapTargetSize.shrinkWrap),
@@ -985,20 +843,16 @@ class IdentityBar extends ConsumerWidget {
                     decoration: ShapeDecoration(color: colors.identity[tint], shape: const CircleBorder()),
                     child: SizedBox.square(
                       dimension: 36,
-                      child: Icon(hostKindIcon(host.kind), size: 19, color: colors.onIdentity[tint]),
+                      child: Icon(AppIcons.thisPhone, size: 19, color: colors.onIdentity[tint]),
                     ),
                   ),
                 ),
                 Expanded(
                   child: Semantics(
-                    button: true,
                     label: l10n.shellCurrentHostLabel(name, statusLabel),
-                    onTap: onHost,
                     excludeSemantics: true,
-                    child: InkWell(
-                      key: const ValueKey('identity-host-switcher'),
-                      onTap: onHost,
-                      customBorder: Squircle.border(AppShape.md),
+                    child: SizedBox(
+                      key: const ValueKey('identity-host-label'),
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(minHeight: IdentityBar.keySize),
                         child: Padding(
@@ -1044,8 +898,6 @@ class IdentityBar extends ConsumerWidget {
                                   ],
                                 ),
                               ),
-                              const SizedBox(width: 4),
-                              Icon(AppIcons.dropdown, size: 18, color: colors.textTertiary),
                             ],
                           ),
                         ),

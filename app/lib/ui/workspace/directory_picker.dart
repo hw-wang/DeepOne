@@ -25,7 +25,7 @@ import '../common/list_page_row.dart';
 import '../common/sheet_title_bar.dart';
 import '../features/feature_kit.dart' show QuietSpinner;
 import '../features/feature_widgets.dart';
-import '../providers/provider_widgets.dart' show FormBottomBar;
+import '../common/form_widgets.dart' show FormBottomBar;
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';

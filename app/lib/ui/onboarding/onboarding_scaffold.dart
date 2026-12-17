@@ -15,7 +15,6 @@ class OnboardingProgress extends InheritedWidget {
     required this.steps,
     this.since,
     this.runtime = false,
-    this.onRemote,
     required super.child,
   });
 
@@ -31,9 +30,6 @@ class OnboardingProgress extends InheritedWidget {
   /// scaffold keeps it in view with a [SetupProgressCapsule].
   final bool runtime;
 
-  /// The way to a remote host when the unpack fails.
-  final VoidCallback? onRemote;
-
   static OnboardingProgress? maybeOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<OnboardingProgress>();
 
@@ -41,8 +37,7 @@ class OnboardingProgress extends InheritedWidget {
   bool updateShouldNotify(OnboardingProgress oldWidget) =>
       step != oldWidget.step ||
       steps != oldWidget.steps ||
-      runtime != oldWidget.runtime ||
-      onRemote != oldWidget.onRemote;
+      runtime != oldWidget.runtime;
 }
 
 /// Shared frame for the first-run pages: backdrop, safe area, a 440dp reading column
@@ -127,7 +122,7 @@ class OnboardingScaffold extends StatelessWidget {
                       Padding(
                         key: const ValueKey('setup-capsule-slot'),
                         padding: const EdgeInsets.only(bottom: capsuleBottom),
-                        child: Center(child: SetupProgressCapsule(onRemote: progress!.onRemote)),
+                        child: Center(child: const SetupProgressCapsule()),
                       ),
                   ],
                 ),

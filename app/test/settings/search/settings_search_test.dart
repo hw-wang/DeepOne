@@ -105,14 +105,6 @@ void main() {
       expect(ids('悬浮窗里显示'), isEmpty);
     });
 
-    test('Android system commands find the phone page, not the engine shell', () {
-      final androidShell = SettingsIndex.entry(SettingsPageId.phoneAndroidShell);
-      for (final query in ['Android Shell', '系统命令', 'system-command']) {
-        expect(_search(query).first.spot, androidShell, reason: query);
-      }
-      expect(_search('bash').first.spot, SettingsIndex.entry(SettingsPageId.shell));
-    });
-
     test('「始终允许」 finds the always-allow page', () {
       final alwaysAllow = SettingsIndex.entry(SettingsPageId.phoneAlwaysAllow);
       for (final query in ['始终允许', 'always allow']) {
