@@ -636,7 +636,7 @@ class RuntimeBridge {
   Future<void> install({bool dropKept = false}) =>
       _methods.invokeMethod<void>('install', dropKept ? const {'dropKept': true} : null);
 
-  /// [phoneStorage] mounts the phone's shared storage at /sdcard (needs [requestStorage] first).
+  /// [phoneStorage] mounts the phone's shared storage at /sdcard (provisioning grants it first; requestStorage is the fallback).
   /// [mode] null keeps the current mode; [EngineMode.normal] while in safe mode starts the
   /// two-minute trial back in normal mode. [visualReplies] writes the dsh-ui section
   /// into the managed AGENTS.md.

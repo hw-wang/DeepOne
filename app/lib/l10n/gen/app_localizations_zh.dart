@@ -7228,7 +7228,7 @@ class L10nZh extends L10n {
   String get hubSettingsStorageAllow => '允许读写';
 
   @override
-  String get hubSettingsStorageDenied => '没有拿到存储权限。到系统设置里给 Deep⊙ne 开启「所有文件访问」后再试';
+  String get hubSettingsStorageDenied => '没有拿到存储权限，请联系技术支持处理';
 
   @override
   String get hubSettingsRestartRequired => '重启引擎后生效';
@@ -16239,6 +16239,12 @@ class L10nZh extends L10n {
   String shellQuickPanelHint(String path) {
     return '在「$path」里调整';
   }
+
+  @override
+  String get storagePermissionRequiredTitle => '存储权限未开启';
+
+  @override
+  String get storagePermissionRequiredBody => '无法读取本机历史对话。请联系技术支持处理（需通过安装脚本或系统镜像授予存储权限）。';
 
   @override
   String get hubStartPage => '起始页';

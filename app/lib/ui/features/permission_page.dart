@@ -128,11 +128,18 @@ class _PermissionPageState extends ConsumerState<PermissionPage> {
       final ok = await confirmRisk(context, RiskNotices.phoneFiles);
       if (!ok || !mounted) return;
       final bridge = ref.read(runtimeBridgeProvider);
-      var access = await bridge.requestStorage();
-      if (!access.granted && access.permission && !access.legacy) {
-        // Device ignores legacy storage: fall back to the "All files access" page.
-        await bridge.openAllFilesAccess();
-        access = await bridge.storageStatus();
+      var access = await bridge.storageStatus();
+      if (!access.granted) {
+        try {
+          access = await bridge.requestStorage();
+        } catch (_) {
+          access = await bridge.storageStatus();
+        }
+        if (!access.granted && access.permission && !access.legacy) {
+          // Device ignores legacy storage: fall back to the "All files access" page.
+          await bridge.openAllFilesAccess();
+          access = await bridge.storageStatus();
+        }
       }
       if (!access.granted) {
         if (mounted) _toast(l10n.hubSettingsStorageDenied);

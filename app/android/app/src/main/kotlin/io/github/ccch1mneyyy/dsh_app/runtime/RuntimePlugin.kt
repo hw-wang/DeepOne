@@ -38,8 +38,8 @@ class RuntimePlugin :
     private lateinit var appContext: android.content.Context
     private var sink: RuntimeController.EventSink? = null
     private var activity: ActivityPluginBinding? = null
-    private var pendingStorageResult: MethodChannel.Result? = null
     private var pendingLocationResult: (() -> Unit)? = null
+    private var pendingStorageResult: MethodChannel.Result? = null
     private var remoteCoarseRequested = false
     private val protection get() = AndroidBackgroundProtection.get(appContext)
     private var managedSkillOwner: ManagedSkillOwner? = null
@@ -283,6 +283,12 @@ class RuntimePlugin :
         if (cm.activeNetwork == null) null else cm.isActiveNetworkMetered
     }.getOrNull()
 
+    private fun setBackgroundProtection(call: MethodCall, result: MethodChannel.Result) {
+        // Prefer toggles only: no permission prompt or settings page is opened from here.
+        protection.setEnabled(call.argument<Boolean>("audioEnabled"), call.argument<Boolean>("locationEnabled"))
+        result.success(protection.status())
+    }
+
     /** Asks for READ/WRITE_EXTERNAL_STORAGE; answers with the resulting status map. */
     private fun requestStorage(result: MethodChannel.Result) {
         if (PhoneStorage.isGranted(appContext)) return result.success(PhoneStorage.status(appContext))
@@ -293,12 +299,6 @@ class RuntimePlugin :
             arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE),
             STORAGE_REQUEST,
         )
-    }
-
-    private fun setBackgroundProtection(call: MethodCall, result: MethodChannel.Result) {
-        // Prefer toggles only: no permission prompt or settings page is opened from here.
-        protection.setEnabled(call.argument<Boolean>("audioEnabled"), call.argument<Boolean>("locationEnabled"))
-        result.success(protection.status())
     }
 
     /** Called by a foreground settings action, never by a preference update or the service. */

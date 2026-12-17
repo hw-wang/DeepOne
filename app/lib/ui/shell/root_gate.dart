@@ -50,9 +50,12 @@ class _RootGateState extends ConsumerState<RootGate> with WidgetsBindingObserver
   /// Silent first-launch defaults were started once this launch.
   bool _defaultsStarted = false;
 
-  /// Storage permission was checked on this launch, and whether it was granted.
+  /// Shared-storage permission was checked on this launch, and whether it is
+  /// granted. It is granted by the install script / system image, never by a
+  /// runtime prompt.
   bool _storageChecked = false;
-  bool _storageGranted = false;
+  bool _storageGranted = true;
+  bool _storageChecking = false;
 
   @override
   void initState() {
@@ -68,9 +71,9 @@ class _RootGateState extends ConsumerState<RootGate> with WidgetsBindingObserver
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    // Back from the system storage / all-files page: re-check and restart the
-    // engine so the shared sessions mount without another launch.
-    if (state == AppLifecycleState.resumed && _storageChecked) unawaited(_ensureStorageAccess(ask: false));
+    // Back in the foreground (e.g. support granted it over adb): re-check and
+    // start the engine once the shared storage is available.
+    if (state == AppLifecycleState.resumed && _storageChecked) unawaited(_checkStorageAccess());
   }
 
   /// The unpack, through the one entry (a second request is the first one).
@@ -91,7 +94,7 @@ class _RootGateState extends ConsumerState<RootGate> with WidgetsBindingObserver
   }
 
   void _maybeAutoStart() {
-    if (_autoStartDone) return;
+    if (_autoStartDone || !_storageChecked || !_storageGranted) return;
     _autoStartDone = true;
     final settings = ref.read(settingsProvider);
     if (!settings.autoStartLocal) return;
@@ -113,37 +116,48 @@ class _RootGateState extends ConsumerState<RootGate> with WidgetsBindingObserver
     } catch (_) {
       // No preferences backend (tests): nothing to write.
     }
-    await _ensureStorageAccess(ask: true);
+    await _checkStorageAccess();
   }
 
-  /// Asks the system for shared-storage access when the Pad has not granted it
-  /// yet: without this the engine cannot mount /sdcard/DeepOne/sessions and old
-  /// conversations look lost. A grant after the engine started restarts it so
-  /// the mounts apply immediately.
-  Future<void> _ensureStorageAccess({required bool ask}) async {
-    if (!Platform.isAndroid || Platform.environment.containsKey('FLUTTER_TEST')) return;
+  /// Shared-storage access: provisioning (install script / system image) is
+  /// the primary grant. If it is still missing, ask the system once at startup
+  /// automatically, with no app-side prompt; only when that fails does the
+  /// startup show an explicit error with a retry.
+  Future<void> _checkStorageAccess() async {
+    if (_storageChecking) return;
+    _storageChecking = true;
+    var granted = true;
     try {
-      final bridge = ref.read(runtimeBridgeProvider);
-      var access = await bridge.storageStatus();
-      if (!access.granted && ask && !_storageChecked) {
-        _storageChecked = true;
-        access = await bridge.requestStorage();
-        if (!access.granted && access.permission && !access.legacy) {
-          // The device ignores legacy storage: 「所有文件访问」 is the way.
-          await bridge.openAllFilesAccess();
-          return;
+      if (Platform.isAndroid && !Platform.environment.containsKey('FLUTTER_TEST')) {
+        final bridge = ref.read(runtimeBridgeProvider);
+        var access = await bridge.storageStatus();
+        if (!access.granted) {
+          try {
+            access = await bridge.requestStorage();
+          } catch (_) {
+            access = await bridge.storageStatus();
+          }
+          if (!access.granted && access.permission && !access.legacy) {
+            // Device ignores legacy storage: the all-files page is the way.
+            try {
+              await bridge.openAllFilesAccess();
+            } catch (_) {}
+            access = await bridge.storageStatus();
+          }
         }
-      }
-      if (!access.granted) return;
-      final wasGranted = _storageGranted;
-      _storageGranted = true;
-      _storageChecked = true;
-      if (!wasGranted && ref.read(localRuntimeProvider).status.phase == RuntimePhase.running) {
-        await EngineControl.restart(ProviderScope.containerOf(context, listen: false));
+        granted = access.granted;
       }
     } catch (_) {
-      // Missing native side or a disappearing activity: nothing to grant.
+      granted = false;
+    } finally {
+      _storageChecking = false;
     }
+    if (!mounted) return;
+    final changed = !_storageChecked || granted != _storageGranted;
+    _storageChecked = true;
+    _storageGranted = granted;
+    if (changed) setState(() {});
+    if (granted) _maybeAutoStart();
   }
 
   /// No-page first run: silently turn on background protection, create the
@@ -218,7 +232,9 @@ class _RootGateState extends ConsumerState<RootGate> with WidgetsBindingObserver
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _startSilentDefaults();
       });
-      if (!settings.hasApiKey) {
+      if (_storageChecked && !_storageGranted) {
+        child = _StoragePermissionError(onRetry: () => unawaited(_checkStorageAccess()));
+      } else if (!settings.hasApiKey) {
         // Device verification is the only startup gate.
         child = DeviceActivationPage(onDone: () {});
       } else {
@@ -247,6 +263,44 @@ class _RootGateState extends ConsumerState<RootGate> with WidgetsBindingObserver
       child: KeyedSubtree(
         key: ValueKey(child is _Splash ? 'splash' : (settings.hasApiKey ? 'home' : 'activation')),
         child: child,
+      ),
+    );
+  }
+}
+
+/// Shared storage was not granted by provisioning: there is no runtime prompt,
+/// so say plainly what is wrong and who fixes it.
+class _StoragePermissionError extends StatelessWidget {
+  const _StoragePermissionError({required this.onRetry});
+
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 32),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const BrandMark(size: 64, tile: true),
+                const SizedBox(height: 24),
+                Text(l10n.storagePermissionRequiredTitle, style: Theme.of(context).textTheme.titleLarge, textAlign: TextAlign.center),
+                const SizedBox(height: 12),
+                Text(
+                  l10n.storagePermissionRequiredBody,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 24),
+                OutlinedButton(onPressed: onRetry, child: Text(l10n.commonRetry)),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

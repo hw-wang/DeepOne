@@ -615,5 +615,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "storagePermissionRequiredTitle": "存储权限未开启",
+  "storagePermissionRequiredBody": "无法读取本机历史对话。请联系技术支持处理（需通过安装脚本或系统镜像授予存储权限）。"
 }

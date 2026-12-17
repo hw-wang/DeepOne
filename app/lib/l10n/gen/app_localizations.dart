@@ -13240,7 +13240,7 @@ abstract class L10n {
   /// No description provided for @hubSettingsStorageDenied.
   ///
   /// In zh, this message translates to:
-  /// **'没有拿到存储权限。到系统设置里给 Deep⊙ne 开启「所有文件访问」后再试'**
+  /// **'没有拿到存储权限，请联系技术支持处理'**
   String get hubSettingsStorageDenied;
 
   /// No description provided for @hubSettingsRestartRequired.
@@ -29538,6 +29538,18 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'在「{path}」里调整'**
   String shellQuickPanelHint(String path);
+
+  /// No description provided for @storagePermissionRequiredTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'存储权限未开启'**
+  String get storagePermissionRequiredTitle;
+
+  /// No description provided for @storagePermissionRequiredBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法读取本机历史对话。请联系技术支持处理（需通过安装脚本或系统镜像授予存储权限）。'**
+  String get storagePermissionRequiredBody;
 
   /// No description provided for @hubStartPage.
   ///

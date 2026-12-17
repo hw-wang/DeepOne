@@ -4661,7 +4661,7 @@
   "hubSettingsFullAccessBody": "AI 执行命令、改动文件前不再问你。",
   "hubSettingsStorageTitle": "让 AI 访问手机文件？",
   "hubSettingsStorageAllow": "允许读写",
-  "hubSettingsStorageDenied": "没有拿到存储权限。到系统设置里给 Deep⊙ne 开启「所有文件访问」后再试",
+  "hubSettingsStorageDenied": "没有拿到存储权限，请联系技术支持处理",
   "hubSettingsRestartRequired": "重启引擎后生效",
   "hubSettingsRestartNow": "立即重启",
   "hubSettingsInterface": "界面",
@@ -10174,6 +10174,8 @@
       }
     }
   },
+  "storagePermissionRequiredTitle": "存储权限未开启",
+  "storagePermissionRequiredBody": "无法读取本机历史对话。请联系技术支持处理（需通过安装脚本或系统镜像授予存储权限）。",
   "hubStartPage": "起始页",
   "hubChatSuggestions": "聊天建议",
   "hubChatSuggestionsHint": "显示起始页的聊天建议",
