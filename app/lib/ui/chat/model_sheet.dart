@@ -643,11 +643,18 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
                       const SizedBox(height: 16),
                       SheetSectionLabel(appL10n.viewModelEffort),
                       Padding(
+                        padding: const EdgeInsets.fromLTRB(inset + 4, 0, inset, 8),
+                        child: Text(
+                          appL10n.viewModelEffortRecommendation,
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: DshColors.of(context).textTertiary),
+                        ),
+                      ),
+                      Padding(
                         padding: const EdgeInsets.symmetric(horizontal: inset),
                         child: SegmentedPill<String>(
                           height: 40,
                           segments: [for (final e in efforts) PillSegment(e.id, effortLabel(e.id, e.name))],
-                          selected: _selection?.reasoningEffort ?? selected?.defaultEffort ?? efforts.first.id,
+                          selected: _selection?.reasoningEffort ?? (selected == null ? null : startingEffort(selected)) ?? efforts.first.id,
                           onChanged: readOnly
                               ? null
                               : (effort) {

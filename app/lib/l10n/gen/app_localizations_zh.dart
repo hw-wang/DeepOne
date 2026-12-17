@@ -19223,6 +19223,9 @@ class L10nZh extends L10n {
   String get viewPlaybackSpeed => '播放速度';
 
   @override
+  String get viewModelEffortRecommendation => 'DeepOne 推荐使用低档';
+
+  @override
   String get voiceSettingsTitle => '语音';
 
   @override

@@ -2709,6 +2709,14 @@
           "before": "a1ad048cbbb7caefe5471c583f076aa8e393f534efbc5b11b625308096efdace"
         }
       }
+    },
+    "deepseek-default-effort-low.diff": {
+      "0.2.2-rc.1": {
+        "node_modules/@deepseek-ai/dsh-llm-deepseek/lib/index.js": {
+          "before": "4bb17cac3768f19be0f9ea303cfdfb0ce78424003a12ab5a3179ee41b4aa0feb",
+          "after": "1ef932279275c6d14b7f9b6b4ff3e079310744d1cd527b157fb2698945ad9379"
+        }
+      }
     }
   },
   "schema": 2,
@@ -2949,7 +2957,8 @@
       "phone-task-call-run-id.diff",
       "phone-model-minimum-reasoning.diff",
       "phone-task-dispatch-seq.diff",
-      "jsonl-portable-lease-fallback.diff"
+      "jsonl-portable-lease-fallback.diff",
+      "deepseek-default-effort-low.diff"
     ]
   }
 }

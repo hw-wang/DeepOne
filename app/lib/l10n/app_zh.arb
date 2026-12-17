@@ -12461,6 +12461,7 @@
   "viewAudioBack": "后退 15 秒",
   "viewAudioForward": "前进 15 秒",
   "viewPlaybackSpeed": "播放速度",
+  "viewModelEffortRecommendation": "DeepOne 推荐使用低档",
   "voiceSettingsTitle": "语音",
   "voiceModeAuto": "自动",
   "voiceModeSystem": "系统",

@@ -135,14 +135,16 @@ bool isValidModelSelection(ModelCatalog? catalog, ModelSelection? selection) {
   return effort == null || model.efforts.any((entry) => entry.id == effort);
 }
 
-/// The effort [model] starts at when it is picked: the engine's own default
-/// when the model names one (DeepSeek: 高), else 中, else its lowest level
-/// that thinks, else the first. A custom provider's models name no default
-/// (the adapter only knows a route-wide one), and the engine runs a selection
-/// without an effort as not thinking: so picking one must say which.
+/// The effort [model] starts at when it is picked: DeepOne recommends the low
+/// level, so a model that offers 低 starts there; otherwise the engine's own
+/// default, then 中, then its lowest level that thinks, then the first. A
+/// custom provider's models name no default (the adapter only knows a
+/// route-wide one), and the engine runs a selection without an effort as not
+/// thinking: so picking one must say which.
 String? startingEffort(ModelInfo model) {
   final ids = [for (final e in model.efforts) e.id];
   if (ids.isEmpty) return null;
+  if (ids.contains('low')) return 'low';
   if (model.defaultEffort case final effort? when ids.contains(effort)) return effort;
   if (ids.contains('medium')) return 'medium';
   for (final id in ids) {

@@ -34765,6 +34765,12 @@ abstract class L10n {
   /// **'播放速度'**
   String get viewPlaybackSpeed;
 
+  /// No description provided for @viewModelEffortRecommendation.
+  ///
+  /// In zh, this message translates to:
+  /// **'DeepOne 推荐使用低档'**
+  String get viewModelEffortRecommendation;
+
   /// No description provided for @voiceSettingsTitle.
   ///
   /// In zh, this message translates to:

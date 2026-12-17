@@ -191,12 +191,12 @@ void main() {
     semantics.dispose();
   });
 
-  test('starting effort: the model\'s default, else 中, else the lowest that thinks', () {
+  test('starting effort: 低 when offered, else the model\'s default, then 中, then the lowest that thinks', () {
     ModelInfo model(List<ReasoningEffort> efforts, {String? defaultEffort}) =>
         ModelInfo(provider: 'p', id: 'm', name: 'M', efforts: efforts, defaultEffort: defaultEffort);
     expect(startingEffort(model(const [])), isNull);
-    expect(startingEffort(model(const [_off, _low, _high, _max], defaultEffort: 'high')), 'high');
-    expect(startingEffort(model(const [_off, _low, _medium, _high])), 'medium');
+    expect(startingEffort(model(const [_off, _low, _high, _max], defaultEffort: 'high')), 'low');
+    expect(startingEffort(model(const [_off, _low, _medium, _high])), 'low');
     expect(startingEffort(model(const [_off, _high, _max])), 'high');
     expect(startingEffort(model(const [_low, _high])), 'low');
     expect(startingEffort(model(const [_off])), 'off');
@@ -276,7 +276,7 @@ void main() {
       expect(_picked(tester, harness)!.reasoningEffort, 'high');
     });
 
-    testWidgets('a custom model with no default starts at 中, else its lowest thinking level', (tester) async {
+    testWidgets('a custom model starts at 低, else 中, else its lowest thinking level', (tester) async {
       final harness = await _openSheet(
         tester,
         _harness(
@@ -288,8 +288,8 @@ void main() {
       await pumpFrames(tester, 4);
       await tester.tap(find.text('Qwen3 Coder'));
       await pumpFrames(tester, 6);
-      expect(_picked(tester, harness)!.reasoningEffort, 'medium', reason: 'not 不思考');
-      expect(tester.widget<SegmentedPill<String>>(find.byType(SegmentedPill<String>).last).selected, 'medium');
+      expect(_picked(tester, harness)!.reasoningEffort, 'low', reason: 'offered 低 is DeepOne\'s recommendation');
+      expect(tester.widget<SegmentedPill<String>>(find.byType(SegmentedPill<String>).last).selected, 'low');
 
       await tester.tap(find.text('GLM 4.6'));
       await pumpFrames(tester, 6);

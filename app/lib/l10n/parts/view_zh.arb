@@ -1406,5 +1406,6 @@
   "viewZipEncrypted": "已加密",
   "viewAudioBack": "后退 15 秒",
   "viewAudioForward": "前进 15 秒",
-  "viewPlaybackSpeed": "播放速度"
+  "viewPlaybackSpeed": "播放速度",
+  "viewModelEffortRecommendation": "DeepOne 推荐使用低档"
 }
