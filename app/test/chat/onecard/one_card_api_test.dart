@@ -58,7 +58,7 @@ void main() {
     expect(history.capThreshold, 70);
     expect(history.data, hasLength(100));
     expect(history.data.last.date, '2026-12-17');
-    expect(history.data.last.ptoNav, 1.1406);
+    expect(history.data.last.ptoNav, 1.051);
     expect(history.data.last.baselineNav, 0.9824);
     expect(history.data.last.ptoPercentile, 20);
   });

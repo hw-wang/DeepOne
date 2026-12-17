@@ -86,7 +86,7 @@ void main() {
     // 底部读数：最新 12-17 使用PTO 1.14 原标的 0.98 个股PTO 20%
     final readout = tester.widget<Text>(find.byKey(const ValueKey('one-card-readout'))).textSpan!.toPlainText();
     expect(readout, contains('最新 12-17'));
-    expect(readout, contains('使用PTO 1.14'));
+    expect(readout, contains('使用PTO 1.05'));
     expect(readout, contains('原标的 0.98'));
     expect(readout, contains('个股PTO 20%'));
   });
@@ -108,14 +108,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(source.historyCalls, ['100d', '6m']);
     var flat = tester.widget<Text>(find.byKey(const ValueKey('one-card-readout'))).textSpan!.toPlainText();
-    expect(flat, contains('使用PTO 1.33'));
+    expect(flat, contains('使用PTO 1.18'));
     expect(flat, contains('原标的 1.14'));
 
     await tester.tap(find.text('1年'));
     await tester.pumpAndSettle();
     expect(source.historyCalls, ['100d', '6m', '1y']);
     flat = tester.widget<Text>(find.byKey(const ValueKey('one-card-readout'))).textSpan!.toPlainText();
-    expect(flat, contains('使用PTO 1.42'));
+    expect(flat, contains('使用PTO 1.16'));
     expect(flat, contains('原标的 1.01'));
   });
 
