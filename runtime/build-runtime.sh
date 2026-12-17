@@ -490,6 +490,7 @@ PYEOF
       ( cd "$HERE/context-mode" && find . -type f -print0 | sort -z | xargs -0 sha256sum ) | sha256sum
       ( cd "$HERE/plugins/omni-context" && find . -type f -print0 | sort -z | xargs -0 sha256sum ) | sha256sum
       ( cd "$HERE/plugins/deepone-core" && find . -type f -print0 | sort -z | xargs -0 sha256sum ) | sha256sum
+      ( cd "$HERE/fontkit" && find . -type f -print0 | sort -z | xargs -0 sha256sum ) | sha256sum
       # Preserve the reviewed pre-OHOS Android identity; changed Android inputs still invalidate it.
       python3 -I "$HERE/lib/android_recipe.py" --dsh-version "$DSH_VERSION"
     } | sha256sum | cut -c1-12 )"

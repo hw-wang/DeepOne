@@ -39,6 +39,9 @@ OMNI_CONTEXT_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 # deepone-core: product plugins (skill-on-demand, tool-defer), loaded by
 # absolute path from /opt/dsh-app/deepone-core; zero dependencies.
 DEEPONE_CORE = "/opt/dsh-app/deepone-core"
+# fontkit: font config + helper module for workspace chart scripts.
+FONTKIT = "/opt/dsh-app/fontkit"
+FONTKIT_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fontkit")
 # runtime/boot/boot-cache.mjs: path cache for `dsh web` while it boots, preloaded by the dsh shim.
 BOOT_CACHE = "/opt/dsh-go/boot-cache.mjs"
 BOOT_CACHE_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "boot", "boot-cache.mjs")
@@ -1164,6 +1167,12 @@ def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridg
                 with open(os.path.join(OMNI_CONTEXT_SRC, name), "rb") as src:
                     E["opt/dsh-app/omni-context/" + name] = Entry("file", 0o644, data=src.read(),
                                                                   origin="overlay")
+    if with_deepone_core:
+        # Font config and helper module for chart scripts inside the guest.
+        for name in ("fonts.json", "font_helper.py"):
+            with open(os.path.join(FONTKIT_SRC, name), "rb") as src:
+                E[FONTKIT.lstrip("/") + "/" + name] = Entry("file", 0o644, data=src.read(),
+                                                            origin="overlay")
     d("root/.dsh", 0o700)
     d("root/.l2s", 0o700)          # PROOT_L2S_DIR: hard-link backing files (kept with /root on upgrade)
     d("root/workspace", 0o755)
