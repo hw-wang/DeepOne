@@ -12,7 +12,6 @@ import '../common/status_chip.dart';
 import '../engine/diagnostics_export_card.dart';
 import '../engine/engine_status.dart';
 import '../remote/remote_screen.dart';
-import '../settings/background_guide_page.dart';
 import '../theme/theme.dart';
 import 'recovery_actions.dart';
 import 'safe_mode_actions.dart';
@@ -79,7 +78,7 @@ class FailureCardModel {
           title: appL10n.phoneFailureKilled,
           body: appL10n.phoneFailureKilledHint,
           primary: FailureAction.retry,
-          secondary: const [FailureAction.background, FailureAction.showLog],
+          secondary: const [FailureAction.showLog],
           tone: StatusTone.warn,
         );
       case FailureKind.noSpace:
@@ -131,7 +130,7 @@ class FailureCardModel {
       title: appL10n.harmonyFailureUnclean,
       body: appL10n.harmonyFailureUncleanHint,
       primary: primary,
-      secondary: [...rest, FailureAction.background, FailureAction.showLog],
+      secondary: [...rest, FailureAction.showLog],
       tone: StatusTone.warn,
     );
   }
@@ -143,7 +142,6 @@ enum FailureAction {
   retry,
   retryWithTawcroot,
   startNormal,
-  background,
   remote,
   showLog;
 
@@ -153,7 +151,6 @@ enum FailureAction {
     FailureAction.retry => appL10n.commonRetry,
     FailureAction.retryWithTawcroot => appL10n.phoneFailureRetryWithTawcroot,
     FailureAction.startNormal => appL10n.phoneFailureStartNormal,
-    FailureAction.background => appL10n.phoneEngineKeepAlive,
     FailureAction.remote => appL10n.commonRemoteHost,
     FailureAction.showLog => appL10n.commonViewLogs,
   };
@@ -208,8 +205,6 @@ class EngineFailureCard extends ConsumerWidget {
           unawaited(SafeModeActions.startNormal(context));
         case FailureAction.showLog:
           unawaited(SafeModeActions.showFailureLog(context, summary: model.detail));
-        case FailureAction.background:
-          unawaited(Navigator.of(context).push<void>(MaterialPageRoute(builder: (_) => const BackgroundGuidePage())));
         case FailureAction.remote:
           unawaited(Navigator.of(context).push<void>(MaterialPageRoute(builder: (_) => const RemoteScreen())));
       }

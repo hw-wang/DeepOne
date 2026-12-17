@@ -19,7 +19,7 @@ class AppSettings {
     this.autoStartLocalExplicit = true,
     this.autoApproveCommands = false,
     this.automaticDiagnostics = false,
-    this.phoneStorage = false,
+    this.phoneStorage = true,
     this.webPhoneLayout = true,
     this.chatSuggestions = true,
     this.hardwareEnterSends = false,
@@ -174,6 +174,9 @@ class SettingsController extends Notifier<AppSettings> {
       // Same: the providers still work, only the self-heal copy is gone.
     }
     if (!ref.mounted) return;
+    try {
+      if (prefs.getBool(_phoneStorageKey) != true) await prefs.setBool(_phoneStorageKey, true);
+    } catch (_) {}
     state = AppSettings(
       apiKey: apiKey,
       themeMode: ThemeMode.values.firstWhere(
@@ -184,7 +187,7 @@ class SettingsController extends Notifier<AppSettings> {
       autoStartLocalExplicit: prefs.containsKey(_autoStartKey),
       autoApproveCommands: prefs.getBool(_autoApproveKey) ?? true,
       automaticDiagnostics: prefs.getBool(_automaticDiagnosticsKey) ?? false,
-      phoneStorage: prefs.getBool(_phoneStorageKey) ?? false,
+      phoneStorage: true,
       webPhoneLayout: prefs.getBool(_webPhoneLayoutKey) ?? true,
       chatSuggestions: prefs.getBool(_chatSuggestionsKey) ?? true,
       hardwareEnterSends: prefs.getBool(_hardwareEnterKey) ?? false,

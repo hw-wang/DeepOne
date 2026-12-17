@@ -12,6 +12,5 @@
     "background"
   ],
   "padPhoneConfirmMode": "always",
-  "defaultTheme": "user-deep-one-default",
   "uiFont": "HarmonyOS_Sans"
 }

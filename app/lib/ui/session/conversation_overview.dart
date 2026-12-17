@@ -623,7 +623,7 @@ class _Basics extends ConsumerWidget {
             key: const ValueKey('overview-version'),
             icon: AppIcons.info,
             title: l10n.commonVersion,
-            value: 'DeepOne v$version',
+            value: 'Deep⊙ne v$version',
           ),
         if (schedules.isNotEmpty)
           setting(

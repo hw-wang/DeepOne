@@ -34,55 +34,61 @@ import 'typography.dart';
 ///
 /// [fluid] 灵动档:默认水波换成按压光晕([AppInkGlow])。
 ThemeData buildLightTheme({
-  AppAccent accent = AppAccent.mist,
+  AppAccent accent = AppAccent.deepOne,
   bool glassBlur = true,
   Locale? glyphLocale,
   bool instantPages = false,
   bool fluid = false,
   ThemePack? themePack,
   Map<String, String> loadedFonts = const {},
-}) => _build(
-  applyThemePackScheme(DshPalette.lightScheme(accent), themePack),
-  applyThemePackColors(DshColors.forAccent(Brightness.light, accent), themePack, Brightness.light),
-  applyThemePackSurfaces(
-    DshSurfaces.light(accent, blurEnabled: glassBlur),
-    themePack,
-    Brightness.light,
-    blurEnabled: glassBlur,
-  ),
-  accent,
-  glyphLocale,
-  instantPages,
-  fluid,
-  themePack,
-  loadedFonts,
-);
+}) {
+  final pack = themePack ?? ThemePack.deepOne;
+  return _build(
+    applyThemePackScheme(DshPalette.lightScheme(accent), pack),
+    applyThemePackColors(DshColors.forAccent(Brightness.light, accent), pack, Brightness.light),
+    applyThemePackSurfaces(
+      DshSurfaces.light(accent, blurEnabled: glassBlur),
+      pack,
+      Brightness.light,
+      blurEnabled: glassBlur,
+    ),
+    accent,
+    glyphLocale,
+    instantPages,
+    fluid,
+    pack,
+    loadedFonts,
+  );
+}
 
 /// 深色主题。
 ThemeData buildDarkTheme({
-  AppAccent accent = AppAccent.mist,
+  AppAccent accent = AppAccent.deepOne,
   bool glassBlur = true,
   Locale? glyphLocale,
   bool instantPages = false,
   bool fluid = false,
   ThemePack? themePack,
   Map<String, String> loadedFonts = const {},
-}) => _build(
-  applyThemePackScheme(DshPalette.darkScheme(accent), themePack),
-  applyThemePackColors(DshColors.forAccent(Brightness.dark, accent), themePack, Brightness.dark),
-  applyThemePackSurfaces(
-    DshSurfaces.dark(accent, blurEnabled: glassBlur),
-    themePack,
-    Brightness.dark,
-    blurEnabled: glassBlur,
-  ),
-  accent,
-  glyphLocale,
-  instantPages,
-  fluid,
-  themePack,
-  loadedFonts,
-);
+}) {
+  final pack = themePack ?? ThemePack.deepOne;
+  return _build(
+    applyThemePackScheme(DshPalette.darkScheme(accent), pack),
+    applyThemePackColors(DshColors.forAccent(Brightness.dark, accent), pack, Brightness.dark),
+    applyThemePackSurfaces(
+      DshSurfaces.dark(accent, blurEnabled: glassBlur),
+      pack,
+      Brightness.dark,
+      blurEnabled: glassBlur,
+    ),
+    accent,
+    glyphLocale,
+    instantPages,
+    fluid,
+    pack,
+    loadedFonts,
+  );
+}
 
 /// 边到边(edge-to-edge)的系统栏样式:状态栏、导航栏全透明,图标随明暗。
 ///
@@ -109,13 +115,13 @@ SystemUiOverlayStyle dshSystemOverlay(Brightness brightness) {
 @visibleForTesting
 TargetPlatform? themePlatformFor(String os) => os == 'ohos' ? TargetPlatform.android : null;
 
-/// 雾蓝玻璃主题。三条铁律:
+/// Deep⊙ne 主题。三条铁律:
 ///
 /// 1. **层次靠材质,不靠阴影。** 页面是渐变,浮在内容上的(顶栏、输入条、
 ///    弹层)是真模糊玻璃,躺在页面上的(卡片、胶囊)是半透明白;M3 的
 ///    elevation 一律 0,`surfaceTint` 透明。唯一的投影在玻璃外沿,且很淡。
 /// 2. **细线是骨架。** 卡片、Chip、输入框、对话框都有 0.5–1px 的线;
-///    它比阴影安静,在浅色雾蓝底上又比纯色块清楚。
+///    它比阴影安静,在浅色暖纸底上又比纯色块清楚。
 /// 3. **连续圆角。** 全部走 `AppShape` 的五档 + 胶囊,不手写半径。
 ThemeData _build(
   ColorScheme scheme,

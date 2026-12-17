@@ -2518,7 +2518,7 @@ class _CoreRulesBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final dsh = DshColors.of(context);
-    final text = AppLocale.isEnglish ? 'DeepOne core rules injected' : '已注入 DeepOne 核心规则';
+    final text = AppLocale.isEnglish ? 'Deep⊙ne core rules injected' : '已注入 Deep⊙ne 核心规则';
     return IgnorePointer(
       child: DecoratedBox(
         decoration: ShapeDecoration(

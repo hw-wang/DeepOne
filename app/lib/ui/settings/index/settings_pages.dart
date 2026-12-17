@@ -28,7 +28,6 @@ import '../../remote/remote_screen.dart';
 import '../../share_hosted/hosted_links_page.dart';
 import '../about_page.dart';
 import '../appearance/appearance_page.dart';
-import '../background_guide_page.dart';
 import '../diagnostics_page.dart';
 import '../interface_page.dart';
 import '../media_settings_page.dart';
@@ -39,7 +38,6 @@ import '../privacy_page.dart';
 import '../linux_environment_page.dart';
 import '../reply_prefs_page.dart';
 import '../settings_screen.dart';
-import '../system_access_page.dart';
 import 'spot_anchor.dart';
 import 'spots.dart';
 
@@ -64,8 +62,6 @@ Widget settingsPage(SettingsPageId id, {String? sessionId}) => switch (id) {
   SettingsPageId.systemActions => const SystemActionsPage(),
   SettingsPageId.linuxEnvironment => const LinuxEnvironmentPage(),
   SettingsPageId.engine => const EngineScreen(),
-  SettingsPageId.background => const BackgroundGuidePage(),
-  SettingsPageId.systemAccess => const SystemAccessPage(),
   SettingsPageId.diagnostics => const DiagnosticsPage(),
   SettingsPageId.models => const ProvidersPage(),
   SettingsPageId.engineParams => const EngineSettingsHubPage(),

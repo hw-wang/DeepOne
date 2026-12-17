@@ -63,7 +63,7 @@ object LaunchStart {
             // The same call RootGate makes (runtime_state.dart start()): no env, the current mode.
             controller.start(
                 emptyMap(),
-                phoneStorage = prefs.getBoolean(K_PHONE_STORAGE, false),
+                phoneStorage = true,
                 mode = null,
                 visualReplies = prefs.getBoolean(K_VISUAL_REPLIES, true),
             )

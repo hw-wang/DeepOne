@@ -29,7 +29,7 @@ const List<String> _serifFallback = <String>[
 @immutable
 class DshThemeStyle extends ThemeExtension<DshThemeStyle> {
   const DshThemeStyle({
-    this.pack,
+    this.pack = ThemePack.deepOne,
     this.loadedFonts = const {},
     this.assistantBubble,
     this.onAssistantBubble,
@@ -87,11 +87,11 @@ class DshThemeStyle extends ThemeExtension<DshThemeStyle> {
   /// Changes with the file's content, so a replaced same-name image reloads.
   Key assetKey(String name) => ValueKey('$folderPath/$name#$assetRevision');
 
-  ThemeSurfaceSpec get surfaces => pack?.surfaces ?? const ThemeSurfaceSpec();
-  ThemeTypographySpec get typography => pack?.typography ?? const ThemeTypographySpec();
-  ThemeShapeSpec get shapes => pack?.shapes ?? const ThemeShapeSpec();
-  ThemeComponentSpec get components => pack?.components ?? const ThemeComponentSpec();
-  ThemeEmptyStateSpec get emptyState => pack?.emptyState ?? const ThemeEmptyStateSpec();
+  ThemeSurfaceSpec get surfaces => pack?.surfaces ?? ThemePack.deepOne.surfaces;
+  ThemeTypographySpec get typography => pack?.typography ?? ThemePack.deepOne.typography;
+  ThemeShapeSpec get shapes => pack?.shapes ?? ThemePack.deepOne.shapes;
+  ThemeComponentSpec get components => pack?.components ?? ThemePack.deepOne.components;
+  ThemeEmptyStateSpec get emptyState => pack?.emptyState ?? ThemePack.deepOne.emptyState;
 
   double get cornerScale => shapes.cornerScale;
   double get borderWidth => shapes.borderWidth;
@@ -336,8 +336,8 @@ class DshThemeStyle extends ThemeExtension<DshThemeStyle> {
 
 AppAccent accentFromThemePack(ThemePack pack, {String? label}) => AppAccent.fromThemePack(pack, label: label);
 
-ColorScheme applyThemePackScheme(ColorScheme base, ThemePack? pack) {
-  if (pack == null) return base;
+ColorScheme applyThemePackScheme(ColorScheme base, ThemePack? packArg) {
+  final pack = packArg ?? ThemePack.deepOne;
   final isDark = base.brightness == Brightness.dark;
   final o = isDark ? pack.palette.dark : pack.palette.light;
   if (o.isEmpty) return base;
@@ -354,8 +354,8 @@ ColorScheme applyThemePackScheme(ColorScheme base, ThemePack? pack) {
   );
 }
 
-DshColors applyThemePackColors(DshColors base, ThemePack? pack, Brightness brightness) {
-  if (pack == null) return base;
+DshColors applyThemePackColors(DshColors base, ThemePack? packArg, Brightness brightness) {
+  final pack = packArg ?? ThemePack.deepOne;
   final isDark = brightness == Brightness.dark;
   final o = isDark ? pack.palette.dark : pack.palette.light;
   if (o.isEmpty) return base;
@@ -374,11 +374,11 @@ DshColors applyThemePackColors(DshColors base, ThemePack? pack, Brightness brigh
 
 DshSurfaces applyThemePackSurfaces(
   DshSurfaces base,
-  ThemePack? pack,
+  ThemePack? packArg,
   Brightness brightness, {
   required bool blurEnabled,
 }) {
-  if (pack == null) return base;
+  final pack = packArg ?? ThemePack.deepOne;
   final isDark = brightness == Brightness.dark;
   final n = NeutralTones.forAccent(base.accent);
   final o = isDark ? pack.palette.dark : pack.palette.light;
@@ -651,8 +651,8 @@ DshSurfaces applyThemePackSurfaces(
   );
 }
 
-TextTheme applyThemePackTypography(TextTheme base, ThemePack? pack, Map<String, String> loadedFonts) {
-  if (pack == null) return base;
+TextTheme applyThemePackTypography(TextTheme base, ThemePack? packArg, Map<String, String> loadedFonts) {
+  final pack = packArg ?? ThemePack.deepOne;
   final style = DshThemeStyle(pack: pack, loadedFonts: loadedFonts);
   final uiRole = pack.typography.uiFont;
   final headingRole = pack.typography.headingFont;
@@ -679,8 +679,8 @@ TextTheme applyThemePackTypography(TextTheme base, ThemePack? pack, Map<String, 
   );
 }
 
-DshThemeStyle buildDshThemeStyle(ThemePack? pack, Brightness brightness, Map<String, String> loadedFonts) {
-  if (pack == null) return const DshThemeStyle();
+DshThemeStyle buildDshThemeStyle(ThemePack? packArg, Brightness brightness, Map<String, String> loadedFonts) {
+  final pack = packArg ?? ThemePack.deepOne;
   final o = brightness == Brightness.dark ? pack.palette.dark : pack.palette.light;
   Color? color(int? argb) => argb == null ? null : Color(argb);
   final syntax = ThemeSyntaxColors(

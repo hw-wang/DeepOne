@@ -293,7 +293,7 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
           opacity: _shown,
           child: Semantics(
             container: true,
-            label: AppInfo.name,
+            label: AppInfo.wordmark,
             child: BlockSemantics(
               // A tap anywhere ends it (the page under it takes no taps meanwhile).
               child: GestureDetector(
@@ -360,7 +360,7 @@ class _LaunchTextStage extends StatelessWidget {
         opacity: shown,
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          children: [Text(AppInfo.name, style: AppType.wordmark(size: 34, color: ink))],
+          children: [Text(AppInfo.wordmark, style: AppType.wordmark(size: 34, color: ink))],
         ),
       ),
     );

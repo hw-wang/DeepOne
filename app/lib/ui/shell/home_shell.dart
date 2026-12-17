@@ -24,7 +24,6 @@ import '../engine/engine_screen.dart';
 import '../engine/reset_outcome.dart';
 import '../features/all_features_page.dart';
 import '../forum/forum_link_host.dart';
-import '../notify/background_net_host.dart';
 import '../notify/background_pause_host.dart';
 import '../notify/chat_alert_host.dart';
 import '../plugins/plugins_screen.dart';
@@ -328,11 +327,8 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
                     children: [
                       // Notifications: routes taps, raises the in-app banner (draws nothing here).
                       ChatAlertHost(onReveal: _revealChat),
-                      // Background running cut off by the phone, or on HarmonyOS suspended with the app:
-                      // one line under the header (draws nothing here).
-                      if (ref.watch(androidSystemFeaturesProvider))
-                        const BackgroundNetHost()
-                      else ...[
+                      // On HarmonyOS suspended with the app: one line under the header (draws nothing here).
+                      if (!ref.watch(androidSystemFeaturesProvider)) ...[
                         const BackgroundPauseHost(),
                         if (ref.watch(operatingSystemProvider) == 'ohos') ...[
                           // 系统操作: its session and a handoff's prompt (draws nothing here).

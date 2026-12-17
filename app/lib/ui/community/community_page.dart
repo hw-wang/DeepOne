@@ -100,7 +100,7 @@ class _Overview extends StatelessWidget {
           ),
         ),
       ),
-      title: const Text(AppInfo.name),
+      title: const Text(AppInfo.wordmark),
       subtitle: Text(tagline ?? l10n.botsOpenSource),
     );
   }

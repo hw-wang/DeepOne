@@ -8,95 +8,78 @@ import 'accent.dart';
 import 'oklch.dart';
 import 'surfaces.dart';
 
-/// 雾蓝玻璃(Mist Glass)配色:**手工构造**,不走 `ColorScheme.fromSeed`。
+/// Deep⊙ne 默认配色：暖纸色中性色阶与朱砂红强调色，**手工构造**，不走
+/// `ColorScheme.fromSeed`。
 ///
-/// 为什么不用 fromSeed:M3 tonalSpot 会把任何种子推成一套高彩度"现代 App"
-/// 色阶,恰好抹掉这里要的低饱和。所以每个槽位手工指定。
-///
-/// ## 两套印次
-///
-/// - 浅色:晨雾蓝纸面。页面是一条极淡的竖向渐变(顶 `#EBF1FE` → 底 `#F6F7FC`),
-///   彩度 ≤ 0.019。
-/// - 深色:深海石板。明度 0.23–0.25,**不是**纯黑科技风:
-///   纯黑底上的亮字长时间看会"晕"。
-/// - 浅深都**不用**纯白 / 纯黑做大面积面色;纯白只出现在玻璃的高光和主按钮字上。
-///
-/// ## 比例
-///
-/// 70% 中性面(渐变 + 玻璃)、25% 文字与细线、≤5% 强调色。强调色只出现在
-/// 主按钮、发送键、选中态、链接、进度。铺多了就不"静"了。
-///
-/// ## 配色
-///
-/// 这里的中性色常量是默认配色(雾蓝)的。用户换了配色,页面、玻璃、文字
-/// 走 [NeutralTones](同明度、换色调),界面代码一律从主题取色,不直接用
-/// 这些常量;暮紫 tertiary 和错误色是语义色,不随配色转。
+/// 浅色是暖米纸面，深色是暖炭石板；文字、玻璃与描边都落在这条中性色阶上。
+/// 这里的中性色常量是 Deep⊙ne 默认配色；界面代码一律从主题取色，不直接用
+/// 这些常量。
 abstract final class DshPalette {
-  // ══ 浅色:晨雾 ══════════════════════════════════════════
-  /// 页面渐变顶 · 晨雾蓝(与 DSH 官方 deepseek-50 同族)。
-  static const mistTop = Color(0xFFEBF1FE);
+  // ══ 浅色：暖纸 ══════════════════════════════════════════
+  /// 页面渐变顶。
+  static const mistTop = Color(0xFFF4F0EB);
 
-  /// 页面渐变底 · 近白微紫。
-  static const mistBottom = Color(0xFFF6F7FC);
+  /// 页面渐变底。
+  static const mistBottom = Color(0xFFF8F7F5);
 
-  /// 不透明页面底(渐变的中值;无法铺渐变时用)。
-  static const mist = Color(0xFFF0F4FD);
+  /// 不透明页面底（渐变的中值；无法铺渐变时用）。
+  static const mist = Color(0xFFF6F3F0);
 
-  /// 面色阶梯(不透明),玻璃关闭或 M3 组件需要实色时用。
-  static const mistLowest = Color(0xFFFBFCFF);
-  static const mistLow = Color(0xFFF6F9FE);
-  static const mistContainer = Color(0xFFEEF1F9);
-  static const mistHigh = Color(0xFFE7EBF4);
-  static const mistHighest = Color(0xFFDFE4EE);
+  /// 面色阶梯（不透明），玻璃关闭或 M3 组件需要实色时用。
+  static const mistLowest = Color(0xFFFDFCFB);
+  static const mistLow = Color(0xFFFAF8F6);
+  static const mistContainer = Color(0xFFF3F1ED);
+  static const mistHigh = Color(0xFFEDEAE7);
+  static const mistHighest = Color(0xFFE7E3DF);
 
-  /// 主文字 · 深墨蓝(对所有浅色面 ≥ 13)。
-  static const ink = Color(0xFF1E232E);
+  /// 主文字。
+  static const ink = Color(0xFF26221E);
 
-  /// 次级文字(≥ 6.2)。
-  static const inkMuted = Color(0xFF4F5562);
+  /// 次级文字。
+  static const inkMuted = Color(0xFF58544F);
 
-  /// 三级文字 · 时间戳、摘要、占位符(≥ 4.6,仍可承载信息)。
-  static const inkFaint = Color(0xFF646974);
+  /// 三级文字 · 时间戳、摘要、占位符。
+  static const inkFaint = Color(0xFF6C6864);
 
-  /// 禁用 / 纯装饰(约 2.5,**不得**承载必要信息)。
-  static const inkGhost = Color(0xFFA1A5AC);
+  /// 禁用 / 纯装饰。
+  static const inkGhost = Color(0xFFA7A4A1);
 
-  /// 输入框等交互边界(非文字对比 ≥ 3)。
-  static const outlineLight = Color(0xFF7E838D);
+  /// 输入框等交互边界。
+  static const outlineLight = Color(0xFF86827E);
 
-  /// 分割线 / 发丝描边(装饰性)。
-  static const ruleLight = Color(0xFFDCE0E8);
+  /// 分割线 / 发丝描边（装饰性）。
+  static const ruleLight = Color(0xFFE2DFDC);
 
-  /// 冷墨阴影基色:阴影带一点蓝,比纯黑阴影干净。
-  static const shadowInk = Color(0xFF0B152D);
+  /// 阴影基色。
+  static const shadowInk = Color(0xFF1D150B);
 
-  // ══ 深色:深海石板 ══════════════════════════════════════
-  static const nightTop = Color(0xFF1D222C);
-  static const nightBottom = Color(0xFF1B1C23);
-  static const night = Color(0xFF1C1F28);
-  static const nightLowest = Color(0xFF14171E);
-  static const nightLow = Color(0xFF232730);
-  static const nightContainer = Color(0xFF272C36);
-  static const nightHigh = Color(0xFF2D323C);
-  static const nightHighest = Color(0xFF343944);
+  // ══ 深色：暖炭 ══════════════════════════════════════════
+  static const nightTop = Color(0xFF25211D);
+  static const nightBottom = Color(0xFF1E1C19);
+  static const night = Color(0xFF211F1B);
+  static const nightLowest = Color(0xFF191714);
+  static const nightLow = Color(0xFF292723);
+  static const nightContainer = Color(0xFF2F2B27);
+  static const nightHigh = Color(0xFF35312D);
+  static const nightHighest = Color(0xFF3C3834);
 
-  /// 主文字 · 雾白(不是纯白,对深色面 ≥ 10.5)。
-  static const paper = Color(0xFFE6E9F0);
-  static const paperMuted = Color(0xFFB6BBC5);
-  static const paperFaint = Color(0xFF9A9EA9);
-  static const paperGhost = Color(0xFF656971);
-  static const outlineDark = Color(0xFF737781);
-  static const ruleDark = Color(0xFF343841);
-  static const shadowNight = Color(0xFF03060D);
+  /// 主文字。
+  static const paper = Color(0xFFEBE9E6);
+  static const paperMuted = Color(0xFFBEBAB6);
+  static const paperFaint = Color(0xFFA19E99);
+  static const paperGhost = Color(0xFF6B6865);
+  static const outlineDark = Color(0xFF7A7772);
+  static const ruleDark = Color(0xFF3A3834);
+  static const shadowNight = Color(0xFF080504);
 
   // ══ 中性辅助色(两套共用的语义角色) ═════════════════════
-  /// 浅色 secondary · 板岩蓝灰:次要按钮、未选中强调。
-  static const slate = Color(0xFF545E6F);
-  static const slateContainer = Color(0xFFE2E6F0);
+  /// 浅色 secondary：暖灰次要按钮、未选中强调。
+  static const slate = Color(0xFF635C55);
+  static const slateContainer = Color(0xFFE9E6E1);
 
-  /// 深色 secondary。tonal 按钮底是叠在玻璃卡上约 9% 的白,和卡片拉开层次。
-  static const slateLift = Color(0xFFB3BED2);
-  static const onSlateLift = Color(0xFF1A2230);
+  /// 深色 secondary。
+  static const slateLift = Color(0xFFC3BCB4);
+  static const onSlateLift = Color(0xFF26211B);
   static const slateContainerDark = Color(0x17FFFFFF);
 
   /// tertiary · 暮紫:计划 / 目标 / 子代理这类"智能体在规划"的点缀。
@@ -119,7 +102,7 @@ abstract final class DshPalette {
   static const onDangerContainerDark = Color(0xFFF8D9D7);
 
   /// 遮罩基色(抽屉、模态底)。
-  static const scrim = Color(0xFF0B111F);
+  static const scrim = Color(0xFF15110B);
 
   /// 浅色方案。
   ///
@@ -293,10 +276,10 @@ class NeutralTones {
   /// 终端卡(浅色模式也是深底)和它的按键底。
   final Color terminal, terminalKey;
 
-  /// 雾蓝中性色所在的色相。
-  static const baseHue = 266.0;
+  /// Deep⊙ne 中性色所在的色相。
+  static const baseHue = 74.0;
 
-  /// 雾蓝的中性色(就是 [DshPalette] 的常量)。
+  /// Deep⊙ne 的中性色(就是 [DshPalette] 的常量)。
   static const defaults = NeutralTones(
     mistTop: DshPalette.mistTop,
     mistBottom: DshPalette.mistBottom,
@@ -315,14 +298,14 @@ class NeutralTones {
     shadowInk: DshPalette.shadowInk,
     slate: DshPalette.slate,
     slateContainer: DshPalette.slateContainer,
-    inverseSurface: Color(0xFF252A35),
-    onInverseSurface: Color(0xFFECEEF4),
+    inverseSurface: Color(0xFF2D2925),
+    onInverseSurface: Color(0xFFEFEEEB),
     scrim: DshPalette.scrim,
-    codeWell: Color(0xFFEDF0F6),
-    codeWellHeader: Color(0xFFE7EBF3),
-    codeWellBorder: Color(0xFFDBDEE5),
-    lineNumber: Color(0xFF7D8088),
-    comment: Color(0xFF636975),
+    codeWell: Color(0xFFF2F0ED),
+    codeWellHeader: Color(0xFFEDEAE7),
+    codeWellBorder: Color(0xFFE0DEDB),
+    lineNumber: Color(0xFF82807C),
+    comment: Color(0xFF6C6863),
     nightTop: DshPalette.nightTop,
     nightBottom: DshPalette.nightBottom,
     night: DshPalette.night,
@@ -340,15 +323,15 @@ class NeutralTones {
     shadowNight: DshPalette.shadowNight,
     slateLift: DshPalette.slateLift,
     onSlateLift: DshPalette.onSlateLift,
-    smoke: Color(0xFF292E39),
-    sheetDark: Color(0xFF232832),
-    codeWellDark: Color(0xFF14171E),
-    codeWellHeaderDark: Color(0xFF1A1E26),
-    codeWellBorderDark: Color(0xFF2F333A),
-    lineNumberDark: Color(0xFF71747D),
-    commentDark: Color(0xFF868C97),
-    terminal: Color(0xFF12151C),
-    terminalKey: Color(0xFF262A33),
+    smoke: Color(0xFF312D29),
+    sheetDark: Color(0xFF2B2723),
+    codeWellDark: Color(0xFF191714),
+    codeWellHeaderDark: Color(0xFF201D1A),
+    codeWellBorderDark: Color(0xFF35322F),
+    lineNumberDark: Color(0xFF767470),
+    commentDark: Color(0xFF8F8B87),
+    terminal: Color(0xFF171512),
+    terminalKey: Color(0xFF2C2A26),
   );
 
   static final _cache = <(double, double), NeutralTones>{};
@@ -357,9 +340,9 @@ class NeutralTones {
 
   /// 当前主题那套配色的中性色。
   static NeutralTones current(BuildContext context) =>
-      forAccent(Theme.of(context).extension<DshSurfaces>()?.accent ?? AppAccent.mist);
+      forAccent(Theme.of(context).extension<DshSurfaces>()?.accent ?? AppAccent.deepOne);
 
-  /// 把一个按雾蓝调出来的中性色换到 [accent] 的色调上(零散的灰,比如图表
+  /// 把一个按 Deep⊙ne 调出来的中性色换到 [accent] 的色调上(零散的灰,比如图表
   /// 里的「其他」)。
   static Color tint(Color mistNeutral, AppAccent accent) =>
       retint(mistNeutral, hueShift: accent.tintHue - baseHue, chromaScale: accent.tintChroma);

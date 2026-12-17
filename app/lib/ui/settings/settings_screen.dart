@@ -49,7 +49,6 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'about_page.dart';
 import 'appearance/appearance_page.dart';
-import 'background_guide_page.dart';
 import 'diagnostics_page.dart';
 import 'interface_page.dart';
 import 'language_tile.dart';
@@ -60,7 +59,6 @@ import 'personalization_page.dart';
 import 'privacy_page.dart';
 import 'search/settings_search_page.dart';
 import 'settings_widgets.dart';
-import 'system_access_page.dart';
 
 /// One hue per group on the hub: rows of a group share it.
 abstract final class SettingsHues {
@@ -117,8 +115,6 @@ class SettingsScreen extends ConsumerWidget {
     final newApi = search == null
         ? null
         : search.valueOf(const FieldRef(WebSearchSettingsPage.webNs, ['searchProvider'])) == 'deepseek-search-api';
-    // 通用. HarmonyOS has no battery exemption to report.
-    final exempt = android ? ref.watch(batteryExemptProvider).value : null;
     // 主机.
     final ssh = ref.watch(hostsProvider.select((s) => s.ssh.length));
     final hostName = host.isLocal ? l10n.commonThisPhone : ref.watch(hostNameProvider(host)) ?? l10n.commonRemoteHost;
@@ -244,22 +240,6 @@ class SettingsScreen extends ConsumerWidget {
             const LanguageSettingsTile(tint: SettingsHues.general),
             const NotificationSettingsTile(tint: SettingsHues.general),
             const PerformanceSettingsTile(tint: SettingsHues.general),
-            SettingsTile(
-              icon: AppIcons.keepAlive,
-              tint: SettingsHues.general,
-              spot: SettingsIndex.entry(SettingsPageId.background),
-              value: text(
-                exempt == null ? null : (exempt ? l10n.hubValueAllowed : l10n.hubValueNeedsSetup),
-                color: exempt == false ? colors.warning : null,
-              ),
-              onTap: () => _push(context, const BackgroundGuidePage()),
-            ),
-            SettingsTile(
-              icon: AppIcons.systemAccess,
-              tint: SettingsHues.general,
-              spot: SettingsIndex.entry(SettingsPageId.systemAccess),
-              onTap: () => _push(context, const SystemAccessPage()),
-            ),
             SettingsTile(
               icon: AppIcons.privacy,
               tint: SettingsHues.general,
@@ -467,7 +447,7 @@ class _SettingsOverviewState extends ConsumerState<SettingsOverview> {
         onTap: () => _push(hostLink != null ? const RemoteScreen() : const AccountPage()),
         footer: OverviewFooter(
           tone: engine.tone,
-          text: [l10n.hubSettingsEngine, engine.label, if (dsh != null) 'DeepOne $dsh'].join(' · '),
+          text: [l10n.hubSettingsEngine, engine.label, if (dsh != null) 'Deep⊙ne $dsh'].join(' · '),
         ),
         onFooterTap: () => _push(const EngineScreen()),
       ),

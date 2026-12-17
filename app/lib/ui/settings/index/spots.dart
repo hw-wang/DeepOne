@@ -82,8 +82,6 @@ enum SettingsPageId {
   interface,
   notifications,
   performance,
-  background,
-  systemAccess,
   privacy,
   sharedLinks,
   engine,
@@ -534,24 +532,6 @@ final _pages = <SettingsPageMeta>[
     links: const ['performance'],
   ),
   SettingsPageMeta(
-    SettingsPageId.background,
-    title: (l) => l.phoneEngineKeepAlive,
-    group: _general,
-    keywords: (l) => l.searchKwBackground,
-    ohosKeywords: (l) => l.harmonyKwBackground,
-    freq: Freq.medium,
-    links: const ['background'],
-  ),
-  SettingsPageMeta(
-    SettingsPageId.systemAccess,
-    title: (l) => l.accessPageTitle,
-    group: _general,
-    keywords: (l) => l.searchKwSystemAccess,
-    ohosKeywords: (l) => l.harmonyKwSystemAccess,
-    freq: Freq.medium,
-    links: const ['system-permissions'],
-  ),
-  SettingsPageMeta(
     SettingsPageId.privacy,
     title: (l) => l.hubPrivacy,
     group: _general,
@@ -798,13 +778,6 @@ abstract final class Spots {
     condition: SpotCondition.phoneControlOn,
     iosToo: true,
   );
-  static final phoneBackgroundGuide = SettingSpot(
-    'phone-background-guide',
-    page: SettingsPageId.phone,
-    title: (l) => l.phoneBackgroundGuideTitle,
-    keywords: (l) => l.searchKwPhoneBackgroundGuide,
-    condition: SpotCondition.phoneControlOn,
-  );
 
   // 插件 (its 插件市场 tab; the page opens on its first tab).
   static final pluginsMarket = SettingSpot(
@@ -832,38 +805,6 @@ abstract final class Spots {
     keywords: (l) => l.searchKwDarkMode,
     freq: Freq.medium,
     link: 'dark-mode',
-  );
-  static final accent = SettingSpot(
-    'accent',
-    page: SettingsPageId.appearance,
-    title: (l) => l.pluginsColors,
-    keywords: (l) => l.searchKwAccent,
-    ohosKeywords: (l) => l.harmonyKwAccent,
-  );
-  static final tileStyle = SettingSpot(
-    'tile-style',
-    page: SettingsPageId.appearance,
-    title: (l) => l.pluginsFeatureIcons,
-    keywords: (l) => l.searchKwTileStyle,
-  );
-  static final appIcon = SettingSpot(
-    'app-icon',
-    page: SettingsPageId.appearance,
-    title: (l) => l.pluginsAppIcon,
-    keywords: (l) => l.searchKwAppIcon,
-  );
-  static final iconShortcut = SettingSpot(
-    'icon-shortcut',
-    page: SettingsPageId.appearance,
-    title: (l) => l.iconShortcutRow,
-    keywords: (l) => l.searchKwIconShortcut,
-    iosLacks: true,
-  );
-  static final launchScreen = SettingSpot(
-    'launch-screen',
-    page: SettingsPageId.appearance,
-    title: (l) => l.launchScreenTitle,
-    keywords: (l) => l.searchKwLaunchScreen,
   );
   static final wallpaper = SettingSpot(
     'wallpaper',
@@ -1162,15 +1103,9 @@ final _rows = <SettingSpot>[
   Spots.phoneEdgeGlow,
   Spots.phoneSystemIsland,
   Spots.phoneReturn,
-  Spots.phoneBackgroundGuide,
   Spots.pluginsMarket,
   Spots.webSearchKey,
   Spots.darkMode,
-  Spots.accent,
-  Spots.tileStyle,
-  Spots.appIcon,
-  Spots.iconShortcut,
-  Spots.launchScreen,
   Spots.wallpaper,
   Spots.workshop,
   Spots.hardwareEnterSends,

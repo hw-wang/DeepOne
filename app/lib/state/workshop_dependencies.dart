@@ -11,7 +11,6 @@ import '../workshop/workshop_http.dart';
 import '../workshop/workshop_models.dart';
 import '../workshop/workshop_repository.dart';
 import 'app_info.dart';
-import 'appearance_state.dart';
 
 /// Our own deployment unless the build names another; an empty value builds
 /// without a Workshop. Never an implicit third-party host.
@@ -110,8 +109,7 @@ final workshopPackageChangedProvider = Provider<WorkshopPackageChanged>((ref) {
     ref.invalidate(themePackByIdProvider(item.localId));
     ref.invalidate(themeLoadedFontsProvider(item.localId));
     ref.invalidate(userThemesProvider);
-    if (removed && ref.read(appearanceProvider).themePackId == item.localId) {
-      await ref.read(appearanceProvider.notifier).selectThemePack(null);
-    }
+    // Deep⊙ne is compiled in as the only theme; Workshop theme packs never
+    // change the app theme.
   };
 });

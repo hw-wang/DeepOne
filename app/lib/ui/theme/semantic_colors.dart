@@ -134,7 +134,7 @@ class DshColors extends ThemeExtension<DshColors> {
 
   /// [accent] 配色下的一套:语义色、ANSI、身份色、工具色原样不动(色相本身
   /// 就是语义);中性的那几格 —— 三级 / 禁用文字、代码井、行号、diff 标题 ——
-  /// 换成这套配色的中性色。雾蓝直接返回 [light] / [dark]。
+  /// 换成这套配色的中性色。
   static DshColors forAccent(Brightness brightness, AppAccent accent) {
     final dark = brightness == Brightness.dark;
     final base = dark ? DshColors.dark : DshColors.light;
@@ -180,8 +180,8 @@ class DshColors extends ThemeExtension<DshColors> {
   }
 
   static const light = DshColors(
-    textTertiary: Color(0xFF646974),
-    textDisabled: Color(0xFFA1A5AC),
+    textTertiary: Color(0xFF6C6864),
+    textDisabled: Color(0xFFA7A4A1),
     // 状态色一律低饱和:鲜绿 / 鲜红一出现,界面立刻变成"运维面板"。
     success: Color(0xFF337250),
     onSuccess: Color(0xFFF7FBF9),
@@ -202,12 +202,12 @@ class DshColors extends ThemeExtension<DshColors> {
     diffAddFg: Color(0xFF1F613C),
     diffDelBg: Color(0xFFFFE4E2),
     diffDelFg: Color(0xFF923A37),
-    diffHunkFg: Color(0xFF4F5562),
-    codeWellBg: Color(0xFFEDF0F6),
-    codeWellHeader: Color(0xFFE7EBF3),
-    codeWellFg: Color(0xFF1E232E),
-    codeWellBorder: Color(0xFFDBDEE5),
-    lineNumberFg: Color(0xFF7D8088),
+    diffHunkFg: Color(0xFF58544F),
+    codeWellBg: Color(0xFFF2F0ED),
+    codeWellHeader: Color(0xFFEDEAE7),
+    codeWellFg: Color(0xFF26221E),
+    codeWellBorder: Color(0xFFE0DEDB),
+    lineNumberFg: Color(0xFF82807C),
     // 浅色井底上的 ANSI:"白"必须映射成深灰,否则在浅底上看不见。
     ansi: [
       Color(0xFF1E232E),
@@ -271,8 +271,8 @@ class DshColors extends ThemeExtension<DshColors> {
   );
 
   static const dark = DshColors(
-    textTertiary: Color(0xFF9A9EA9),
-    textDisabled: Color(0xFF656971),
+    textTertiary: Color(0xFFA19E99),
+    textDisabled: Color(0xFF6B6865),
     success: Color(0xFF8BCCA6),
     onSuccess: Color(0xFF0C2518),
     successContainer: Color(0xFF233F2F),
@@ -292,13 +292,13 @@ class DshColors extends ThemeExtension<DshColors> {
     diffAddFg: Color(0xFF98D5AC),
     diffDelBg: Color(0xFF422423),
     diffDelFg: Color(0xFFF2A7A1),
-    diffHunkFg: Color(0xFFB6BBC5),
+    diffHunkFg: Color(0xFFBEBAB6),
     // 夜里的井底比页面更深:代码像嵌进纸里,而不是浮在上面。
-    codeWellBg: Color(0xFF14171E),
-    codeWellHeader: Color(0xFF1A1E26),
-    codeWellFg: Color(0xFFE6E9F0),
-    codeWellBorder: Color(0xFF2F333A),
-    lineNumberFg: Color(0xFF71747D),
+    codeWellBg: Color(0xFF191714),
+    codeWellHeader: Color(0xFF201D1A),
+    codeWellFg: Color(0xFFEBE9E6),
+    codeWellBorder: Color(0xFF35322F),
+    lineNumberFg: Color(0xFF767470),
     ansi: [
       Color(0xFF7C8089),
       Color(0xFFDE958E),

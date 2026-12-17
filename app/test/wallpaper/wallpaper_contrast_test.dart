@@ -100,7 +100,7 @@ void main() {
         beside('status line', find.descendant(of: title, matching: find.text(l10n.wallpaperPreview)), title, inset: 10);
         beside(
           'composer placeholder',
-          find.text(l10n.chatComposerHint),
+          find.text('推荐您使用默认输入法的语音输入，畅所欲言…'),
           find.byKey(const ValueKey('wallpaper-sample-composer')),
           inset: 10,
         );

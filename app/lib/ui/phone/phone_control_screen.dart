@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
@@ -23,7 +22,6 @@ import '../common/ask_ai.dart';
 import '../common/brief_notice.dart';
 import '../common/risk_notice.dart';
 import '../common/feature_tile.dart';
-import '../settings/background_guide_page.dart';
 import '../settings/index/spots.dart';
 import '../settings/index/spot_anchor.dart';
 import '../common/list_page_row.dart';
@@ -41,7 +39,6 @@ import 'dnd_mode_page.dart';
 import 'ios_phone_link_section.dart';
 import 'phone_disclosure_sheet.dart';
 import 'phone_operator_model_picker.dart';
-import 'phone_background_guide.dart';
 import 'phone_unlock_page.dart';
 import 'phone_self_check_panel.dart';
 import '../chat/widgets/phone_skill_banner.dart';
@@ -98,7 +95,6 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
   bool _ocrSaving = false;
   bool _dismissSaving = false;
   bool _interruptionBusy = false;
-  bool _backgroundGuideShown = false;
   int _resumeRead = 0;
 
   PhoneController get _phone => ref.read(phoneProvider.notifier);
@@ -261,25 +257,6 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
     }
     // A confirmation: brief. The failure above keeps the default four seconds.
     showBriefNotice(context, done);
-    if (next) await _offerBackgroundGuide();
-  }
-
-  Future<void> _showBackgroundGuide() async {
-    final open = await showPhoneBackgroundGuide(context, ref.read(phoneProvider).status.device);
-    if (mounted && open) await _openAppDetails();
-  }
-
-  Future<void> _offerBackgroundGuide() async {
-    if (_backgroundGuideShown) return;
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      if (!mounted || !ref.read(phoneProvider).status.enabled || prefs.get(phoneBackgroundGuideSeenKey) == true) return;
-      _backgroundGuideShown = true;
-      await _showBackgroundGuide();
-      await prefs.setBool(phoneBackgroundGuideSeenKey, true);
-    } catch (_) {
-      // The same guide remains available on this settings page.
-    }
   }
 
   Future<void> _openA11y() async {
@@ -536,7 +513,6 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
               Spots.phoneEdgeGlow,
               Spots.phoneSystemIsland,
               Spots.phoneReturn,
-              Spots.phoneBackgroundGuide,
             ].any((spot) => spot.id == targetSpot),
             children: [
               if (status.enabled) ...[
@@ -550,17 +526,6 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
                       spot: Spots.phoneA11yRestore,
                       subtitle: status.a11yKeeper.granted ? l10n.phoneEnabled : l10n.a11yRestoreNeedsGrant,
                       onTap: () => showA11yRestoreSheet(context),
-                    ),
-                    ListPageRow(
-                      icon: AppIcons.keepAlive,
-                      spot: SettingsIndex.entry(SettingsPageId.background),
-                      subtitle: l10n.phoneControlKeepAliveHint,
-                      onTap: () => _push(const BackgroundGuidePage()),
-                    ),
-                    ListPageRow(
-                      icon: AppIcons.backgroundPrompt,
-                      spot: Spots.phoneBackgroundGuide,
-                      onTap: _showBackgroundGuide,
                     ),
                   ],
                 ),

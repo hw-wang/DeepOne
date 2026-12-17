@@ -100,8 +100,14 @@ const _pack = ThemePack(
   ),
 );
 
+const _monoPack = ThemePack(
+  id: 'mono-check',
+  name: 'Mono Check',
+  typography: ThemeTypographySpec(uiFont: 'mono', readingFont: 'mono', headingFont: 'mono', readingLineHeight: 1.5),
+);
+
 ThemeData _theme(ThemePack? pack, [Brightness brightness = Brightness.light]) {
-  final accent = pack == null ? AppAccent.mist : AppAccent.fromThemePack(pack);
+  final accent = pack == null ? AppAccent.deepOne : AppAccent.fromThemePack(pack);
   final base = brightness == Brightness.dark
       ? buildDarkTheme(accent: accent, themePack: pack)
       : buildLightTheme(accent: accent, themePack: pack);
@@ -253,7 +259,7 @@ void main() {
   });
 
   testWidgets('assistant card: a short reply is as wide as the column', (tester) async {
-    await _pump(tester, ThemePack.sakuraCard, AssistantMessage(item: assistant(2, '好。')));
+    await _pump(tester, ThemePack.deepOne, AssistantMessage(item: assistant(2, '好。')));
     final card = tester.getSize(
       find.descendant(of: find.byType(AssistantMessage), matching: find.byType(DecoratedBox)).first,
     );
@@ -323,7 +329,11 @@ void main() {
     expect(chip!.fill, Colors.transparent);
     expect(chip.hairline, Colors.transparent);
     expect(chip, same(key));
-    expect(await glass(null), (null, null));
+    // Deep⊙ne is the base theme now: there is no pack-less (Mist Glass) look.
+    final (key2, chip2) = await glass(null);
+    expect(chip2!.fill, Colors.transparent);
+    expect(chip2.hairline, Colors.transparent);
+    expect(chip2, same(key2));
   });
 
   testWidgets('code block: radius, corner style, plain header, scale', (tester) async {
@@ -363,7 +373,7 @@ void main() {
     // A pack that names none of them highlights with the default map itself.
     final unset = _theme(const ThemePack(id: 'plain', name: 'Plain')).extension<DshThemeStyle>()!.syntax;
     expect(unset, isNull);
-    expect(dshHighlightTheme(Brightness.light, AppAccent.mist, unset), same(dshHighlightTheme(Brightness.light)));
+    expect(dshHighlightTheme(Brightness.light, AppAccent.deepOne, unset), same(dshHighlightTheme(Brightness.light)));
   });
 
   testWidgets('reply Markdown: link, heading and bullet styles, only in a reply', (tester) async {
@@ -434,7 +444,14 @@ void main() {
     await _pump(
       tester,
       _pack,
-      ChatEmptyState(connected: true, onSuggestion: (_) {}, workspace: '项目', onWorkspace: () {}, tips: const ['提示']),
+      ChatEmptyState(
+        connected: true,
+        onSuggestion: (_) {},
+        workspace: '项目',
+        onWorkspace: () {},
+        tips: const ['提示'],
+        suggestions: const [ChatSuggestion(AppIcons.send, '写个小脚本', '写个小脚本')],
+      ),
     );
     expect(find.text('见字如面'), findsOneWidget);
     expect(find.text('落笔吧'), findsOneWidget);
@@ -461,7 +478,7 @@ void main() {
   });
 
   testWidgets('a mono pack keeps the suggestion details, wrapped if they must', (tester) async {
-    await _pump(tester, ThemePack.terminalNoir, ChatEmptyState(connected: true, onSuggestion: (_) {}, tips: const []));
+    await _pump(tester, _monoPack, ChatEmptyState(connected: true, onSuggestion: (_) {}, tips: const []));
     for (final suggestion in defaultSuggestions) {
       expect(find.text(suggestion.detail!), findsOneWidget);
     }

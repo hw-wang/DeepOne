@@ -120,9 +120,35 @@ class AppAccent {
   /// 按亮度取主色。
   Color seedFor(Brightness brightness) => brightness == Brightness.dark ? seedDark : seed;
 
+  // ══ 默认主题 ══════════════════════════════════════════════════════════
+
+  /// Deep⊙ne 默认主题的强调色（与 [ThemePack.deepOne] 一致）。
+  static const deepOne = AppAccent(
+    id: 'deep-one-default',
+    label: 'Deep⊙ne',
+    seed: Color(0xFFA14732),
+    pressed: Color(0xFF8B3824),
+    container: Color(0xFFFDE1DA),
+    onContainer: Color(0xFF5A2114),
+    bubble: Color(0xFFF0E2CC),
+    glow: Color(0xFFF0CFA6),
+    seedDark: Color(0xFFE19784),
+    pressedDark: Color(0xFFCD8472),
+    onSeedDark: Color(0xFF30140D),
+    containerDark: Color(0xFF5A3026),
+    onContainerDark: Color(0xFFF4DAD4),
+    bubbleDark: Color(0xFF33271D),
+    glowDark: Color(0xFF704922),
+    tintHue: NeutralTones.baseHue,
+    tintChroma: 1,
+    haze: Color(0xFFEADBC4),
+    hazeDark: Color(0xFF4F3D2D),
+  );
+
   // ══ 预设 ══════════════════════════════════════════════════════════════
 
-  /// 默认:雾蓝。DeepSeek 色相,低彩度。
+  /// 旧版配色预设：保留给 ui.json 的 accentPreset 兼容，不再是默认，
+  /// 也不在界面上提供选择。
   static const mist = AppAccent(
     id: 'mist',
     seed: Color(0xFF4B67B4),
@@ -275,30 +301,6 @@ class AppAccent {
   /// 由 [ThemePack] 构造配色:支持细粒度主色、气泡色、光晕与中性色相覆盖。
   factory AppAccent.fromThemePack(ThemePack pack, {String? label}) {
     final displayLabel = label ?? pack.displayName(AppLocale.isEnglish ? 'en' : 'zh');
-    // Keyed on the seeds, not the id: a pack that extends or forks Paper & Ink keeps its hand-tuned tones.
-    if (pack.palette.seed == ThemePack.paper.palette.seed && pack.palette.seedDark == ThemePack.paper.palette.seedDark) {
-      return AppAccent(
-        id: pack.id,
-        label: displayLabel,
-        seed: Color(pack.palette.seed),
-        pressed: const Color(0xFF873927),
-        container: Color(pack.palette.light.primaryContainer ?? 0xFFF5E4DA),
-        onContainer: Color(pack.palette.light.onPrimaryContainer ?? 0xFF52271D),
-        bubble: Color(pack.palette.light.userBubble ?? 0xFFECE8E2),
-        glow: Color(pack.palette.light.glowPrimary ?? 0xFFD7A790),
-        seedDark: Color(pack.palette.seedDark ?? 0xFFE4A58C),
-        pressedDark: const Color(0xFFD39178),
-        onSeedDark: const Color(0xFF321C16),
-        containerDark: Color(pack.palette.dark.primaryContainer ?? 0xFF4F352C),
-        onContainerDark: Color(pack.palette.dark.onPrimaryContainer ?? 0xFFF1DFD5),
-        bubbleDark: Color(pack.palette.dark.userBubble ?? 0xFF36322E),
-        glowDark: Color(pack.palette.dark.glowPrimary ?? 0xFF845442),
-        tintHue: pack.palette.tintHue ?? 74,
-        tintChroma: pack.palette.tintChroma,
-        haze: Color(pack.palette.light.glowSecondary ?? 0xFFECD4A9),
-        hazeDark: Color(pack.palette.dark.glowSecondary ?? 0xFF624939),
-      );
-    }
     final derived = AppAccent.derive(
       Color(pack.palette.seed),
       id: pack.id,

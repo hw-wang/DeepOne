@@ -8,100 +8,28 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../l10n/l10n.dart';
 import '../../launch/launch_state.dart';
 import '../../launch/startup_trace.dart';
-import '../../build_flags.dart';
-import '../../runtime/local_footprint.dart';
 import '../../diagnostics/diagnostics_publish.dart';
 import '../../diagnostics/automatic_diagnostics.dart';
 import '../../runtime/runtime_bridge.dart';
 import '../../runtime/runtime_state.dart';
 import '../../share_code/guest_fs.dart';
 import '../../state/android_features.dart';
-import '../../state/access_state.dart';
-import '../../state/app_mode_state.dart';
 import '../../state/engine_control.dart';
 import '../../state/hosts_state.dart';
 import '../../state/notify_state.dart';
 import '../../state/ohos_linux_state.dart';
-import '../../state/onboarding_state.dart';
 import '../../state/preinstalled_key.dart';
 import '../../state/settings_state.dart';
-import '../../usage/usage_stats.dart';
-import '../common/usage_privacy_notice.dart';
-import '../onboarding/onboarding_flow.dart';
+import '../onboarding/device_activation_page.dart';
 import '../onboarding/setup_progress.dart';
-import '../remote/remote_screen.dart';
 import '../theme/theme.dart';
 import '../web/mode_home.dart';
 import 'brand_mark.dart';
 import 'usage_upgrade_notice.dart';
 
-/// Where a launch should start, given what is installed and configured.
-///
-/// - First run on this phone, set up while the runtime unpacked
-///   ([OnboardingPrefs.setupStep]) and not over yet → back to that page; the
-///   connection page only while nothing is connected, the waiting page only
-///   while the runtime is not there.
-/// - Runtime mid-install → setup, which carries on.
-/// - The app runs without the runtime ([OnboardingPrefs.localDeclined]: a
-///   remote host instead, or uninstalled) → home.
-/// - Runtime outdated → setup, which upgrades it.
-/// - Runtime missing → setup, which installs on this phone at once (welcome
-///   first on a truly fresh install).
-/// - Runtime ready but nothing to talk to (no DeepSeek key, no custom provider
-///   on the local engine), and the user never chose "稍后设置" → key entry.
-/// - Otherwise → home (`null`).
-OnboardingStep? initialOnboardingStep({
-  required RuntimeStatus status,
-  required bool hasApiKey,
-  required OnboardingPrefs prefs,
-  bool hasCustomProvider = false,
-}) {
-  // DeepPad: the image ships set up. No welcome, no runtime page, no
-  // permissions walk, no connection page; the runtime unpacks behind the
-  // home screen if the image left it out.
-  if (deeponePreinstalled) return null;
-  final installedCurrent = status.installedVersion != null && status.installedVersion == status.bundledVersion;
-  final needsRuntime = switch (status.phase) {
-    RuntimePhase.notInstalled || RuntimePhase.installing => true,
-    RuntimePhase.error => !installedCurrent,
-    _ => false,
-  };
-  // Only a first install (nothing older to upgrade) that was not given up for
-  // a remote host.
-  if (prefs.setupStep case final resume?
-      when !prefs.localDeclined && (installedCurrent || status.installedVersion == null)) {
-    final connected = hasApiKey || hasCustomProvider || prefs.keySkipped;
-    return switch (resume) {
-      // 外观 is no longer a step: an older install that stopped on it goes
-      // on to what DSH Go should do.
-      SetupStep.appearance => OnboardingStep.access,
-      SetupStep.access => OnboardingStep.access,
-      SetupStep.connect when !connected => OnboardingStep.apiKey,
-      _ => needsRuntime ? OnboardingStep.finishing : null,
-    };
-  }
-  if (needsRuntime) {
-    // An install that was running when the app went away carries on.
-    if (status.phase == RuntimePhase.installing) return OnboardingStep.runtime;
-    // Runs without it (also after leaving a failed upgrade for a remote host).
-    if (prefs.localDeclined) return null;
-    // An upgrade (an older rootfs exists) skips the welcome.
-    if (!runtimeStepAsks(status)) return OnboardingStep.runtime;
-    return prefs.welcomeSeen ? OnboardingStep.runtime : OnboardingStep.welcome;
-  }
-  if (!hasApiKey && !hasCustomProvider && !prefs.keySkipped) return OnboardingStep.apiKey;
-  return null;
-}
-
-/// Whether this is a first install on this phone (nothing to upgrade and no
-/// install underway). The runtime step no longer asks 本机 or 远程主机; this
-/// still marks a first run.
-bool runtimeStepAsks(RuntimeStatus status) =>
-    status.installedVersion == null && status.phase != RuntimePhase.installing;
-
 /// App root: waits for settings and the native runtime to report in, then shows
-/// onboarding or the home shell, and auto-starts the local engine once per launch
-/// (设置 › 引擎 › 打开 App 时自动启动).
+/// the device activation gate (when nothing is connected yet) or the home
+/// shell, and auto-starts the local engine once per launch.
 class RootGate extends ConsumerStatefulWidget {
   const RootGate({super.key, this.home});
 
@@ -114,180 +42,19 @@ class RootGate extends ConsumerStatefulWidget {
 }
 
 class _RootGateState extends ConsumerState<RootGate> {
-  bool _decided = false;
-
   /// Published this engine run's diagnostics snapshot (the agent reads it on demand).
   bool _publishedDiagnostics = false;
   bool _launchReady = false;
-  OnboardingStep? _step;
   bool _autoStartDone = false;
 
-  /// DeepPad: the silent first-run defaults were started once this launch.
-  bool _preinstalledStarted = false;
-  void Function(UsageOutcome, {UsageOperation? actual})? _setupUsage;
-
-  void _observeSetup(UsageOperation kind) {
-    _setupUsage?.call(UsageOutcome.unknown);
-    _setupUsage = ref.read(usageStatsProvider.notifier).beginOperation(kind);
-  }
-
-  /// This is a first install on this phone (no choice page any more): it
-  /// decides the step bar and where the runtime step goes on to
-  /// ([runtimeStepAsks]).
-  bool _chooseRuntime = false;
-
-  /// The host list is open over the setup step.
-  bool _pickingRemote = false;
-
-  /// First run on this phone, setting up while the runtime unpacks
-  /// (docs/design/onboarding-parallel-setup.md).
-  bool _beside = false;
-
-  /// The engine was asked to start for it, once.
-  bool _besideEngine = false;
-
-  ProviderContainer get _container => ProviderScope.containerOf(context, listen: false);
-
-  void _goTo(OnboardingStep? step) {
-    if (!mounted) return;
-    if (step == null) {
-      _setupUsage?.call(UsageOutcome.ready);
-      _setupUsage = null;
-    }
-    setState(() => _step = step);
-  }
-
-  void _afterRuntime() {
-    // Boot DSH in the background while the user deals with the key.
-    _autoStartDone = true;
-    unawaited(EngineControl.ensureStarted(_container));
-    final settings = ref.read(settingsProvider);
-    final prefs = ref.read(onboardingPrefsProvider);
-    // First run on this phone: what DSH Go should do comes after the unpack
-    // (外观 is no longer a step). An upgrade or reset goes straight to the key.
-    if (_chooseRuntime) {
-      unawaited(_prefs.setSetupStep(SetupStep.access));
-      _goTo(OnboardingStep.access);
-      return;
-    }
-    _goTo(settings.hasModelAccess || prefs.keySkipped ? null : OnboardingStep.apiKey);
-  }
-
-  void _afterKey() {
-    if (_beside) return _finishBeside();
-    _autoStartDone = true;
-    unawaited(EngineControl.ensureStarted(_container));
-    _goTo(null);
-  }
-
-  // ── Set up beside the unpack ──
-
-  OnboardingPrefsController get _prefs => ref.read(onboardingPrefsProvider.notifier);
+  /// Silent first-launch defaults were started once this launch.
+  bool _defaultsStarted = false;
 
   /// The unpack, through the one entry (a second request is the first one).
   void _startUnpack() {
     // Time left is estimated from the first progress report on.
     ref.read(installEtaProvider);
     unawaited(ref.read(runtimeInstallProvider.notifier).install());
-    // Android 13 asks about notifications once the channels exist: now, as the
-    // unpack (and its notification) starts, not over a later step.
-    unawaited(ref.read(notifyChannelProvider).status().then<void>((_) {}, onError: (_) {}));
-  }
-
-  /// The engine for the sign-in (and a custom provider's save), as soon as
-  /// the runtime is there.
-  void _startEngineBeside() {
-    if (_besideEngine) return;
-    _besideEngine = true;
-    _autoStartDone = true;
-    unawaited(EngineControl.ensureStarted(_container));
-  }
-
-  /// 「本机」: unpack in the background, set up meanwhile.
-  void _chooseLocal() {
-    _observeSetup(UsageOperation.onboardingLocal);
-    _beside = true;
-    unawaited(_prefs.setSetupStep(SetupStep.appearance));
-    _startUnpack();
-    _goTo(OnboardingStep.appearance);
-    unawaited(showUsagePrivacyNotice(context, platform: ref.read(operatingSystemProvider)));
-  }
-
-  void _afterAppearance() {
-    unawaited(_prefs.setSetupStep(SetupStep.access));
-    _goTo(OnboardingStep.access);
-  }
-
-  void _afterAccess() {
-    final connected = ref.read(settingsProvider).hasModelAccess || ref.read(onboardingPrefsProvider).keySkipped;
-    if (connected) return _finishBeside();
-    unawaited(_prefs.setSetupStep(SetupStep.connect));
-    _goTo(OnboardingStep.apiKey);
-  }
-
-  /// Everything set: home if the runtime is there, else wait for it.
-  void _finishBeside() {
-    if (ref.read(setupRuntimeProvider) != SetupRuntime.ready) {
-      unawaited(_prefs.setSetupStep(SetupStep.finishing));
-      _goTo(OnboardingStep.finishing);
-      return;
-    }
-    _startEngineBeside();
-    _leaveBeside();
-    _goTo(null);
-  }
-
-  /// The unpack the waiting page showed is done.
-  void _afterFinishing() {
-    _startEngineBeside();
-    _leaveBeside();
-    final settings = ref.read(settingsProvider);
-    final prefs = ref.read(onboardingPrefsProvider);
-    _goTo(settings.hasModelAccess || prefs.keySkipped ? null : OnboardingStep.apiKey);
-  }
-
-  void _leaveBeside() {
-    _beside = false;
-    unawaited(_prefs.setSetupStep(null));
-  }
-
-  /// 「远程主机」: the host list over the setup step. Picking a host there
-  /// (it closes itself) finishes first run without the runtime; coming back
-  /// without one returns to the choice.
-  Future<void> _useRemote() async {
-    if (_pickingRemote) return;
-    _pickingRemote = true;
-    _observeSetup(UsageOperation.onboardingRemote);
-    try {
-      await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const RemoteScreen()));
-    } finally {
-      _pickingRemote = false;
-    }
-    if (!mounted || ref.read(activeHostProvider).isLocal) {
-      _setupUsage?.call(UsageOutcome.cancelled);
-      _setupUsage = null;
-      return;
-    }
-    if (_beside) _leaveBeside();
-    await ref.read(onboardingPrefsProvider.notifier).setLocalDeclined(true);
-    // What installing does on the other path: Android 13 asks about
-    // notifications once the channels exist, before the first reply lands.
-    unawaited(ref.read(notifyChannelProvider).status().then<void>((_) {}, onError: (_) {}));
-    _autoStartDone = true;
-    _goTo(null);
-  }
-
-  /// 「和角色聊天」: 酒馆 talks to the model itself, so it needs neither the
-  /// runtime nor a key before the first message (it asks then). The app runs
-  /// without the runtime, as on a remote host, until 工作 installs it; every
-  /// launch opens in 酒馆 until the person picks another mode.
-  void _chooseTavern() {
-    _observeSetup(UsageOperation.onboardingTavern);
-    if (_beside) _leaveBeside();
-    unawaited(ref.read(appModeProvider.notifier).setStartup(AppMode.tavern));
-    unawaited(_prefs.setLocalDeclined(true));
-    _autoStartDone = true;
-    _goTo(null);
   }
 
   /// Writes the diagnostics snapshot once per engine run, after the frame that saw it.
@@ -313,40 +80,35 @@ class _RootGateState extends ConsumerState<RootGate> {
     }
   }
 
-  /// Back to first run's set-up-beside-the-unpack after the app went away:
-  /// an unpack that died with the process starts again (from scratch, as
-  /// Android always does); one that is done gets the engine going.
-  void _resumeBeside(SetupStep? saved, RuntimeStatus status) {
-    if (saved == null) return;
-    _beside = switch (_step) {
-      OnboardingStep.appearance || OnboardingStep.access || OnboardingStep.apiKey || OnboardingStep.finishing => true,
-      _ => false,
-    };
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      // First run is over (finished while away, or a remote host instead).
-      if (!_beside) return unawaited(_prefs.setSetupStep(null));
-      switch (setupRuntimeOf(status)) {
-        case SetupRuntime.absent:
-          _startUnpack();
-        case SetupRuntime.ready when _step != OnboardingStep.finishing:
-          _startEngineBeside();
-        case _:
+  /// The Pad's silent defaults: shared phone storage on (sessions and
+  /// attachments live on /sdcard/DeepOne so an uninstall keeps them).
+  Future<void> ensurePadDefaults() async {
+    try {
+      if (!ref.read(settingsProvider).phoneStorage) {
+        await ref.read(settingsProvider.notifier).setPhoneStorage(true);
       }
-    });
+    } catch (_) {
+      // No preferences backend (tests): nothing to write.
+    }
   }
 
-  /// DeepPad's first run without any page: the access defaults are picked and
-  /// applied, a factory-provisioned model key is taken, and a runtime the image
-  /// left out unpacks behind the home screen. Everything here is idempotent.
-  void _startPreinstalled() {
-    if (_preinstalledStarted) return;
-    _preinstalledStarted = true;
-    unawaited(_prefs.setLocalDeclined(false));
-    unawaited(ref.read(accessSetupProvider.notifier).ensurePadDefaults());
+  /// No-page first run: silently turn on background protection, create the
+  /// notification channels, seed a factory-provisioned key when present, and
+  /// unpack a missing or outdated runtime behind the home screen.
+  void _startSilentDefaults() {
+    if (_defaultsStarted) return;
+    _defaultsStarted = true;
+    unawaited(ensurePadDefaults());
+    unawaited(() async {
+      try {
+        await ref.read(runtimeBridgeProvider).setBackgroundProtection(audioEnabled: true, locationEnabled: true);
+      } catch (_) {
+        // No native side (tests/desktop): nothing to switch on.
+      }
+    }());
+    // Reading the status creates the channels without asking for anything.
+    unawaited(ref.read(notifyChannelProvider).status().then<void>((_) {}, onError: (_) {}));
     unawaited(_seedPreinstalledKey());
-    // Missing or older than this build: unpack the bundled runtime quietly.
-    // An unpack already underway carries on.
     final status = ref.read(localRuntimeProvider).status;
     final installedCurrent = status.installedVersion != null && status.installedVersion == status.bundledVersion;
     if (!installedCurrent && status.phase != RuntimePhase.installing) _startUnpack();
@@ -359,7 +121,6 @@ class _RootGateState extends ConsumerState<RootGate> {
     final key = await readPreinstalledApiKey();
     if (key == null || !mounted) return;
     await ref.read(settingsProvider.notifier).setApiKey(key);
-    await _prefs.setKeySkipped(false);
   }
 
   @override
@@ -367,34 +128,15 @@ class _RootGateState extends ConsumerState<RootGate> {
     ref.watch(automaticDiagnosticsProvider);
     final settings = ref.watch(settingsProvider);
     final runtime = ref.watch(localRuntimeProvider.select((s) => (status: s.status, loaded: s.loaded)));
-    final prefs = ref.watch(onboardingPrefsProvider);
     // The last host comes back while the splash shows, so a phone without
     // the runtime doesn't open on 本机 for a frame before its remote host.
     ref.read(activeHostProvider);
 
-    // "重置运行环境" sends the user back through setup; 「卸载运行环境」
-    // (localDeclined) stays home.
+    // "重置运行环境" removes the runtime while staying home: unpack again
+    // silently behind the home screen.
     ref.listen(localRuntimeProvider.select((s) => s.status.phase), (prev, next) {
-      if (_decided &&
-          _step == null &&
-          next == RuntimePhase.notInstalled &&
-          prev != RuntimePhase.notInstalled &&
-          !ref.read(onboardingPrefsProvider).localDeclined) {
-        if (deeponePreinstalled) {
-          // The Pad has no setup page to send the user back to: unpack again
-          // behind the home screen.
-          _startUnpack();
-        } else {
-          _chooseRuntime = false;
-          _goTo(OnboardingStep.runtime);
-        }
-      }
-    });
-    // Setting up beside the unpack: the engine starts the moment the runtime
-    // is there (the waiting page goes on by itself and starts it then).
-    ref.listen(setupRuntimeProvider, (prev, next) {
-      if (next == SetupRuntime.ready && prev != SetupRuntime.ready && _step != OnboardingStep.finishing) {
-        if (_beside || deeponePreinstalled) _startEngineBeside();
+      if (_defaultsStarted && next == RuntimePhase.notInstalled && prev != RuntimePhase.notInstalled) {
+        _startUnpack();
       }
     });
     // The rootfs came or went: files read straight from it look again.
@@ -415,52 +157,16 @@ class _RootGateState extends ConsumerState<RootGate> {
     if (runtime.status.phase == RuntimePhase.running) _publishDiagnostics();
 
     final Widget child;
-    if (!settings.loaded || !runtime.loaded || !prefs.loaded) {
-      StartupTrace.mark('waiting: settings ${settings.loaded}, engine ${runtime.loaded}, setup ${prefs.loaded}');
+    if (!settings.loaded || !runtime.loaded) {
+      StartupTrace.mark('waiting: settings ${settings.loaded}, engine ${runtime.loaded}');
       child = const _Splash();
     } else {
-      if (!_decided) {
-        _decided = true;
-        _step = initialOnboardingStep(
-          status: runtime.status,
-          hasApiKey: settings.hasApiKey,
-          hasCustomProvider: settings.customProviderIds.isNotEmpty,
-          prefs: prefs,
-        );
-        _chooseRuntime = runtimeStepAsks(runtime.status);
-        // The runtime page shows what installing costs: read it before it opens.
-        if (_chooseRuntime && _step != null) ref.read(localFootprintProvider);
-        _resumeBeside(prefs.setupStep, runtime.status);
-        if (deeponePreinstalled) {
-          // Provider writes (declined flag, access defaults, install) must not
-          // happen while this build is running.
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted) _startPreinstalled();
-          });
-        }
-      }
-      // The connect step is device verification (onboarding_flow.dart): the
-      // hardware serial and its TEE attestation are exchanged for a model
-      // token, which is saved as the app's key.
-      if (_step case final step?) {
-        child = OnboardingFlow(
-          step: step,
-          chooseRuntime: _chooseRuntime,
-          beside: _beside,
-          onLocal: _chooseRuntime ? _chooseLocal : null,
-          onTavern: _chooseRuntime ? _chooseTavern : null,
-          onAppearanceDone: _afterAppearance,
-          onAccessDone: _afterAccess,
-          onFinished: _afterFinishing,
-          onRemote: _useRemote,
-          onWelcomeDone: () {
-            unawaited(ref.read(onboardingPrefsProvider.notifier).markWelcomeSeen());
-            _chooseRuntime = runtimeStepAsks(ref.read(localRuntimeProvider).status);
-            _goTo(OnboardingStep.runtime);
-          },
-          onRuntimeDone: _afterRuntime,
-          onKeyDone: _afterKey,
-        );
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _startSilentDefaults();
+      });
+      if (!settings.hasModelAccess) {
+        // Device verification is the only startup gate.
+        child = DeviceActivationPage(onDone: () {});
       } else {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (mounted) _maybeAutoStart();
@@ -485,7 +191,7 @@ class _RootGateState extends ConsumerState<RootGate> {
       switchInCurve: AppMotion.enter,
       switchOutCurve: AppMotion.exit,
       child: KeyedSubtree(
-        key: ValueKey(child is _Splash ? 'splash' : (_step == null ? 'home' : 'onboarding')),
+        key: ValueKey(child is _Splash ? 'splash' : (settings.hasModelAccess ? 'home' : 'activation')),
         child: child,
       ),
     );

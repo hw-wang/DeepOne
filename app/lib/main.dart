@@ -16,7 +16,6 @@ import 'launch/launch_state.dart';
 import 'runtime/local_paths.dart';
 import 'state/compliance_gate.dart';
 import 'state/locale_state.dart';
-import 'themes/preinstalled_themes.dart';
 import 'ui/common/third_party_licenses.dart';
 import 'ui/fx/metal/metal_shader.dart';
 import 'ui/fx/waves/distortion_wave.dart';
@@ -48,9 +47,7 @@ Future<void> _startApp() async {
   // The first frame is already in the chosen language (设置 → 语言), and is the launch
   // window's own picture (启动画面, lib/launch/launch_state.dart).
   await Future.wait([AppLanguageController.load(), LaunchController.begin(), LocalPaths.load()]);
-  // DeepOne 默认: shipped in the APK, copied into the theme library
-  // before the first frame so the appearance controller reads the default.
-  await seedPreinstalledThemes();
+  // Deep⊙ne is compiled in as the app's base theme; nothing to seed.
   // The DeepPad image puts its fonts on shared storage; without them the
   // system family stays in use.
   await loadExternalFonts();

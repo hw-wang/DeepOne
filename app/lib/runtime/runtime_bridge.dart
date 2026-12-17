@@ -752,15 +752,6 @@ class RuntimeBridge {
     }
   }
 
-  /// Asks for the exemption (the system dialog, else the closest settings page); false if none opened.
-  Future<bool?> requestBatteryExempt() async {
-    try {
-      return await _methods.invokeMethod<bool>('requestBatteryExempt');
-    } on MissingPluginException {
-      return null;
-    }
-  }
-
   /// The phone maker (`vivo`, `xiaomi`, `huawei`, `honor`, `oppo`, `samsung`, null for the
   /// rest) and the app's name as the system settings list it; null without the native side.
   Future<BackgroundSettingsInfo?> backgroundSettings() async {

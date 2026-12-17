@@ -26,8 +26,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     env:
-      DSH_TEST_FONT_DIR: /usr/share/fonts/opentype/noto
-      NOTO_CJK_VERSION: 1:20230817+repack1-3
+      DSH_TEST_FONT_DIR: /usr/share/fonts/harmonyos-sans
+      HARMONYOS_SANS_VERSION: 1.0.0
       NOTO_EMOJI_VERSION: v2.051
     defaults:
       run:
@@ -50,16 +50,21 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/test-fonts
-          key: test-fonts-${{ env.NOTO_CJK_VERSION }}-${{ env.NOTO_EMOJI_VERSION }}
+          key: test-fonts-harmony-${{ env.HARMONYOS_SANS_VERSION }}-${{ env.NOTO_EMOJI_VERSION }}
       - name: Download golden fonts
         if: steps.fonts.outputs.cache-hit != 'true'
         working-directory: ${{ runner.temp }}
         run: |
-          sudo apt-get update -q
-          apt-get download fonts-noto-cjk="$NOTO_CJK_VERSION" fonts-noto-cjk-extra="$NOTO_CJK_VERSION"
-          for deb in fonts-noto-cjk*.deb; do dpkg-deb -x "$deb" unpacked; done
           mkdir -p ~/test-fonts
-          cp unpacked/usr/share/fonts/opentype/noto/NotoSansCJK-{Regular,Bold,Light}.ttc ~/test-fonts/
+          npm pack "harmonyos-sans@$HARMONYOS_SANS_VERSION" --silent
+          tar -xzf "harmonyos-sans-$HARMONYOS_SANS_VERSION.tgz"
+          unzip -j "package/HarmonyOS Sans.zip" \
+            "HarmonyOS Sans/HarmonyOS_Sans_SC/HarmonyOS_Sans_SC_Regular.ttf" \
+            "HarmonyOS Sans/HarmonyOS_Sans_SC/HarmonyOS_Sans_SC_Medium.ttf" \
+            "HarmonyOS Sans/HarmonyOS_Sans_SC/HarmonyOS_Sans_SC_Bold.ttf" -d ~/test-fonts
+          echo "297b088424be212207df2ce8b98e335468b782aa6b96832af0b8b773d711e2b1  $HOME/test-fonts/HarmonyOS_Sans_SC_Regular.ttf" | sha256sum -c -
+          echo "6ed1553edccddc48eb27ff25d134a4a715cf54211238d4840b3038576cba1944  $HOME/test-fonts/HarmonyOS_Sans_SC_Medium.ttf" | sha256sum -c -
+          echo "43a424b85e47fb53a17b3b32026a71801f86f8e022ca6798d186b47d39fa5f01  $HOME/test-fonts/HarmonyOS_Sans_SC_Bold.ttf" | sha256sum -c -
           curl -fsSL --retry 3 -o ~/test-fonts/NotoColorEmoji.ttf "https://raw.githubusercontent.com/googlefonts/noto-emoji/$NOTO_EMOJI_VERSION/fonts/NotoColorEmoji.ttf"
           echo "72a635cb3d2f3524c51620cdde406b217204e8a6a06c6a096ff8ed4b5fd6e27b  $HOME/test-fonts/NotoColorEmoji.ttf" | sha256sum -c -
       - name: Save golden fonts
@@ -70,7 +75,7 @@ jobs:
           key: ${{ steps.fonts.outputs.cache-primary-key }}
       - name: Install golden fonts
         run: |
-          sudo install -Dm644 -t "$DSH_TEST_FONT_DIR" ~/test-fonts/NotoSansCJK-*.ttc
+          sudo install -Dm644 -t "$DSH_TEST_FONT_DIR" ~/test-fonts/HarmonyOS_Sans_SC_*.ttf
           sudo install -Dm644 ~/test-fonts/NotoColorEmoji.ttf /usr/share/fonts/noto/NotoColorEmoji.ttf
       - run: flutter pub get --enforce-lockfile
       - name: Run Flutter tests and render new goldens

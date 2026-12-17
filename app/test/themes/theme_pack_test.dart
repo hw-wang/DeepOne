@@ -19,32 +19,34 @@ import '../workshop/support.dart';
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  test('built-in theme packs round-trip through JSON and project distinct theme styles', () {
-    expect(ThemePack.builtIns.map((p) => p.id), [
-      'paper',
-      'bamboo-celadon',
-      'terminal-noir',
-      'sakura-card',
-      'amber-cafe',
-    ]);
-    for (final pack in ThemePack.builtIns) {
-      final parsed = ThemePack.parse(pack.toJson());
-      expect(parsed, pack);
-      final light = buildLightTheme(accent: AppAccent.fromThemePack(pack), themePack: pack);
-      final dark = buildDarkTheme(accent: AppAccent.fromThemePack(pack), themePack: pack);
-      expect(light.extension<DshThemeStyle>()?.pack, pack);
-      expect(dark.extension<DshThemeStyle>()?.pack, pack);
-    }
+  test('Deep⊙ne is the only theme; there are no selectable theme packs', () {
+    expect(ThemePack.builtIns, isEmpty);
+    expect(ThemePack.builtInById('deep-one-default'), ThemePack.deepOne);
+    expect(ThemePack.builtInById('paper'), isNull);
 
-    final paperLight = buildLightTheme(accent: AppAccent.fromThemePack(ThemePack.paper), themePack: ThemePack.paper);
-    final paperSurfaces = paperLight.extension<DshSurfaces>()!;
-    expect(paperSurfaces.glowPrimary, Colors.transparent);
-    expect(paperSurfaces.chrome.blurs, isFalse);
-    expect(paperSurfaces.userBubble, const Color(0xFFEAE3D4));
-    final paperStyle = paperLight.extension<DshThemeStyle>()!;
-    expect(paperStyle.components.headerStyle, ThemeHeaderStyle.ghost);
-    expect(paperStyle.components.sendButtonStyle, ThemeSendButtonStyle.ink);
-    expect(paperStyle.emptyState.heroStyle, ThemeHeroStyle.seal);
+    const pack = ThemePack.deepOne;
+    expect(pack.name, 'Deep⊙ne');
+    expect(ThemePack.parse(pack.toJson()), pack);
+    expect(pack.components.composerHint?.resolve('zh'), '推荐您使用默认输入法的语音输入，畅所欲言…');
+    expect(pack.components.composerHint?.resolve('en')?.runes.length, lessThanOrEqualTo(30));
+    expect(pack.emptyState.greeting?.resolve('zh'), '画龙点睛，Vibe Thinking');
+    expect(pack.emptyState.subtitle?.resolve('zh'), '想您所想，成您所成');
+    expect(pack.emptyState.showConnectedSubtitle, isTrue);
+
+    // The default theme API already is Deep⊙ne — no pack argument needed.
+    final light = buildLightTheme();
+    final dark = buildDarkTheme();
+    expect(light.extension<DshThemeStyle>()?.pack, pack);
+    expect(dark.extension<DshThemeStyle>()?.pack, pack);
+    expect(light.colorScheme.primary, const Color(0xFFA14732));
+    expect(dark.colorScheme.primary, const Color(0xFFE19784));
+    final surfaces = light.extension<DshSurfaces>()!;
+    expect(surfaces.glowPrimary, Colors.transparent);
+    expect(surfaces.chrome.blurs, isFalse);
+    expect(surfaces.userBubble, const Color(0xFFF0E2CC));
+    expect(light.extension<DshThemeStyle>()!.components.headerStyle, ThemeHeaderStyle.ghost);
+    expect(light.extension<DshThemeStyle>()!.components.composerStyle, ThemeComposerStyle.solidPaper);
+    expect(light.extension<DshThemeStyle>()!.emptyState.heroStyle, ThemeHeroStyle.hidden);
   });
 
   Map<String, Object?> seamManifest([Map<String, Object?> overrides = const {}]) => {
@@ -207,7 +209,7 @@ void main() {
   test('extends inherits a built-in look, overrides it, and drops keys set to null', () {
     final pack = ThemePack.parse(
       seamManifest({
-        'extends': 'paper',
+        'extends': 'deep-one-default',
         'palette': {
           'light': {'link': '#112233', 'userBubble': null},
         },
@@ -218,21 +220,18 @@ void main() {
     expect(pack.id, 'seams');
     expect(pack.name, 'Seams');
     expect(pack.description, isEmpty);
-    expect(pack.palette.seed, ThemePack.paper.palette.seed);
-    expect(pack.palette.dark, ThemePack.paper.palette.dark);
+    expect(pack.palette.seed, ThemePack.deepOne.palette.seed);
+    expect(pack.palette.dark, ThemePack.deepOne.palette.dark);
     expect(
       pack.palette.light,
-      ThemePack.paper.palette.light.withToken('link', 0xFF112233).withToken('userBubble', null),
+      ThemePack.deepOne.palette.light.withToken('link', 0xFF112233).withToken('userBubble', null),
     );
     expect(
       pack.components,
-      ThemePack.paper.components.copyWith(
-        assistantStyle: ThemeAssistantStyle.quote,
-        sendButtonStyle: ThemeSendButtonStyle.primary,
-      ),
+      ThemePack.deepOne.components.copyWith(assistantStyle: ThemeAssistantStyle.quote),
     );
     expect(pack.typography, const ThemeTypographySpec());
-    expect(pack.emptyState, ThemePack.paper.emptyState);
+    expect(pack.emptyState, ThemePack.deepOne.emptyState);
     expect(pack.toJson().containsKey('extends'), isFalse);
     expect(ThemePack.parse(pack.toJson()), pack);
     expect(() => ThemePack.parse(seamManifest({'extends': 'not-a-built-in'})), throwsFormatException);
@@ -356,7 +355,7 @@ void main() {
     });
 
     final library = ThemeLibrary(() async => Directory('${temp.path}/themes'));
-    final custom = ThemePack.paper.copyWith(
+    final custom = ThemePack.deepOne.copyWith(
       id: 'warm-editorial',
       name: '暖纸手稿',
       author: 'StudioAuthor',
@@ -387,7 +386,7 @@ void main() {
     expect((await library.list()).single.id, 'user-warm-editorial');
 
     // Public ID starting with 'user-' maps reversibly without colliding with the stripped ID.
-    final prefixed = ThemePack.paper.copyWith(id: 'user-warm-editorial', name: 'Prefixed Public');
+    final prefixed = ThemePack.deepOne.copyWith(id: 'user-warm-editorial', name: 'Prefixed Public');
     final savedPrefixed = await library.saveCustom(prefixed, allowOverwrite: false);
     expect(savedPrefixed.id, 'user-user-warm-editorial');
     expect(savedPrefixed.publicId, 'user-warm-editorial');
@@ -442,22 +441,18 @@ void main() {
     expect(decoded.files.any((f) => f.name == 'preview.png'), isTrue);
   });
 
-  test('AppearanceController activates and persists theme packs and clears on preset selection', () async {
+  test('Deep⊙ne is always the active theme, regardless of stored preferences', () async {
+    SharedPreferences.setMockInitialValues({
+      'appearance.theme_pack': 'user-whatever',
+      'appearance.preset': 'daiqing',
+      'appearance.accent_source': 'custom',
+    });
     final container = ProviderContainer();
     addTearDown(container.dispose);
 
-    expect(container.read(activeThemePackProvider), isNull);
-    await container.read(appearanceProvider.notifier).selectThemePack('paper');
-    expect(container.read(activeThemePackProvider), ThemePack.paper);
+    expect(container.read(activeThemePackProvider), ThemePack.deepOne);
     expect(container.read(accentProvider).seed, const Color(0xFFA14732));
-
-    final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getString('appearance.theme_pack'), 'paper');
-
-    await container.read(appearanceProvider.notifier).selectPreset('daiqing');
-    expect(container.read(activeThemePackProvider), isNull);
-    expect(container.read(accentProvider), AppAccent.daiqing);
-    expect(prefs.getString('appearance.theme_pack'), isNull);
+    expect(container.read(activeThemeFontsProvider), isEmpty);
   });
 
   test('new surface, gradient, bubble, reply and divider options round-trip and validate cleanly', () {
@@ -494,8 +489,8 @@ void main() {
     );
   });
 
-  test('all 5 built-in presets build cleanly in light and dark mode with readable contrast', () {
-    for (final pack in ThemePack.builtIns) {
+  test('Deep⊙ne builds cleanly in light and dark mode with readable contrast', () {
+    for (final pack in const [ThemePack.deepOne]) {
       final accent = AppAccent.fromThemePack(pack);
       for (final dark in [false, true]) {
         final theme = dark

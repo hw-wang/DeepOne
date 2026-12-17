@@ -111,7 +111,7 @@ class DshSurfaces extends ThemeExtension<DshSurfaces> {
     required this.sheet,
     required this.card,
     required this.pill,
-    this.accent = AppAccent.mist,
+    this.accent = AppAccent.deepOne,
     this.blurEnabled = true,
   });
 
@@ -154,7 +154,7 @@ class DshSurfaces extends ThemeExtension<DshSurfaces> {
     GlassTier.pill => pill,
   };
 
-  /// 浅色:晨雾渐变 + 白玻璃。渐变、阴影、实色兜底跟配色的中性色走;
+  /// 浅色:默认渐变 + 白玻璃。渐变、阴影、实色兜底跟配色的中性色走;
   /// 玻璃本身是白的,高光也是白的 —— 换了配色,玻璃还是玻璃。
   factory DshSurfaces.light(AppAccent accent, {bool blurEnabled = true}) {
     final n = NeutralTones.forAccent(accent);
@@ -211,7 +211,7 @@ class DshSurfaces extends ThemeExtension<DshSurfaces> {
     final n = NeutralTones.forAccent(accent);
     const white = Color(0xFFFFFFFF);
     const black = Color(0xFF000000);
-    // 雾蓝里是 OKLCH(0.30, 0.022, 266):比页面高一档的石板灰。
+    // 比页面高一档的石板灰。
     final smoke = n.smoke;
     return DshSurfaces(
       backdropTop: n.nightTop,

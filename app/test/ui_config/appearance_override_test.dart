@@ -14,13 +14,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../shell/golden_harness.dart' show FakeSettings;
 import 'support.dart';
 
-class _NoWallpaper extends DynamicColorChannel {
-  const _NoWallpaper();
-
-  @override
-  Future<Color?> wallpaperAccent() async => null;
-}
-
 Future<ProviderContainer> _pump(WidgetTester tester, Map<HostRef, UiConfigSource> sources) async {
   tester.view.devicePixelRatio = 2;
   tester.view.physicalSize = const Size(390 * 2, 844 * 2);
@@ -31,8 +24,7 @@ Future<ProviderContainer> _pump(WidgetTester tester, Map<HostRef, UiConfigSource
     overrides: [
       ...sourceOverrides(sources),
       settingsProvider.overrideWith(() => FakeSettings(const AppSettings(loaded: true))),
-      dynamicColorChannelProvider.overrideWithValue(const _NoWallpaper()),
-    ],
+          ],
   );
   addTearDown(container.dispose);
   await tester.pumpWidget(
@@ -94,7 +86,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(container.read(settingsProvider).themeMode, ThemeMode.system);
-    expect(find.descendant(of: find.byType(AppearanceEntryTile), matching: find.text('雾蓝 · 深色')), findsOneWidget);
+    expect(find.descendant(of: find.byType(AppearanceEntryTile), matching: find.text('Deep⊙ne · 深色')), findsOneWidget);
   });
 
   testWidgets('mode selection follows the file, including its removal', (tester) async {

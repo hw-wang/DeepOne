@@ -145,7 +145,7 @@ class ShareCard extends StatelessWidget {
   static final _themes = <(ShareTemplate, AppAccent), ThemeData>{};
 
   /// The theme [template] is drawn in, in [accent]'s colours.
-  static ThemeData themeFor(ShareTemplate template, {AppAccent accent = AppAccent.mist}) {
+  static ThemeData themeFor(ShareTemplate template, {AppAccent accent = AppAccent.deepOne}) {
     final key = (template, accent);
     final hit = _themes.remove(key);
     if (hit != null) return _themes[key] = hit;
@@ -201,7 +201,7 @@ class ShareCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = this.accent ?? Theme.of(context).extension<DshSurfaces>()?.accent ?? AppAccent.mist;
+    final accent = this.accent ?? Theme.of(context).extension<DshSurfaces>()?.accent ?? AppAccent.deepOne;
     final blocks = [
       for (final block in content.blocks)
         if (showQuestion || block is! ShareQuestion) block,
@@ -967,7 +967,7 @@ class _Footer extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        BrandLockup(fontSize: word, label: AppInfo.name, color: ink, glyphColor: onField ? Colors.white : null),
+        BrandLockup(fontSize: word, label: AppInfo.wordmark, color: ink, glyphColor: onField ? Colors.white : null),
         const SizedBox(height: 3),
         Padding(
           // Under the word, not the glyph.

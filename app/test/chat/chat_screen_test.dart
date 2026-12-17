@@ -279,7 +279,7 @@ void main() {
       await pumpFrames(tester);
       final chipText = find.text(failed ? '重新连接' : '在「项目」中');
       final chip = find.ancestor(of: chipText, matching: find.byType(InkWell)).first;
-      final subtitle = find.text(failed ? '没能连上引擎' : '今天想做点什么？');
+      final subtitle = find.text(failed ? '没能连上引擎' : '想您所想，成您所成');
       expect(tester.getRect(chip).height, EmptyActions.height);
       expect(tester.getCenter(chip).dx, 195);
       return tester.getRect(chip).top - tester.getRect(subtitle).bottom;
@@ -523,7 +523,7 @@ void main() {
   group('new chat', () {
     testWidgets('greets and fills the composer from a suggestion', (tester) async {
       await pumpScreen(tester, ChatHarness());
-      expect(find.text('早上好'), findsOneWidget);
+      expect(find.text('画龙点睛，Vibe Thinking'), findsOneWidget);
       expect(find.text('新对话'), findsOneWidget);
 
       await tester.tap(find.text(defaultSuggestions.first.label));

@@ -214,7 +214,6 @@ class RuntimePlugin :
                 val pm = appContext.getSystemService(Context.POWER_SERVICE) as PowerManager
                 result.success(pm.isIgnoringBatteryOptimizations(appContext.packageName))
             }
-            "requestBatteryExempt" -> result.success(requestBatteryExempt())
             "backgroundProtection" -> result.success(protection.status())
             "setBackgroundProtection" -> setBackgroundProtection(call, result)
             "openBackgroundProtectionSettings" -> result.success(openBackgroundProtectionSettings())
@@ -245,24 +244,6 @@ class RuntimePlugin :
             }
             else -> result.notImplemented()
         }
-    }
-
-    /** The system's "ignore battery optimizations" dialog, else the closest settings page that opens. */
-    private fun requestBatteryExempt(): Boolean {
-        val packageUri = Uri.parse("package:${appContext.packageName}")
-        val host = activity?.activity
-        for (intent in listOf(
-            Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, packageUri),
-            Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS),
-            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, packageUri),
-        )) {
-            val started = runCatching {
-                if (host != null) host.startActivity(intent)
-                else appContext.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            }.isSuccess
-            if (started) return true
-        }
-        return false
     }
 
     /**
@@ -315,14 +296,9 @@ class RuntimePlugin :
     }
 
     private fun setBackgroundProtection(call: MethodCall, result: MethodChannel.Result) {
-        val locationEnabled = call.argument<Boolean>("locationEnabled")
-        protection.setEnabled(call.argument<Boolean>("audioEnabled"), locationEnabled)
-        val host = activity?.activity
-        if (locationEnabled != true || protection.hasCoarseLocation() || host == null) {
-            result.success(protection.status())
-            return
-        }
-        requestCoarseLocation(host, { result.success(protection.status()) }, { result.error(it, null, null) })
+        // Prefer toggles only: no permission prompt or settings page is opened from here.
+        protection.setEnabled(call.argument<Boolean>("audioEnabled"), call.argument<Boolean>("locationEnabled"))
+        result.success(protection.status())
     }
 
     /** Called by a foreground settings action, never by a preference update or the service. */

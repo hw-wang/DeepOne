@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 /// Production settings, bundled from `assets/config/server.json`.
 ///
 /// This file is the single place for the relay, auth, CA-trust, pre-install,
-/// Workshop, community-feed, usage, theme and UI-font defaults, and for the
+/// Workshop, community-feed, usage and UI-font defaults, and for the
 /// Pad's factory access defaults. To move the server or change the font,
 /// change the JSON and rebuild: no `--dart-define` flag takes part.
 ///
@@ -30,9 +30,6 @@ abstract final class ServerConfig {
   static String workshopOrigin = '';
   static String communityFeed = '';
   static String usageEndpoint = '';
-
-  /// The theme pack selected on a first launch, as its user-library id.
-  static String defaultTheme = '';
 
   /// Font family for all sans-serif UI text. Empty in JSON falls back to
   /// [defaultUiFont]; it is a UI preference, so a missing value is not an error.
@@ -63,7 +60,6 @@ abstract final class ServerConfig {
     workshopOrigin = text('workshopOrigin');
     communityFeed = text('communityFeed');
     usageEndpoint = text('usageEndpoint');
-    defaultTheme = text('defaultTheme');
     uiFont = text('uiFont');
     if (uiFont.isEmpty) uiFont = defaultUiFont;
     padAccessDefaults = [
@@ -91,9 +87,6 @@ abstract final class ServerConfig {
     }
     if (preinstalled && padPhoneConfirmMode.isEmpty) {
       throw StateError('$asset: padPhoneConfirmMode is empty while preinstalled is true');
-    }
-    if (preinstalled && defaultTheme.isEmpty) {
-      throw StateError('$asset: defaultTheme is empty while preinstalled is true');
     }
   }
 }

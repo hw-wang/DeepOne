@@ -78,7 +78,7 @@ void main() {
         expect(chips[2].top - chips[1].bottom, moreOrLessEquals(SuggestionCardMetrics.gap));
 
         // Greeting centred on the screen.
-        final greeting = tester.getRect(find.text('下午好'));
+        final greeting = tester.getRect(find.text('画龙点睛，Vibe Thinking'));
         expect(greeting.center.dx, moreOrLessEquals(width / 2, epsilon: 0.5));
       });
     }
@@ -140,7 +140,7 @@ void main() {
     testWidgets('new chat, model sheet, effort, palette', (tester) async {
       await _pump(tester, ChatHarness());
       expect(tester.takeException(), isNull);
-      expect(find.text('下午好'), findsOneWidget);
+      expect(find.text('画龙点睛，Vibe Thinking'), findsOneWidget);
 
       await tester.tap(find.byType(TextField));
       await tester.pump();

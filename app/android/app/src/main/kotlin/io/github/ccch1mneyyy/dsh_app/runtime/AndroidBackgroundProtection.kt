@@ -13,8 +13,13 @@ internal class AndroidBackgroundProtection private constructor(private val app: 
     private var audioFailed = false
     private var locationFailed = false
 
-    private val audioEnabled get() = prefs.getBoolean("audio", false)
-    private val locationEnabled get() = prefs.getBoolean("location", false)
+    init {
+        // Background protection is always on; there is no settings switch.
+        prefs.edit().putBoolean("audio", true).putBoolean("location", true).apply()
+    }
+
+    private val audioEnabled get() = true
+    private val locationEnabled get() = true
     val locationEnabledInSystem get() = location.enabledInSystem
     fun hasCoarseLocation(): Boolean = location.hasCoarseLocation()
     fun hasBackgroundLocation(): Boolean = location.hasBackgroundLocation()

@@ -67,7 +67,6 @@ const _ownTitle = {'page:account'};
 /// title is the section's heading, above the anchor.
 const _sections = {
   'dark-mode',
-  'accent',
   'tile-style',
   'app-icon',
   'launch-screen',

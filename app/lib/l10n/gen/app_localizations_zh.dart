@@ -19,10 +19,10 @@ class L10nZh extends L10n {
   String get a11yRestoreNeedsGrant => '需要授权';
 
   @override
-  String get a11yRestoreNotice => '开启后，在系统设置里关掉无障碍会被自动打开；要关闭手机操控，请在 DeepOne 里关。';
+  String get a11yRestoreNotice => '开启后，在系统设置里关掉无障碍会被自动打开；要关闭手机操控，请在 Deep⊙ne 里关。';
 
   @override
-  String get a11yRestoreForceStop => '被强制停止后，重新打开 DeepOne 才能恢复。';
+  String get a11yRestoreForceStop => '被强制停止后，重新打开 Deep⊙ne 才能恢复。';
 
   @override
   String get a11yRestoreGrant => '授权并开启';
@@ -58,7 +58,7 @@ class L10nZh extends L10n {
   String get a11yRestoreCopied => '授权命令已复制';
 
   @override
-  String get accessPickTitle => '想让 DeepOne 帮你做哪些事';
+  String get accessPickTitle => '想让 Deep⊙ne 帮你做哪些事';
 
   @override
   String get accessPickMessage => '选好后逐项开启';
@@ -203,7 +203,7 @@ class L10nZh extends L10n {
   String get accessPopupTitle => '允许后台弹出界面';
 
   @override
-  String get accessPopupWhy => '手机操控做完能回到 DeepOne';
+  String get accessPopupWhy => '手机操控做完能回到 Deep⊙ne';
 
   @override
   String accessVivoPopupPath(String app) {
@@ -228,7 +228,7 @@ class L10nZh extends L10n {
   String get accessRestrictedTitle => '先允许受限制的设置';
 
   @override
-  String get accessRestrictedTap => '在无障碍里点一下「DeepOne 手机操控」，出现「受限制的设置」时点确定';
+  String get accessRestrictedTap => '在无障碍里点一下「Deep⊙ne 手机操控」，出现「受限制的设置」时点确定';
 
   @override
   String get accessRestrictedMenu => '在应用信息里点右上角的三个点，选「允许受限制的设置」';
@@ -237,7 +237,7 @@ class L10nZh extends L10n {
   String get accessRestrictedAdvanced => '在应用信息的「高级设置」里打开「允许受限制的设置」';
 
   @override
-  String get accessRestrictedBack => '回到无障碍，打开「DeepOne 手机操控」';
+  String get accessRestrictedBack => '回到无障碍，打开「Deep⊙ne 手机操控」';
 
   @override
   String get accessRestrictedHelp => '看图示';
@@ -550,7 +550,7 @@ class L10nZh extends L10n {
   String get activitySummaryTodo => '更新了待办';
 
   @override
-  String get activityUsageBalance => 'DeepOne 余额';
+  String get activityUsageBalance => 'Deep⊙ne 余额';
 
   @override
   String get activityUsageContext => '上下文';
@@ -961,7 +961,7 @@ class L10nZh extends L10n {
   String get androidShellAuthorize => '申请 Shizuku 授权';
 
   @override
-  String get androidShellAuthorizeHint => '先安装并启动 Shizuku，再点此授权 DeepOne；打开或刷新本页不会自动弹窗。';
+  String get androidShellAuthorizeHint => '先安装并启动 Shizuku，再点此授权 Deep⊙ne；打开或刷新本页不会自动弹窗。';
 
   @override
   String get androidShellStatus => '执行状态';
@@ -2053,7 +2053,7 @@ class L10nZh extends L10n {
   String get botsForumSubtitle => '提问、分享、找同好';
 
   @override
-  String get botsProjectHome => 'DeepOne 项目主页';
+  String get botsProjectHome => 'Deep⊙ne 项目主页';
 
   @override
   String get botsOpenSource => '开源项目';
@@ -2302,7 +2302,7 @@ class L10nZh extends L10n {
   String get botsPetCodexFps => '帧率换算成毫秒时取了整';
 
   @override
-  String get botsPetCodexOneShot => '只播一次的动作，播完回到哪里由 DeepOne 决定';
+  String get botsPetCodexOneShot => '只播一次的动作，播完回到哪里由 Deep⊙ne 决定';
 
   @override
   String get botsPetCodexMissingAuthor => '包里没写作者';
@@ -2913,7 +2913,7 @@ class L10nZh extends L10n {
   String get catalogDiagnosticsSummary => '导出诊断包';
 
   @override
-  String get catalogWebSummary => 'DeepOne 官方界面';
+  String get catalogWebSummary => 'Deep⊙ne 官方界面';
 
   @override
   String get catalogPluginPanel => '插件面板';
@@ -3211,7 +3211,7 @@ class L10nZh extends L10n {
   String get chatGeneratingSteerHint => '生成中 · 可直接插话';
 
   @override
-  String get chatComposerHint => '给 DeepOne 发消息…';
+  String get chatComposerHint => '给 Deep⊙ne 发消息…';
 
   @override
   String get chatStopGenerating => '停止生成';
@@ -3401,7 +3401,7 @@ class L10nZh extends L10n {
   String get chatImageNotFound => '找不到图片';
 
   @override
-  String get chatImageOffline => '未连接 DeepOne';
+  String get chatImageOffline => '未连接 Deep⊙ne';
 
   @override
   String get chatImageTooLarge => '图片过大';
@@ -3842,7 +3842,7 @@ class L10nZh extends L10n {
   String get chatProviderKeyMissing => '该渠道还没填 API Key';
 
   @override
-  String get chatDeepSeekKeyMissing => '还没有 DeepOne API Key';
+  String get chatDeepSeekKeyMissing => '还没有 Deep⊙ne API Key';
 
   @override
   String get chatOutputLimitReached => '已达单次输出上限';
@@ -4486,10 +4486,10 @@ class L10nZh extends L10n {
   String get engineModelDefaultSaveFailed => '当前对话已切换模型，但新对话默认未保存，请到「设置 › 模型」重试。';
 
   @override
-  String get engineAccountSignedIn => '已登录 DeepOne 账号';
+  String get engineAccountSignedIn => '已登录 Deep⊙ne 账号';
 
   @override
-  String get engineAccountSignOutTitle => '退出 DeepOne 账号？';
+  String get engineAccountSignOutTitle => '退出 Deep⊙ne 账号？';
 
   @override
   String get engineAccountSignOutBusy => '退出会立即中断正在使用账号模型的任务，对话和文件会保留。';
@@ -4510,7 +4510,7 @@ class L10nZh extends L10n {
   String get engineAccountRefresh => '刷新';
 
   @override
-  String get engineAccountDeepSeek => 'DeepOne 账号';
+  String get engineAccountDeepSeek => 'Deep⊙ne 账号';
 
   @override
   String get engineAccountProfileUnavailable => '资料暂时读不到';
@@ -4546,7 +4546,7 @@ class L10nZh extends L10n {
   String get engineAccountUnsupported => '当前引擎不支持账号登录';
 
   @override
-  String get engineAccountSignInDeepSeek => '用 DeepOne 账号登录';
+  String get engineAccountSignInDeepSeek => '用 Deep⊙ne 账号登录';
 
   @override
   String get engineAccountAutoStart => '引擎未运行，登录时会自动启动';
@@ -4579,13 +4579,13 @@ class L10nZh extends L10n {
   String get engineAccountPreparingSignIn => '正在准备登录';
 
   @override
-  String get engineAccountOpenDeepSeekNext => '马上打开 DeepOne 登录页';
+  String get engineAccountOpenDeepSeekNext => '马上打开 Deep⊙ne 登录页';
 
   @override
   String get engineAccountFinishInBrowser => '在浏览器中完成登录';
 
   @override
-  String get engineAccountReturnToDsh => '登录完成后回到 DeepOne';
+  String get engineAccountReturnToDsh => '登录完成后回到 Deep⊙ne';
 
   @override
   String get engineAccountFinishingSignIn => '正在完成登录';
@@ -4618,7 +4618,7 @@ class L10nZh extends L10n {
   String get engineAccountUsageFact => '用量从账号余额中扣除';
 
   @override
-  String get engineAccountBrowserFact => '在浏览器中登录，密码不经过 DeepOne';
+  String get engineAccountBrowserFact => '在浏览器中登录，密码不经过 Deep⊙ne';
 
   @override
   String get engineAccountCredentialsFact => '登录凭据只保存在本机';
@@ -4708,7 +4708,7 @@ class L10nZh extends L10n {
   String get engineGeneralMissing => '这台主机没有通用设置';
 
   @override
-  String get engineSettingsVersionRequired => '需要 DeepOne 0.2.1 或更新版本';
+  String get engineSettingsVersionRequired => '需要 Deep⊙ne 0.2.1 或更新版本';
 
   @override
   String get engineGeneralData => '数据';
@@ -4813,16 +4813,16 @@ class L10nZh extends L10n {
   String get engineSearchSendOriginalQuestion => '搜索时附带用户原问题';
 
   @override
-  String get engineChatLogUpload => '向 DeepOne 上传对话日志';
+  String get engineChatLogUpload => '向 Deep⊙ne 上传对话日志';
 
   @override
   String get engineTranslationProvider => '翻译服务';
 
   @override
-  String get engineTranslationAccountPaid => 'DeepOne 账号（付费）';
+  String get engineTranslationAccountPaid => 'Deep⊙ne 账号（付费）';
 
   @override
-  String get engineTranslationApiPaid => 'DeepOne API（付费）';
+  String get engineTranslationApiPaid => 'Deep⊙ne API（付费）';
 
   @override
   String get engineTranslationTargetLanguage => '目标语言';
@@ -5646,7 +5646,7 @@ class L10nZh extends L10n {
   String get featuresCordisUnavailable => '这个连接看不到 Cordis';
 
   @override
-  String get featuresCordisRemoteUnavailable => '经 DeepOne Remote 中转时不可用';
+  String get featuresCordisRemoteUnavailable => '经 Deep⊙ne Remote 中转时不可用';
 
   @override
   String get featuresCordisReadFailed => '没能读取插件';
@@ -5800,7 +5800,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get featuresJobOutputSubject => 'DeepOne 任务输出';
+  String get featuresJobOutputSubject => 'Deep⊙ne 任务输出';
 
   @override
   String get featuresJobOutputReadFailed => '没能读取输出';
@@ -6580,7 +6580,7 @@ class L10nZh extends L10n {
   String get featuresExportUnavailable => '这个连接导不了';
 
   @override
-  String get featuresExportRemoteHint => '经 DeepOne Remote 中转时拿不到日志，可以在电脑上导出';
+  String get featuresExportRemoteHint => '经 Deep⊙ne Remote 中转时拿不到日志，可以在电脑上导出';
 
   @override
   String get featuresExportShareHint => '附在问题反馈里，或发给自己';
@@ -6892,7 +6892,7 @@ class L10nZh extends L10n {
   String get harmonyPageUnavailable => '这个版本没有这个页面';
 
   @override
-  String get harmonyNotificationSettingsFailed => '没能打开系统设置。到「设置 → 通知和状态栏 → DeepOne」里开启';
+  String get harmonyNotificationSettingsFailed => '没能打开系统设置。到「设置 → 通知和状态栏 → Deep⊙ne」里开启';
 
   @override
   String get harmonySearchUnavailable => '这个版本没有这项功能';
@@ -6911,7 +6911,7 @@ class L10nZh extends L10n {
 
   @override
   String get harmonyCredentialsClearBody =>
-      '重试无法恢复，必须清除重来。\n\n将删除本机保存的 API Key、DeepOne Remote 登录、SSH 密码/私钥和论坛登录（需重填重登）；已发分享链接仍在，但本机无法再删除。对话与主机列表保留。此操作不可撤销。';
+      '重试无法恢复，必须清除重来。\n\n将删除本机保存的 API Key、Deep⊙ne Remote 登录、SSH 密码/私钥和论坛登录（需重填重登）；已发分享链接仍在，但本机无法再删除。对话与主机列表保留。此操作不可撤销。';
 
   @override
   String get harmonyCredentialsClearAction => '清除密钥';
@@ -7025,7 +7025,7 @@ class L10nZh extends L10n {
   String get harmonyLiveBlockedTitle => '系统没有允许进度通知';
 
   @override
-  String get harmonyLiveBlockedText => '在系统设置里为 DeepOne 打开通知';
+  String get harmonyLiveBlockedText => '在系统设置里为 Deep⊙ne 打开通知';
 
   @override
   String get harmonyAlertsOffTitle => '提醒通知已关闭';
@@ -7137,7 +7137,7 @@ class L10nZh extends L10n {
 
   @override
   String harmonySafeRepairPrompt(String what) {
-    return '我的 DeepOne 正常模式出了问题（$what）。现在是安全模式，用的是随包的默认配置，我原来的配置没有动。请帮我找原因，动手改之前先告诉我要改什么。';
+    return '我的 Deep⊙ne 正常模式出了问题（$what）。现在是安全模式，用的是随包的默认配置，我原来的配置没有动。请帮我找原因，动手改之前先告诉我要改什么。';
   }
 
   @override
@@ -7291,7 +7291,7 @@ class L10nZh extends L10n {
   String get hubSettingsStorageAllow => '允许读写';
 
   @override
-  String get hubSettingsStorageDenied => '没有拿到存储权限。到系统设置里给 DeepOne 开启「所有文件访问」后再试';
+  String get hubSettingsStorageDenied => '没有拿到存储权限。到系统设置里给 Deep⊙ne 开启「所有文件访问」后再试';
 
   @override
   String get hubSettingsRestartRequired => '重启引擎后生效';
@@ -7369,7 +7369,7 @@ class L10nZh extends L10n {
   String get hubSettingsLicenses => '开源许可';
 
   @override
-  String get hubSettingsAccount => 'DeepOne 账号';
+  String get hubSettingsAccount => 'Deep⊙ne 账号';
 
   @override
   String get hubSettingsSigningIn => '正在登录…';
@@ -7384,7 +7384,7 @@ class L10nZh extends L10n {
   String get hubSettingsApiKeyHint => '填写 Key 后即可对话';
 
   @override
-  String get hubSettingsSignInAccount => '登录 DeepOne 账号';
+  String get hubSettingsSignInAccount => '登录 Deep⊙ne 账号';
 
   @override
   String get hubSettingsOrApiKey => '或填写 API Key';
@@ -7408,7 +7408,7 @@ class L10nZh extends L10n {
   String get hubPluginInstalledVersion => '已装版本';
 
   @override
-  String get hubPluginRequiresDsh => '需要 DeepOne';
+  String get hubPluginRequiresDsh => '需要 Deep⊙ne';
 
   @override
   String get hubPluginPackageName => '包名';
@@ -7444,7 +7444,7 @@ class L10nZh extends L10n {
   String get hubPluginRetryInstall => '重试安装';
 
   @override
-  String get hubPluginOfficial => 'DeepOne 官方';
+  String get hubPluginOfficial => 'Deep⊙ne 官方';
 
   @override
   String get hubPluginNotLoaded => '没有正常加载';
@@ -7546,7 +7546,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get hubSettingsApiKey => 'DeepOne API Key';
+  String get hubSettingsApiKey => 'Deep⊙ne API Key';
 
   @override
   String hubPluginBrowserFailed(String address) {
@@ -7628,7 +7628,7 @@ class L10nZh extends L10n {
   String get hubTableTintNoneHint => '只剩网格线，最轻';
 
   @override
-  String get hubAbout => '关于 DeepOne';
+  String get hubAbout => '关于 Deep⊙ne';
 
   @override
   String get hubAboutUpstream => '基于 dsh-Go v1.6.1 构建 · AGPL-3.0 开源协议';
@@ -7698,7 +7698,7 @@ class L10nZh extends L10n {
   String get iosSaveToFiles => '存到「文件」';
 
   @override
-  String get iosFilesFolderHint => '文件 App 的 DeepOne 文件夹';
+  String get iosFilesFolderHint => '文件 App 的 Deep⊙ne 文件夹';
 
   @override
   String get iosSavingToFiles => '正在存到「文件」…';
@@ -7710,7 +7710,7 @@ class L10nZh extends L10n {
   String get iosEnableBanners => '横幅不弹时，到系统设置打开「横幅」';
 
   @override
-  String get iosNotificationSettingsFailed => '没能打开系统设置。到「设置 → DeepOne → 通知」里开启';
+  String get iosNotificationSettingsFailed => '没能打开系统设置。到「设置 → Deep⊙ne → 通知」里开启';
 
   @override
   String get iosVoiceSystemHint => '使用系统的语音识别';
@@ -7720,10 +7720,10 @@ class L10nZh extends L10n {
 
   @override
   String get iosPluginsPermissionLocalThirdParty =>
-      '插件与 DeepOne 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n第三方提供，未经 DeepOne 官方审核。';
+      '插件与 Deep⊙ne 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n第三方提供，未经 Deep⊙ne 官方审核。';
 
   @override
-  String get iosPluginsPermissionLocalTrusted => '插件与 DeepOne 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n请只装你信任的插件。';
+  String get iosPluginsPermissionLocalTrusted => '插件与 Deep⊙ne 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n请只装你信任的插件。';
 
   @override
   String get iosIconChanged => '桌面图标已更换';
@@ -7958,11 +7958,11 @@ class L10nZh extends L10n {
   String get iosPhoneLinkErrorTunnel => '连不上本机服务。请确认 LocalDevVPN 已接通且开发者模式已开启，再重新检查。';
 
   @override
-  String get iosSpeechCallEndNoRecognizer => '尚无可用的语音识别方式：请登录 DeepOne 账号、填 API Key 或配置其他云端识别。\n\niOS 暂不支持下载本地语音模型。';
+  String get iosSpeechCallEndNoRecognizer => '尚无可用的语音识别方式：请登录 Deep⊙ne 账号、填 API Key 或配置其他云端识别。\n\niOS 暂不支持下载本地语音模型。';
 
   @override
   String get iosSpeechCallEndNoRecognizerSignedIn =>
-      '当前连接无法用已登录账号识别录音（如经 DeepOne Remote 中继）。\n\n请填 DeepOne API Key 或配置其他云端识别（iOS 暂不支持本地语音模型）。';
+      '当前连接无法用已登录账号识别录音（如经 Deep⊙ne Remote 中继）。\n\n请填 Deep⊙ne API Key 或配置其他云端识别（iOS 暂不支持本地语音模型）。';
 
   @override
   String get iosPhoneLinkErrorPairingRejected => '手机不认这份配对凭据。重新生成一份再导入。';
@@ -8091,7 +8091,7 @@ class L10nZh extends L10n {
   String get lanReceiveReceivedTitle => '已收到';
 
   @override
-  String get lanReceivePageTitle => '上传到 DeepOne';
+  String get lanReceivePageTitle => '上传到 Deep⊙ne';
 
   @override
   String get lanReceivePageHint => '选择要上传的文件，或粘贴文本到当前对话';
@@ -8289,7 +8289,7 @@ class L10nZh extends L10n {
   String get iconShortcutAdd => '添加到桌面';
 
   @override
-  String get iconShortcutNote => '系统不允许把桌面图标换成任意图片，这里会另放一个打开 DeepOne 的快捷方式；部分桌面会在它的角上加一个小标';
+  String get iconShortcutNote => '系统不允许把桌面图标换成任意图片，这里会另放一个打开 Deep⊙ne 的快捷方式；部分桌面会在它的角上加一个小标';
 
   @override
   String get iconShortcutAdded => '已添加到桌面';
@@ -8298,7 +8298,7 @@ class L10nZh extends L10n {
   String get iconShortcutConfirm => '在弹出的窗口里确认';
 
   @override
-  String get iconShortcutNoDialog => '没有弹窗？在系统设置里允许 DeepOne 创建桌面快捷方式';
+  String get iconShortcutNoDialog => '没有弹窗？在系统设置里允许 Deep⊙ne 创建桌面快捷方式';
 
   @override
   String get iconShortcutSettings => '去设置';
@@ -8496,16 +8496,16 @@ class L10nZh extends L10n {
   String get liveChipFailed => '出错';
 
   @override
-  String get livePublicRunning => 'DeepOne 正在干活';
+  String get livePublicRunning => 'Deep⊙ne 正在干活';
 
   @override
-  String get livePublicWaiting => 'DeepOne 在等你处理';
+  String get livePublicWaiting => 'Deep⊙ne 在等你处理';
 
   @override
-  String get livePublicDone => 'DeepOne 做完了';
+  String get livePublicDone => 'Deep⊙ne 做完了';
 
   @override
-  String get livePublicFailed => 'DeepOne 出错了';
+  String get livePublicFailed => 'Deep⊙ne 出错了';
 
   @override
   String get liveSettingsTitle => '实时活动';
@@ -8527,7 +8527,7 @@ class L10nZh extends L10n {
   String get liveBlockedTitle => '实时活动权限未开';
 
   @override
-  String get liveBlockedText => '请到系统设置为 DeepOne 开启「实时活动」（部分机型叫「流体云」）。';
+  String get liveBlockedText => '请到系统设置为 Deep⊙ne 开启「实时活动」（部分机型叫「流体云」）。';
 
   @override
   String get liveStop => '停止';
@@ -8545,7 +8545,7 @@ class L10nZh extends L10n {
   String get liveIosUnsupported => '需要 iOS 16.2 或更高版本';
 
   @override
-  String get liveIosBlockedText => '在「设置」→「DeepOne」里打开「实时活动」';
+  String get liveIosBlockedText => '在「设置」→「Deep⊙ne」里打开「实时活动」';
 
   @override
   String get localeTitle => '语言';
@@ -8560,7 +8560,7 @@ class L10nZh extends L10n {
   String get localeEn => 'English';
 
   @override
-  String get localEnvChooseTitle => 'DeepOne 在哪里运行？';
+  String get localEnvChooseTitle => 'Deep⊙ne 在哪里运行？';
 
   @override
   String get localEnvChooseMessage => '之后可以在设置里更改';
@@ -8581,10 +8581,10 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get localEnvRemoteDetail => '连接电脑或服务器上的 DeepOne';
+  String get localEnvRemoteDetail => '连接电脑或服务器上的 Deep⊙ne';
 
   @override
-  String get localEnvUnavailable => '这台设备暂时不能在本机运行 DeepOne';
+  String get localEnvUnavailable => '这台设备暂时不能在本机运行 Deep⊙ne';
 
   @override
   String get localEnvUnsupported => '暂不支持';
@@ -8596,7 +8596,7 @@ class L10nZh extends L10n {
   String get localEnvInstallTitle => '安装本机运行环境';
 
   @override
-  String get localEnvInstallMessage => '在这台手机上运行 DeepOne';
+  String get localEnvInstallMessage => '在这台手机上运行 Deep⊙ne';
 
   @override
   String localEnvFactStorage(int storage) {
@@ -8683,7 +8683,7 @@ class L10nZh extends L10n {
   String get marketInstallRefused => '这个引擎不能安装市场插件';
 
   @override
-  String get localEnvChooseUseTitle => '想怎么用 DeepOne？';
+  String get localEnvChooseUseTitle => '想怎么用 Deep⊙ne？';
 
   @override
   String get localEnvTavernTitle => '和角色聊天';
@@ -8696,7 +8696,7 @@ class L10nZh extends L10n {
 
   @override
   String get marketDisclaimerBody =>
-      '第三方插件由各自的开发者提交和维护。收录、上架或通过自动检查不代表 DeepOne 官方推荐，也不保证插件的安全性、隐私保护或兼容性。插件内的外部链接、推广及付费服务不是 DeepOne 官方服务。\n\n插件可能联网、加载远程内容，或在其运行权限范围内读取、修改或传输数据。安装或更新前，请核对开发者、插件来源、所需权限和隐私说明。不要向不可信的插件提供密码、API 密钥或其他敏感信息，也不要通过不明链接登录或付款。\n\n第三方开发者依法对其插件及服务承担相应责任。本声明不限制用户依法享有的权利，也不免除 DeepOne 依法应承担的责任。发现异常时，请停用插件并通过项目反馈渠道提交插件名称、版本和问题描述。请勿附带密钥或未脱敏的日志。';
+      '第三方插件由各自的开发者提交和维护。收录、上架或通过自动检查不代表 Deep⊙ne 官方推荐，也不保证插件的安全性、隐私保护或兼容性。插件内的外部链接、推广及付费服务不是 Deep⊙ne 官方服务。\n\n插件可能联网、加载远程内容，或在其运行权限范围内读取、修改或传输数据。安装或更新前，请核对开发者、插件来源、所需权限和隐私说明。不要向不可信的插件提供密码、API 密钥或其他敏感信息，也不要通过不明链接登录或付款。\n\n第三方开发者依法对其插件及服务承担相应责任。本声明不限制用户依法享有的权利，也不免除 Deep⊙ne 依法应承担的责任。发现异常时，请停用插件并通过项目反馈渠道提交插件名称、版本和问题描述。请勿附带密钥或未脱敏的日志。';
 
   @override
   String get marketDisclaimerLeave => '暂不进入';
@@ -8708,7 +8708,7 @@ class L10nZh extends L10n {
   String get marketSectionOfficial => '官方';
 
   @override
-  String get marketSectionAdapted => '适配 DeepOne';
+  String get marketSectionAdapted => '适配 Deep⊙ne';
 
   @override
   String get marketSectionAll => '全部';
@@ -8726,7 +8726,7 @@ class L10nZh extends L10n {
   String get marketTierOfficial => '官方';
 
   @override
-  String get marketTierAdapted => '适配 DeepOne';
+  String get marketTierAdapted => '适配 Deep⊙ne';
 
   @override
   String get marketRiskMedium => '中风险';
@@ -8771,10 +8771,10 @@ class L10nZh extends L10n {
   String get marketFlagObfuscatedBody => '有压缩或混淆过的大文件，看不出它做什么';
 
   @override
-  String get marketFlagNotAdapted => '未适配 DeepOne';
+  String get marketFlagNotAdapted => '未适配 Deep⊙ne';
 
   @override
-  String get marketFlagNotAdaptedBody => '没有声明 DeepOne 原生协议，在 App 里没有原生界面';
+  String get marketFlagNotAdaptedBody => '没有声明 Deep⊙ne 原生协议，在 App 里没有原生界面';
 
   @override
   String get marketFlagOtherBody => '自动检查报告的其他特征';
@@ -8810,11 +8810,11 @@ class L10nZh extends L10n {
   String get marketPinnedVersion => '锁定版本';
 
   @override
-  String get marketRequiresApp => '需要 DeepOne';
+  String get marketRequiresApp => '需要 Deep⊙ne';
 
   @override
   String marketNeedsApp(String version) {
-    return '需要 DeepOne $version 或更高版本';
+    return '需要 Deep⊙ne $version 或更高版本';
   }
 
   @override
@@ -9432,7 +9432,7 @@ class L10nZh extends L10n {
   String get modeWork => '工作';
 
   @override
-  String get modeWorkSubtitle => '和 DeepOne 一起干活';
+  String get modeWorkSubtitle => '和 Deep⊙ne 一起干活';
 
   @override
   String get modeCompanionShort => '伙伴';
@@ -9727,7 +9727,7 @@ class L10nZh extends L10n {
   String get phoneLogEmpty => '还没有日志';
 
   @override
-  String get phoneLogShareTitle => 'DeepOne 引擎日志';
+  String get phoneLogShareTitle => 'Deep⊙ne 引擎日志';
 
   @override
   String get phoneLogCopyAll => '复制全部';
@@ -9817,7 +9817,7 @@ class L10nZh extends L10n {
   String get phoneActionLogEmpty => '还没有记录';
 
   @override
-  String get phoneActionLogEmptyHint => 'DeepOne 在手机上的每一步都会记在这里';
+  String get phoneActionLogEmptyHint => 'Deep⊙ne 在手机上的每一步都会记在这里';
 
   @override
   String get phoneAppRuleDeny => '不碰';
@@ -9888,7 +9888,7 @@ class L10nZh extends L10n {
   String get phoneAlwaysAllowSwitchHint => '不再询问就把内容发到你选的应用';
 
   @override
-  String get phoneAlwaysAllowWarning => '开启后，DeepOne 会跳过确认直接向这些应用发送内容，且发出无法撤回。';
+  String get phoneAlwaysAllowWarning => '开启后，Deep⊙ne 会跳过确认直接向这些应用发送内容，且发出无法撤回。';
 
   @override
   String get phoneAlwaysAllowConfirm => '确认开启';
@@ -9924,7 +9924,7 @@ class L10nZh extends L10n {
   String get phoneDndEnabled => '不打扰模式已启用';
 
   @override
-  String get phoneDndShizukuPermissionFailed => '未获授权，请在 Shizuku「应用管理」里允许 DeepOne';
+  String get phoneDndShizukuPermissionFailed => '未获授权，请在 Shizuku「应用管理」里允许 Deep⊙ne';
 
   @override
   String get phoneDndPairedConnect => '配对成功，点「连接」';
@@ -10029,7 +10029,7 @@ class L10nZh extends L10n {
   String get phoneDndRootConnected => 'root 已连上。断开后需回这里重选；若在「更多设置」开启「保持 root 通道」，断开时会自动重新申请。';
 
   @override
-  String get phoneDndRootConnectedKept => 'root 已连上，断开后 DeepOne 会自动重新申请。';
+  String get phoneDndRootConnectedKept => 'root 已连上，断开后 Deep⊙ne 会自动重新申请。';
 
   @override
   String get phoneDndRootRetry => '重新申请 root 授权';
@@ -10044,10 +10044,10 @@ class L10nZh extends L10n {
   String get phoneDndStartShizuku => '打开 Shizuku，连着 Wi‑Fi 按「通过无线调试启动」走一遍，回来后会自动刷新。';
 
   @override
-  String get phoneDndGrantShizukuHint => 'Shizuku 已在运行，还要给 DeepOne 授权。';
+  String get phoneDndGrantShizukuHint => 'Shizuku 已在运行，还要给 Deep⊙ne 授权。';
 
   @override
-  String get phoneDndGrantShizuku => '授权给 DeepOne';
+  String get phoneDndGrantShizuku => '授权给 Deep⊙ne';
 
   @override
   String get phoneDndShizukuAllSet => 'Shizuku 已启动并授权，接下来连接后台屏。';
@@ -10059,7 +10059,7 @@ class L10nZh extends L10n {
   String get phoneDndShizukuRunning => 'Shizuku 正在运行';
 
   @override
-  String get phoneDndShizukuGranted => '已授权给 DeepOne';
+  String get phoneDndShizukuGranted => '已授权给 Deep⊙ne';
 
   @override
   String get phoneDndShizukuCompatibility => '这版 Android 与官方版 Shizuku 存在兼容问题。';
@@ -10080,13 +10080,13 @@ class L10nZh extends L10n {
   String get phoneDndWirelessDebuggingStep => '连上 Wi‑Fi，在开发者选项（多在「系统」或「其他设置」里）开启「无线调试」。';
 
   @override
-  String get phoneDndStartPairingStep => '回到这里点「开始配对」，DeepOne 会发一条通知。';
+  String get phoneDndStartPairingStep => '回到这里点「开始配对」，Deep⊙ne 会发一条通知。';
 
   @override
   String get phoneDndGetPairingCodeStep => '在「无线调试」点「使用配对码配对设备」，记下 6 位配对码。';
 
   @override
-  String get phoneDndEnterPairingCodeStep => '下拉通知栏把配对码填进 DeepOne 通知，配对后点「连接」。';
+  String get phoneDndEnterPairingCodeStep => '下拉通知栏把配对码填进 Deep⊙ne 通知，配对后点「连接」。';
 
   @override
   String get phoneDndStartPairing => '开始配对';
@@ -10164,10 +10164,10 @@ class L10nZh extends L10n {
   String get phoneDisabled => '已关闭';
 
   @override
-  String get phoneOpenAccessibilityFailed => '打不开系统设置，请到「设置 → 无障碍」里找到 DeepOne';
+  String get phoneOpenAccessibilityFailed => '打不开系统设置，请到「设置 → 无障碍」里找到 Deep⊙ne';
 
   @override
-  String get phoneOpenAppInfoFailed => '打不开应用信息，请到「设置 → 应用」里找到 DeepOne';
+  String get phoneOpenAppInfoFailed => '打不开应用信息，请到「设置 → 应用」里找到 Deep⊙ne';
 
   @override
   String get phoneStopFailed => '没能停止，可以点悬浮条或通知上的「停止」';
@@ -10281,7 +10281,7 @@ class L10nZh extends L10n {
   String get phoneControlReadScreen => '读一下当前屏幕';
 
   @override
-  String get phoneControlReadScreenHint => '看看 DeepOne 读到了什么，不发给模型';
+  String get phoneControlReadScreenHint => '看看 Deep⊙ne 读到了什么，不发给模型';
 
   @override
   String get phoneControlEnableAccessibilityFirst => '先打开无障碍服务';
@@ -10368,7 +10368,7 @@ class L10nZh extends L10n {
   String get phoneDisclosureTitle => '开启手机操控前';
 
   @override
-  String get phoneDisclosureIntro => '开启后，DeepOne 能看屏幕、帮你点按办事，先了解这几点：';
+  String get phoneDisclosureIntro => '开启后，Deep⊙ne 能看屏幕、帮你点按办事，先了解这几点：';
 
   @override
   String get phoneDisclosureRestartNote => '开启后引擎会重启一次，进行中的回复会中断';
@@ -10404,28 +10404,28 @@ class L10nZh extends L10n {
   String get phoneRestrictedOpenOverlay => '去开悬浮窗';
 
   @override
-  String get phoneRestrictedTryAccessibility => '先在「无障碍」里点一次 DeepOne 开关，弹出「受限制的设置」后点「确定」——这步做完才会出现下方选项。';
+  String get phoneRestrictedTryAccessibility => '先在「无障碍」里点一次 Deep⊙ne 开关，弹出「受限制的设置」后点「确定」——这步做完才会出现下方选项。';
 
   @override
   String get phoneRestrictedOpenInfoStep => '回到这里，点「打开应用信息」。';
 
   @override
-  String get phoneRestrictedBackAccessibility => '回到「无障碍」，打开 DeepOne。';
+  String get phoneRestrictedBackAccessibility => '回到「无障碍」，打开 Deep⊙ne。';
 
   @override
   String get phoneRestrictedMenuStep => '点右上角三个点，选「允许受限制的设置」并验证锁屏密码。';
 
   @override
-  String get phoneRestrictedTryOverlay => '先在「悬浮窗」里点一次 DeepOne 开关，弹出「受限制的设置」后点「确定」——这步做完才会出现下方选项。';
+  String get phoneRestrictedTryOverlay => '先在「悬浮窗」里点一次 Deep⊙ne 开关，弹出「受限制的设置」后点「确定」——这步做完才会出现下方选项。';
 
   @override
-  String get phoneRestrictedBackOverlay => '回到「悬浮窗」设置，打开 DeepOne。';
+  String get phoneRestrictedBackOverlay => '回到「悬浮窗」设置，打开 Deep⊙ne。';
 
   @override
-  String get phoneRestrictedHuaweiOverlay => '华为 HarmonyOS 4 及更早版本通常无需此步，直接去「悬浮窗」开启 DeepOne 即可。';
+  String get phoneRestrictedHuaweiOverlay => '华为 HarmonyOS 4 及更早版本通常无需此步，直接去「悬浮窗」开启 Deep⊙ne 即可。';
 
   @override
-  String get phoneRestrictedHuaweiAccessibility => '华为 HarmonyOS 4 及更早版本通常无需此步，直接去「无障碍」开启 DeepOne 即可。';
+  String get phoneRestrictedHuaweiAccessibility => '华为 HarmonyOS 4 及更早版本通常无需此步，直接去「无障碍」开启 Deep⊙ne 即可。';
 
   @override
   String get phoneRestrictedVivoNote => 'OriginOS 各版本位置可能不同；右上角没有三个点时，把应用信息页滑到底找找。';
@@ -10434,7 +10434,7 @@ class L10nZh extends L10n {
   String get phoneRestrictedAdvancedStep => '在「高级设置」里找到「允许受限制的设置」，打开它。';
 
   @override
-  String get phoneRestrictedOppoNote => 'ColorOS 若找不到该选项，请用自带「文件管理」找到 DeepOne 安装包覆盖安装一次（无需卸载，数据保留），再去开无障碍。';
+  String get phoneRestrictedOppoNote => 'ColorOS 若找不到该选项，请用自带「文件管理」找到 Deep⊙ne 安装包覆盖安装一次（无需卸载，数据保留），再去开无障碍。';
 
   @override
   String get phoneRestrictedHuaweiNote => '如果在无障碍里看到「受限制的设置」提示，按「原生 / 其他」的步骤做。';
@@ -10542,13 +10542,13 @@ class L10nZh extends L10n {
   String get phoneFailureNoSpaceHint => '清理一些空间后重试';
 
   @override
-  String get phoneFailureStartup => 'DeepOne 启动失败';
+  String get phoneFailureStartup => 'Deep⊙ne 启动失败';
 
   @override
-  String get phoneFailureCrashedEarly => 'DeepOne 启动后很快崩溃了';
+  String get phoneFailureCrashedEarly => 'Deep⊙ne 启动后很快崩溃了';
 
   @override
-  String get phoneFailureCrashedLate => 'DeepOne 运行中崩溃了';
+  String get phoneFailureCrashedLate => 'Deep⊙ne 运行中崩溃了';
 
   @override
   String get phoneFailureFatal => '引擎报告了致命错误';
@@ -10608,7 +10608,7 @@ class L10nZh extends L10n {
   String get phoneSafeRestartIncomplete => '配置已生效，但引擎尚未停止，暂未重启。请等它停稳后再启动。';
 
   @override
-  String get phoneSafeRestoreIntro => 'DeepOne 会回到上次正常运行时的配置：';
+  String get phoneSafeRestoreIntro => 'Deep⊙ne 会回到上次正常运行时的配置：';
 
   @override
   String get phoneSafeRestoreSettings => '• 设置恢复到当时的版本（现在的另存为备份）';
@@ -10730,7 +10730,7 @@ class L10nZh extends L10n {
 
   @override
   String phoneAppRulesLoosenTitle(String app) {
-    return '让 DeepOne 操作「$app」？';
+    return '让 Deep⊙ne 操作「$app」？';
   }
 
   @override
@@ -10794,7 +10794,7 @@ class L10nZh extends L10n {
 
   @override
   String phoneControlRemoteHint(String host) {
-    return '「$host」上的 DeepOne 操作不了这台手机，切回「本机」后可用';
+    return '「$host」上的 Deep⊙ne 操作不了这台手机，切回「本机」后可用';
   }
 
   @override
@@ -10819,7 +10819,7 @@ class L10nZh extends L10n {
 
   @override
   String phoneSafeRestoreAt(String when) {
-    return 'DeepOne 会回到 $when 正常运行时的配置：';
+    return 'Deep⊙ne 会回到 $when 正常运行时的配置：';
   }
 
   @override
@@ -10864,7 +10864,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get phoneAppRulesLoosenBody => '银行、支付类 App 可能检测自动操作并限制登录或冻结账号；DeepOne 默认不输密码、不付款。';
+  String get phoneAppRulesLoosenBody => '银行、支付类 App 可能检测自动操作并限制登录或冻结账号；Deep⊙ne 默认不输密码、不付款。';
 
   @override
   String get phoneAppRulesSkipStepsBody => '微信等 App 存在风控，自动操作可能触发强制下线。\n\n改为「照常」后，仅发消息等敏感操作会先问你。';
@@ -10908,7 +10908,7 @@ class L10nZh extends L10n {
   String get phoneControlEnabledPending => '已开启，引擎启动后生效';
 
   @override
-  String get phoneReturnAfterDone => '完成后返回 DeepOne';
+  String get phoneReturnAfterDone => '完成后返回 Deep⊙ne';
 
   @override
   String get phoneReturnAfterDoneHint => '收起悬浮条，回到对话看结果';
@@ -11470,13 +11470,13 @@ class L10nZh extends L10n {
   String get phoneBackgroundGuideSubtitle => '让确认卡和任务结果及时出现';
 
   @override
-  String get phoneBackgroundGuideBody => '需要确认时会弹出 DeepOne 卡片；卡片不可用则发通知或切回 App。\n\n请在系统设置里允许手机操控通知与弹出提醒。';
+  String get phoneBackgroundGuideBody => '需要确认时会弹出 Deep⊙ne 卡片；卡片不可用则发通知或切回 App。\n\n请在系统设置里允许手机操控通知与弹出提醒。';
 
   @override
   String get phoneBackgroundOemHint => '建议在系统权限页开启「后台弹出界面」（如有，名称因机型而异），可让任务结束后更顺畅地自动返回。';
 
   @override
-  String get phoneBackgroundReturnHint => '若任务结束没自动切回，点通知「任务完成 · 查看结果」即可；若系统屏蔽了通知或后台弹出，需手动切回 DeepOne。';
+  String get phoneBackgroundReturnHint => '若任务结束没自动切回，点通知「任务完成 · 查看结果」即可；若系统屏蔽了通知或后台弹出，需手动切回 Deep⊙ne。';
 
   @override
   String get phoneBackgroundGotIt => '知道了';
@@ -11488,7 +11488,7 @@ class L10nZh extends L10n {
   String get phoneBackgroundNotificationBlocked => '请允许手机操控通知的弹出提醒';
 
   @override
-  String get phonePrivilegedUpgrade => '当前版本暂不支持该特权通道，请更新 DeepOne。';
+  String get phonePrivilegedUpgrade => '当前版本暂不支持该特权通道，请更新 Deep⊙ne。';
 
   @override
   String get phonePrivilegedSui => 'Sui';
@@ -11521,11 +11521,11 @@ class L10nZh extends L10n {
   String get phonePrivilegedSuggested => '建议';
 
   @override
-  String get phonePrivilegedRootRiskTitle => '给 DeepOne root 权限？';
+  String get phonePrivilegedRootRiskTitle => '给 Deep⊙ne root 权限？';
 
   @override
   String get phonePrivilegedRootRiskBody =>
-      'Magisk、KernelSU 或 APatch 将弹出授权。允许后，DeepOne 以 root 运行后台服务。\n\n仅开启「保持 root 通道」时，断开或重启后才自动重新申请。';
+      'Magisk、KernelSU 或 APatch 将弹出授权。允许后，Deep⊙ne 以 root 运行后台服务。\n\n仅开启「保持 root 通道」时，断开或重启后才自动重新申请。';
 
   @override
   String phoneKeepTitle(String mode) {
@@ -11540,13 +11540,13 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get phoneKeepRootDescription => '断开、重开 App 或重启手机后，DeepOne 会自己再向 root 管理器申请；给不给仍由管理器决定。';
+  String get phoneKeepRootDescription => '断开、重开 App 或重启手机后，Deep⊙ne 会自己再向 root 管理器申请；给不给仍由管理器决定。';
 
   @override
-  String get phoneKeepSharedDescription => '断开、重开 App 或重启手机后，DeepOne 用已有的授权自己连回去，不会替你申请授权。';
+  String get phoneKeepSharedDescription => '断开、重开 App 或重启手机后，Deep⊙ne 用已有的授权自己连回去，不会替你申请授权。';
 
   @override
-  String get phoneKeepAdbDescription => '断开、重开 App 或重启手机后，DeepOne 用已有的配对在 Wi‑Fi 下自己连回去；有「自动恢复无障碍」的权限时，还会试着打开一次无线调试。';
+  String get phoneKeepAdbDescription => '断开、重开 App 或重启手机后，Deep⊙ne 用已有的配对在 Wi‑Fi 下自己连回去；有「自动恢复无障碍」的权限时，还会试着打开一次无线调试。';
 
   @override
   String get phoneKeepRestoring => '正在重新连接';
@@ -11606,13 +11606,13 @@ class L10nZh extends L10n {
   String get phoneSkillsTabDraftsNone => '待确认';
 
   @override
-  String get phoneSkillsEmpty => '还没有学会的技能。手机操控办成一件事后，DeepOne 会起草一份，等你收下。';
+  String get phoneSkillsEmpty => '还没有学会的技能。手机操控办成一件事后，Deep⊙ne 会起草一份，等你收下。';
 
   @override
   String get phoneSkillsDraftsEmpty => '没有要确认的草稿';
 
   @override
-  String get phoneSkillsFootnote => '技能是给 DeepOne 看的做事说明：下次做同类的事，它会先读一遍再动手。用得越多，它越熟练。';
+  String get phoneSkillsFootnote => '技能是给 Deep⊙ne 看的做事说明：下次做同类的事，它会先读一遍再动手。用得越多，它越熟练。';
 
   @override
   String phoneSkillStateActive(int uses) {
@@ -11629,17 +11629,17 @@ class L10nZh extends L10n {
   String get phoneSkillStateSuspendedMisses => '已停用 · 最近不灵';
 
   @override
-  String get phoneSkillSourceWritten => '你让 DeepOne 写的';
+  String get phoneSkillSourceWritten => '你让 Deep⊙ne 写的';
 
   @override
   String get phoneSkillUse => '使用这项技能';
 
   @override
-  String get phoneSkillLearnedTitle => 'DeepOne 学会了一个新做法';
+  String get phoneSkillLearnedTitle => 'Deep⊙ne 学会了一个新做法';
 
   @override
   String phoneSkillUpdateTitle(String name) {
-    return 'DeepOne 想改进「$name」';
+    return 'Deep⊙ne 想改进「$name」';
   }
 
   @override
@@ -11669,7 +11669,7 @@ class L10nZh extends L10n {
   String get phoneSkillLegacyTitle => '早期存下的';
 
   @override
-  String get phoneSkillLegacyHint => '旧版存下的模板，DeepOne 不会用它们，可以删掉';
+  String get phoneSkillLegacyHint => '旧版存下的模板，Deep⊙ne 不会用它们，可以删掉';
 
   @override
   String get phoneSkillDelete => '删除技能';
@@ -11680,7 +11680,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get phoneSkillDeleteBody => '删了以后 DeepOne 不再用它做事。';
+  String get phoneSkillDeleteBody => '删了以后 Deep⊙ne 不再用它做事。';
 
   @override
   String get phoneSkillRestore => '恢复上一版';
@@ -11719,7 +11719,7 @@ class L10nZh extends L10n {
   String get phoneSkillFieldWhen => '什么时候用';
 
   @override
-  String get phoneSkillEditHint => '具体的人名、号码、内容写成 <参数>，DeepOne 做事时会按这次的要求填进去。';
+  String get phoneSkillEditHint => '具体的人名、号码、内容写成 <参数>，Deep⊙ne 做事时会按这次的要求填进去。';
 
   @override
   String get phoneSkillRecent => '最近几次';
@@ -12023,7 +12023,7 @@ class L10nZh extends L10n {
   String get phoneModeAutoNoteTitle => '这些仍由你来操作';
 
   @override
-  String get phoneModeAutoNote => '系统设置和权限页面、密码和验证码、DeepOne 自身仍由你来操作；银行、支付类 App 默认不碰，可在设置里调整。';
+  String get phoneModeAutoNote => '系统设置和权限页面、密码和验证码、Deep⊙ne 自身仍由你来操作；银行、支付类 App 默认不碰，可在设置里调整。';
 
   @override
   String get phoneModeAutoUnlockNote => '如需让 AI 操作系统设置、密码等，可在 设置 › 手机操控 › 解除限制 中开启。';
@@ -12041,7 +12041,7 @@ class L10nZh extends L10n {
   String get phoneYoursSecrets => '密码和验证码';
 
   @override
-  String get phoneYoursOwnApp => 'DeepOne 自身';
+  String get phoneYoursOwnApp => 'Deep⊙ne 自身';
 
   @override
   String get phoneYoursDenyList => '应用名单里「不碰」的 App，默认含银行、支付类';
@@ -12065,10 +12065,10 @@ class L10nZh extends L10n {
   String get phoneUnlockSecretsHint => '填写密码、验证码和支付密码';
 
   @override
-  String get phoneUnlockOwnApp => 'DeepOne 自身';
+  String get phoneUnlockOwnApp => 'Deep⊙ne 自身';
 
   @override
-  String get phoneUnlockOwnAppHint => '在 DeepOne 里点按和输入';
+  String get phoneUnlockOwnAppHint => '在 Deep⊙ne 里点按和输入';
 
   @override
   String get phoneUnlockBusy => '任务进行中，结束后才能开启';
@@ -12101,7 +12101,7 @@ class L10nZh extends L10n {
   String get phoneUnlockConfirmSecretsTitle => '允许 AI 填写密码和验证码？';
 
   @override
-  String get phoneUnlockConfirmOwnAppTitle => '允许 AI 操作 DeepOne 自身？';
+  String get phoneUnlockConfirmOwnAppTitle => '允许 AI 操作 Deep⊙ne 自身？';
 
   @override
   String get phoneUnlockCanTitle => '开启后，AI 可以';
@@ -12143,10 +12143,10 @@ class L10nZh extends L10n {
   String get phoneUnlockSecretsRisk2 => '可能完成你并不想要的付款或转账';
 
   @override
-  String get phoneUnlockOwnAppCan1 => '在 DeepOne 里点按和输入，包括修改设置';
+  String get phoneUnlockOwnAppCan1 => '在 Deep⊙ne 里点按和输入，包括修改设置';
 
   @override
-  String get phoneUnlockOwnAppCan2 => '读取 DeepOne 界面上的对话和设置';
+  String get phoneUnlockOwnAppCan2 => '读取 Deep⊙ne 界面上的对话和设置';
 
   @override
   String get phoneUnlockOwnAppRisk1 => '恶意指令可能诱导 AI 批准它自己发起的操作，或关掉确认';
@@ -12161,7 +12161,7 @@ class L10nZh extends L10n {
   String get phoneUnlockDisclaimer2 => 'AI 可能被网页、消息或文件中的内容误导。';
 
   @override
-  String get phoneUnlockDisclaimer3 => '由此造成的账号、资金、数据或设备损失由你自行承担，DeepOne 及其开发者不承担责任。';
+  String get phoneUnlockDisclaimer3 => '由此造成的账号、资金、数据或设备损失由你自行承担，Deep⊙ne 及其开发者不承担责任。';
 
   @override
   String get phoneUnlockDisclaimer4 => '建议只在需要时临时开启，用完关闭。';
@@ -12663,7 +12663,7 @@ class L10nZh extends L10n {
   String get pluginsFileWriteFailed => '没能写入文件';
 
   @override
-  String get pluginsProfileTitle => 'DeepOne 配置';
+  String get pluginsProfileTitle => 'Deep⊙ne 配置';
 
   @override
   String get pluginsGistTokenInvalid => 'GitHub 令牌无效或没有 Gist 权限';
@@ -12698,7 +12698,7 @@ class L10nZh extends L10n {
   String get pluginsReadingPlugins => '正在读取插件…';
 
   @override
-  String get pluginsDshOfficial => 'DeepOne 官方';
+  String get pluginsDshOfficial => 'Deep⊙ne 官方';
 
   @override
   String get pluginsOfficialToggleOnly => '官方组件只能开关、不能卸载，对这台主机所有对话生效';
@@ -12710,7 +12710,7 @@ class L10nZh extends L10n {
   String get pluginsNoThirdParty => '还没装第三方插件';
 
   @override
-  String get pluginsPluginsDescription => '插件能给 DeepOne 加工具、记忆和模型';
+  String get pluginsPluginsDescription => '插件能给 Deep⊙ne 加工具、记忆和模型';
 
   @override
   String get pluginsBrowseMarket => '逛逛插件市场';
@@ -12767,7 +12767,7 @@ class L10nZh extends L10n {
 
   @override
   String pluginsInstalledRemoteRestart(String name, String host) {
-    return '已安装「$name」，重启$host上的 DeepOne 后生效';
+    return '已安装「$name」，重启$host上的 Deep⊙ne 后生效';
   }
 
   @override
@@ -12802,7 +12802,7 @@ class L10nZh extends L10n {
 
   @override
   String pluginsBuildScriptWarning(String host) {
-    return '脚本将以 DeepOne 权限在$host运行，可读写文件和联网。\n\n仅在你信任此插件时允许。';
+    return '脚本将以 Deep⊙ne 权限在$host运行，可读写文件和联网。\n\n仅在你信任此插件时允许。';
   }
 
   @override
@@ -12847,7 +12847,7 @@ class L10nZh extends L10n {
   String get pluginsThatComputer => '那台电脑';
 
   @override
-  String get pluginsCommandAfterInstall => '装好后重启那台电脑上的 DeepOne，再回来刷新';
+  String get pluginsCommandAfterInstall => '装好后重启那台电脑上的 Deep⊙ne，再回来刷新';
 
   @override
   String get pluginsError => '出错';
@@ -12932,14 +12932,14 @@ class L10nZh extends L10n {
   String get pluginsMissingFiles => '插件文件缺失，重新安装可修复';
 
   @override
-  String get pluginsNotDshPlugin => '不是 DeepOne 插件，无法加载';
+  String get pluginsNotDshPlugin => '不是 Deep⊙ne 插件，无法加载';
 
   @override
-  String get pluginsIncompatible => '与当前 DeepOne 版本不兼容，未加载';
+  String get pluginsIncompatible => '与当前 Deep⊙ne 版本不兼容，未加载';
 
   @override
   String pluginsRequiresDshVersion(String requiredVersion, String currentVersion) {
-    return '需要 DeepOne $requiredVersion，当前 $currentVersion，未加载';
+    return '需要 Deep⊙ne $requiredVersion，当前 $currentVersion，未加载';
   }
 
   @override
@@ -13222,7 +13222,7 @@ class L10nZh extends L10n {
   String get pluginsNotifications => '通知';
 
   @override
-  String get pluginsNotificationSettingsFailed => '打不开系统设置，请前往「设置 › 应用 › DeepOne › 通知」开启';
+  String get pluginsNotificationSettingsFailed => '打不开系统设置，请前往「设置 › 应用 › Deep⊙ne › 通知」开启';
 
   @override
   String get pluginsSystemNotificationsOff => '系统通知已关闭';
@@ -13403,7 +13403,7 @@ class L10nZh extends L10n {
 
   @override
   String pluginsRemoteRestartToApply(String host) {
-    return '重启$host上的 DeepOne 后生效';
+    return '重启$host上的 Deep⊙ne 后生效';
   }
 
   @override
@@ -13468,7 +13468,7 @@ class L10nZh extends L10n {
   String get pluginsShareOpenFailed => '没能打开这个分享码';
 
   @override
-  String get pluginsPluginShareTitle => 'DeepOne 插件';
+  String get pluginsPluginShareTitle => 'Deep⊙ne 插件';
 
   @override
   String get pluginsShareSheetOpenFailed => '没能打开分享';
@@ -13520,7 +13520,7 @@ class L10nZh extends L10n {
 
   @override
   String pluginsUninstalledRestartRemote(String title, String host) {
-    return '已卸载「$title」，重启$host上的 DeepOne 后完全移除';
+    return '已卸载「$title」，重启$host上的 Deep⊙ne 后完全移除';
   }
 
   @override
@@ -13534,7 +13534,7 @@ class L10nZh extends L10n {
 
   @override
   String pluginsEnabledRestartRemote(String host) {
-    return '已启用，重启$host上的 DeepOne 后生效';
+    return '已启用，重启$host上的 Deep⊙ne 后生效';
   }
 
   @override
@@ -13542,27 +13542,27 @@ class L10nZh extends L10n {
 
   @override
   String pluginsDisabledRestartRemote(String host) {
-    return '已停用，重启$host上的 DeepOne 后生效';
+    return '已停用，重启$host上的 Deep⊙ne 后生效';
   }
 
   @override
   String pluginsRelayCommandInstruction(String host) {
-    return '经 DeepOne Remote 中转时仅支持开关插件，请在$host终端运行：';
+    return '经 Deep⊙ne Remote 中转时仅支持开关插件，请在$host终端运行：';
   }
 
   @override
   String get pluginsPermissionLocalThirdParty =>
-      '插件以 DeepOne 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n由第三方提供，DeepOne 官方未审核。';
+      '插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n由第三方提供，Deep⊙ne 官方未审核。';
 
   @override
-  String get pluginsPermissionLocalTrusted => '插件以 DeepOne 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n请只安装你信任的插件。';
+  String get pluginsPermissionLocalTrusted => '插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n请只安装你信任的插件。';
 
   @override
   String get pluginsPermissionRemoteThirdParty =>
-      '插件以 DeepOne 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n由第三方提供，DeepOne 官方未审核。';
+      '插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n由第三方提供，Deep⊙ne 官方未审核。';
 
   @override
-  String get pluginsPermissionRemoteTrusted => '插件以 DeepOne 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n请只安装你信任的插件。';
+  String get pluginsPermissionRemoteTrusted => '插件以 Deep⊙ne 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n请只安装你信任的插件。';
 
   @override
   String pluginsSelectedQrCount(int count) {
@@ -13729,7 +13729,7 @@ class L10nZh extends L10n {
 
   @override
   String plugslotsIssueNeedsApp(String version) {
-    return '需要 DeepOne $version 或更新版本';
+    return '需要 Deep⊙ne $version 或更新版本';
   }
 
   @override
@@ -14274,22 +14274,22 @@ class L10nZh extends L10n {
   String get remoteAttachOnly => '只连接';
 
   @override
-  String get remoteManagedHelp => '自动启动或复用托管 DeepOne；若已有实例无法复用，不会自动替换。';
+  String get remoteManagedHelp => '自动启动或复用托管 Deep⊙ne；若已有实例无法复用，不会自动替换。';
 
   @override
-  String get remoteAttachOnlyHelp => '仅转发到远端 127.0.0.1 指定端口，不启停或重启 DeepOne。';
+  String get remoteAttachOnlyHelp => '仅转发到远端 127.0.0.1 指定端口，不启停或重启 Deep⊙ne。';
 
   @override
-  String get remoteDshPort => '远端 DeepOne 端口';
+  String get remoteDshPort => '远端 Deep⊙ne 端口';
 
   @override
-  String get remoteDshToken => 'DeepOne 登录令牌';
+  String get remoteDshToken => 'Deep⊙ne 登录令牌';
 
   @override
   String get remoteDshTokenHelp => '填入既有实例启动链接中的 token，仅存于本机安全存储。';
 
   @override
-  String get remoteAttachWorkingDirectoryHelp => '既有实例不自动探测目录；请填远端绝对路径，留空则用 DeepOne 默认目录。';
+  String get remoteAttachWorkingDirectoryHelp => '既有实例不自动探测目录；请填远端绝对路径，留空则用 Deep⊙ne 默认目录。';
 
   @override
   String get remoteSshCompression => 'SSH 压缩';
@@ -14298,20 +14298,20 @@ class L10nZh extends L10n {
   String get remoteSshCompressionHelp => '默认开启；认证后协商压缩，服务器不支持时自动回退无压缩。';
 
   @override
-  String get remoteRestartManaged => '重启托管 DeepOne';
+  String get remoteRestartManaged => '重启托管 Deep⊙ne';
 
   @override
-  String get remoteRestartManagedWarning => '将停止并重启 App 记录的远端 DeepOne，可能中断其他客户端和进行中的对话。\n\n请确认无人使用后再继续。普通测试连接不会触发此操作。';
+  String get remoteRestartManagedWarning => '将停止并重启 App 记录的远端 Deep⊙ne，可能中断其他客户端和进行中的对话。\n\n请确认无人使用后再继续。普通测试连接不会触发此操作。';
 
   @override
   String get remoteErrSharedInstance =>
-      '远端托管 DeepOne 仍在运行，但启动命令不一致或缺少启动日志。\n\n为保护共享实例未自动重启。请核对配置、改用「只连接」，或在「编辑主机」中手动选择「重启托管 DeepOne」。';
+      '远端托管 Deep⊙ne 仍在运行，但启动命令不一致或缺少启动日志。\n\n为保护共享实例未自动重启。请核对配置、改用「只连接」，或在「编辑主机」中手动选择「重启托管 Deep⊙ne」。';
 
   @override
-  String get remoteErrAttachSettings => '请填写有效的远端 DeepOne 端口和登录令牌';
+  String get remoteErrAttachSettings => '请填写有效的远端 Deep⊙ne 端口和登录令牌';
 
   @override
-  String get remoteDshAttached => '已连接既有 DeepOne';
+  String get remoteDshAttached => '已连接既有 Deep⊙ne';
 
   @override
   String get remoteConnectionSettings => '连接设置';
@@ -14329,7 +14329,7 @@ class L10nZh extends L10n {
   String get remoteStepVerifyHostKey => '验证主机指纹';
 
   @override
-  String get remoteStepStartDsh => '启动 DeepOne';
+  String get remoteStepStartDsh => '启动 Deep⊙ne';
 
   @override
   String get remoteStepTunnel => '建立隧道';
@@ -14365,11 +14365,11 @@ class L10nZh extends L10n {
 
   @override
   String remoteErrHostRemoved(String name) {
-    return '$name 已不在你的 DeepOne Remote 账号下';
+    return '$name 已不在你的 Deep⊙ne Remote 账号下';
   }
 
   @override
-  String get remoteErrRelaySignInExpired => 'DeepOne Remote 登录已失效';
+  String get remoteErrRelaySignInExpired => 'Deep⊙ne Remote 登录已失效';
 
   @override
   String get remoteErrIdentityKeyChanged => '主机身份密钥和上次不一致';
@@ -14384,13 +14384,13 @@ class L10nZh extends L10n {
   String get remoteErrHostRejected => '主机拒绝了连接';
 
   @override
-  String get remoteErrHostNotOwned => '主机不在你的 DeepOne Remote 账号下';
+  String get remoteErrHostNotOwned => '主机不在你的 Deep⊙ne Remote 账号下';
 
   @override
-  String get remoteErrUpdateNeeded => '版本不匹配，请更新 DeepOne 和主机上的远程插件';
+  String get remoteErrUpdateNeeded => '版本不匹配，请更新 Deep⊙ne 和主机上的远程插件';
 
   @override
-  String get remoteErrVersionIncompatible => '主机上的 DeepOne 或远程插件需要更新';
+  String get remoteErrVersionIncompatible => '主机上的 Deep⊙ne 或远程插件需要更新';
 
   @override
   String get remoteErrSignInTimeout => '登录超时';
@@ -14427,11 +14427,11 @@ class L10nZh extends L10n {
 
   @override
   String remoteBootstrapReusePort(int port) {
-    return '复用已在运行的 DeepOne（端口 $port）';
+    return '复用已在运行的 Deep⊙ne（端口 $port）';
   }
 
   @override
-  String get remoteBootstrapStarting => '正在远端启动 DeepOne…';
+  String get remoteBootstrapStarting => '正在远端启动 Deep⊙ne…';
 
   @override
   String remoteErrCommandNotFound(String command) {
@@ -14445,13 +14445,13 @@ class L10nZh extends L10n {
   String get remoteStartCommandExample => '启动命令示例：~/.nvm/versions/node/v22.0.0/bin/dsh web';
 
   @override
-  String get remoteErrDshStartTimeout => '远端 DeepOne 启动超时';
+  String get remoteErrDshStartTimeout => '远端 Deep⊙ne 启动超时';
 
   @override
-  String get remoteErrDshExited => '远端 DeepOne 启动后立即退出';
+  String get remoteErrDshExited => '远端 Deep⊙ne 启动后立即退出';
 
   @override
-  String get remoteErrDshStart => '没能在远端启动 DeepOne';
+  String get remoteErrDshStart => '没能在远端启动 Deep⊙ne';
 
   @override
   String remoteExitCode(int code) {
@@ -14471,31 +14471,31 @@ class L10nZh extends L10n {
   String get remoteHostTrustCancelled => '已取消信任主机';
 
   @override
-  String get remoteCheckingDsh => '检查远端的 DeepOne…';
+  String get remoteCheckingDsh => '检查远端的 Deep⊙ne…';
 
   @override
-  String get remoteErrDshPort => '远端 DeepOne 端口连不上';
+  String get remoteErrDshPort => '远端 Deep⊙ne 端口连不上';
 
   @override
-  String get remoteDshReused => '复用了远端已在运行的 DeepOne';
+  String get remoteDshReused => '复用了远端已在运行的 Deep⊙ne';
 
   @override
-  String get remoteDshStarted => '已在远端启动 DeepOne';
+  String get remoteDshStarted => '已在远端启动 Deep⊙ne';
 
   @override
-  String get remoteErrDshTokenRejected => '远端 DeepOne 拒绝了登录令牌，未自动重启。请检查令牌，或在「编辑主机」中手动重启托管实例';
+  String get remoteErrDshTokenRejected => '远端 Deep⊙ne 拒绝了登录令牌，未自动重启。请检查令牌，或在「编辑主机」中手动重启托管实例';
 
   @override
-  String get remoteErrDshSignIn => '没能登录远端 DeepOne';
+  String get remoteErrDshSignIn => '没能登录远端 Deep⊙ne';
 
   @override
-  String get remoteErrDshTunnel => '没能通过隧道连接 DeepOne';
+  String get remoteErrDshTunnel => '没能通过隧道连接 Deep⊙ne';
 
   @override
-  String get remoteErrDshSignInExpired => '远端 DeepOne 登录已失效';
+  String get remoteErrDshSignInExpired => '远端 Deep⊙ne 登录已失效';
 
   @override
-  String get remoteErrDshStopped => '远端 DeepOne 已停止运行';
+  String get remoteErrDshStopped => '远端 Deep⊙ne 已停止运行';
 
   @override
   String get remoteErrSshDisconnected => 'SSH 连接已断开';
@@ -15052,7 +15052,7 @@ class L10nZh extends L10n {
   String get remoteSwitchHost => '切换主机';
 
   @override
-  String get remoteThisPhoneDsh => '这台手机上的 DeepOne';
+  String get remoteThisPhoneDsh => '这台手机上的 Deep⊙ne';
 
   @override
   String get remoteRemoteLabel => '远程';
@@ -15063,7 +15063,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get remoteRelaySwitchWarning => 'DeepOne Remote 一次只连一台主机，切换会断开上一台';
+  String get remoteRelaySwitchWarning => 'Deep⊙ne Remote 一次只连一台主机，切换会断开上一台';
 
   @override
   String get remoteConnectComputer => '连接电脑或服务器';
@@ -15072,7 +15072,7 @@ class L10nZh extends L10n {
   String get remoteManageHosts => '管理远程主机';
 
   @override
-  String get remoteConnectionMethods => '通过 SSH 或 DeepOne Remote';
+  String get remoteConnectionMethods => '通过 SSH 或 Deep⊙ne Remote';
 
   @override
   String get remoteRelayLoginRequired => '填写服务器地址、邮箱和密码';
@@ -15105,13 +15105,13 @@ class L10nZh extends L10n {
   String get remoteConsole => '远程控制台';
 
   @override
-  String get remoteHostsIntro => '在手机上接着用电脑或服务器上的 DeepOne';
+  String get remoteHostsIntro => '在手机上接着用电脑或服务器上的 Deep⊙ne';
 
   @override
   String get remoteSshHosts => 'SSH 主机';
 
   @override
-  String get remoteSshRequirements => '需要那台主机开着 SSH，并装好 DeepOne';
+  String get remoteSshRequirements => '需要那台主机开着 SSH，并装好 Deep⊙ne';
 
   @override
   String get remoteAddSshHost => '添加 SSH 主机';
@@ -15180,7 +15180,7 @@ class L10nZh extends L10n {
 
   @override
   String remoteHostOfflineHint(String name) {
-    return '「$name」离线中，请在电脑上启动 DeepOne 后重试';
+    return '「$name」离线中，请在电脑上启动 Deep⊙ne 后重试';
   }
 
   @override
@@ -15196,16 +15196,16 @@ class L10nZh extends L10n {
   String get remoteNoHosts => '还没有主机';
 
   @override
-  String get remoteRelaySetupHelp => '在主机的 DeepOne 里装好远程插件并登录';
+  String get remoteRelaySetupHelp => '在主机的 Deep⊙ne 里装好远程插件并登录';
 
   @override
-  String get remoteRelaySignOutTitle => '退出 DeepOne Remote？';
+  String get remoteRelaySignOutTitle => '退出 Deep⊙ne Remote？';
 
   @override
-  String get remoteRelaySignOutBody => '将从账号移除这台手机；主机上的 DeepOne 和对话不受影响，随时可重登。';
+  String get remoteRelaySignOutBody => '将从账号移除这台手机；主机上的 Deep⊙ne 和对话不受影响，随时可重登。';
 
   @override
-  String get remoteRelaySignInTitle => '登录 DeepOne Remote';
+  String get remoteRelaySignInTitle => '登录 Deep⊙ne Remote';
 
   @override
   String get remoteRelaySignInHelp => '无需配置网络，连接端到端加密';
@@ -15257,7 +15257,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get remoteDeleteHostBody => '将删除这台主机的配置及手机上保存的密码与私钥；主机上的 DeepOne 和对话不受影响。';
+  String get remoteDeleteHostBody => '将删除这台主机的配置及手机上保存的密码与私钥；主机上的 Deep⊙ne 和对话不受影响。';
 
   @override
   String remoteErrReadKey(String error) {
@@ -15274,7 +15274,7 @@ class L10nZh extends L10n {
   String get remoteEditHost => '编辑主机';
 
   @override
-  String get remoteSshHostIntro => '连接你电脑或服务器上的 DeepOne';
+  String get remoteSshHostIntro => '连接你电脑或服务器上的 Deep⊙ne';
 
   @override
   String get remoteHostBasicInfo => '基本信息';
@@ -15656,7 +15656,7 @@ class L10nZh extends L10n {
 
   @override
   String remoteSshInstallCommand(String command) {
-    return '还没装 DeepOne？在主机上运行 $command';
+    return '还没装 Deep⊙ne？在主机上运行 $command';
   }
 
   @override
@@ -15805,7 +15805,7 @@ class L10nZh extends L10n {
   String get remotePairEntry => '扫码配对电脑';
 
   @override
-  String get remotePairEntryHint => '扫电脑上 Remote 插件的二维码，免注册 Remote 账号（需先登录 DeepOne）';
+  String get remotePairEntryHint => '扫电脑上 Remote 插件的二维码，免注册 Remote 账号（需先登录 Deep⊙ne）';
 
   @override
   String get remotePairAddComputer => '扫码添加电脑';
@@ -15814,13 +15814,13 @@ class L10nZh extends L10n {
   String get remotePairTitle => '扫码配对电脑';
 
   @override
-  String get remotePairSubtitle => '免注册 Remote 账号，不传 DeepOne 密码或登录凭据';
+  String get remotePairSubtitle => '免注册 Remote 账号，不传 Deep⊙ne 密码或登录凭据';
 
   @override
-  String get remotePairNeedsDeepSeek => '先登录 DeepOne 账号';
+  String get remotePairNeedsDeepSeek => '先登录 Deep⊙ne 账号';
 
   @override
-  String get remotePairNeedsDeepSeekBody => '请先登录 DeepOne 账号。\n\n配对只附带账号 ID 来标记这台手机，不传密码、Cookie 或 Token。';
+  String get remotePairNeedsDeepSeekBody => '请先登录 Deep⊙ne 账号。\n\n配对只附带账号 ID 来标记这台手机，不传密码、Cookie 或 Token。';
 
   @override
   String get remotePairScanHint => '对准电脑 Remote 插件上的配对二维码';
@@ -15924,7 +15924,7 @@ class L10nZh extends L10n {
   String get remotePairScanAgain => '重新扫码';
 
   @override
-  String get remotePairErrInvalidCode => '这不是 DeepOne 的配对二维码';
+  String get remotePairErrInvalidCode => '这不是 Deep⊙ne 的配对二维码';
 
   @override
   String get remotePairErrOtherServer => '这个二维码来自另一个 Remote 服务器';
@@ -15992,13 +15992,13 @@ class L10nZh extends L10n {
   String get stateRemoteUploadTooLarge => '文件超过远程上传协议的大小上限';
 
   @override
-  String get remoteWebTitle => 'DeepOne Web';
+  String get remoteWebTitle => 'Deep⊙ne Web';
 
   @override
-  String get remoteWebOpening => '正在打开 DeepOne Web…';
+  String get remoteWebOpening => '正在打开 Deep⊙ne Web…';
 
   @override
-  String get remoteWebFailed => '没能打开 DeepOne Web';
+  String get remoteWebFailed => '没能打开 Deep⊙ne Web';
 
   @override
   String get remoteWebRefresh => '刷新首页';
@@ -16010,7 +16010,7 @@ class L10nZh extends L10n {
   String get remoteWebPairingRequired => '连接授权失效，请重新连接或配对主机。';
 
   @override
-  String get remoteWebHostNotReady => '主机网页版尚未就绪。请启动 DeepOne Web，并将 Remote 插件更新到 0.6.6 或更新版本。';
+  String get remoteWebHostNotReady => '主机网页版尚未就绪。请启动 Deep⊙ne Web，并将 Remote 插件更新到 0.6.6 或更新版本。';
 
   @override
   String get remoteWebReconnect => '连接已断开，请重新连接主机后再打开。';
@@ -16061,7 +16061,7 @@ class L10nZh extends L10n {
   String get riskPetOverlayTitle => '显示在其他应用上层？';
 
   @override
-  String get riskPetOverlayBody => '在系统设置给 DeepOne 开「显示在其他应用上层」，宠物就能跨 App 出现。';
+  String get riskPetOverlayBody => '在系统设置给 Deep⊙ne 开「显示在其他应用上层」，宠物就能跨 App 出现。';
 
   @override
   String get riskPetOverlayAction => '去设置';
@@ -16077,19 +16077,19 @@ class L10nZh extends L10n {
 
   @override
   String askAiAboutApp(String question) {
-    return '关于 DeepOne App：$question';
+    return '关于 Deep⊙ne App：$question';
   }
 
   @override
   String askAiWithGuide(String question) {
-    return '关于 DeepOne App：$question\n请按附件里的使用说明回答。';
+    return '关于 Deep⊙ne App：$question\n请按附件里的使用说明回答。';
   }
 
   @override
-  String get askAiNoGuide => '这台主机没有 DeepOne 使用说明，回答可能不准确';
+  String get askAiNoGuide => '这台主机没有 Deep⊙ne 使用说明，回答可能不准确';
 
   @override
-  String get askAiQuestionOverview => 'DeepOne 能做什么？我该从哪里开始？';
+  String get askAiQuestionOverview => 'Deep⊙ne 能做什么？我该从哪里开始？';
 
   @override
   String get askAiQuestionPhoneControl => '手机操控是怎么工作的？有什么风险？';
@@ -16204,7 +16204,7 @@ class L10nZh extends L10n {
   String get searchKwDnd => '免打扰,Shizuku,Sui,root,ADB,后台操作';
 
   @override
-  String get searchKwEngine => '引擎,运行环境,启动,停止,重启,DeepOne';
+  String get searchKwEngine => '引擎,运行环境,启动,停止,重启,Deep⊙ne';
 
   @override
   String get searchKwBackground => '后台保活,保活,后台,电池优化,自启动,被杀,杀后台,省电';
@@ -16246,7 +16246,7 @@ class L10nZh extends L10n {
   String get searchKwAccount => '账号,余额,充值,登录,退出登录,API Key,用量,DeepSeek';
 
   @override
-  String get searchKwRemote => '远程,SSH,电脑,服务器,DeepOne Remote,连接电脑';
+  String get searchKwRemote => '远程,SSH,电脑,服务器,Deep⊙ne Remote,连接电脑';
 
   @override
   String get searchKwPermission => '权限,别问我,确认,审批,自动允许,只读,完全权限,自动执行命令';
@@ -16680,7 +16680,7 @@ class L10nZh extends L10n {
   String get setupNotifyWhenDone => '完成时会通知你';
 
   @override
-  String get setupAwaitSignIn => '就绪后自动打开 DeepOne 登录';
+  String get setupAwaitSignIn => '就绪后自动打开 Deep⊙ne 登录';
 
   @override
   String get shellApiKeyPrefixWarning => 'DeepSeek Key 通常以 sk- 开头，请确认没复制错';
@@ -16728,16 +16728,16 @@ class L10nZh extends L10n {
   String get shellGetApiKey => '获取 API Key';
 
   @override
-  String get shellConnectDeepSeek => '连接 DeepOne';
+  String get shellConnectDeepSeek => '连接 Deep⊙ne';
 
   @override
-  String get shellConnectDeepSeekMessage => '登录 DeepOne 账号即可开始，无需 API Key';
+  String get shellConnectDeepSeekMessage => '登录 Deep⊙ne 账号即可开始，无需 API Key';
 
   @override
   String get shellAccountSignInUnsupported => '当前引擎不支持账号登录';
 
   @override
-  String get shellSignInDeepSeek => '用 DeepOne 账号登录';
+  String get shellSignInDeepSeek => '用 Deep⊙ne 账号登录';
 
   @override
   String get shellUseApiKey => '使用 API Key';
@@ -16815,7 +16815,7 @@ class L10nZh extends L10n {
   String get shellUsageTermsTitle => '开源许可与使用';
 
   @override
-  String get shellUsageTermsBody => 'DeepOne 是基于 DeepSeek Harness 的非官方开源应用（AGPL-3.0）。你所选的模型、远程主机和插件适用各自条款。';
+  String get shellUsageTermsBody => 'Deep⊙ne 是基于 DeepSeek Harness 的非官方开源应用（AGPL-3.0）。你所选的模型、远程主机和插件适用各自条款。';
 
   @override
   String get shellUsageDisclaimerTitle => '风险提示与免责声明';
@@ -17393,7 +17393,7 @@ class L10nZh extends L10n {
   String get shellConfigSlotName => 'slot 名格式不对';
 
   @override
-  String get shellConfigUnknownSlot => '当前 DeepOne 没有这个 slot，先保留';
+  String get shellConfigUnknownSlot => '当前 Deep⊙ne 没有这个 slot，先保留';
 
   @override
   String get shellConfigUnseatableSlot => '这个位置不放插件';
@@ -17484,7 +17484,7 @@ class L10nZh extends L10n {
 
   @override
   String shellSkillInstallPrompt(String skill) {
-    return '请在这台主机上安装 DeepOne 的界面技能 $skill：';
+    return '请在这台主机上安装 Deep⊙ne 的界面技能 $skill：';
   }
 
   @override
@@ -17644,7 +17644,7 @@ class L10nZh extends L10n {
   String get phoneStartupPortNotReady => '已收到启动标记，但本机端口未就绪，请查看日志。';
 
   @override
-  String get stateDiagnosticsSubject => 'DeepOne 诊断包';
+  String get stateDiagnosticsSubject => 'Deep⊙ne 诊断包';
 
   @override
   String get stateStoragePermission => '没有存储权限，存不进「下载」';
@@ -17785,13 +17785,13 @@ class L10nZh extends L10n {
   String get stateBackgroundFinish => '让对话在后台也能跑完';
 
   @override
-  String get stateDeepSeekAccount => 'DeepOne 账号';
+  String get stateDeepSeekAccount => 'Deep⊙ne 账号';
 
   @override
-  String get stateAccountUnreachable => '连不上 DeepOne';
+  String get stateAccountUnreachable => '连不上 Deep⊙ne';
 
   @override
-  String get stateAccountUnavailable => 'DeepOne 暂时无法登录';
+  String get stateAccountUnavailable => 'Deep⊙ne 暂时无法登录';
 
   @override
   String get stateSignInIncomplete => '登录没有完成';
@@ -17875,7 +17875,7 @@ class L10nZh extends L10n {
   String get stateIconInk => '墨';
 
   @override
-  String get stateAppDisclaimer => 'DeepOne 与 DeepSeek 官方无隶属关系';
+  String get stateAppDisclaimer => 'Deep⊙ne 与 DeepSeek 官方无隶属关系';
 
   @override
   String get stateWallpaper => '壁纸';
@@ -17926,7 +17926,7 @@ class L10nZh extends L10n {
   String get statePrivateKeyTooLarge => '文件太大，不像是私钥';
 
   @override
-  String get stateBotTeamBusy => '另一个 DeepOne 正在使用这个团队';
+  String get stateBotTeamBusy => '另一个 Deep⊙ne 正在使用这个团队';
 
   @override
   String get stateBotOperationFailed => '没能完成操作，再试一次';
@@ -18211,7 +18211,7 @@ class L10nZh extends L10n {
   String get stateInventoryConditional => '条件启用';
 
   @override
-  String get stateBundleBuiltIn => 'DeepOne 内置';
+  String get stateBundleBuiltIn => 'Deep⊙ne 内置';
 
   @override
   String get stateBundleHeadless => '无界面运行';
@@ -18283,7 +18283,7 @@ class L10nZh extends L10n {
   String get stateRegistryMirror => 'npmmirror 镜像';
 
   @override
-  String get statePluginIncompatible => '这个插件不支持当前的 DeepOne 版本。';
+  String get statePluginIncompatible => '这个插件不支持当前的 Deep⊙ne 版本。';
 
   @override
   String get statePluginInstallCancelled => '已取消安装';
@@ -18292,7 +18292,7 @@ class L10nZh extends L10n {
   String get statePluginNoChanges => '没有改动任何东西';
 
   @override
-  String get statePluginIncompatibleTitle => '和当前 DeepOne 不兼容';
+  String get statePluginIncompatibleTitle => '和当前 Deep⊙ne 不兼容';
 
   @override
   String get statePluginNetworkFailed => '网络连不上';
@@ -18361,7 +18361,7 @@ class L10nZh extends L10n {
   String get statePluginUninstallFirst => '换版本需先卸载';
 
   @override
-  String get statePluginInvalid => '这不是 DeepOne 插件';
+  String get statePluginInvalid => '这不是 Deep⊙ne 插件';
 
   @override
   String get statePluginNoEntry => '这个包没有插件入口，已撤销安装';
@@ -18772,12 +18772,12 @@ class L10nZh extends L10n {
 
   @override
   String statePluginRuntimeIncompatible(String version) {
-    return '这个插件不支持当前的 DeepOne 版本（$version）。';
+    return '这个插件不支持当前的 Deep⊙ne 版本（$version）。';
   }
 
   @override
   String statePluginRequiredVersion(String wanted, String current) {
-    return '这个插件要求 DeepOne $wanted，当前是 $current。';
+    return '这个插件要求 Deep⊙ne $wanted，当前是 $current。';
   }
 
   @override
@@ -18828,7 +18828,7 @@ class L10nZh extends L10n {
 
   @override
   String stateSafeRepairPrompt(String what) {
-    return '我的 DeepOne 正常模式出了问题（$what）。请按「安全模式」说明排查原因，先用可逆的办法修好 web 配置，修完用 dsh-app-plugins trial 试启动验证，再告诉我改了什么。';
+    return '我的 Deep⊙ne 正常模式出了问题（$what）。请按「安全模式」说明排查原因，先用可逆的办法修好 web 配置，修完用 dsh-app-plugins trial 试启动验证，再告诉我改了什么。';
   }
 
   @override
@@ -18905,7 +18905,7 @@ class L10nZh extends L10n {
   String get systemActionsWaitingEngine => '已开启，等本机引擎启动';
 
   @override
-  String get systemActionsOffScreen => '已开启，回到 DeepOne 才能用';
+  String get systemActionsOffScreen => '已开启，回到 Deep⊙ne 才能用';
 
   @override
   String get systemActionsConnecting => '正在连接';
@@ -18926,10 +18926,10 @@ class L10nZh extends L10n {
   String get systemActionsRemoteHint => '系统操作只在本机引擎的对话里有效';
 
   @override
-  String get systemActionsOnScreenTitle => '只在 DeepOne 在屏幕上时有效';
+  String get systemActionsOnScreenTitle => '只在 Deep⊙ne 在屏幕上时有效';
 
   @override
-  String get systemActionsOnScreenBody => '系统限制后台执行这些操作。AI 打开别的应用后，需等你切回 DeepOne 才能继续。';
+  String get systemActionsOnScreenBody => '系统限制后台执行这些操作。AI 打开别的应用后，需等你切回 Deep⊙ne 才能继续。';
 
   @override
   String get systemActionsCanTitle => '能做的';
@@ -19031,7 +19031,7 @@ class L10nZh extends L10n {
   String get systemActionsDisclosureWhenTitle => '什么时候做';
 
   @override
-  String get systemActionsDisclosureWhenBody => '仅在对话需要且 DeepOne 位于前台时执行。默认每次询问，「完全权限」对话除外。';
+  String get systemActionsDisclosureWhenBody => '仅在对话需要且 Deep⊙ne 位于前台时执行。默认每次询问，「完全权限」对话除外。';
 
   @override
   String get systemActionsDisclosureWhoTitle => '发给谁';
@@ -19055,7 +19055,7 @@ class L10nZh extends L10n {
   String get systemActionsHandoffTitle => '轮到你来操作';
 
   @override
-  String get systemActionsHandoffNote => '处理完切回 DeepOne 点「继续」。「继续」仅代表你已确认，AI 看不到其他应用里的操作。';
+  String get systemActionsHandoffNote => '处理完切回 Deep⊙ne 点「继续」。「继续」仅代表你已确认，AI 看不到其他应用里的操作。';
 
   @override
   String get systemActionsHandoffFailed => '操作未生效，如果提示还在请再点一次';
@@ -19082,7 +19082,7 @@ class L10nZh extends L10n {
   String get systemActionsResultUnsupported => '鸿蒙版不支持这个动作，没有执行。';
 
   @override
-  String get systemActionsResultOffScreen => 'DeepOne 不在屏幕上，没有执行。';
+  String get systemActionsResultOffScreen => 'Deep⊙ne 不在屏幕上，没有执行。';
 
   @override
   String get systemActionsResultUnavailable => '系统操作未开或暂连不上，未执行。请到「设置 → 系统操作」查看。';
@@ -19109,7 +19109,7 @@ class L10nZh extends L10n {
   String get usageStatsTitle => '发送匿名使用统计';
 
   @override
-  String get usageStatsSection => '改进 DeepOne';
+  String get usageStatsSection => '改进 Deep⊙ne';
 
   @override
   String get usageStatsFooter => '仅统计功能次数、token 用量和设备/版本信息，不含对话、角色卡、文件和账号。不影响 Google ML Kit SDK 的统计。';
@@ -19118,7 +19118,7 @@ class L10nZh extends L10n {
   String get usageNoticeBody => '不含对话和个人信息，可随时关闭';
 
   @override
-  String get usageUpgradeNotice => '新增匿名使用统计，帮我们把 DeepOne 做得更好。\n不含对话和个人信息。';
+  String get usageUpgradeNotice => '新增匿名使用统计，帮我们把 Deep⊙ne 做得更好。\n不含对话和个人信息。';
 
   @override
   String get usageV4Welcome => '按日汇总功能与模型用量，不含对话，可随时关闭。';
@@ -19782,7 +19782,7 @@ class L10nZh extends L10n {
   String get viewTipFolderNewChat => '长按侧栏的文件夹，可以直接在里面开新对话';
 
   @override
-  String get viewTipSwitchHost => '点侧栏底部的主机名，可以切到电脑上的 DeepOne';
+  String get viewTipSwitchHost => '点侧栏底部的主机名，可以切到电脑上的 Deep⊙ne';
 
   @override
   String get viewTipPasteImage => '输入法里的截图和贴图，可以直接贴进输入框';
@@ -19809,7 +19809,7 @@ class L10nZh extends L10n {
   String get viewTipKeyboard => '接了键盘：Ctrl+Enter 发送，连按两次 Esc 停止';
 
   @override
-  String get viewTipShareIn => '从别的 App 分享文字或图片给 DeepOne，直接开新对话';
+  String get viewTipShareIn => '从别的 App 分享文字或图片给 Deep⊙ne，直接开新对话';
 
   @override
   String get viewTipShareSelect => '分享对话时长按再滑动，可以一次选中多条消息';
@@ -20043,7 +20043,7 @@ class L10nZh extends L10n {
 
   @override
   String viewContinueHeader(String value) {
-    return '> 分享的 DeepOne 对话 · $value\n';
+    return '> 分享的 Deep⊙ne 对话 · $value\n';
   }
 
   @override
@@ -20097,7 +20097,7 @@ class L10nZh extends L10n {
 
   @override
   String viewShareLinkText(String first, String second) {
-    return '「$first」· DeepOne 对话\n$second';
+    return '「$first」· Deep⊙ne 对话\n$second';
   }
 
   @override
@@ -20114,7 +20114,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get viewShareFileHint => '在 DeepOne 里回放、接着聊';
+  String get viewShareFileHint => '在 Deep⊙ne 里回放、接着聊';
 
   @override
   String get viewShareWebHint => '任何浏览器都能打开，不用联网';
@@ -20240,10 +20240,10 @@ class L10nZh extends L10n {
   String get viewShareProjectQr => '项目主页二维码';
 
   @override
-  String get viewShareBrandLine => '手机上的 DeepOne · 扫码获取';
+  String get viewShareBrandLine => '手机上的 Deep⊙ne · 扫码获取';
 
   @override
-  String get viewShareBrandLineNoQr => '手机上的 DeepOne';
+  String get viewShareBrandLineNoQr => '手机上的 Deep⊙ne';
 
   @override
   String viewShareSteps(int count) {
@@ -20285,7 +20285,7 @@ class L10nZh extends L10n {
 
   @override
   String viewSharePluginTitle(String value) {
-    return 'DeepOne 插件「$value」';
+    return 'Deep⊙ne 插件「$value」';
   }
 
   @override
@@ -21018,13 +21018,13 @@ class L10nZh extends L10n {
   String get searchKwWallpaper => '背景,背景图,聊天背景,自定义背景,换背景,模糊,壁纸图片,动图,动态壁纸,GIF,视频壁纸,MP4,壁纸声音';
 
   @override
-  String get webTitle => 'DeepOne 网页版';
+  String get webTitle => 'Deep⊙ne 网页版';
 
   @override
   String get webSshAppOnly => '经 SSH 隧道的地址只能在 App 内打开';
 
   @override
-  String get webRelayUnavailable => '经 DeepOne Remote 中转时打不开网页版，请在那台电脑上打开';
+  String get webRelayUnavailable => '经 Deep⊙ne Remote 中转时打不开网页版，请在那台电脑上打开';
 
   @override
   String get webSshHost => 'SSH 主机';
@@ -21229,7 +21229,7 @@ class L10nZh extends L10n {
 
   @override
   String workshopMinApp(String version) {
-    return '需要 DeepOne $version 或更新的版本。';
+    return '需要 Deep⊙ne $version 或更新的版本。';
   }
 
   @override

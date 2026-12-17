@@ -19,7 +19,6 @@ import '../onboarding/local_install.dart';
 import '../safe_mode/engine_failure_card.dart';
 import '../safe_mode/safe_mode_card.dart';
 import '../safe_mode/safe_mode_settings.dart';
-import '../settings/background_guide_page.dart';
 import '../settings/diagnostics_page.dart';
 import '../settings/settings_widgets.dart';
 import '../shell/page_frame.dart';
@@ -165,15 +164,6 @@ class EngineScreen extends ConsumerWidget {
             SettingsSection(
               title: l10n.commonMore,
               children: [
-                SettingsTile(
-                  spot: SettingsIndex.entry(SettingsPageId.background),
-                  subtitle: guest
-                      ? l10n.phoneEngineKeepAliveHint
-                      : status.longTaskEligible
-                      ? l10n.harmonyEngineBackgroundHintLong
-                      : l10n.harmonyEngineBackgroundHint,
-                  onTap: () => _push(context, const BackgroundGuidePage()),
-                ),
                 SettingsTile(
                   spot: SettingsIndex.entry(SettingsPageId.diagnostics),
                   subtitle: l10n.phoneEngineDiagnosticsHint,

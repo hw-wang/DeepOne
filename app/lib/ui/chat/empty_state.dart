@@ -67,19 +67,9 @@ const defaultSuggestions = <ChatSuggestion>[];
 /// future, quieter guidance design; the screen draws nothing here.
 List<String> defaultTips() => const [];
 
-/// 当前时间的来源(测试里固定它,让问候语可复现)。
+/// 当前时间的来源(测试里固定它,让空状态可复现)。
 @visibleForTesting
 DateTime Function() chatClock = DateTime.now;
-
-/// 问候语:按本地时间。
-String greetingFor(DateTime now) {
-  final h = now.hour;
-  if (h >= 5 && h < 11) return appL10n.viewGreetingMorning;
-  if (h >= 11 && h < 13) return appL10n.viewGreetingNoon;
-  if (h >= 13 && h < 18) return appL10n.viewGreetingAfternoon;
-  if (h >= 18 && h < 23) return appL10n.viewGreetingEvening;
-  return appL10n.viewGreetingNight;
-}
 
 /// 新对话的空状态:居中偏上,一尾很淡的鲸尾 + 按时段的问候 + 一句短副标题,
 /// 下面是几档控件(empty_actions.dart):
@@ -93,8 +83,8 @@ String greetingFor(DateTime now) {
 ///
 /// ```
 ///                 ⌒)
-///               下午好
-///           今天想做点什么？
+///         画龙点睛，Vibe Thinking
+///           想您所想，成您所成
 ///         ( ▢ 在「dsh-app」中 ⌄ )        ← 断线时这里换成主色「重新连接」
 ///      ( ⚒ 标准模式 ⌄ ) ( ⛨ 完全权限 ⌄ )
 ///
@@ -212,7 +202,7 @@ class ChatEmptyState extends StatelessWidget {
     final retry = connected ? null : onReconnect;
     final idle = connected || retry != null ? null : this.idle;
     final subtitle = connected
-        ? themeStyle.localized(emptySpec.subtitle) ?? l10n.viewEmptySubtitle
+        ? themeStyle.localized(emptySpec.subtitle) ?? themeStyle.localized(ThemePack.deepOne.emptyState.subtitle)!
         : retry != null
         ? l10n.commonEngineUnreachable
         : idle != null
@@ -289,7 +279,7 @@ class ChatEmptyState extends StatelessWidget {
               enter(
                 onLine(
                   Text(
-                    themeStyle.localized(emptySpec.greeting) ?? greetingFor(now ?? chatClock()),
+                    themeStyle.localized(emptySpec.greeting) ?? themeStyle.localized(ThemePack.deepOne.emptyState.greeting)!,
                     textAlign: textAlign,
                     style: greetingStyle,
                   ),
@@ -307,7 +297,7 @@ class ChatEmptyState extends StatelessWidget {
                         subtitle,
                         key: ValueKey(subtitle),
                         textAlign: textAlign,
-                        style: theme.textTheme.bodyLarge?.copyWith(color: dsh.textTertiary),
+                        style: theme.textTheme.bodyLarge?.copyWith(fontSize: 18, color: dsh.textTertiary),
                       ),
                     ),
                   ),

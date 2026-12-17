@@ -25,10 +25,12 @@ void main() {
     expect(LaunchColors.nightBottom, _color('values-night', 'launch_background_bottom'));
   });
 
-  test('the wordmark ink is the default palette text, and the page is the default backdrop', () {
+  test('the wordmark ink and launch gradient are Deep⊙ne\'s default colours', () {
     expect(LaunchColors.ink, DshPalette.ink);
     expect(LaunchColors.paper, DshPalette.paper);
-    expect(LaunchColors.mistTop, DshPalette.mistTop);
-    expect(LaunchColors.nightTop, DshPalette.nightTop);
+    expect(LaunchColors.mistTop, const Color(0xFFFBF6EE));
+    expect(LaunchColors.mistBottom, const Color(0xFFF2E8D8));
+    expect(LaunchColors.nightTop, const Color(0xFF191410));
+    expect(LaunchColors.nightBottom, const Color(0xFF211A14));
   });
 }

@@ -15,13 +15,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../shell/golden_harness.dart' show FakeSettings;
 
-class _NoWallpaper extends DynamicColorChannel {
-  const _NoWallpaper();
-
-  @override
-  Future<Color?> wallpaperAccent() async => null;
-}
-
 /// Reads appL10n in build: nothing tells it the language changed.
 class _Plain extends StatelessWidget {
   const _Plain();
@@ -49,8 +42,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         settingsProvider.overrideWith(() => FakeSettings(const AppSettings(loaded: true))),
-        dynamicColorChannelProvider.overrideWithValue(const _NoWallpaper()),
-      ],
+              ],
     );
     addTearDown(container.dispose);
     await tester.pumpWidget(

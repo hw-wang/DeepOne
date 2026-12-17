@@ -203,10 +203,6 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
     // 刷新率设置改动时告诉原生;setMode 对同一个值不做任何事。
     unawaited(RefreshRateService.instance.setMode(ref.watch(performancePrefsProvider.select((p) => p.refreshRate))));
     final themeMode = ref.watch(uiThemeModeProvider.select((s) => s.value));
-    final appearance = ref.watch(appearanceProvider);
-    final waiting =
-        !appearance.loaded ||
-        (appearance.source == AccentSource.wallpaper && ref.watch(wallpaperAccentProvider).isLoading);
     final locale = _resolveLocale();
     final performance = ref.watch(
       performanceDefaultsProvider.select(
@@ -226,7 +222,7 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
       ref.watch(activeThemePackProvider),
       ref.watch(activeThemeFontsProvider),
     );
-    if (!waiting && !_settled) {
+    if (!_settled) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _settled = true);
     }
     final reducedChanged = _reducedBefore != null && _reducedBefore != reduced;

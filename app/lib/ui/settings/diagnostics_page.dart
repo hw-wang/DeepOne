@@ -122,7 +122,7 @@ class DiagnosticsPage extends ConsumerWidget {
             ),
             InfoRow(label: l10n.pluginsProductRules, value: l10n.pluginsProductRulesValue),
             RuntimeLaunchFacts(status: status),
-            InfoRow(label: 'DeepOne', value: status.dshVersion ?? '—', mono: true),
+            InfoRow(label: 'Deep⊙ne', value: status.dshVersion ?? '—', mono: true),
             InfoRow(label: 'Node.js', value: status.nodeVersion ?? '—', mono: true),
             if (status.error case final error?) InfoRow(label: l10n.pluginsErrorLabel, value: error, mono: true),
           ],

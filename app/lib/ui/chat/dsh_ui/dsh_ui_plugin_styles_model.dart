@@ -47,9 +47,9 @@ abstract final class DshUiPluginPalette {
 /// (docs/design/plugin-ui-v3.md §4.3): the light seed of the palette; the
 /// dark side is derived like any requested colour, by the contrast search.
 /// The app sets it whenever the palette changes; the plugin-view parse cache
-/// starts over when [revision] moves. The default is 雾蓝, the app's default.
+/// starts over when [revision] moves. The default is Deep⊙ne, the app's theme.
 abstract final class DshUiAppAccent {
-  static const fallback = 0x4B67B4;
+  static const fallback = 0xA14732;
   static int _rgb = fallback;
   static int _revision = 0;
 

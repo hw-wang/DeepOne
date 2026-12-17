@@ -18,7 +18,7 @@ import 'backdrop_frame.dart';
 import 'surfaces.dart';
 import 'theme_style.dart';
 
-/// 全屏页面背景:**竖向雾蓝渐变 + 两团极淡的光**。
+/// 全屏页面背景:**竖向暖纸渐变 + 两团极淡的光**。
 ///
 /// - 底层:`backdropTop → backdropBottom` 竖向渐变(浅色彩度 ≤ 0.019)。
 /// - 右上:主色光晕(跟随 accent)。左下:暮紫光晕。透明度都在 0.25–0.42,

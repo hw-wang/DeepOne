@@ -21,10 +21,10 @@ class L10nEn extends L10n {
 
   @override
   String get a11yRestoreNotice =>
-      'Once authorized, accessibility will be turned back on if disabled in system settings. To stop phone control, turn it off in DeepOne.';
+      'Once authorized, accessibility will be turned back on if disabled in system settings. To stop phone control, turn it off in Deep⊙ne.';
 
   @override
-  String get a11yRestoreForceStop => 'After a force stop, reopen DeepOne to restore the service.';
+  String get a11yRestoreForceStop => 'After a force stop, reopen Deep⊙ne to restore the service.';
 
   @override
   String get a11yRestoreGrant => 'Authorize and enable';
@@ -60,7 +60,7 @@ class L10nEn extends L10n {
   String get a11yRestoreCopied => 'Command copied';
 
   @override
-  String get accessPickTitle => 'What should DeepOne help with?';
+  String get accessPickTitle => 'What should Deep⊙ne help with?';
 
   @override
   String get accessPickMessage => 'Pick any, then turn each one on';
@@ -183,7 +183,7 @@ class L10nEn extends L10n {
   String get accessAutostartTitle => 'Allow auto-start';
 
   @override
-  String get accessAutostartWhy => 'Lets DeepOne come back after the system clears it';
+  String get accessAutostartWhy => 'Lets Deep⊙ne come back after the system clears it';
 
   @override
   String accessVivoAutostartPath(String app) {
@@ -205,7 +205,7 @@ class L10nEn extends L10n {
   String get accessPopupTitle => 'Allow pop-ups in background';
 
   @override
-  String get accessPopupWhy => 'Brings you back to DeepOne when phone control is done';
+  String get accessPopupWhy => 'Brings you back to Deep⊙ne when phone control is done';
 
   @override
   String accessVivoPopupPath(String app) {
@@ -231,7 +231,7 @@ class L10nEn extends L10n {
 
   @override
   String get accessRestrictedTap =>
-      'In Accessibility, tap “DeepOne Phone Control”; when “Restricted setting” appears, tap OK';
+      'In Accessibility, tap “Deep⊙ne Phone Control”; when “Restricted setting” appears, tap OK';
 
   @override
   String get accessRestrictedMenu =>
@@ -242,7 +242,7 @@ class L10nEn extends L10n {
       'In App info, open “Advanced settings” and turn on “Allow restricted settings”';
 
   @override
-  String get accessRestrictedBack => 'Back in Accessibility, turn on “DeepOne Phone Control”';
+  String get accessRestrictedBack => 'Back in Accessibility, turn on “Deep⊙ne Phone Control”';
 
   @override
   String get accessRestrictedHelp => 'See how';
@@ -556,7 +556,7 @@ class L10nEn extends L10n {
   String get activitySummaryTodo => 'Updated to-dos';
 
   @override
-  String get activityUsageBalance => 'DeepOne balance';
+  String get activityUsageBalance => 'Deep⊙ne balance';
 
   @override
   String get activityUsageContext => 'Context';
@@ -1041,7 +1041,7 @@ class L10nEn extends L10n {
 
   @override
   String get androidShellAuthorizeHint =>
-      'Install and start Shizuku first, then tap here to authorize DeepOne. Opening or refreshing this page won\'t prompt.';
+      'Install and start Shizuku first, then tap here to authorize Deep⊙ne. Opening or refreshing this page won\'t prompt.';
 
   @override
   String get androidShellStatus => 'Execution status';
@@ -2208,7 +2208,7 @@ class L10nEn extends L10n {
   String get botsForumSubtitle => 'Ask, share, connect';
 
   @override
-  String get botsProjectHome => 'DeepOne project home';
+  String get botsProjectHome => 'Deep⊙ne project home';
 
   @override
   String get botsOpenSource => 'Open-source project';
@@ -2481,7 +2481,7 @@ class L10nEn extends L10n {
   String get botsPetCodexFps => 'Frame rates were rounded to whole milliseconds';
 
   @override
-  String get botsPetCodexOneShot => 'Where a play-once motion returns to is decided by DeepOne';
+  String get botsPetCodexOneShot => 'Where a play-once motion returns to is decided by Deep⊙ne';
 
   @override
   String get botsPetCodexMissingAuthor => 'The pack names no author';
@@ -2829,10 +2829,10 @@ class L10nEn extends L10n {
   String get botsMobileUnsupportedTitle => 'DS Bot isn\'t on mobile yet';
 
   @override
-  String get botsMobileApiRequired => 'Use it in DeepOne Web for now';
+  String get botsMobileApiRequired => 'Use it in Deep⊙ne Web for now';
 
   @override
-  String get botsMobileApiMissing => 'Not on mobile yet. Use it in DeepOne Web for now';
+  String get botsMobileApiMissing => 'Not on mobile yet. Use it in Deep⊙ne Web for now';
 
   @override
   String get botsCreationConnectionChanged => 'The connection changed. Reopen this form to create on the current host.';
@@ -3093,7 +3093,7 @@ class L10nEn extends L10n {
   String get catalogDiagnosticsSummary => 'Export diagnostics bundle';
 
   @override
-  String get catalogWebSummary => 'Official DeepOne interface';
+  String get catalogWebSummary => 'Official Deep⊙ne interface';
 
   @override
   String get catalogPluginPanel => 'Plugin panel';
@@ -3429,7 +3429,7 @@ class L10nEn extends L10n {
   String get chatGeneratingSteerHint => 'Generating · Type to steer';
 
   @override
-  String get chatComposerHint => 'Message DeepOne…';
+  String get chatComposerHint => 'Message Deep⊙ne…';
 
   @override
   String get chatStopGenerating => 'Stop generating';
@@ -3630,7 +3630,7 @@ class L10nEn extends L10n {
   String get chatImageNotFound => 'Image not found';
 
   @override
-  String get chatImageOffline => 'Not connected to DeepOne';
+  String get chatImageOffline => 'Not connected to Deep⊙ne';
 
   @override
   String get chatImageTooLarge => 'Image too large';
@@ -4128,7 +4128,7 @@ class L10nEn extends L10n {
   String get chatProviderKeyMissing => 'No API key set for this provider';
 
   @override
-  String get chatDeepSeekKeyMissing => 'No DeepOne API key yet';
+  String get chatDeepSeekKeyMissing => 'No Deep⊙ne API key yet';
 
   @override
   String get chatOutputLimitReached => 'Output limit reached';
@@ -4511,7 +4511,7 @@ class L10nEn extends L10n {
   String get commonOpenWith => 'Open in another app';
 
   @override
-  String get commonOpenInWeb => 'Open in DeepOne Web';
+  String get commonOpenInWeb => 'Open in Deep⊙ne Web';
 
   @override
   String get commonUntitledChat => 'Untitled chat';
@@ -4827,10 +4827,10 @@ class L10nEn extends L10n {
       'Switched model for this chat, but failed to save new-chat defaults. Retry in Settings › Models.';
 
   @override
-  String get engineAccountSignedIn => 'Signed in to DeepOne';
+  String get engineAccountSignedIn => 'Signed in to Deep⊙ne';
 
   @override
-  String get engineAccountSignOutTitle => 'Sign out of DeepOne?';
+  String get engineAccountSignOutTitle => 'Sign out of Deep⊙ne?';
 
   @override
   String get engineAccountSignOutBusy =>
@@ -4854,7 +4854,7 @@ class L10nEn extends L10n {
   String get engineAccountRefresh => 'Refresh';
 
   @override
-  String get engineAccountDeepSeek => 'DeepOne account';
+  String get engineAccountDeepSeek => 'Deep⊙ne account';
 
   @override
   String get engineAccountProfileUnavailable => 'Can’t load account details right now';
@@ -4890,7 +4890,7 @@ class L10nEn extends L10n {
   String get engineAccountUnsupported => 'This engine doesn’t support account sign-in';
 
   @override
-  String get engineAccountSignInDeepSeek => 'Sign in with DeepOne';
+  String get engineAccountSignInDeepSeek => 'Sign in with Deep⊙ne';
 
   @override
   String get engineAccountAutoStart => 'Signing in starts the engine automatically';
@@ -4924,13 +4924,13 @@ class L10nEn extends L10n {
   String get engineAccountPreparingSignIn => 'Preparing sign-in';
 
   @override
-  String get engineAccountOpenDeepSeekNext => 'Opening DeepOne sign-in';
+  String get engineAccountOpenDeepSeekNext => 'Opening Deep⊙ne sign-in';
 
   @override
   String get engineAccountFinishInBrowser => 'Finish sign-in in your browser';
 
   @override
-  String get engineAccountReturnToDsh => 'Return to DeepOne after signing in';
+  String get engineAccountReturnToDsh => 'Return to Deep⊙ne after signing in';
 
   @override
   String get engineAccountFinishingSignIn => 'Finishing sign-in';
@@ -4963,7 +4963,7 @@ class L10nEn extends L10n {
   String get engineAccountUsageFact => 'Usage is charged to your account balance';
 
   @override
-  String get engineAccountBrowserFact => 'Sign in with your browser. DeepOne never sees your password';
+  String get engineAccountBrowserFact => 'Sign in with your browser. Deep⊙ne never sees your password';
 
   @override
   String get engineAccountCredentialsFact => 'Sign-in credentials stay on this phone';
@@ -5053,7 +5053,7 @@ class L10nEn extends L10n {
   String get engineGeneralMissing => 'This host has no general settings';
 
   @override
-  String get engineSettingsVersionRequired => 'Requires DeepOne 0.2.1 or later';
+  String get engineSettingsVersionRequired => 'Requires Deep⊙ne 0.2.1 or later';
 
   @override
   String get engineGeneralData => 'Data';
@@ -5158,16 +5158,16 @@ class L10nEn extends L10n {
   String get engineSearchSendOriginalQuestion => 'Include your original question in searches';
 
   @override
-  String get engineChatLogUpload => 'Upload chat logs to DeepOne';
+  String get engineChatLogUpload => 'Upload chat logs to Deep⊙ne';
 
   @override
   String get engineTranslationProvider => 'Translation service';
 
   @override
-  String get engineTranslationAccountPaid => 'DeepOne account (paid)';
+  String get engineTranslationAccountPaid => 'Deep⊙ne account (paid)';
 
   @override
-  String get engineTranslationApiPaid => 'DeepOne API (paid)';
+  String get engineTranslationApiPaid => 'Deep⊙ne API (paid)';
 
   @override
   String get engineTranslationTargetLanguage => 'Target language';
@@ -6025,7 +6025,7 @@ class L10nEn extends L10n {
   String get featuresCordisUnavailable => 'Cordis isn’t available here';
 
   @override
-  String get featuresCordisRemoteUnavailable => 'Unavailable over DeepOne Remote';
+  String get featuresCordisRemoteUnavailable => 'Unavailable over Deep⊙ne Remote';
 
   @override
   String get featuresCordisReadFailed => 'Couldn’t load plugins';
@@ -6181,7 +6181,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get featuresJobOutputSubject => 'DeepOne job output';
+  String get featuresJobOutputSubject => 'Deep⊙ne job output';
 
   @override
   String get featuresJobOutputReadFailed => 'Couldn’t read output';
@@ -6982,7 +6982,7 @@ class L10nEn extends L10n {
   String get featuresExportUnavailable => 'Can’t export over this connection';
 
   @override
-  String get featuresExportRemoteHint => 'Logs aren’t available over DeepOne Remote. Export them on your computer.';
+  String get featuresExportRemoteHint => 'Logs aren’t available over Deep⊙ne Remote. Export them on your computer.';
 
   @override
   String get featuresExportShareHint => 'Attach to feedback or send to yourself';
@@ -7341,7 +7341,7 @@ class L10nEn extends L10n {
 
   @override
   String get harmonyNotificationSettingsFailed =>
-      'Couldn’t open system settings. Turn on notifications in Settings → Notifications & status bar → DeepOne.';
+      'Couldn’t open system settings. Turn on notifications in Settings → Notifications & status bar → Deep⊙ne.';
 
   @override
   String get harmonySearchUnavailable => 'This isn\'t available in this version';
@@ -7361,7 +7361,7 @@ class L10nEn extends L10n {
 
   @override
   String get harmonyCredentialsClearBody =>
-      'Retrying won\'t fix this—you\'ll need to clear and start fresh.\n\nRemoves saved API keys, DeepOne Remote and forum sign-ins, and SSH passwords/keys (you\'ll need to re-enter them). Existing shared links stay up, but this phone can\'t delete them anymore. Chats and hosts stay. Can\'t be undone.';
+      'Retrying won\'t fix this—you\'ll need to clear and start fresh.\n\nRemoves saved API keys, Deep⊙ne Remote and forum sign-ins, and SSH passwords/keys (you\'ll need to re-enter them). Existing shared links stay up, but this phone can\'t delete them anymore. Chats and hosts stay. Can\'t be undone.';
 
   @override
   String get harmonyCredentialsClearAction => 'Clear keys';
@@ -7485,7 +7485,7 @@ class L10nEn extends L10n {
   String get harmonyLiveBlockedTitle => 'The system isn\'t allowing progress notifications';
 
   @override
-  String get harmonyLiveBlockedText => 'Turn on notifications for DeepOne in system settings';
+  String get harmonyLiveBlockedText => 'Turn on notifications for Deep⊙ne in system settings';
 
   @override
   String get harmonyAlertsOffTitle => 'Alert notifications are off';
@@ -7604,7 +7604,7 @@ class L10nEn extends L10n {
 
   @override
   String harmonySafeRepairPrompt(String what) {
-    return 'My DeepOne has a problem in normal mode ($what). It\'s in Safe mode now, on the default configuration that comes with the app, and my own configuration is untouched. Find the cause, and tell me what you\'d change before changing it.';
+    return 'My Deep⊙ne has a problem in normal mode ($what). It\'s in Safe mode now, on the default configuration that comes with the app, and my own configuration is untouched. Find the cause, and tell me what you\'d change before changing it.';
   }
 
   @override
@@ -7762,7 +7762,7 @@ class L10nEn extends L10n {
 
   @override
   String get hubSettingsStorageDenied =>
-      'Storage access wasn’t granted. Allow “All files access” for DeepOne in system settings, then try again.';
+      'Storage access wasn’t granted. Allow “All files access” for Deep⊙ne in system settings, then try again.';
 
   @override
   String get hubSettingsRestartRequired => 'Takes effect after restarting the engine';
@@ -7840,7 +7840,7 @@ class L10nEn extends L10n {
   String get hubSettingsLicenses => 'Open-source licenses';
 
   @override
-  String get hubSettingsAccount => 'DeepOne account';
+  String get hubSettingsAccount => 'Deep⊙ne account';
 
   @override
   String get hubSettingsSigningIn => 'Signing in…';
@@ -7855,7 +7855,7 @@ class L10nEn extends L10n {
   String get hubSettingsApiKeyHint => 'Add an API key to start chatting';
 
   @override
-  String get hubSettingsSignInAccount => 'Sign in to DeepOne';
+  String get hubSettingsSignInAccount => 'Sign in to Deep⊙ne';
 
   @override
   String get hubSettingsOrApiKey => 'Or add an API key';
@@ -7879,7 +7879,7 @@ class L10nEn extends L10n {
   String get hubPluginInstalledVersion => 'Installed version';
 
   @override
-  String get hubPluginRequiresDsh => 'Requires DeepOne';
+  String get hubPluginRequiresDsh => 'Requires Deep⊙ne';
 
   @override
   String get hubPluginPackageName => 'Package name';
@@ -7915,7 +7915,7 @@ class L10nEn extends L10n {
   String get hubPluginRetryInstall => 'Retry install';
 
   @override
-  String get hubPluginOfficial => 'Official DeepOne';
+  String get hubPluginOfficial => 'Official Deep⊙ne';
 
   @override
   String get hubPluginNotLoaded => 'Couldn’t load';
@@ -8033,7 +8033,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get hubSettingsApiKey => 'DeepOne API key';
+  String get hubSettingsApiKey => 'Deep⊙ne API key';
 
   @override
   String hubPluginBrowserFailed(String address) {
@@ -8131,7 +8131,7 @@ class L10nEn extends L10n {
   String get hubTableTintNoneHint => 'Grid lines only, the lightest';
 
   @override
-  String get hubAbout => 'About DeepOne';
+  String get hubAbout => 'About Deep⊙ne';
 
   @override
   String get hubAboutUpstream => 'Built on dsh-Go v1.6.1 · AGPL-3.0';
@@ -8205,7 +8205,7 @@ class L10nEn extends L10n {
   String get iosSaveToFiles => 'Save to Files';
 
   @override
-  String get iosFilesFolderHint => 'DeepOne folder in the Files app';
+  String get iosFilesFolderHint => 'Deep⊙ne folder in the Files app';
 
   @override
   String get iosSavingToFiles => 'Saving to Files…';
@@ -8218,7 +8218,7 @@ class L10nEn extends L10n {
 
   @override
   String get iosNotificationSettingsFailed =>
-      'Couldn’t open system settings. Turn on notifications in Settings → DeepOne → Notifications.';
+      'Couldn’t open system settings. Turn on notifications in Settings → Deep⊙ne → Notifications.';
 
   @override
   String get iosVoiceSystemHint => 'Use the system’s speech recognition';
@@ -8228,11 +8228,11 @@ class L10nEn extends L10n {
 
   @override
   String get iosPluginsPermissionLocalThirdParty =>
-      'Runs with DeepOne\'s permissions: can read/write files, run commands, and read API keys outside the sandbox.\n\nThird-party; not reviewed by DeepOne.';
+      'Runs with Deep⊙ne\'s permissions: can read/write files, run commands, and read API keys outside the sandbox.\n\nThird-party; not reviewed by Deep⊙ne.';
 
   @override
   String get iosPluginsPermissionLocalTrusted =>
-      'Runs with DeepOne\'s permissions: can read/write files, run commands, and read API keys outside the sandbox.\n\nOnly install plugins you trust.';
+      'Runs with Deep⊙ne\'s permissions: can read/write files, run commands, and read API keys outside the sandbox.\n\nOnly install plugins you trust.';
 
   @override
   String get iosIconChanged => 'Icon changed';
@@ -8481,11 +8481,11 @@ class L10nEn extends L10n {
 
   @override
   String get iosSpeechCallEndNoRecognizer =>
-      'No speech recognizer available: sign in to DeepOne, add an API key, or set up another cloud recognizer.\n\nLocal voice model downloads aren’t available on iOS yet.';
+      'No speech recognizer available: sign in to Deep⊙ne, add an API key, or set up another cloud recognizer.\n\nLocal voice model downloads aren’t available on iOS yet.';
 
   @override
   String get iosSpeechCallEndNoRecognizerSignedIn =>
-      'This connection can’t use your signed-in account for call audio (e.g., via DeepOne Remote).\n\nAdd a DeepOne API key or another cloud recognizer (local voice models aren’t available on iOS yet).';
+      'This connection can’t use your signed-in account for call audio (e.g., via Deep⊙ne Remote).\n\nAdd a Deep⊙ne API key or another cloud recognizer (local voice models aren’t available on iOS yet).';
 
   @override
   String get iosPhoneLinkErrorPairingRejected =>
@@ -8618,7 +8618,7 @@ class L10nEn extends L10n {
   String get lanReceiveReceivedTitle => 'Received';
 
   @override
-  String get lanReceivePageTitle => 'Upload to DeepOne';
+  String get lanReceivePageTitle => 'Upload to Deep⊙ne';
 
   @override
   String get lanReceivePageHint => 'Choose files to upload, or paste text into the current chat';
@@ -8820,7 +8820,7 @@ class L10nEn extends L10n {
 
   @override
   String get iconShortcutNote =>
-      'Android doesn’t let an app use any picture as its icon, so this adds a separate shortcut that opens DeepOne. Some home screens put a small badge on its corner.';
+      'Android doesn’t let an app use any picture as its icon, so this adds a separate shortcut that opens Deep⊙ne. Some home screens put a small badge on its corner.';
 
   @override
   String get iconShortcutAdded => 'Added to your home screen';
@@ -8829,7 +8829,7 @@ class L10nEn extends L10n {
   String get iconShortcutConfirm => 'Confirm in the dialog that appears';
 
   @override
-  String get iconShortcutNoDialog => 'No dialog? Allow DeepOne to create home screen shortcuts in system settings.';
+  String get iconShortcutNoDialog => 'No dialog? Allow Deep⊙ne to create home screen shortcuts in system settings.';
 
   @override
   String get iconShortcutSettings => 'Settings';
@@ -9039,16 +9039,16 @@ class L10nEn extends L10n {
   String get liveChipFailed => 'Failed';
 
   @override
-  String get livePublicRunning => 'DeepOne is working';
+  String get livePublicRunning => 'Deep⊙ne is working';
 
   @override
-  String get livePublicWaiting => 'DeepOne is waiting for you';
+  String get livePublicWaiting => 'Deep⊙ne is waiting for you';
 
   @override
-  String get livePublicDone => 'DeepOne is done';
+  String get livePublicDone => 'Deep⊙ne is done';
 
   @override
-  String get livePublicFailed => 'DeepOne ran into an error';
+  String get livePublicFailed => 'Deep⊙ne ran into an error';
 
   @override
   String get liveSettingsTitle => 'Live activity';
@@ -9058,7 +9058,7 @@ class L10nEn extends L10n {
 
   @override
   String get liveSettingsSubtitle =>
-      'Show progress in the status bar, lock screen, or island while DeepOne works, waits on you, or controls the phone';
+      'Show progress in the status bar, lock screen, or island while Deep⊙ne works, waits on you, or controls the phone';
 
   @override
   String get liveSettingsFooter =>
@@ -9072,7 +9072,7 @@ class L10nEn extends L10n {
 
   @override
   String get liveBlockedText =>
-      'Enable Live Activities for DeepOne in system settings (called “Live Alerts” on some phones).';
+      'Enable Live Activities for Deep⊙ne in system settings (called “Live Alerts” on some phones).';
 
   @override
   String get liveStop => 'Stop';
@@ -9091,7 +9091,7 @@ class L10nEn extends L10n {
   String get liveIosUnsupported => 'Needs iOS 16.2 or later';
 
   @override
-  String get liveIosBlockedText => 'Turn on Live Activities in Settings → DeepOne';
+  String get liveIosBlockedText => 'Turn on Live Activities in Settings → Deep⊙ne';
 
   @override
   String get localeTitle => 'Language';
@@ -9106,7 +9106,7 @@ class L10nEn extends L10n {
   String get localeEn => 'English';
 
   @override
-  String get localEnvChooseTitle => 'Where should DeepOne run?';
+  String get localEnvChooseTitle => 'Where should Deep⊙ne run?';
 
   @override
   String get localEnvChooseMessage => 'You can change this later in Settings';
@@ -9127,10 +9127,10 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get localEnvRemoteDetail => 'Use DeepOne on your computer or server';
+  String get localEnvRemoteDetail => 'Use Deep⊙ne on your computer or server';
 
   @override
-  String get localEnvUnavailable => 'DeepOne can\'t run on this device yet';
+  String get localEnvUnavailable => 'Deep⊙ne can\'t run on this device yet';
 
   @override
   String get localEnvUnsupported => 'Not supported';
@@ -9142,7 +9142,7 @@ class L10nEn extends L10n {
   String get localEnvInstallTitle => 'Install on this phone';
 
   @override
-  String get localEnvInstallMessage => 'Run DeepOne right on this phone';
+  String get localEnvInstallMessage => 'Run Deep⊙ne right on this phone';
 
   @override
   String localEnvFactStorage(int storage) {
@@ -9183,7 +9183,7 @@ class L10nEn extends L10n {
   String get localEnvPhoneNeedsRuntime => 'Available after installing on this phone';
 
   @override
-  String get localEnvSignInNeedsRuntime => 'Needs DeepOne on this phone';
+  String get localEnvSignInNeedsRuntime => 'Needs Deep⊙ne on this phone';
 
   @override
   String get localEnvSignInInstallFirst => 'Install it to sign in';
@@ -9231,7 +9231,7 @@ class L10nEn extends L10n {
   String get marketInstallRefused => 'This engine can\'t install market plugins';
 
   @override
-  String get localEnvChooseUseTitle => 'How will you use DeepOne?';
+  String get localEnvChooseUseTitle => 'How will you use Deep⊙ne?';
 
   @override
   String get localEnvTavernTitle => 'Chat with characters';
@@ -9244,7 +9244,7 @@ class L10nEn extends L10n {
 
   @override
   String get marketDisclaimerBody =>
-      'Third-party plugins are submitted and maintained by their developers. Being listed or passing automated checks is not an official DeepOne endorsement or a guarantee of security, privacy, or compatibility. External links, promotions, and paid services within plugins are not official DeepOne services.\n\nPlugins may connect to the internet, load remote content, or read, change, and transmit data within the permissions they run with. Before installing or updating, check the developer, source, permissions, and privacy information. Do not share passwords, API keys, or other sensitive information with untrusted plugins, or sign in or pay through unfamiliar links.\n\nThird-party developers are responsible for their plugins and services as required by law. This disclaimer does not limit your legal rights or exclude any liability DeepOne has under applicable law. If something looks wrong, disable the plugin and report its name, version, and what happened through the project’s feedback channels. Do not include keys or unredacted logs.';
+      'Third-party plugins are submitted and maintained by their developers. Being listed or passing automated checks is not an official Deep⊙ne endorsement or a guarantee of security, privacy, or compatibility. External links, promotions, and paid services within plugins are not official Deep⊙ne services.\n\nPlugins may connect to the internet, load remote content, or read, change, and transmit data within the permissions they run with. Before installing or updating, check the developer, source, permissions, and privacy information. Do not share passwords, API keys, or other sensitive information with untrusted plugins, or sign in or pay through unfamiliar links.\n\nThird-party developers are responsible for their plugins and services as required by law. This disclaimer does not limit your legal rights or exclude any liability Deep⊙ne has under applicable law. If something looks wrong, disable the plugin and report its name, version, and what happened through the project’s feedback channels. Do not include keys or unredacted logs.';
 
   @override
   String get marketDisclaimerLeave => 'Not now';
@@ -9256,7 +9256,7 @@ class L10nEn extends L10n {
   String get marketSectionOfficial => 'Official';
 
   @override
-  String get marketSectionAdapted => 'Made for DeepOne';
+  String get marketSectionAdapted => 'Made for Deep⊙ne';
 
   @override
   String get marketSectionAll => 'All';
@@ -9274,7 +9274,7 @@ class L10nEn extends L10n {
   String get marketTierOfficial => 'Official';
 
   @override
-  String get marketTierAdapted => 'Made for DeepOne';
+  String get marketTierAdapted => 'Made for Deep⊙ne';
 
   @override
   String get marketRiskMedium => 'Medium risk';
@@ -9321,10 +9321,10 @@ class L10nEn extends L10n {
   String get marketFlagObfuscatedBody => 'Has large minified or obfuscated files; hard to tell what they do';
 
   @override
-  String get marketFlagNotAdapted => 'Not made for DeepOne';
+  String get marketFlagNotAdapted => 'Not made for Deep⊙ne';
 
   @override
-  String get marketFlagNotAdaptedBody => 'Declares no DeepOne native protocol, so it has no native screens in the app';
+  String get marketFlagNotAdaptedBody => 'Declares no Deep⊙ne native protocol, so it has no native screens in the app';
 
   @override
   String get marketFlagOtherBody => 'Another trait the automatic checks reported';
@@ -9360,11 +9360,11 @@ class L10nEn extends L10n {
   String get marketPinnedVersion => 'Pinned version';
 
   @override
-  String get marketRequiresApp => 'Requires DeepOne';
+  String get marketRequiresApp => 'Requires Deep⊙ne';
 
   @override
   String marketNeedsApp(String version) {
-    return 'Needs DeepOne $version or later';
+    return 'Needs Deep⊙ne $version or later';
   }
 
   @override
@@ -10002,7 +10002,7 @@ class L10nEn extends L10n {
   String get modeWork => 'Work';
 
   @override
-  String get modeWorkSubtitle => 'Get things done with DeepOne';
+  String get modeWorkSubtitle => 'Get things done with Deep⊙ne';
 
   @override
   String get modeCompanionShort => 'Companion';
@@ -10187,7 +10187,7 @@ class L10nEn extends L10n {
   String get phoneEngineLogs => 'Logs';
 
   @override
-  String get phoneEngineAutoStart => 'Start when DeepOne opens';
+  String get phoneEngineAutoStart => 'Start when Deep⊙ne opens';
 
   @override
   String get phoneEngineKeepAlive => 'Background running';
@@ -10284,7 +10284,7 @@ class L10nEn extends L10n {
   String get phoneEngineError => 'Something went wrong';
 
   @override
-  String get phoneEngineRuntimeCorrupt => 'The bundled runtime is damaged. Reinstall DeepOne.';
+  String get phoneEngineRuntimeCorrupt => 'The bundled runtime is damaged. Reinstall Deep⊙ne.';
 
   @override
   String get phoneEngineExited => 'The engine quit unexpectedly';
@@ -10293,16 +10293,16 @@ class L10nEn extends L10n {
   String get phoneEngineRuntimeMissing => 'The runtime isn’t installed yet';
 
   @override
-  String get phoneEngineSafeUnsupported => 'This runtime doesn’t support Safe mode. Update DeepOne.';
+  String get phoneEngineSafeUnsupported => 'This runtime doesn’t support Safe mode. Update Deep⊙ne.';
 
   @override
-  String get phoneEngineRuntimeIncomplete => 'The bundled runtime is incomplete. Reinstall DeepOne.';
+  String get phoneEngineRuntimeIncomplete => 'The bundled runtime is incomplete. Reinstall Deep⊙ne.';
 
   @override
   String get phoneLogEmpty => 'No logs yet';
 
   @override
-  String get phoneLogShareTitle => 'DeepOne engine logs';
+  String get phoneLogShareTitle => 'Deep⊙ne engine logs';
 
   @override
   String get phoneLogCopyAll => 'Copy all';
@@ -10392,7 +10392,7 @@ class L10nEn extends L10n {
   String get phoneActionLogEmpty => 'No actions yet';
 
   @override
-  String get phoneActionLogEmptyHint => 'Every step DeepOne takes on your phone appears here';
+  String get phoneActionLogEmptyHint => 'Every step Deep⊙ne takes on your phone appears here';
 
   @override
   String get phoneAppRuleDeny => 'Hands off';
@@ -10464,7 +10464,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneAlwaysAllowWarning =>
-      'Once on, DeepOne sends content to these apps without asking—and sent items can’t be undone.';
+      'Once on, Deep⊙ne sends content to these apps without asking—and sent items can’t be undone.';
 
   @override
   String get phoneAlwaysAllowConfirm => 'Turn on';
@@ -10500,7 +10500,7 @@ class L10nEn extends L10n {
   String get phoneDndEnabled => 'Non-disruptive mode is on';
 
   @override
-  String get phoneDndShizukuPermissionFailed => 'Not authorized. Allow DeepOne in Shizuku’s “Application management”.';
+  String get phoneDndShizukuPermissionFailed => 'Not authorized. Allow Deep⊙ne in Shizuku’s “Application management”.';
 
   @override
   String get phoneDndPairedConnect => 'Paired. Tap “Connect”.';
@@ -10609,7 +10609,7 @@ class L10nEn extends L10n {
       'Root connected. If it drops, select it here again—or enable “Keep root channel” under More settings for automatic re-requests.';
 
   @override
-  String get phoneDndRootConnectedKept => 'Root connected. If it drops, DeepOne requests it again automatically.';
+  String get phoneDndRootConnectedKept => 'Root connected. If it drops, Deep⊙ne requests it again automatically.';
 
   @override
   String get phoneDndRootRetry => 'Ask for root again';
@@ -10625,10 +10625,10 @@ class L10nEn extends L10n {
       'Open Shizuku on Wi-Fi and follow “Start via Wireless debugging”. This page refreshes when you return.';
 
   @override
-  String get phoneDndGrantShizukuHint => 'Shizuku is running. Allow DeepOne to use it next.';
+  String get phoneDndGrantShizukuHint => 'Shizuku is running. Allow Deep⊙ne to use it next.';
 
   @override
-  String get phoneDndGrantShizuku => 'Allow DeepOne';
+  String get phoneDndGrantShizuku => 'Allow Deep⊙ne';
 
   @override
   String get phoneDndShizukuAllSet => 'Shizuku is running and authorized. Connect the background screen next.';
@@ -10640,7 +10640,7 @@ class L10nEn extends L10n {
   String get phoneDndShizukuRunning => 'Shizuku running';
 
   @override
-  String get phoneDndShizukuGranted => 'DeepOne allowed';
+  String get phoneDndShizukuGranted => 'Deep⊙ne allowed';
 
   @override
   String get phoneDndShizukuCompatibility =>
@@ -10664,7 +10664,7 @@ class L10nEn extends L10n {
       'On Wi-Fi, turn on “Wireless debugging” in Developer options (usually under “System” or “Additional settings”).';
 
   @override
-  String get phoneDndStartPairingStep => 'Return here and tap “Start pairing”. DeepOne sends a notification.';
+  String get phoneDndStartPairingStep => 'Return here and tap “Start pairing”. Deep⊙ne sends a notification.';
 
   @override
   String get phoneDndGetPairingCodeStep =>
@@ -10672,7 +10672,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneDndEnterPairingCodeStep =>
-      'Enter the code in DeepOne’s notification, then tap “Connect” once paired.';
+      'Enter the code in Deep⊙ne’s notification, then tap “Connect” once paired.';
 
   @override
   String get phoneDndStartPairing => 'Start pairing';
@@ -10751,10 +10751,10 @@ class L10nEn extends L10n {
   String get phoneDisabled => 'Off';
 
   @override
-  String get phoneOpenAccessibilityFailed => 'Can’t open settings. Find DeepOne in Settings → Accessibility.';
+  String get phoneOpenAccessibilityFailed => 'Can’t open settings. Find Deep⊙ne in Settings → Accessibility.';
 
   @override
-  String get phoneOpenAppInfoFailed => 'Can’t open app info. Find DeepOne in Settings → Apps.';
+  String get phoneOpenAppInfoFailed => 'Can’t open app info. Find Deep⊙ne in Settings → Apps.';
 
   @override
   String get phoneStopFailed => 'Couldn’t stop. Tap “Stop” on the floating bar or notification.';
@@ -10871,7 +10871,7 @@ class L10nEn extends L10n {
   String get phoneControlReadScreen => 'Read current screen';
 
   @override
-  String get phoneControlReadScreenHint => 'See what DeepOne reads, without sending it to the model';
+  String get phoneControlReadScreenHint => 'See what Deep⊙ne reads, without sending it to the model';
 
   @override
   String get phoneControlEnableAccessibilityFirst => 'Turn on the accessibility service first';
@@ -10963,7 +10963,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneDisclosureIntro =>
-      'DeepOne reads your screen and taps for you to get tasks done. Here’s what to know first:';
+      'Deep⊙ne reads your screen and taps for you to get tasks done. Here’s what to know first:';
 
   @override
   String get phoneDisclosureRestartNote => 'The engine will restart, interrupting any reply in progress';
@@ -11000,13 +11000,13 @@ class L10nEn extends L10n {
 
   @override
   String get phoneRestrictedTryAccessibility =>
-      'First tap DeepOne in “Accessibility”, then tap “OK” on the “Restricted setting” alert so the option below appears.';
+      'First tap Deep⊙ne in “Accessibility”, then tap “OK” on the “Restricted setting” alert so the option below appears.';
 
   @override
   String get phoneRestrictedOpenInfoStep => 'Return here and tap “Open app info”.';
 
   @override
-  String get phoneRestrictedBackAccessibility => 'Return to “Accessibility” and turn on DeepOne.';
+  String get phoneRestrictedBackAccessibility => 'Return to “Accessibility” and turn on Deep⊙ne.';
 
   @override
   String get phoneRestrictedMenuStep =>
@@ -11014,18 +11014,18 @@ class L10nEn extends L10n {
 
   @override
   String get phoneRestrictedTryOverlay =>
-      'First tap DeepOne in floating window settings, then tap “OK” on the “Restricted setting” alert so the option below appears.';
+      'First tap Deep⊙ne in floating window settings, then tap “OK” on the “Restricted setting” alert so the option below appears.';
 
   @override
-  String get phoneRestrictedBackOverlay => 'Return to floating window settings and turn on DeepOne.';
+  String get phoneRestrictedBackOverlay => 'Return to floating window settings and turn on Deep⊙ne.';
 
   @override
   String get phoneRestrictedHuaweiOverlay =>
-      'HarmonyOS 4 and earlier usually skip this—just enable DeepOne in floating window settings.';
+      'HarmonyOS 4 and earlier usually skip this—just enable Deep⊙ne in floating window settings.';
 
   @override
   String get phoneRestrictedHuaweiAccessibility =>
-      'HarmonyOS 4 and earlier usually skip this—just enable DeepOne in “Accessibility”.';
+      'HarmonyOS 4 and earlier usually skip this—just enable Deep⊙ne in “Accessibility”.';
 
   @override
   String get phoneRestrictedVivoNote =>
@@ -11036,7 +11036,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneRestrictedOppoNote =>
-      'If ColorOS hides this option, reinstall the DeepOne APK over the existing app via the built-in Files app (no uninstall needed; data stays), then enable Accessibility.';
+      'If ColorOS hides this option, reinstall the Deep⊙ne APK over the existing app via the built-in Files app (no uninstall needed; data stays), then enable Accessibility.';
 
   @override
   String get phoneRestrictedHuaweiNote =>
@@ -11152,13 +11152,13 @@ class L10nEn extends L10n {
   String get phoneFailureNoSpaceHint => 'Free up some space and try again';
 
   @override
-  String get phoneFailureStartup => 'DeepOne couldn’t start';
+  String get phoneFailureStartup => 'Deep⊙ne couldn’t start';
 
   @override
-  String get phoneFailureCrashedEarly => 'DeepOne crashed soon after starting';
+  String get phoneFailureCrashedEarly => 'Deep⊙ne crashed soon after starting';
 
   @override
-  String get phoneFailureCrashedLate => 'DeepOne crashed while running';
+  String get phoneFailureCrashedLate => 'Deep⊙ne crashed while running';
 
   @override
   String get phoneFailureFatal => 'The engine reported a fatal error';
@@ -11221,7 +11221,7 @@ class L10nEn extends L10n {
       'Configuration updated, but the engine hasn’t stopped yet. Wait for it to stop, then start it again.';
 
   @override
-  String get phoneSafeRestoreIntro => 'DeepOne will restore the last working configuration:';
+  String get phoneSafeRestoreIntro => 'Deep⊙ne will restore the last working configuration:';
 
   @override
   String get phoneSafeRestoreSettings => '• Restore settings to that version (save current settings as a backup)';
@@ -11353,7 +11353,7 @@ class L10nEn extends L10n {
 
   @override
   String phoneAppRulesLoosenTitle(String app) {
-    return 'Let DeepOne operate “$app”?';
+    return 'Let Deep⊙ne operate “$app”?';
   }
 
   @override
@@ -11429,7 +11429,7 @@ class L10nEn extends L10n {
 
   @override
   String phoneControlRemoteHint(String host) {
-    return 'DeepOne on “$host” can’t control this phone. Switch to “This phone” to use it.';
+    return 'Deep⊙ne on “$host” can’t control this phone. Switch to “This phone” to use it.';
   }
 
   @override
@@ -11454,7 +11454,7 @@ class L10nEn extends L10n {
 
   @override
   String phoneSafeRestoreAt(String when) {
-    return 'DeepOne will restore the working configuration from $when:';
+    return 'Deep⊙ne will restore the working configuration from $when:';
   }
 
   @override
@@ -11500,7 +11500,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneAppRulesLoosenBody =>
-      'Banking and payment apps may detect automation and restrict or freeze accounts. By default, DeepOne never enters passwords or pays.';
+      'Banking and payment apps may detect automation and restrict or freeze accounts. By default, Deep⊙ne never enters passwords or pays.';
 
   @override
   String get phoneAppRulesSkipStepsBody =>
@@ -11548,7 +11548,7 @@ class L10nEn extends L10n {
   String get phoneControlEnabledPending => 'On · Takes effect when the engine starts';
 
   @override
-  String get phoneReturnAfterDone => 'Back to DeepOne when done';
+  String get phoneReturnAfterDone => 'Back to Deep⊙ne when done';
 
   @override
   String get phoneReturnAfterDoneHint => 'Closes the bar, opens the chat';
@@ -11569,7 +11569,7 @@ class L10nEn extends L10n {
   String get phoneEdgeGlow => 'Screen edge glow';
 
   @override
-  String get phoneEdgeGlowHint => 'Light round the screen while DeepOne works';
+  String get phoneEdgeGlowHint => 'Light round the screen while Deep⊙ne works';
 
   @override
   String get phoneSystemIsland => 'Show in the system island';
@@ -12140,15 +12140,15 @@ class L10nEn extends L10n {
 
   @override
   String get phoneBackgroundGuideBody =>
-      'When your approval is needed, a DeepOne card pops up; otherwise it sends a notification or switches back to the app.\n\nAllow phone-control notifications and pop-up alerts in system settings.';
+      'When your approval is needed, a Deep⊙ne card pops up; otherwise it sends a notification or switches back to the app.\n\nAllow phone-control notifications and pop-up alerts in system settings.';
 
   @override
   String get phoneBackgroundOemHint =>
-      'In DeepOne\'s system permissions, allow “Display pop-up windows in the background” (if available; names vary by phone) so the app can return automatically.';
+      'In Deep⊙ne\'s system permissions, allow “Display pop-up windows in the background” (if available; names vary by phone) so the app can return automatically.';
 
   @override
   String get phoneBackgroundReturnHint =>
-      'If the app doesn\'t return when done, tap “Task complete · View result”. If notifications or background pop-ups are blocked, switch back to DeepOne manually.';
+      'If the app doesn\'t return when done, tap “Task complete · View result”. If notifications or background pop-ups are blocked, switch back to Deep⊙ne manually.';
 
   @override
   String get phoneBackgroundGotIt => 'Got it';
@@ -12160,7 +12160,7 @@ class L10nEn extends L10n {
   String get phoneBackgroundNotificationBlocked => 'Allow pop-up alerts for phone-control notifications';
 
   @override
-  String get phonePrivilegedUpgrade => 'This version doesn\'t support that privileged channel. Update DeepOne.';
+  String get phonePrivilegedUpgrade => 'This version doesn\'t support that privileged channel. Update Deep⊙ne.';
 
   @override
   String get phonePrivilegedSui => 'Sui';
@@ -12194,11 +12194,11 @@ class L10nEn extends L10n {
   String get phonePrivilegedSuggested => 'Suggested';
 
   @override
-  String get phonePrivilegedRootRiskTitle => 'Give DeepOne root access?';
+  String get phonePrivilegedRootRiskTitle => 'Give Deep⊙ne root access?';
 
   @override
   String get phonePrivilegedRootRiskBody =>
-      'Magisk, KernelSU, or APatch will prompt you. Once allowed, DeepOne runs its background service as root.\n\nIt auto-renews after a disconnect or restart only if “Keep root channel” is on.';
+      'Magisk, KernelSU, or APatch will prompt you. Once allowed, Deep⊙ne runs its background service as root.\n\nIt auto-renews after a disconnect or restart only if “Keep root channel” is on.';
 
   @override
   String phoneKeepTitle(String mode) {
@@ -12214,15 +12214,15 @@ class L10nEn extends L10n {
 
   @override
   String get phoneKeepRootDescription =>
-      'After a drop, an app restart or a reboot, DeepOne asks your root manager again by itself. The manager still decides.';
+      'After a drop, an app restart or a reboot, Deep⊙ne asks your root manager again by itself. The manager still decides.';
 
   @override
   String get phoneKeepSharedDescription =>
-      'After a drop, an app restart or a reboot, DeepOne reconnects with the permission it already has. It never asks for permission.';
+      'After a drop, an app restart or a reboot, Deep⊙ne reconnects with the permission it already has. It never asks for permission.';
 
   @override
   String get phoneKeepAdbDescription =>
-      'After a drop, an app restart or a reboot, DeepOne reconnects over Wi‑Fi with the existing pairing. With the permission from “Restore accessibility automatically”, it also tries once to turn on wireless debugging.';
+      'After a drop, an app restart or a reboot, Deep⊙ne reconnects over Wi‑Fi with the existing pairing. With the permission from “Restore accessibility automatically”, it also tries once to turn on wireless debugging.';
 
   @override
   String get phoneKeepRestoring => 'Reconnecting';
@@ -12249,7 +12249,7 @@ class L10nEn extends L10n {
   String get phoneSkillsTitle => 'Phone skills';
 
   @override
-  String get phoneSkillsSummaryNone => 'Things DeepOne gets done become skills here';
+  String get phoneSkillsSummaryNone => 'Things Deep⊙ne gets done become skills here';
 
   @override
   String phoneSkillsSummary(int count) {
@@ -12269,10 +12269,10 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get phoneSkillsLearn => 'Learn from what DeepOne does';
+  String get phoneSkillsLearn => 'Learn from what Deep⊙ne does';
 
   @override
-  String get phoneSkillsLearnHint => 'Tasks that work out become drafts; DeepOne uses one only after you accept it';
+  String get phoneSkillsLearnHint => 'Tasks that work out become drafts; Deep⊙ne uses one only after you accept it';
 
   @override
   String get phoneSkillsLearnOffHint => 'While off, no new drafts; accepted skills still work';
@@ -12290,14 +12290,14 @@ class L10nEn extends L10n {
 
   @override
   String get phoneSkillsEmpty =>
-      'No skills yet. When phone control gets something done, DeepOne drafts a skill for you to accept.';
+      'No skills yet. When phone control gets something done, Deep⊙ne drafts a skill for you to accept.';
 
   @override
   String get phoneSkillsDraftsEmpty => 'Nothing to review';
 
   @override
   String get phoneSkillsFootnote =>
-      'A skill is a how-to note for DeepOne: next time it does the same kind of thing, it reads the note first. The more it\'s used, the better DeepOne gets.';
+      'A skill is a how-to note for Deep⊙ne: next time it does the same kind of thing, it reads the note first. The more it\'s used, the better Deep⊙ne gets.';
 
   @override
   String phoneSkillStateActive(int uses) {
@@ -12326,11 +12326,11 @@ class L10nEn extends L10n {
   String get phoneSkillUse => 'Use this skill';
 
   @override
-  String get phoneSkillLearnedTitle => 'DeepOne learned a new way to do this';
+  String get phoneSkillLearnedTitle => 'Deep⊙ne learned a new way to do this';
 
   @override
   String phoneSkillUpdateTitle(String name) {
-    return 'DeepOne wants to improve “$name”';
+    return 'Deep⊙ne wants to improve “$name”';
   }
 
   @override
@@ -12360,7 +12360,7 @@ class L10nEn extends L10n {
   String get phoneSkillLegacyTitle => 'Saved earlier';
 
   @override
-  String get phoneSkillLegacyHint => 'Templates from the old version. DeepOne doesn\'t use them; you can delete them';
+  String get phoneSkillLegacyHint => 'Templates from the old version. Deep⊙ne doesn\'t use them; you can delete them';
 
   @override
   String get phoneSkillDelete => 'Delete skill';
@@ -12371,7 +12371,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get phoneSkillDeleteBody => 'DeepOne will stop using it.';
+  String get phoneSkillDeleteBody => 'Deep⊙ne will stop using it.';
 
   @override
   String get phoneSkillRestore => 'Restore previous version';
@@ -12411,7 +12411,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneSkillEditHint =>
-      'Write specific names, numbers and text as <placeholder>; DeepOne fills them in from each request.';
+      'Write specific names, numbers and text as <placeholder>; Deep⊙ne fills them in from each request.';
 
   @override
   String get phoneSkillRecent => 'Recent runs';
@@ -12705,7 +12705,7 @@ class L10nEn extends L10n {
   String get phoneSkillScriptGone => 'This skill no longer has a replay script.';
 
   @override
-  String get phoneModeTitle => 'How DeepOne confirms';
+  String get phoneModeTitle => 'How Deep⊙ne confirms';
 
   @override
   String get phoneModeMessage => 'You can change this in Settings anytime';
@@ -12727,7 +12727,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneModeAutoNote =>
-      'System settings and permission pages, passwords and verification codes, and DeepOne itself stay with you. Banking and payment apps are off limits by default; you can change that in Settings.';
+      'System settings and permission pages, passwords and verification codes, and Deep⊙ne itself stay with you. Banking and payment apps are off limits by default; you can change that in Settings.';
 
   @override
   String get phoneModeAutoUnlockNote =>
@@ -12746,7 +12746,7 @@ class L10nEn extends L10n {
   String get phoneYoursSecrets => 'Passwords and verification codes';
 
   @override
-  String get phoneYoursOwnApp => 'DeepOne itself';
+  String get phoneYoursOwnApp => 'Deep⊙ne itself';
 
   @override
   String get phoneYoursDenyList => 'Apps set to Hands off in App rules, banking and payment by default';
@@ -12770,10 +12770,10 @@ class L10nEn extends L10n {
   String get phoneUnlockSecretsHint => 'Fill in passwords, verification and payment codes';
 
   @override
-  String get phoneUnlockOwnApp => 'DeepOne itself';
+  String get phoneUnlockOwnApp => 'Deep⊙ne itself';
 
   @override
-  String get phoneUnlockOwnAppHint => 'Tap and type inside DeepOne';
+  String get phoneUnlockOwnAppHint => 'Tap and type inside Deep⊙ne';
 
   @override
   String get phoneUnlockBusy => 'Can’t turn on while a task is running';
@@ -12806,7 +12806,7 @@ class L10nEn extends L10n {
   String get phoneUnlockConfirmSecretsTitle => 'Let AI fill in passwords and codes?';
 
   @override
-  String get phoneUnlockConfirmOwnAppTitle => 'Let AI operate DeepOne itself?';
+  String get phoneUnlockConfirmOwnAppTitle => 'Let AI operate Deep⊙ne itself?';
 
   @override
   String get phoneUnlockCanTitle => 'Once on, AI can';
@@ -12852,10 +12852,10 @@ class L10nEn extends L10n {
   String get phoneUnlockSecretsRisk2 => 'It could complete a payment or transfer you didn’t intend';
 
   @override
-  String get phoneUnlockOwnAppCan1 => 'Tap and type inside DeepOne, including changing settings';
+  String get phoneUnlockOwnAppCan1 => 'Tap and type inside Deep⊙ne, including changing settings';
 
   @override
-  String get phoneUnlockOwnAppCan2 => 'Read conversations and settings on DeepOne’s screens';
+  String get phoneUnlockOwnAppCan2 => 'Read conversations and settings on Deep⊙ne’s screens';
 
   @override
   String get phoneUnlockOwnAppRisk1 =>
@@ -12872,7 +12872,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneUnlockDisclaimer3 =>
-      'Any resulting loss to your accounts, money, data or device is yours to bear. DeepOne and its developers accept no liability.';
+      'Any resulting loss to your accounts, money, data or device is yours to bear. Deep⊙ne and its developers accept no liability.';
 
   @override
   String get phoneUnlockDisclaimer4 => 'Turn it on only when you need it, and off when you’re done.';
@@ -13336,7 +13336,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get pluginsImportLocalInvalid => 'Choose a .tgz DeepOne plugin built with npm pack.';
+  String get pluginsImportLocalInvalid => 'Choose a .tgz Deep⊙ne plugin built with npm pack.';
 
   @override
   String get pluginsImportLocalTooLarge => 'Package too large: max 32 MB compressed, 128 MB unpacked.';
@@ -13378,7 +13378,7 @@ class L10nEn extends L10n {
   String get pluginsFileWriteFailed => 'Couldn’t write the file';
 
   @override
-  String get pluginsProfileTitle => 'DeepOne settings';
+  String get pluginsProfileTitle => 'Deep⊙ne settings';
 
   @override
   String get pluginsGistTokenInvalid => 'GitHub token is invalid or lacks Gist permission';
@@ -13413,7 +13413,7 @@ class L10nEn extends L10n {
   String get pluginsReadingPlugins => 'Reading plugins…';
 
   @override
-  String get pluginsDshOfficial => 'DeepOne official';
+  String get pluginsDshOfficial => 'Deep⊙ne official';
 
   @override
   String get pluginsOfficialToggleOnly =>
@@ -13426,7 +13426,7 @@ class L10nEn extends L10n {
   String get pluginsNoThirdParty => 'No third-party plugins yet';
 
   @override
-  String get pluginsPluginsDescription => 'Add tools, memory, and models to DeepOne';
+  String get pluginsPluginsDescription => 'Add tools, memory, and models to Deep⊙ne';
 
   @override
   String get pluginsBrowseMarket => 'Browse plugins';
@@ -13484,7 +13484,7 @@ class L10nEn extends L10n {
 
   @override
   String pluginsInstalledRemoteRestart(String name, String host) {
-    return 'Installed “$name”. Restart DeepOne on $host to apply.';
+    return 'Installed “$name”. Restart Deep⊙ne on $host to apply.';
   }
 
   @override
@@ -13519,7 +13519,7 @@ class L10nEn extends L10n {
 
   @override
   String pluginsBuildScriptWarning(String host) {
-    return 'Scripts run with DeepOne’s permissions on $host and can read/write files or access the network.\n\nAllow only if you trust this plugin.';
+    return 'Scripts run with Deep⊙ne’s permissions on $host and can read/write files or access the network.\n\nAllow only if you trust this plugin.';
   }
 
   @override
@@ -13564,7 +13564,7 @@ class L10nEn extends L10n {
   String get pluginsThatComputer => 'That computer';
 
   @override
-  String get pluginsCommandAfterInstall => 'After installing, restart DeepOne on that computer, then refresh here';
+  String get pluginsCommandAfterInstall => 'After installing, restart Deep⊙ne on that computer, then refresh here';
 
   @override
   String get pluginsError => 'Error';
@@ -13653,14 +13653,14 @@ class L10nEn extends L10n {
   String get pluginsMissingFiles => 'Plugin files are missing. Reinstall to fix.';
 
   @override
-  String get pluginsNotDshPlugin => 'Not a DeepOne plugin, can’t load';
+  String get pluginsNotDshPlugin => 'Not a Deep⊙ne plugin, can’t load';
 
   @override
-  String get pluginsIncompatible => 'Incompatible with this DeepOne version, not loaded';
+  String get pluginsIncompatible => 'Incompatible with this Deep⊙ne version, not loaded';
 
   @override
   String pluginsRequiresDshVersion(String requiredVersion, String currentVersion) {
-    return 'Requires DeepOne $requiredVersion, currently $currentVersion, not loaded';
+    return 'Requires Deep⊙ne $requiredVersion, currently $currentVersion, not loaded';
   }
 
   @override
@@ -13945,7 +13945,7 @@ class L10nEn extends L10n {
 
   @override
   String get pluginsNotificationSettingsFailed =>
-      'Couldn’t open system settings. Enable notifications in Settings › Apps › DeepOne › Notifications.';
+      'Couldn’t open system settings. Enable notifications in Settings › Apps › Deep⊙ne › Notifications.';
 
   @override
   String get pluginsSystemNotificationsOff => 'System notifications are off';
@@ -14138,7 +14138,7 @@ class L10nEn extends L10n {
 
   @override
   String pluginsRemoteRestartToApply(String host) {
-    return 'Restart DeepOne on $host to apply';
+    return 'Restart Deep⊙ne on $host to apply';
   }
 
   @override
@@ -14213,7 +14213,7 @@ class L10nEn extends L10n {
   String get pluginsShareOpenFailed => 'Couldn’t open this share code';
 
   @override
-  String get pluginsPluginShareTitle => 'DeepOne plugin';
+  String get pluginsPluginShareTitle => 'Deep⊙ne plugin';
 
   @override
   String get pluginsShareSheetOpenFailed => 'Couldn’t open sharing';
@@ -14265,7 +14265,7 @@ class L10nEn extends L10n {
 
   @override
   String pluginsUninstalledRestartRemote(String title, String host) {
-    return 'Uninstalled “$title”. Restart DeepOne on $host to finish removing it.';
+    return 'Uninstalled “$title”. Restart Deep⊙ne on $host to finish removing it.';
   }
 
   @override
@@ -14279,7 +14279,7 @@ class L10nEn extends L10n {
 
   @override
   String pluginsEnabledRestartRemote(String host) {
-    return 'Enabled. Restart DeepOne on $host to apply.';
+    return 'Enabled. Restart Deep⊙ne on $host to apply.';
   }
 
   @override
@@ -14287,29 +14287,29 @@ class L10nEn extends L10n {
 
   @override
   String pluginsDisabledRestartRemote(String host) {
-    return 'Disabled. Restart DeepOne on $host to apply.';
+    return 'Disabled. Restart Deep⊙ne on $host to apply.';
   }
 
   @override
   String pluginsRelayCommandInstruction(String host) {
-    return 'Over DeepOne Remote relay, plugins can only be toggled. Run this in a terminal on $host:';
+    return 'Over Deep⊙ne Remote relay, plugins can only be toggled. Run this in a terminal on $host:';
   }
 
   @override
   String get pluginsPermissionLocalThirdParty =>
-      'Runs with DeepOne’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys and granted phone storage.\nThird-party plugin — not reviewed by DeepOne.';
+      'Runs with Deep⊙ne’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys and granted phone storage.\nThird-party plugin — not reviewed by Deep⊙ne.';
 
   @override
   String get pluginsPermissionLocalTrusted =>
-      'Runs with DeepOne’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys and granted phone storage.\nOnly install plugins you trust.';
+      'Runs with Deep⊙ne’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys and granted phone storage.\nOnly install plugins you trust.';
 
   @override
   String get pluginsPermissionRemoteThirdParty =>
-      'Runs with DeepOne’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys.\nThird-party plugin — not reviewed by DeepOne.';
+      'Runs with Deep⊙ne’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys.\nThird-party plugin — not reviewed by Deep⊙ne.';
 
   @override
   String get pluginsPermissionRemoteTrusted =>
-      'Runs with DeepOne’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys.\nOnly install plugins you trust.';
+      'Runs with Deep⊙ne’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys.\nOnly install plugins you trust.';
 
   @override
   String pluginsSelectedQrCount(int count) {
@@ -14490,7 +14490,7 @@ class L10nEn extends L10n {
 
   @override
   String plugslotsIssueNeedsApp(String version) {
-    return 'Needs DeepOne $version or later';
+    return 'Needs Deep⊙ne $version or later';
   }
 
   @override
@@ -14650,7 +14650,7 @@ class L10nEn extends L10n {
   String get plugslotsPickerFailed => 'Could not share the files with this plugin. Try again';
 
   @override
-  String get plugslotsWebPlacesTitle => 'In DeepOne Web';
+  String get plugslotsWebPlacesTitle => 'In Deep⊙ne Web';
 
   @override
   String get plugslotsPlaceBesideComposer => 'Beside the composer';
@@ -15046,17 +15046,17 @@ class L10nEn extends L10n {
 
   @override
   String get remoteManagedHelp =>
-      'Starts or reuses app-managed DeepOne. Never auto-replaces a live instance that can’t be reused.';
+      'Starts or reuses app-managed Deep⊙ne. Never auto-replaces a live instance that can’t be reused.';
 
   @override
   String get remoteAttachOnlyHelp =>
-      'Forwards to a fixed port on remote 127.0.0.1 only—never starts, stops, or restarts DeepOne.';
+      'Forwards to a fixed port on remote 127.0.0.1 only—never starts, stops, or restarts Deep⊙ne.';
 
   @override
-  String get remoteDshPort => 'Remote DeepOne port';
+  String get remoteDshPort => 'Remote Deep⊙ne port';
 
   @override
-  String get remoteDshToken => 'DeepOne launch token';
+  String get remoteDshToken => 'Deep⊙ne launch token';
 
   @override
   String get remoteDshTokenHelp =>
@@ -15064,7 +15064,7 @@ class L10nEn extends L10n {
 
   @override
   String get remoteAttachWorkingDirectoryHelp =>
-      'Existing instances aren’t probed for a home folder. Enter a remote absolute path, or leave blank for DeepOne’s default.';
+      'Existing instances aren’t probed for a home folder. Enter a remote absolute path, or leave blank for Deep⊙ne’s default.';
 
   @override
   String get remoteSshCompression => 'SSH compression';
@@ -15074,21 +15074,21 @@ class L10nEn extends L10n {
       'On by default. Enables compression after auth, falling back to uncompressed if unsupported.';
 
   @override
-  String get remoteRestartManaged => 'Restart managed DeepOne';
+  String get remoteRestartManaged => 'Restart managed Deep⊙ne';
 
   @override
   String get remoteRestartManagedWarning =>
-      'Stops and restarts the remote DeepOne tracked by the app, which may interrupt other clients and active chats.\n\nMake sure no one else is using it first. Regular connection tests never do this.';
+      'Stops and restarts the remote Deep⊙ne tracked by the app, which may interrupt other clients and active chats.\n\nMake sure no one else is using it first. Regular connection tests never do this.';
 
   @override
   String get remoteErrSharedInstance =>
-      'Managed DeepOne is running on the host, but its start command differs or its launch log is missing.\n\nIt wasn’t auto-restarted to protect shared use. Check settings, switch to “Attach only”, or choose “Restart managed DeepOne” in Edit host.';
+      'Managed Deep⊙ne is running on the host, but its start command differs or its launch log is missing.\n\nIt wasn’t auto-restarted to protect shared use. Check settings, switch to “Attach only”, or choose “Restart managed Deep⊙ne” in Edit host.';
 
   @override
-  String get remoteErrAttachSettings => 'Enter a valid remote DeepOne port and launch token';
+  String get remoteErrAttachSettings => 'Enter a valid remote Deep⊙ne port and launch token';
 
   @override
-  String get remoteDshAttached => 'Connected to existing DeepOne';
+  String get remoteDshAttached => 'Connected to existing Deep⊙ne';
 
   @override
   String get remoteConnectionSettings => 'Connection settings';
@@ -15106,7 +15106,7 @@ class L10nEn extends L10n {
   String get remoteStepVerifyHostKey => 'Verify host fingerprint';
 
   @override
-  String get remoteStepStartDsh => 'Start DeepOne';
+  String get remoteStepStartDsh => 'Start Deep⊙ne';
 
   @override
   String get remoteStepTunnel => 'Create tunnel';
@@ -15142,11 +15142,11 @@ class L10nEn extends L10n {
 
   @override
   String remoteErrHostRemoved(String name) {
-    return '$name is no longer in your DeepOne Remote account';
+    return '$name is no longer in your Deep⊙ne Remote account';
   }
 
   @override
-  String get remoteErrRelaySignInExpired => 'DeepOne Remote sign-in expired';
+  String get remoteErrRelaySignInExpired => 'Deep⊙ne Remote sign-in expired';
 
   @override
   String get remoteErrIdentityKeyChanged => 'Host identity key has changed';
@@ -15161,13 +15161,13 @@ class L10nEn extends L10n {
   String get remoteErrHostRejected => 'Host declined the connection';
 
   @override
-  String get remoteErrHostNotOwned => 'Host isn’t in your DeepOne Remote account';
+  String get remoteErrHostNotOwned => 'Host isn’t in your Deep⊙ne Remote account';
 
   @override
-  String get remoteErrUpdateNeeded => 'Version mismatch. Update DeepOne and the host’s remote plugin';
+  String get remoteErrUpdateNeeded => 'Version mismatch. Update Deep⊙ne and the host’s remote plugin';
 
   @override
-  String get remoteErrVersionIncompatible => 'Update DeepOne or the remote plugin on the host';
+  String get remoteErrVersionIncompatible => 'Update Deep⊙ne or the remote plugin on the host';
 
   @override
   String get remoteErrSignInTimeout => 'Sign-in timed out';
@@ -15204,11 +15204,11 @@ class L10nEn extends L10n {
 
   @override
   String remoteBootstrapReusePort(int port) {
-    return 'Using running DeepOne (port $port)';
+    return 'Using running Deep⊙ne (port $port)';
   }
 
   @override
-  String get remoteBootstrapStarting => 'Starting remote DeepOne…';
+  String get remoteBootstrapStarting => 'Starting remote Deep⊙ne…';
 
   @override
   String remoteErrCommandNotFound(String command) {
@@ -15223,13 +15223,13 @@ class L10nEn extends L10n {
   String get remoteStartCommandExample => 'Example start command: ~/.nvm/versions/node/v22.0.0/bin/dsh web';
 
   @override
-  String get remoteErrDshStartTimeout => 'Remote DeepOne took too long to start';
+  String get remoteErrDshStartTimeout => 'Remote Deep⊙ne took too long to start';
 
   @override
-  String get remoteErrDshExited => 'Remote DeepOne exited right after starting';
+  String get remoteErrDshExited => 'Remote Deep⊙ne exited right after starting';
 
   @override
-  String get remoteErrDshStart => 'Couldn’t start remote DeepOne';
+  String get remoteErrDshStart => 'Couldn’t start remote Deep⊙ne';
 
   @override
   String remoteExitCode(int code) {
@@ -15249,32 +15249,32 @@ class L10nEn extends L10n {
   String get remoteHostTrustCancelled => 'Host trust cancelled';
 
   @override
-  String get remoteCheckingDsh => 'Checking remote DeepOne…';
+  String get remoteCheckingDsh => 'Checking remote Deep⊙ne…';
 
   @override
-  String get remoteErrDshPort => 'Can’t reach the remote DeepOne port';
+  String get remoteErrDshPort => 'Can’t reach the remote Deep⊙ne port';
 
   @override
-  String get remoteDshReused => 'Using DeepOne already running on the host';
+  String get remoteDshReused => 'Using Deep⊙ne already running on the host';
 
   @override
-  String get remoteDshStarted => 'Started DeepOne on the host';
+  String get remoteDshStarted => 'Started Deep⊙ne on the host';
 
   @override
   String get remoteErrDshTokenRejected =>
-      'Remote DeepOne rejected the token and wasn’t auto-restarted. Check the token, or manually restart the managed instance in Edit host.';
+      'Remote Deep⊙ne rejected the token and wasn’t auto-restarted. Check the token, or manually restart the managed instance in Edit host.';
 
   @override
-  String get remoteErrDshSignIn => 'Couldn’t sign in to remote DeepOne';
+  String get remoteErrDshSignIn => 'Couldn’t sign in to remote Deep⊙ne';
 
   @override
-  String get remoteErrDshTunnel => 'Couldn’t connect to DeepOne through the tunnel';
+  String get remoteErrDshTunnel => 'Couldn’t connect to Deep⊙ne through the tunnel';
 
   @override
-  String get remoteErrDshSignInExpired => 'Remote DeepOne sign-in expired';
+  String get remoteErrDshSignInExpired => 'Remote Deep⊙ne sign-in expired';
 
   @override
-  String get remoteErrDshStopped => 'Remote DeepOne stopped running';
+  String get remoteErrDshStopped => 'Remote Deep⊙ne stopped running';
 
   @override
   String get remoteErrSshDisconnected => 'SSH disconnected';
@@ -15844,7 +15844,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get remoteHostKeyChangeWarning => 'DeepOne will refuse to connect if the fingerprint changes.';
+  String get remoteHostKeyChangeWarning => 'Deep⊙ne will refuse to connect if the fingerprint changes.';
 
   @override
   String get remoteHostKeyTrustAgain => 'Trust again';
@@ -15861,7 +15861,7 @@ class L10nEn extends L10n {
   String get remoteSwitchHost => 'Switch host';
 
   @override
-  String get remoteThisPhoneDsh => 'DeepOne on this phone';
+  String get remoteThisPhoneDsh => 'Deep⊙ne on this phone';
 
   @override
   String get remoteRemoteLabel => 'Remote';
@@ -15873,7 +15873,7 @@ class L10nEn extends L10n {
 
   @override
   String get remoteRelaySwitchWarning =>
-      'DeepOne Remote connects to one host at a time. Switching disconnects the previous host.';
+      'Deep⊙ne Remote connects to one host at a time. Switching disconnects the previous host.';
 
   @override
   String get remoteConnectComputer => 'Connect a computer or server';
@@ -15882,7 +15882,7 @@ class L10nEn extends L10n {
   String get remoteManageHosts => 'Manage remote hosts';
 
   @override
-  String get remoteConnectionMethods => 'Via SSH or DeepOne Remote';
+  String get remoteConnectionMethods => 'Via SSH or Deep⊙ne Remote';
 
   @override
   String get remoteRelayLoginRequired => 'Enter the server address, email and password';
@@ -15916,13 +15916,13 @@ class L10nEn extends L10n {
   String get remoteConsole => 'Remote console';
 
   @override
-  String get remoteHostsIntro => 'Keep using DeepOne from your computer or server on your phone';
+  String get remoteHostsIntro => 'Keep using Deep⊙ne from your computer or server on your phone';
 
   @override
   String get remoteSshHosts => 'SSH hosts';
 
   @override
-  String get remoteSshRequirements => 'Host needs SSH enabled and DeepOne installed';
+  String get remoteSshRequirements => 'Host needs SSH enabled and Deep⊙ne installed';
 
   @override
   String get remoteAddSshHost => 'Add SSH host';
@@ -15991,7 +15991,7 @@ class L10nEn extends L10n {
 
   @override
   String remoteHostOfflineHint(String name) {
-    return '“$name” is offline. Start DeepOne on that computer and try again.';
+    return '“$name” is offline. Start Deep⊙ne on that computer and try again.';
   }
 
   @override
@@ -16007,17 +16007,17 @@ class L10nEn extends L10n {
   String get remoteNoHosts => 'No hosts yet';
 
   @override
-  String get remoteRelaySetupHelp => 'Install the remote plugin in the host’s DeepOne and sign in';
+  String get remoteRelaySetupHelp => 'Install the remote plugin in the host’s Deep⊙ne and sign in';
 
   @override
-  String get remoteRelaySignOutTitle => 'Sign out of DeepOne Remote?';
+  String get remoteRelaySignOutTitle => 'Sign out of Deep⊙ne Remote?';
 
   @override
   String get remoteRelaySignOutBody =>
-      'Removes this phone from your account. DeepOne and chats on your hosts stay intact, and you can sign in again anytime.';
+      'Removes this phone from your account. Deep⊙ne and chats on your hosts stay intact, and you can sign in again anytime.';
 
   @override
-  String get remoteRelaySignInTitle => 'Sign in to DeepOne Remote';
+  String get remoteRelaySignInTitle => 'Sign in to Deep⊙ne Remote';
 
   @override
   String get remoteRelaySignInHelp => 'No network setup. End-to-end encrypted connection.';
@@ -16071,7 +16071,7 @@ class L10nEn extends L10n {
 
   @override
   String get remoteDeleteHostBody =>
-      'Deletes this host’s settings, saved password, and private key from this phone. DeepOne and chats on the host stay intact.';
+      'Deletes this host’s settings, saved password, and private key from this phone. Deep⊙ne and chats on the host stay intact.';
 
   @override
   String remoteErrReadKey(String error) {
@@ -16088,7 +16088,7 @@ class L10nEn extends L10n {
   String get remoteEditHost => 'Edit host';
 
   @override
-  String get remoteSshHostIntro => 'Connect to DeepOne on your computer or server';
+  String get remoteSshHostIntro => 'Connect to Deep⊙ne on your computer or server';
 
   @override
   String get remoteHostBasicInfo => 'Basic information';
@@ -16168,7 +16168,7 @@ class L10nEn extends L10n {
   String get remoteTestConnection => 'Test';
 
   @override
-  String get remoteHostedUpdateRequired => 'Update DeepOne to open this link';
+  String get remoteHostedUpdateRequired => 'Update Deep⊙ne to open this link';
 
   @override
   String get remoteHostedCannotOpen => 'Can’t open this link';
@@ -16520,12 +16520,12 @@ class L10nEn extends L10n {
 
   @override
   String remoteHostKeyVerifyCommand(String command) {
-    return 'Run $command on the host to verify this fingerprint. DeepOne will block connections if it ever changes.';
+    return 'Run $command on the host to verify this fingerprint. Deep⊙ne will block connections if it ever changes.';
   }
 
   @override
   String remoteSshInstallCommand(String command) {
-    return 'DeepOne not installed? Run $command on the host.';
+    return 'Deep⊙ne not installed? Run $command on the host.';
   }
 
   @override
@@ -16680,7 +16680,7 @@ class L10nEn extends L10n {
 
   @override
   String get remotePairEntryHint =>
-      'Scan the QR code in your computer’s Remote plugin. No Remote account needed (sign in to DeepOne first).';
+      'Scan the QR code in your computer’s Remote plugin. No Remote account needed (sign in to Deep⊙ne first).';
 
   @override
   String get remotePairAddComputer => 'Add a computer by scanning';
@@ -16689,14 +16689,14 @@ class L10nEn extends L10n {
   String get remotePairTitle => 'Pair a computer';
 
   @override
-  String get remotePairSubtitle => 'No Remote account needed; your DeepOne password and tokens are never sent.';
+  String get remotePairSubtitle => 'No Remote account needed; your Deep⊙ne password and tokens are never sent.';
 
   @override
-  String get remotePairNeedsDeepSeek => 'Sign in to DeepOne first';
+  String get remotePairNeedsDeepSeek => 'Sign in to Deep⊙ne first';
 
   @override
   String get remotePairNeedsDeepSeekBody =>
-      'Sign in to DeepOne first.\n\nPairing only sends your account ID to label this phone—never your password, cookie, or token.';
+      'Sign in to Deep⊙ne first.\n\nPairing only sends your account ID to label this phone—never your password, cookie, or token.';
 
   @override
   String get remotePairScanHint => 'Scan the pairing QR code in your computer’s Remote plugin';
@@ -16802,7 +16802,7 @@ class L10nEn extends L10n {
   String get remotePairScanAgain => 'Scan again';
 
   @override
-  String get remotePairErrInvalidCode => 'That isn’t a DeepOne pairing code';
+  String get remotePairErrInvalidCode => 'That isn’t a Deep⊙ne pairing code';
 
   @override
   String get remotePairErrOtherServer => 'This code is from another Remote server';
@@ -16875,13 +16875,13 @@ class L10nEn extends L10n {
   String get stateRemoteUploadTooLarge => 'The file exceeds the remote upload protocol\'s size limit';
 
   @override
-  String get remoteWebTitle => 'DeepOne Web';
+  String get remoteWebTitle => 'Deep⊙ne Web';
 
   @override
-  String get remoteWebOpening => 'Opening DeepOne Web…';
+  String get remoteWebOpening => 'Opening Deep⊙ne Web…';
 
   @override
-  String get remoteWebFailed => 'Couldn’t open DeepOne Web';
+  String get remoteWebFailed => 'Couldn’t open Deep⊙ne Web';
 
   @override
   String get remoteWebRefresh => 'Refresh home page';
@@ -16894,7 +16894,7 @@ class L10nEn extends L10n {
 
   @override
   String get remoteWebHostNotReady =>
-      'The Host web page is not ready. Start DeepOne Web and update the Remote plugin to 0.6.6 or later.';
+      'The Host web page is not ready. Start Deep⊙ne Web and update the Remote plugin to 0.6.6 or later.';
 
   @override
   String get remoteWebReconnect => 'Disconnected. Reconnect to the Host before reopening.';
@@ -16949,7 +16949,7 @@ class L10nEn extends L10n {
 
   @override
   String get riskPetOverlayBody =>
-      'Allow “Display over other apps” for DeepOne in settings so your pet can appear over other apps.';
+      'Allow “Display over other apps” for Deep⊙ne in settings so your pet can appear over other apps.';
 
   @override
   String get riskPetOverlayAction => 'Open settings';
@@ -16965,19 +16965,19 @@ class L10nEn extends L10n {
 
   @override
   String askAiAboutApp(String question) {
-    return 'About the DeepOne app: $question';
+    return 'About the Deep⊙ne app: $question';
   }
 
   @override
   String askAiWithGuide(String question) {
-    return 'About the DeepOne app: $question\nPlease answer from the attached guide.';
+    return 'About the Deep⊙ne app: $question\nPlease answer from the attached guide.';
   }
 
   @override
-  String get askAiNoGuide => 'This host doesn’t have the DeepOne guide, so answers may be off';
+  String get askAiNoGuide => 'This host doesn’t have the Deep⊙ne guide, so answers may be off';
 
   @override
-  String get askAiQuestionOverview => 'What can DeepOne do, and where should I start?';
+  String get askAiQuestionOverview => 'What can Deep⊙ne do, and where should I start?';
 
   @override
   String get askAiQuestionPhoneControl => 'How does phone control work, and what are the risks?';
@@ -17101,7 +17101,7 @@ class L10nEn extends L10n {
   String get searchKwDnd => 'dnd,shizuku,sui,root,adb,background';
 
   @override
-  String get searchKwEngine => 'engine,runtime,start,stop,restart,DeepOne';
+  String get searchKwEngine => 'engine,runtime,start,stop,restart,Deep⊙ne';
 
   @override
   String get searchKwBackground => 'keep alive,background activity,battery optimization,autostart,killed';
@@ -17144,7 +17144,7 @@ class L10nEn extends L10n {
   String get searchKwAccount => 'account,balance,top up,sign in,sign out,api key,usage,DeepSeek';
 
   @override
-  String get searchKwRemote => 'remote,ssh,computer,server,DeepOne Remote,connect';
+  String get searchKwRemote => 'remote,ssh,computer,server,Deep⊙ne Remote,connect';
 
   @override
   String get searchKwPermission => 'permissions,approval,don\'t ask,read only,full access,auto-run commands';
@@ -17607,7 +17607,7 @@ class L10nEn extends L10n {
   String get setupNotifyWhenDone => 'We’ll notify you when it’s done';
 
   @override
-  String get setupAwaitSignIn => 'DeepOne sign-in opens when it’s ready';
+  String get setupAwaitSignIn => 'Deep⊙ne sign-in opens when it’s ready';
 
   @override
   String get shellApiKeyPrefixWarning => 'DeepSeek keys usually start with sk-. Check it was copied right.';
@@ -17655,16 +17655,16 @@ class L10nEn extends L10n {
   String get shellGetApiKey => 'Get API key';
 
   @override
-  String get shellConnectDeepSeek => 'Connect DeepOne';
+  String get shellConnectDeepSeek => 'Connect Deep⊙ne';
 
   @override
-  String get shellConnectDeepSeekMessage => 'Sign in to DeepOne to start. No API key needed.';
+  String get shellConnectDeepSeekMessage => 'Sign in to Deep⊙ne to start. No API key needed.';
 
   @override
   String get shellAccountSignInUnsupported => 'This engine doesn’t support account sign-in';
 
   @override
-  String get shellSignInDeepSeek => 'Sign in with DeepOne';
+  String get shellSignInDeepSeek => 'Sign in with Deep⊙ne';
 
   @override
   String get shellUseApiKey => 'Use API key';
@@ -17755,7 +17755,7 @@ class L10nEn extends L10n {
 
   @override
   String get shellUsageTermsBody =>
-      'DeepOne is an unofficial open-source app built on DeepSeek Harness (AGPL-3.0). Models, remote hosts, and plugins use their own terms.';
+      'Deep⊙ne is an unofficial open-source app built on DeepSeek Harness (AGPL-3.0). Models, remote hosts, and plugins use their own terms.';
 
   @override
   String get shellUsageDisclaimerTitle => 'Risks and disclaimer';
@@ -18176,7 +18176,7 @@ class L10nEn extends L10n {
   String get shellSeatIsland => 'Embedded Web';
 
   @override
-  String get shellSeatWeb => 'Open in DeepOne Web';
+  String get shellSeatWeb => 'Open in Deep⊙ne Web';
 
   @override
   String get shellPlugins => 'Plugins';
@@ -18388,7 +18388,7 @@ class L10nEn extends L10n {
   String get shellConfigSlotName => 'Invalid slot name format';
 
   @override
-  String get shellConfigUnknownSlot => 'This slot isn’t in DeepOne yet, kept for later';
+  String get shellConfigUnknownSlot => 'This slot isn’t in Deep⊙ne yet, kept for later';
 
   @override
   String get shellConfigUnseatableSlot => 'Plugins aren’t supported here';
@@ -18479,7 +18479,7 @@ class L10nEn extends L10n {
 
   @override
   String shellSkillInstallPrompt(String skill) {
-    return 'Install the DeepOne interface skill $skill on this host:';
+    return 'Install the Deep⊙ne interface skill $skill on this host:';
   }
 
   @override
@@ -18667,7 +18667,7 @@ class L10nEn extends L10n {
       'Startup token received, but the local service port isn\'t ready. Check the logs.';
 
   @override
-  String get stateDiagnosticsSubject => 'DeepOne diagnostics bundle';
+  String get stateDiagnosticsSubject => 'Deep⊙ne diagnostics bundle';
 
   @override
   String get stateStoragePermission => 'No storage permission to save to Downloads';
@@ -18808,13 +18808,13 @@ class L10nEn extends L10n {
   String get stateBackgroundFinish => 'Let chats finish in the background';
 
   @override
-  String get stateDeepSeekAccount => 'DeepOne account';
+  String get stateDeepSeekAccount => 'Deep⊙ne account';
 
   @override
-  String get stateAccountUnreachable => 'Can’t reach DeepOne';
+  String get stateAccountUnreachable => 'Can’t reach Deep⊙ne';
 
   @override
-  String get stateAccountUnavailable => 'DeepOne sign-in is unavailable';
+  String get stateAccountUnavailable => 'Deep⊙ne sign-in is unavailable';
 
   @override
   String get stateSignInIncomplete => 'Sign-in didn’t finish';
@@ -18898,7 +18898,7 @@ class L10nEn extends L10n {
   String get stateIconInk => 'Ink';
 
   @override
-  String get stateAppDisclaimer => 'DeepOne is not affiliated with DeepSeek';
+  String get stateAppDisclaimer => 'Deep⊙ne is not affiliated with DeepSeek';
 
   @override
   String get stateWallpaper => 'Wallpaper';
@@ -18949,7 +18949,7 @@ class L10nEn extends L10n {
   String get statePrivateKeyTooLarge => 'File is too large to be a private key';
 
   @override
-  String get stateBotTeamBusy => 'Another DeepOne is using this team';
+  String get stateBotTeamBusy => 'Another Deep⊙ne is using this team';
 
   @override
   String get stateBotOperationFailed => 'Couldn’t finish. Try again.';
@@ -19237,7 +19237,7 @@ class L10nEn extends L10n {
   String get stateInventoryConditional => 'Conditional';
 
   @override
-  String get stateBundleBuiltIn => 'Built into DeepOne';
+  String get stateBundleBuiltIn => 'Built into Deep⊙ne';
 
   @override
   String get stateBundleHeadless => 'Headless';
@@ -19309,7 +19309,7 @@ class L10nEn extends L10n {
   String get stateRegistryMirror => 'npmmirror mirror';
 
   @override
-  String get statePluginIncompatible => 'This plugin doesn’t support the current DeepOne version.';
+  String get statePluginIncompatible => 'This plugin doesn’t support the current Deep⊙ne version.';
 
   @override
   String get statePluginInstallCancelled => 'Installation cancelled';
@@ -19318,7 +19318,7 @@ class L10nEn extends L10n {
   String get statePluginNoChanges => 'Nothing was changed';
 
   @override
-  String get statePluginIncompatibleTitle => 'Incompatible with this DeepOne';
+  String get statePluginIncompatibleTitle => 'Incompatible with this Deep⊙ne';
 
   @override
   String get statePluginNetworkFailed => 'Can’t connect';
@@ -19387,7 +19387,7 @@ class L10nEn extends L10n {
   String get statePluginUninstallFirst => 'Uninstall before switching versions';
 
   @override
-  String get statePluginInvalid => 'Not a DeepOne plugin';
+  String get statePluginInvalid => 'Not a Deep⊙ne plugin';
 
   @override
   String get statePluginNoEntry => 'This package has no plugin entry. Installation rolled back.';
@@ -19862,12 +19862,12 @@ class L10nEn extends L10n {
 
   @override
   String statePluginRuntimeIncompatible(String version) {
-    return 'This plugin doesn’t support the current DeepOne version ($version).';
+    return 'This plugin doesn’t support the current Deep⊙ne version ($version).';
   }
 
   @override
   String statePluginRequiredVersion(String wanted, String current) {
-    return 'This plugin requires DeepOne $wanted. Current version: $current.';
+    return 'This plugin requires Deep⊙ne $wanted. Current version: $current.';
   }
 
   @override
@@ -19918,7 +19918,7 @@ class L10nEn extends L10n {
 
   @override
   String stateSafeRepairPrompt(String what) {
-    return 'My DeepOne has a problem in normal mode ($what). Follow the Safe mode instructions to find the cause. Fix the web configuration using reversible changes, verify startup with dsh-app-plugins trial, then tell me what changed.';
+    return 'My Deep⊙ne has a problem in normal mode ($what). Follow the Safe mode instructions to find the cause. Fix the web configuration using reversible changes, verify startup with dsh-app-plugins trial, then tell me what changed.';
   }
 
   @override
@@ -19995,7 +19995,7 @@ class L10nEn extends L10n {
   String get systemActionsWaitingEngine => 'On, waiting for the local engine';
 
   @override
-  String get systemActionsOffScreen => 'On, works once you\'re back in DeepOne';
+  String get systemActionsOffScreen => 'On, works once you\'re back in Deep⊙ne';
 
   @override
   String get systemActionsConnecting => 'Connecting';
@@ -20016,11 +20016,11 @@ class L10nEn extends L10n {
   String get systemActionsRemoteHint => 'System actions only work in the local engine\'s chats';
 
   @override
-  String get systemActionsOnScreenTitle => 'Only works with DeepOne on screen';
+  String get systemActionsOnScreenTitle => 'Only works with Deep⊙ne on screen';
 
   @override
   String get systemActionsOnScreenBody =>
-      'The system blocks background apps from running these. After opening another app, the AI pauses until you return to DeepOne.';
+      'The system blocks background apps from running these. After opening another app, the AI pauses until you return to Deep⊙ne.';
 
   @override
   String get systemActionsCanTitle => 'What it can do';
@@ -20127,7 +20127,7 @@ class L10nEn extends L10n {
 
   @override
   String get systemActionsDisclosureWhenBody =>
-      'Only when needed in chat while DeepOne is on screen. Asks each time by default, except in Full access chats.';
+      'Only when needed in chat while Deep⊙ne is on screen. Asks each time by default, except in Full access chats.';
 
   @override
   String get systemActionsDisclosureWhoTitle => 'Who gets what';
@@ -20153,7 +20153,7 @@ class L10nEn extends L10n {
 
   @override
   String get systemActionsHandoffNote =>
-      'Return to DeepOne and tap “Continue” when done. This only confirms you’re ready—the AI can’t see what happened in other apps.';
+      'Return to Deep⊙ne and tap “Continue” when done. This only confirms you’re ready—the AI can’t see what happened in other apps.';
 
   @override
   String get systemActionsHandoffFailed => 'That didn’t go through. Tap again if the prompt is still visible.';
@@ -20183,7 +20183,7 @@ class L10nEn extends L10n {
   String get systemActionsResultUnsupported => 'HarmonyOS doesn\'t support this action. Nothing ran.';
 
   @override
-  String get systemActionsResultOffScreen => 'DeepOne wasn\'t on screen. Nothing ran.';
+  String get systemActionsResultOffScreen => 'Deep⊙ne wasn\'t on screen. Nothing ran.';
 
   @override
   String get systemActionsResultUnavailable =>
@@ -20212,17 +20212,17 @@ class L10nEn extends L10n {
   String get usageStatsTitle => 'Send anonymous usage stats';
 
   @override
-  String get usageStatsSection => 'Improve DeepOne';
+  String get usageStatsSection => 'Improve Deep⊙ne';
 
   @override
   String get usageStatsFooter =>
-      'Covers only DeepOne feature counts, token usage, and device/version info—no chats, cards, files, or accounts. Does not control Google ML Kit SDK.';
+      'Covers only Deep⊙ne feature counts, token usage, and device/version info—no chats, cards, files, or accounts. Does not control Google ML Kit SDK.';
 
   @override
   String get usageNoticeBody => 'No chats or personal info.\nTurn off anytime.';
 
   @override
-  String get usageUpgradeNotice => 'New: anonymous usage stats to help improve DeepOne.\nNo chats or personal info.';
+  String get usageUpgradeNotice => 'New: anonymous usage stats to help improve Deep⊙ne.\nNo chats or personal info.';
 
   @override
   String get usageV4Welcome => 'Daily feature and token summaries. No chats. Turn off anytime.';
@@ -20943,7 +20943,7 @@ class L10nEn extends L10n {
   String get viewTipFolderNewChat => 'Long-press a folder in the sidebar to start a chat inside it';
 
   @override
-  String get viewTipSwitchHost => 'Tap the host name at the sidebar\'s foot to switch to DeepOne on your computer';
+  String get viewTipSwitchHost => 'Tap the host name at the sidebar\'s foot to switch to Deep⊙ne on your computer';
 
   @override
   String get viewTipPasteImage => 'Screenshots and stickers from your keyboard can go straight into the composer';
@@ -20970,7 +20970,7 @@ class L10nEn extends L10n {
   String get viewTipKeyboard => 'With a keyboard: Ctrl+Enter sends, Esc twice stops';
 
   @override
-  String get viewTipShareIn => 'Share text or images from another app to DeepOne to start a chat';
+  String get viewTipShareIn => 'Share text or images from another app to Deep⊙ne to start a chat';
 
   @override
   String get viewTipShareSelect => 'When sharing a chat, long-press and slide to pick several messages at once';
@@ -21208,7 +21208,7 @@ class L10nEn extends L10n {
 
   @override
   String viewContinueHeader(String value) {
-    return '> Shared DeepOne chat · $value\n';
+    return '> Shared Deep⊙ne chat · $value\n';
   }
 
   @override
@@ -21263,7 +21263,7 @@ class L10nEn extends L10n {
 
   @override
   String viewShareLinkText(String first, String second) {
-    return '“$first” · DeepOne chat\n$second';
+    return '“$first” · Deep⊙ne chat\n$second';
   }
 
   @override
@@ -21282,7 +21282,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get viewShareFileHint => 'Replay and continue in DeepOne';
+  String get viewShareFileHint => 'Replay and continue in Deep⊙ne';
 
   @override
   String get viewShareWebHint => 'Opens in any browser, even offline';
@@ -21410,10 +21410,10 @@ class L10nEn extends L10n {
   String get viewShareProjectQr => 'Project QR code';
 
   @override
-  String get viewShareBrandLine => 'DeepOne on your phone · Scan to get it';
+  String get viewShareBrandLine => 'Deep⊙ne on your phone · Scan to get it';
 
   @override
-  String get viewShareBrandLineNoQr => 'DeepOne on your phone';
+  String get viewShareBrandLineNoQr => 'Deep⊙ne on your phone';
 
   @override
   String viewShareSteps(int count) {
@@ -21456,7 +21456,7 @@ class L10nEn extends L10n {
 
   @override
   String viewSharePluginTitle(String value) {
-    return 'DeepOne plugin “$value”';
+    return 'Deep⊙ne plugin “$value”';
   }
 
   @override
@@ -22225,13 +22225,13 @@ class L10nEn extends L10n {
       'background,background image,chat background,custom background,backdrop,blur,photo,animated,gif,live wallpaper,video wallpaper,mp4,wallpaper sound';
 
   @override
-  String get webTitle => 'DeepOne Web';
+  String get webTitle => 'Deep⊙ne Web';
 
   @override
   String get webSshAppOnly => 'SSH tunnel links only open in the app';
 
   @override
-  String get webRelayUnavailable => 'DeepOne Web isn’t available through DeepOne Remote. Open it on that computer.';
+  String get webRelayUnavailable => 'Deep⊙ne Web isn’t available through Deep⊙ne Remote. Open it on that computer.';
 
   @override
   String get webSshHost => 'SSH host';
@@ -22255,10 +22255,10 @@ class L10nEn extends L10n {
   String get webEngineProblem => 'The engine ran into a problem';
 
   @override
-  String get webStartingSoon => 'DeepOne Web will be ready in a moment';
+  String get webStartingSoon => 'Deep⊙ne Web will be ready in a moment';
 
   @override
-  String get webStartToOpen => 'Start this phone’s engine to open DeepOne Web';
+  String get webStartToOpen => 'Start this phone’s engine to open Deep⊙ne Web';
 
   @override
   String get webRestart => 'Restart';
@@ -22282,16 +22282,16 @@ class L10nEn extends L10n {
   String get webSwitchHost => 'Switch host';
 
   @override
-  String get webAttachmentTooLarge => 'Attachment is too large for DeepOne Web';
+  String get webAttachmentTooLarge => 'Attachment is too large for Deep⊙ne Web';
 
   @override
   String get webTextCopied => 'Text copied. Paste it into the input box.';
 
   @override
-  String get webAttachmentFailed => 'Couldn’t add attachments to DeepOne Web';
+  String get webAttachmentFailed => 'Couldn’t add attachments to Deep⊙ne Web';
 
   @override
-  String get webHostUnavailable => 'DeepOne Web isn’t available on this host';
+  String get webHostUnavailable => 'Deep⊙ne Web isn’t available on this host';
 
   @override
   String get webChatGone => 'This chat is gone';
@@ -22321,10 +22321,10 @@ class L10nEn extends L10n {
   String get webCheckConnection => 'Check your network or engine status and try again';
 
   @override
-  String get webTargetSessionMissing => 'Couldn’t find this chat in DeepOne Web. You’re on the home page.';
+  String get webTargetSessionMissing => 'Couldn’t find this chat in Deep⊙ne Web. You’re on the home page.';
 
   @override
-  String get webTargetNotLoaded => 'DeepOne Web hasn’t finished loading';
+  String get webTargetNotLoaded => 'Deep⊙ne Web hasn’t finished loading';
 
   @override
   String get webTargetSettingsMissing => 'Couldn’t find these settings. You may need to sign in or enable the plugin.';
@@ -22333,20 +22333,20 @@ class L10nEn extends L10n {
   String get webTargetPluginMissing => 'Couldn’t find this plugin. It may be missing from this profile.';
 
   @override
-  String get webTargetSidebarFailed => 'Couldn’t open the sidebar. Open this chat in DeepOne Web and try again.';
+  String get webTargetSidebarFailed => 'Couldn’t open the sidebar. Open this chat in Deep⊙ne Web and try again.';
 
   @override
   String get webTargetCordisMissing => 'Couldn’t find the Cordis panel. The plugin may have been removed.';
 
   @override
-  String get webTargetNewChatFailed => 'Couldn’t start a chat. You’re on the DeepOne Web home page.';
+  String get webTargetNewChatFailed => 'Couldn’t start a chat. You’re on the Deep⊙ne Web home page.';
 
   @override
-  String get webTargetPageFailed => 'Couldn’t open this page. You’re on the DeepOne Web home page.';
+  String get webTargetPageFailed => 'Couldn’t open this page. You’re on the Deep⊙ne Web home page.';
 
   @override
   String webConnectHostFirst(String name) {
-    return 'Connect to “$name” to open DeepOne Web';
+    return 'Connect to “$name” to open Deep⊙ne Web';
   }
 
   @override
@@ -22436,7 +22436,7 @@ class L10nEn extends L10n {
 
   @override
   String workshopMinApp(String version) {
-    return 'Needs DeepOne $version or later.';
+    return 'Needs Deep⊙ne $version or later.';
   }
 
   @override

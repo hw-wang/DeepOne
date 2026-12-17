@@ -267,7 +267,7 @@
   "botsCommunity": "Community",
   "botsForum": "Forum",
   "botsForumSubtitle": "Ask, share, connect",
-  "botsProjectHome": "DeepOne project home",
+  "botsProjectHome": "Deep⊙ne project home",
   "botsOpenSource": "Open-source project",
   "botsPluginCatalogFailed": "Couldn’t open the plugin catalog",
   "botsTapRetry": "Tap to retry",
@@ -344,7 +344,7 @@
   "botsPetCodexWebp": "The WebP sheet was converted to PNG",
   "botsPetCodexCustomTracks": "Custom motion rows are not tied to any state",
   "botsPetCodexFps": "Frame rates were rounded to whole milliseconds",
-  "botsPetCodexOneShot": "Where a play-once motion returns to is decided by DeepOne",
+  "botsPetCodexOneShot": "Where a play-once motion returns to is decided by Deep⊙ne",
   "botsPetCodexMissingAuthor": "The pack names no author",
   "botsPetCodexMissingLicense": "The pack names no license",
   "botsPetCodexMissingSource": "The pack names no source",
@@ -450,7 +450,7 @@
     }
   },
   "botsMobileUnsupportedTitle": "DS Bot isn't on mobile yet",
-  "botsMobileApiRequired": "Use it in DeepOne Web for now",
-  "botsMobileApiMissing": "Not on mobile yet. Use it in DeepOne Web for now",
+  "botsMobileApiRequired": "Use it in Deep⊙ne Web for now",
+  "botsMobileApiMissing": "Not on mobile yet. Use it in Deep⊙ne Web for now",
   "botsCreationConnectionChanged": "The connection changed. Reopen this form to create on the current host."
 }

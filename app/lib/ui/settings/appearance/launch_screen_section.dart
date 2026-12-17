@@ -363,7 +363,7 @@ class _DefaultMini extends StatelessWidget {
         child: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            children: [Text(AppInfo.name, style: AppType.wordmark(size: 22, color: ink))],
+            children: [Text(AppInfo.wordmark, style: AppType.wordmark(size: 22, color: ink))],
           ),
         ),
       ),

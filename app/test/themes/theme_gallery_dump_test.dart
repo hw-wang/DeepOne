@@ -41,8 +41,7 @@ import '../support/test_fonts.dart';
 /// What gets drawn: an id for the file names and the pack (null = the app
 /// without a theme pack). Add a pack here to look at it.
 final galleryThemes = <(String id, ThemePack? pack)>[
-  ('default', null),
-  for (final pack in ThemePack.builtIns) (pack.id, pack),
+  (ThemePack.deepOne.id, ThemePack.deepOne),
 ];
 
 final _outDir = Platform.environment['DSH_THEME_GALLERY_OUT'];
@@ -78,7 +77,7 @@ ChatState _conversation() => ChatState(
 /// As the app's root builds it (lib/app.dart), with the test engine's fonts
 /// named as `testTheme` does for the plain theme.
 ThemeData _theme(ThemePack? pack, Brightness brightness) {
-  final accent = pack == null ? AppAccent.mist : AppAccent.fromThemePack(pack);
+  final accent = pack == null ? AppAccent.deepOne : AppAccent.fromThemePack(pack);
   final base = brightness == Brightness.dark
       ? buildDarkTheme(accent: accent, themePack: pack)
       : buildLightTheme(accent: accent, themePack: pack);

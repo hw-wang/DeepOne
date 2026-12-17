@@ -57,7 +57,7 @@ void _expectCards(bool visible) {
   }
   expect(find.byType(TipLine), findsOneWidget);
   expect(find.byType(NewChatOptions), findsOneWidget);
-  expect(find.text(appL10n.viewEmptySubtitle), findsOneWidget);
+  expect(find.text('想您所想，成您所成'), findsOneWidget);
 }
 
 Finder _switch() => find.descendant(of: find.widgetWithText(SettingsSwitchTile, '聊天建议'), matching: find.byType(Switch));

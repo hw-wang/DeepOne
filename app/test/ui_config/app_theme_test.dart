@@ -13,13 +13,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../shell/golden_harness.dart' show FakeSettings;
 import 'support.dart';
 
-class _NoWallpaper extends DynamicColorChannel {
-  const _NoWallpaper();
-
-  @override
-  Future<Color?> wallpaperAccent() async => null;
-}
-
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
@@ -30,8 +23,7 @@ void main() {
       overrides: [
         ...sourceOverrides(sources),
         settingsProvider.overrideWith(() => FakeSettings(const AppSettings(loaded: true))),
-        dynamicColorChannelProvider.overrideWithValue(const _NoWallpaper()),
-      ],
+              ],
     );
     addTearDown(container.dispose);
     await tester.pumpWidget(

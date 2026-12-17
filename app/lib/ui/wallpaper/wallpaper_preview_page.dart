@@ -187,7 +187,8 @@ class WallpaperSampleChat extends ConsumerWidget {
                   const SizedBox(width: 20),
                   Expanded(
                     child: Text(
-                      l10n.chatComposerHint,
+                      DshThemeStyle.of(context).localized(ThemePack.deepOne.components.composerHint) ??
+                          l10n.chatComposerHint,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodyLarge?.copyWith(color: colors.textTertiary),

@@ -1,9 +1,9 @@
 {
   "usageStatsTitle": "Send anonymous usage stats",
-  "usageStatsSection": "Improve DeepOne",
-  "usageStatsFooter": "Covers only DeepOne feature counts, token usage, and device/version info—no chats, cards, files, or accounts. Does not control Google ML Kit SDK.",
+  "usageStatsSection": "Improve Deep⊙ne",
+  "usageStatsFooter": "Covers only Deep⊙ne feature counts, token usage, and device/version info—no chats, cards, files, or accounts. Does not control Google ML Kit SDK.",
   "usageNoticeBody": "No chats or personal info.\nTurn off anytime.",
-  "usageUpgradeNotice": "New: anonymous usage stats to help improve DeepOne.\nNo chats or personal info.",
+  "usageUpgradeNotice": "New: anonymous usage stats to help improve Deep⊙ne.\nNo chats or personal info.",
   "usageV4Welcome": "Daily feature and token summaries. No chats. Turn off anytime.",
   "usageV4Notice": "Daily summaries of feature usage, token counts, and crashes. No chats.",
   "usageUpgradeLearn": "Learn more",

@@ -78,7 +78,7 @@ android {
     defaultConfig {
         applicationId = "io.deeppad.deepone"
         if (sideBuild) applicationIdSuffix = sideSuffix
-        manifestPlaceholders["appLabel"] = if (sideBuild) "DeepOne 测试" else "DeepOne"
+        manifestPlaceholders["appLabel"] = if (sideBuild) "Deep⊙ne 测试" else "Deep⊙ne"
         // java.nio.file (symlinks while unpacking the rootfs) needs API 26.
         minSdk = 26
         // Target 28 like Termux, so the API 29+ exec restriction on app-private

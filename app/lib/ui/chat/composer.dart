@@ -466,7 +466,7 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
                   : widget.waitHint ??
                         (widget.running && !waiting
                             ? l10n.chatGeneratingSteerHint
-                            : widget.placeholder ?? themeHint ?? l10n.chatComposerHint);
+                            : widget.placeholder ?? themeHint ?? themeStyle.localized(ThemePack.deepOne.components.composerHint)!);
           final leading = widget.leading;
           final accessory = widget.accessory;
 
