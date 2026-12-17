@@ -98,11 +98,9 @@ class _OneCardChartState extends State<OneCardChart> {
       mainAxisSize: MainAxisSize.min,
       children: [
         _rangeBar(palette),
-        const SizedBox(height: 4),
-        Text(
-          '若减仓，盘中价；若加仓，收盘价',
-          style: TextStyle(fontSize: OneCardText.fs2xs, color: palette.ink3, height: 1.4),
-        ),
+        const SizedBox(height: 6),
+        if (history != null && points.isNotEmpty)
+          _LegendRow(palette: palette, point: points[hover ?? points.length - 1], latest: hover == null),
         const SizedBox(height: 8),
         if (history == null)
           SizedBox(
@@ -164,8 +162,6 @@ class _OneCardChartState extends State<OneCardChart> {
                 style: TextStyle(fontSize: OneCardText.fs2xs, color: palette.ink4),
               ),
             ),
-          const SizedBox(height: 6),
-          _LegendRow(palette: palette, point: points[hover ?? points.length - 1], latest: hover == null),
         ],
       ],
     );
@@ -289,8 +285,8 @@ class _ChartPainter extends CustomPainter {
   static const double left = 28;
   static const double right = 84;
   static const double top = 10;
-  static const double bottom = 20;
-  static const double height = 168;
+  static const double bottom = 36;
+  static const double height = 176;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -470,6 +466,22 @@ class _ChartPainter extends CustomPainter {
       align: _TextAlign.right,
       centerY: false,
       fromBottom: true,
+    );
+
+    // 图表右下角说明文字（末端标签附近，位于 1.00 / 原标的 标签下方）。
+    _drawText(
+      canvas,
+      '⊙ne拟合：若减仓，盘中价；若加仓，收盘价',
+      w - 6,
+      bottomY + 5,
+      _chartTextStyle(
+        size: OneCardText.chartLabel,
+        color: palette.ink3,
+        fontFamily: fontFamily,
+        fontFamilyFallback: fontFamilyFallback,
+      ),
+      align: _TextAlign.right,
+      centerY: false,
     );
 
     // 按住/悬停：细竖线 + 两条线上的点。
