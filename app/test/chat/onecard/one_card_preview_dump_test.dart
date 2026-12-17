@@ -1,4 +1,4 @@
-// One Card 示意图导出（不是断言测试）：用 000729.SZ 燕京啤酒的真实接口数据渲染组件，
+// One Card 示意图导出（平板版，不是断言测试）：用 000729.SZ 燕京啤酒的真实接口数据渲染组件，
 // 把 PNG 写到 DSH_ONECARD_PREVIEW_OUT 指定的目录，供 R0 确认设计。
 //
 //   DSH_TEST_FONT_DIR=<fonts> DSH_ONECARD_PREVIEW_OUT=<folder> \
@@ -18,8 +18,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../support/harness.dart';
 import '../../support/test_fonts.dart' show withTestFonts;
+import '../support/harness.dart';
 
 final _outDir = Platform.environment['DSH_ONECARD_PREVIEW_OUT'];
 
@@ -58,7 +58,7 @@ ThemeData _theme(Brightness brightness) {
   return withTestFonts(named);
 }
 
-Widget _stage(GlobalKey shot, Widget child, {required double width, Brightness brightness = Brightness.light}) {
+Widget _stage(GlobalKey shot, Widget child, {double width = 1024, Brightness brightness = Brightness.light}) {
   final palette = brightness == Brightness.dark ? OneCardPalette.darkPalette : OneCardPalette.light;
   return RepaintBoundary(
     key: shot,
@@ -88,6 +88,12 @@ Future<void> _dump(WidgetTester tester, GlobalKey shot, String name) async {
 
 const _instruction = '{"type":"one_card","code":"000729","market":"SZ"}';
 
+void _tabletView(WidgetTester tester, {double height = 1000}) {
+  tester.view.devicePixelRatio = 2;
+  tester.view.physicalSize = Size(2300, height);
+  addTearDown(tester.view.reset);
+}
+
 void main() {
   group(
     'one card preview',
@@ -97,113 +103,85 @@ void main() {
         Directory(_outDir!).createSync(recursive: true);
       });
 
-      testWidgets('phone card default (100日)', (tester) async {
-        tester.view.devicePixelRatio = 2;
-        tester.view.physicalSize = const Size(780, 1400);
-        addTearDown(tester.view.reset);
+      testWidgets('tablet card default (100日)', (tester) async {
+        _tabletView(tester);
         final shot = GlobalKey();
         await tester.pumpWidget(
-          _stage(shot, OneCardBlock(source: _instruction, dataSource: _source(), enablePolling: false), width: 358),
+          _stage(shot, OneCardBlock(source: _instruction, dataSource: _source(), enablePolling: false)),
         );
         await tester.pumpAndSettle();
-        await _dump(tester, shot, '01-phone-card-100d.png');
+        await _dump(tester, shot, '01-tablet-card-100d.png');
       });
 
-      testWidgets('phone card half-year (半年)', (tester) async {
-        tester.view.devicePixelRatio = 2;
-        tester.view.physicalSize = const Size(780, 1400);
-        addTearDown(tester.view.reset);
+      testWidgets('tablet card half-year (半年)', (tester) async {
+        _tabletView(tester);
         final shot = GlobalKey();
         await tester.pumpWidget(
-          _stage(shot, OneCardBlock(source: _instruction, dataSource: _source(), enablePolling: false), width: 358),
+          _stage(shot, OneCardBlock(source: _instruction, dataSource: _source(), enablePolling: false)),
         );
         await tester.pumpAndSettle();
         await tester.tap(find.text('半年'));
         await tester.pumpAndSettle();
-        await _dump(tester, shot, '02-phone-card-6m.png');
+        await _dump(tester, shot, '02-tablet-card-6m.png');
       });
 
-      testWidgets('phone card one year (1年)', (tester) async {
-        tester.view.devicePixelRatio = 2;
-        tester.view.physicalSize = const Size(780, 1400);
-        addTearDown(tester.view.reset);
+      testWidgets('tablet card one year (1年)', (tester) async {
+        _tabletView(tester);
         final shot = GlobalKey();
         await tester.pumpWidget(
-          _stage(shot, OneCardBlock(source: _instruction, dataSource: _source(), enablePolling: false), width: 358),
+          _stage(shot, OneCardBlock(source: _instruction, dataSource: _source(), enablePolling: false)),
         );
         await tester.pumpAndSettle();
         await tester.tap(find.text('1年'));
         await tester.pumpAndSettle();
-        await _dump(tester, shot, '03-phone-card-1y.png');
+        await _dump(tester, shot, '03-tablet-card-1y.png');
       });
 
-      testWidgets('phone card dark theme', (tester) async {
-        tester.view.devicePixelRatio = 2;
-        tester.view.physicalSize = const Size(780, 1400);
-        addTearDown(tester.view.reset);
+      testWidgets('tablet card dark theme', (tester) async {
+        _tabletView(tester);
         final shot = GlobalKey();
         await tester.pumpWidget(
           _stage(
             shot,
             OneCardBlock(source: _instruction, dataSource: _source(), enablePolling: false),
-            width: 358,
             brightness: Brightness.dark,
           ),
         );
         await tester.pumpAndSettle();
-        await _dump(tester, shot, '04-phone-card-dark.png');
-      });
-
-      testWidgets('tablet card three equal columns', (tester) async {
-        tester.view.devicePixelRatio = 2;
-        tester.view.physicalSize = const Size(2100, 1000);
-        addTearDown(tester.view.reset);
-        final shot = GlobalKey();
-        await tester.pumpWidget(
-          _stage(shot, OneCardBlock(source: _instruction, dataSource: _source(), enablePolling: false), width: 1024),
-        );
-        await tester.pumpAndSettle();
-        await _dump(tester, shot, '05-tablet-card-3col.png');
+        await _dump(tester, shot, '04-tablet-card-dark.png');
       });
 
       testWidgets('state: snapshot not found (404)', (tester) async {
-        tester.view.devicePixelRatio = 2;
-        tester.view.physicalSize = const Size(780, 420);
-        addTearDown(tester.view.reset);
+        _tabletView(tester, height: 420);
         final shot = GlobalKey();
         final source = _source()
           ..cardError = const OneCardApiException('snapshot_not_found', 'missing', statusCode: 404);
         await tester.pumpWidget(
-          _stage(shot, OneCardBlock(source: _instruction, dataSource: source, enablePolling: false), width: 358),
+          _stage(shot, OneCardBlock(source: _instruction, dataSource: source, enablePolling: false)),
         );
         await tester.pumpAndSettle();
-        await _dump(tester, shot, '06-state-not-found.png');
+        await _dump(tester, shot, '05-state-not-found.png');
       });
 
       testWidgets('state: data unavailable with retry', (tester) async {
-        tester.view.devicePixelRatio = 2;
-        tester.view.physicalSize = const Size(780, 420);
-        addTearDown(tester.view.reset);
+        _tabletView(tester, height: 420);
         final shot = GlobalKey();
         final source = _source()..cardError = const OneCardApiException('network_error', 'offline');
         await tester.pumpWidget(
-          _stage(shot, OneCardBlock(source: _instruction, dataSource: source, enablePolling: false), width: 358),
+          _stage(shot, OneCardBlock(source: _instruction, dataSource: source, enablePolling: false)),
         );
         await tester.pumpAndSettle();
-        await _dump(tester, shot, '07-state-unavailable.png');
+        await _dump(tester, shot, '06-state-unavailable.png');
       });
 
       testWidgets('state: loading', (tester) async {
-        tester.view.devicePixelRatio = 2;
-        tester.view.physicalSize = const Size(780, 420);
-        addTearDown(tester.view.reset);
+        _tabletView(tester, height: 420);
         final shot = GlobalKey();
-        final pending = _PendingSource();
         await tester.pumpWidget(
-          _stage(shot, OneCardBlock(source: _instruction, dataSource: pending, enablePolling: false), width: 358),
+          _stage(shot, OneCardBlock(source: _instruction, dataSource: _PendingSource(), enablePolling: false)),
         );
         await tester.pump(const Duration(milliseconds: 50));
-        await _dump(tester, shot, '08-state-loading.png');
+        await _dump(tester, shot, '07-state-loading.png');
       });
     },
   );

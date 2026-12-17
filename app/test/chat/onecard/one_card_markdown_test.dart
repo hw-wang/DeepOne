@@ -28,7 +28,7 @@ void main() {
         const Scaffold(
           body: SingleChildScrollView(
             padding: EdgeInsets.all(12),
-            child: SizedBox(width: 358, child: MarkdownBody(text: text, repairBareViews: true)),
+            child: SizedBox(width: 760, child: MarkdownBody(text: text, repairBareViews: true)),
           ),
         ),
       ),
@@ -48,7 +48,7 @@ void main() {
         const Scaffold(
           body: SingleChildScrollView(
             padding: EdgeInsets.all(12),
-            child: SizedBox(width: 358, child: MarkdownBody(text: text, repairBareViews: true)),
+            child: SizedBox(width: 760, child: MarkdownBody(text: text, repairBareViews: true)),
           ),
         ),
       ),

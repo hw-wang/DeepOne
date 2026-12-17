@@ -36,7 +36,7 @@ class _FakeSource implements OneCardDataSource {
   }
 }
 
-Widget _host(Widget child, {double width = 390, Brightness brightness = Brightness.light}) {
+Widget _host(Widget child, {double width = 1024, Brightness brightness = Brightness.light}) {
   return MaterialApp(
     theme: ThemeData(brightness: brightness),
     home: Scaffold(
@@ -83,12 +83,13 @@ void main() {
     for (final label in ['1月', '3月', '100日', '半年', '1年', '2年', '3年']) {
       expect(find.text(label), findsOneWidget);
     }
-    // 底部读数：最新 12-17 使用PTO 1.14 原标的 0.98 个股PTO 20%
-    final readout = tester.widget<Text>(find.byKey(const ValueKey('one-card-readout'))).textSpan!.toPlainText();
-    expect(readout, contains('最新 12-17'));
-    expect(readout, contains('使用PTO 1.05'));
-    expect(readout, contains('原标的 0.98'));
-    expect(readout, contains('个股PTO 20%'));
+    // 图表右边 4 行图例：最新 12-17 / ⊙ne拟合 1.05 / 原标的 0.98 / ⊙ne 20
+    expect(find.text('最新 12-17'), findsOneWidget);
+    expect(find.text('⊙ne拟合 1.05'), findsOneWidget);
+    expect(find.text('原标的 0.98'), findsOneWidget);
+    expect(find.text('⊙ne 20'), findsOneWidget);
+    expect(find.textContaining('使用PTO'), findsNothing);
+    expect(find.textContaining('个股PTO'), findsNothing);
   });
 
   testWidgets('switching range fetches that range and updates the readout', (tester) async {
@@ -107,16 +108,14 @@ void main() {
     await tester.tap(find.text('半年'));
     await tester.pumpAndSettle();
     expect(source.historyCalls, ['100d', '6m']);
-    var flat = tester.widget<Text>(find.byKey(const ValueKey('one-card-readout'))).textSpan!.toPlainText();
-    expect(flat, contains('使用PTO 1.18'));
-    expect(flat, contains('原标的 1.14'));
+    expect(find.text('⊙ne拟合 1.18'), findsOneWidget);
+    expect(find.text('原标的 1.14'), findsOneWidget);
 
     await tester.tap(find.text('1年'));
     await tester.pumpAndSettle();
     expect(source.historyCalls, ['100d', '6m', '1y']);
-    flat = tester.widget<Text>(find.byKey(const ValueKey('one-card-readout'))).textSpan!.toPlainText();
-    expect(flat, contains('使用PTO 1.16'));
-    expect(flat, contains('原标的 1.01'));
+    expect(find.text('⊙ne拟合 1.16'), findsOneWidget);
+    expect(find.text('原标的 1.01'), findsOneWidget);
   });
 
   testWidgets('shows unavailable card on 404 and does not render raw instruction', (tester) async {

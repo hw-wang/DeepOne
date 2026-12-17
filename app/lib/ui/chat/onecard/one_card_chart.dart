@@ -1,9 +1,13 @@
-// One Card 第三列：V2 静观版「个股模拟」图。
+// One Card 第三列：V2 静观版「个股模拟」图（平板版）。
 //
 // 直接复刻 `_f3_proposal/2026-10-28-v4静观版原型-附件/app.js` 的 `simChart` 与
-// `style.css` 的图表样式：墨色粗线 = 使用PTO 净值、灰色细线 = 原标的净值、
-// 金色柱 = 个股PTO（右轴 0–100）、墨色补段 = 到取满线后的 100%、灰色虚线 = 1.00、
-// 末端直接写名字与数值、底部一行读数（最新/按住当天）。
+// `style.css` 的图表样式：墨色粗线 = ⊙ne拟合净值、灰色细线 = 原标的净值、
+// 金色柱 = 个股PTO（右轴 0–100）、灰色虚线 = 1.00。
+//
+// 2026-12-18 R0 调整：
+// - 去掉金柱上方「取满到 100」的墨色补段（去插值）
+// - 图例从图下方挪到图右边，与末端数值合并成 4 行：
+//   最新 MM-DD / ⊙ne拟合 x.xx / 原标的 x.xx / ⊙ne xx
 
 import 'dart:math' as math;
 
@@ -53,7 +57,7 @@ class OneCardChart extends StatefulWidget {
 
 class _OneCardChartState extends State<OneCardChart> {
   int? _hoverIndex;
-  double _width = 352;
+  double _width = 500;
 
   int? _indexAt(double dx) {
     final data = widget.history?.data;
@@ -93,7 +97,7 @@ class _OneCardChartState extends State<OneCardChart> {
       mainAxisSize: MainAxisSize.min,
       children: [
         _rangeBar(palette),
-        const SizedBox(height: 8),
+        const SizedBox(height: 10),
         if (history == null)
           SizedBox(
             height: _ChartPainter.height,
@@ -115,37 +119,50 @@ class _OneCardChartState extends State<OneCardChart> {
             ),
           )
         else ...[
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final width = constraints.maxWidth.isFinite && constraints.maxWidth > 0 ? constraints.maxWidth : 352.0;
-              _width = width;
-              return MouseRegion(
-                cursor: SystemMouseCursors.precise,
-                onHover: (event) => _setHover(event.localPosition.dx),
-                onExit: (_) => _clearHover(),
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTapDown: (d) => _setHover(d.localPosition.dx),
-                  onTapUp: (_) => _clearHover(),
-                  onTapCancel: _clearHover,
-                  onHorizontalDragStart: (d) => _setHover(d.localPosition.dx),
-                  onHorizontalDragUpdate: (d) => _setHover(d.localPosition.dx),
-                  onHorizontalDragEnd: (_) => _clearHover(),
-                  onHorizontalDragCancel: _clearHover,
-                  child: CustomPaint(
-                    size: Size(width, _ChartPainter.height),
-                    painter: _ChartPainter(
-                      points: points,
-                      palette: palette,
-                      capThreshold: history.capThreshold,
-                      hoverIndex: hover,
-                      fontFamily: themeText?.fontFamily,
-                      fontFamilyFallback: themeText?.fontFamilyFallback,
-                    ),
+          SizedBox(
+            height: _ChartPainter.height,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      final width = constraints.maxWidth.isFinite && constraints.maxWidth > 0
+                          ? constraints.maxWidth
+                          : 500.0;
+                      _width = width;
+                      return MouseRegion(
+                        cursor: SystemMouseCursors.precise,
+                        onHover: (event) => _setHover(event.localPosition.dx),
+                        onExit: (_) => _clearHover(),
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTapDown: (d) => _setHover(d.localPosition.dx),
+                          onTapUp: (_) => _clearHover(),
+                          onTapCancel: _clearHover,
+                          onHorizontalDragStart: (d) => _setHover(d.localPosition.dx),
+                          onHorizontalDragUpdate: (d) => _setHover(d.localPosition.dx),
+                          onHorizontalDragEnd: (_) => _clearHover(),
+                          onHorizontalDragCancel: _clearHover,
+                          child: CustomPaint(
+                            size: Size(width, _ChartPainter.height),
+                            painter: _ChartPainter(
+                              points: points,
+                              palette: palette,
+                              hoverIndex: hover,
+                              fontFamily: themeText?.fontFamily,
+                              fontFamilyFallback: themeText?.fontFamilyFallback,
+                            ),
+                          ),
+                        ),
+                      );
+                    },
                   ),
                 ),
-              );
-            },
+                const SizedBox(width: 12),
+                _SideLegend(palette: palette, point: points[hover ?? points.length - 1], latest: hover == null),
+              ],
+            ),
           ),
           if (_bothUnnormalized(points))
             Padding(
@@ -155,13 +172,6 @@ class _OneCardChartState extends State<OneCardChart> {
                 style: TextStyle(fontSize: OneCardText.fs2xs, color: palette.ink4),
               ),
             ),
-          const SizedBox(height: 6),
-          _Readout(
-            palette: palette,
-            point: points[hover ?? points.length - 1],
-            latest: hover == null,
-            capThreshold: history.capThreshold,
-          ),
         ],
       ],
     );
@@ -208,39 +218,40 @@ class _OneCardChartState extends State<OneCardChart> {
   }
 }
 
-class _Readout extends StatelessWidget {
-  const _Readout({required this.palette, required this.point, required this.latest, required this.capThreshold});
+/// 图表右边的 4 行图例（与末端数值合并）：日期 / ⊙ne拟合 / 原标的 / ⊙ne。
+class _SideLegend extends StatelessWidget {
+  const _SideLegend({required this.palette, required this.point, required this.latest});
 
   final OneCardPalette palette;
   final OneHistoryPoint point;
   final bool latest;
-  final double capThreshold;
 
   @override
   Widget build(BuildContext context) {
-    final pct = point.ptoPercentile;
-    final full = pct != null && capThreshold > 0 && pct >= capThreshold;
-    final base = TextStyle(fontSize: OneCardText.fs2xs, height: 1.45, fontFeatures: OneCardText.tabular);
-    return Text.rich(
-      key: const ValueKey('one-card-readout'),
-      TextSpan(
-        style: base,
+    final base = TextStyle(fontSize: OneCardText.fs2xs, height: 1.5, fontFeatures: OneCardText.tabular);
+    return SizedBox(
+      width: 98,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          TextSpan(
-            text: latest ? '最新 ${OneCardText.mmdd(point.date)}' : OneCardText.mmdd(point.date),
-            style: TextStyle(color: palette.ink2, fontWeight: FontWeight.w700),
+          Text(
+            latest ? '最新 ${OneCardText.mmdd(point.date)}' : OneCardText.mmdd(point.date),
+            key: const ValueKey('one-card-legend-date'),
+            style: base.copyWith(color: palette.ink2, fontWeight: FontWeight.w700),
           ),
-          TextSpan(
-            text: '  使用PTO ${OneCardText.n2(point.ptoNav)}',
-            style: TextStyle(color: palette.ink, fontWeight: FontWeight.w700),
+          Text(
+            '⊙ne拟合 ${OneCardText.n2(point.ptoNav)}',
+            style: base.copyWith(color: palette.ink, fontWeight: FontWeight.w700),
           ),
-          TextSpan(
-            text: '  原标的 ${OneCardText.n2(point.baselineNav)}',
-            style: TextStyle(color: palette.counterReadout, fontWeight: FontWeight.w400),
+          Text(
+            '原标的 ${OneCardText.n2(point.baselineNav)}',
+            style: base.copyWith(color: palette.counterReadout, fontWeight: FontWeight.w400),
           ),
-          TextSpan(
-            text: '  个股PTO ${OneCardText.ptoNum(pct)}%${full ? ' → 取满 100%' : ''}',
-            style: TextStyle(color: palette.gold, fontWeight: FontWeight.w700),
+          Text(
+            '⊙ne ${OneCardText.ptoNum(point.ptoPercentile)}',
+            style: base.copyWith(color: palette.gold, fontWeight: FontWeight.w700),
           ),
         ],
       ),
@@ -273,7 +284,6 @@ class _ChartPainter extends CustomPainter {
   _ChartPainter({
     required this.points,
     required this.palette,
-    required this.capThreshold,
     required this.hoverIndex,
     this.fontFamily,
     this.fontFamilyFallback,
@@ -281,13 +291,12 @@ class _ChartPainter extends CustomPainter {
 
   final List<OneHistoryPoint> points;
   final OneCardPalette palette;
-  final double capThreshold;
   final int? hoverIndex;
   final String? fontFamily;
   final List<String>? fontFamilyFallback;
 
   static const double left = 28;
-  static const double right = 84;
+  static const double right = 14;
   static const double top = 10;
   static const double bottom = 20;
   static const double height = 168;
@@ -333,11 +342,10 @@ class _ChartPainter extends CustomPainter {
     double yAt(double value) => top + ph - (value - lo) / (hi - lo) * ph;
     double yRight(double value) => top + ph - value / 100.0 * ph;
 
-    // 金柱（个股PTO 0–100，右轴）；达到取满线时上方墨色补到 100%。
+    // 金柱（个股PTO 0–100，右轴）；不画取满补段（去插值）。
     final dense = n > 60;
     final bw = math.max(0.8, math.min(5.0, pw / n * (dense ? 0.75 : 0.55)));
     final barPaint = Paint()..color = palette.gold;
-    final capPaint = Paint()..color = palette.ink;
     final bottomY = top + ph;
     for (var i = 0; i < n; i++) {
       final raw = v[i];
@@ -345,9 +353,6 @@ class _ChartPainter extends CustomPainter {
       final value = raw.clamp(0.0, 100.0);
       final y = yRight(value);
       final bx = xAt(i) - bw / 2;
-      if (capThreshold > 0 && value >= capThreshold && value < 100) {
-        canvas.drawRect(Rect.fromLTRB(bx, top, bx + bw, y), capPaint);
-      }
       canvas.drawRect(Rect.fromLTRB(bx, y, bx + bw, bottomY), barPaint);
     }
 
@@ -360,11 +365,10 @@ class _ChartPainter extends CustomPainter {
       ..style = PaintingStyle.stroke;
     _drawDashed(canvas, left, xe, baseY, dashPaint, 3, 3);
 
-    // 两条净值线：灰色细线（原标的）/ 墨色粗线（使用PTO）。
+    // 两条净值线：灰色细线（原标的）/ 墨色粗线（⊙ne拟合）。
     if (hold.valid) {
-      final path = _linePath(hl, xAt, yAt);
       canvas.drawPath(
-        path,
+        _linePath(hl, xAt, yAt),
         Paint()
           ..color = palette.counterLine
           ..strokeWidth = 1.1
@@ -374,9 +378,8 @@ class _ChartPainter extends CustomPainter {
       );
     }
     if (pto.valid) {
-      final path = _linePath(p, xAt, yAt);
       canvas.drawPath(
-        path,
+        _linePath(p, xAt, yAt),
         Paint()
           ..color = palette.ink
           ..strokeWidth = 2
@@ -384,66 +387,6 @@ class _ChartPainter extends CustomPainter {
           ..strokeJoin = StrokeJoin.round
           ..strokeCap = StrokeCap.round,
       );
-    }
-
-    // 末端点 + 末端标签（上面那条的标签放上，下面那条放下；太近就拉开）。
-    final last = _lastValidIndex(p, hl);
-    if (last != null) {
-      final endX = xAt(last);
-      final yp = p[last] == null ? null : yAt(p[last]!);
-      final yh = hl[last] == null ? null : yAt(hl[last]!);
-      if (yh != null && hold.valid) {
-        canvas.drawCircle(Offset(endX, yh), 2, Paint()..color = palette.counterDot);
-      }
-      if (yp != null && pto.valid) {
-        canvas.drawCircle(Offset(endX, yp), 2.5, Paint()..color = palette.ink);
-      }
-      if (yp != null && yh != null) {
-        final up = yp <= yh;
-        const gap = 13.0;
-        var lp = yp;
-        var lh = yh;
-        if ((lp - lh).abs() < gap) {
-          final mid = (lp + lh) / 2;
-          lp = mid + (up ? -gap / 2 : gap / 2);
-          lh = mid + (up ? gap / 2 : -gap / 2);
-        }
-        if (pto.valid && p[last] != null) {
-          _drawText(
-            canvas,
-            '使用PTO ${OneCardText.n2(p[last])}',
-            endX + 6,
-            lp,
-            _chartTextStyle(
-              size: OneCardText.chartLabel,
-              color: palette.ink,
-              weight: FontWeight.w700,
-              fontFamily: fontFamily,
-              fontFamilyFallback: fontFamilyFallback,
-            ),
-            halo: palette.bg,
-            align: _TextAlign.left,
-            centerY: true,
-          );
-        }
-        if (hold.valid && hl[last] != null) {
-          _drawText(
-            canvas,
-            '原标的 ${OneCardText.n2(hl[last])}',
-            endX + 6,
-            lh,
-            _chartTextStyle(
-              size: OneCardText.chartLabel,
-              color: palette.counterLabel,
-              fontFamily: fontFamily,
-              fontFamilyFallback: fontFamilyFallback,
-            ),
-            halo: palette.bg,
-            align: _TextAlign.left,
-            centerY: true,
-          );
-        }
-      }
     }
 
     // 1.00 基准标注（左侧）。
@@ -516,18 +459,10 @@ class _ChartPainter extends CustomPainter {
   bool shouldRepaint(covariant _ChartPainter oldDelegate) {
     return oldDelegate.points != points ||
         oldDelegate.palette != palette ||
-        oldDelegate.capThreshold != capThreshold ||
         oldDelegate.hoverIndex != hoverIndex ||
         oldDelegate.fontFamily != fontFamily ||
         oldDelegate.fontFamilyFallback != fontFamilyFallback;
   }
-}
-
-int? _lastValidIndex(List<double?> p, List<double?> hl) {
-  for (var i = p.length - 1; i >= 0; i--) {
-    if (p[i] != null || hl[i] != null) return i;
-  }
-  return null;
 }
 
 Path _linePath(List<double?> points, double Function(int) xAt, double Function(double) yAt) {

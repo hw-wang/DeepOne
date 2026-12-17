@@ -263,39 +263,16 @@ class _OneCardViewState extends State<OneCardView> with WidgetsBindingObserver {
         border: Border.all(color: palette.rule),
       ),
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final wide = constraints.maxWidth >= 720;
-          if (wide) {
-            // 平板 / 宽屏：三列等宽。
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(child: info),
-                const SizedBox(width: 24),
-                Expanded(child: snapshot),
-                const SizedBox(width: 24),
-                Expanded(child: history),
-              ],
-            );
-          }
-          // 手机：信息与快照并排，历史图表占满整行宽度。
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(child: info),
-                  const SizedBox(width: 20),
-                  Expanded(child: snapshot),
-                ],
-              ),
-              const SizedBox(height: 16),
-              history,
-            ],
-          );
-        },
+      // 只做平板三列布局：信息 / 快照 各占少量宽度，历史图表列尽量宽（跑马空间）。
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(flex: 2, child: info),
+          const SizedBox(width: 20),
+          Expanded(flex: 2, child: snapshot),
+          const SizedBox(width: 20),
+          Expanded(flex: 6, child: history),
+        ],
       ),
     );
   }
