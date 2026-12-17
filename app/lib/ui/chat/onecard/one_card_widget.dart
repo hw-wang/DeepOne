@@ -331,11 +331,6 @@ class _InfoColumn extends StatelessWidget {
             style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500, height: 1.4, color: palette.ink2),
           ),
         ],
-        const SizedBox(height: 8),
-        Text(
-          card.updateTime,
-          style: TextStyle(fontSize: OneCardText.fsXs, color: palette.ink3, fontFeatures: OneCardText.tabular),
-        ),
       ],
     );
   }
@@ -408,7 +403,7 @@ class _Metric extends StatelessWidget {
           value,
           style: TextStyle(
             fontSize: 16,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w400,
             color: palette.ink,
             height: 1.3,
             fontFeatures: OneCardText.tabular,

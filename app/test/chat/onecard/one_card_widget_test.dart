@@ -72,7 +72,7 @@ void main() {
 
     expect(find.text('000729.SZ'), findsOneWidget);
     expect(find.text('燕京啤酒'), findsOneWidget);
-    expect(find.text('2026-12-17 15:05'), findsNWidgets(2)); // 第一列更新时间 + 第二列快照时间
+    expect(find.text('2026-12-17 15:05'), findsOneWidget); // 基本信息里不再显示时间，只在快照时间显示
     expect(find.text('收盘后'), findsOneWidget);
     expect(find.text('快照时间'), findsOneWidget);
     expect(find.text('最新 ⊙ne'), findsOneWidget);
@@ -84,10 +84,10 @@ void main() {
       expect(find.text(label), findsOneWidget);
     }
     // 图表右边 4 行图例：最新 12-17 / ⊙ne拟合 1.05 / 原标的 0.98 / ⊙ne 20
-    expect(find.text('最新 12-17'), findsOneWidget);
+    expect(find.text('最新日期 12-17'), findsOneWidget);
     expect(find.text('⊙ne拟合 1.05'), findsOneWidget);
     expect(find.text('原标的 0.98'), findsOneWidget);
-    expect(find.text('⊙ne 20'), findsOneWidget);
+    expect(find.text('⊙ne值 20'), findsOneWidget);
     expect(find.textContaining('使用PTO'), findsNothing);
     expect(find.textContaining('个股PTO'), findsNothing);
   });
