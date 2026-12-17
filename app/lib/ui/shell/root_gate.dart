@@ -164,7 +164,7 @@ class _RootGateState extends ConsumerState<RootGate> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _startSilentDefaults();
       });
-      if (!settings.hasModelAccess) {
+      if (!settings.hasApiKey) {
         // Device verification is the only startup gate.
         child = DeviceActivationPage(onDone: () {});
       } else {
@@ -191,7 +191,7 @@ class _RootGateState extends ConsumerState<RootGate> {
       switchInCurve: AppMotion.enter,
       switchOutCurve: AppMotion.exit,
       child: KeyedSubtree(
-        key: ValueKey(child is _Splash ? 'splash' : (settings.hasModelAccess ? 'home' : 'activation')),
+        key: ValueKey(child is _Splash ? 'splash' : (settings.hasApiKey ? 'home' : 'activation')),
         child: child,
       ),
     );

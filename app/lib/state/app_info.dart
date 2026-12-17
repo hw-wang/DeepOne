@@ -31,7 +31,6 @@ abstract final class AppInfo {
   /// The line under the brand mark (welcome page).
   static String get slogan => appL10n.appSlogan;
 
-  static const deepseekPlatform = 'https://platform.deepseek.com/api_keys';
   static const remoteConsole = 'https://dsh.r2049.cn/app';
 
   /// DSH Remote's upstream, credited under the DSH Remote card as its GitHub

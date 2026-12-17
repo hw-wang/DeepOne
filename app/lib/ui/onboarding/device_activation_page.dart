@@ -7,18 +7,17 @@ import '../../state/device_auth.dart';
 import '../../state/settings_state.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
-import 'api_key_page.dart';
 import 'onboarding_scaffold.dart';
 
 /// The "connect" step: verify this device and sign in with it.
 ///
 /// No phone number and no code — the hardware serial goes to the server (see
 /// [activateDevice]); the token that comes back is saved as the app's model
-/// key. On failure the person can retry or fall back to a hand-entered API key.
+/// key. On failure the person can retry.
 class DeviceActivationPage extends ConsumerStatefulWidget {
   const DeviceActivationPage({super.key, required this.onDone});
 
-  /// Called once a token is saved (or the manual page finishes).
+  /// Called once a token is saved.
   final VoidCallback onDone;
 
   @override
@@ -27,7 +26,6 @@ class DeviceActivationPage extends ConsumerStatefulWidget {
 
 class _DeviceActivationPageState extends ConsumerState<DeviceActivationPage> {
   bool _running = true;
-  bool _manual = false;
   String? _error;
 
   @override
@@ -65,8 +63,6 @@ class _DeviceActivationPageState extends ConsumerState<DeviceActivationPage> {
 
   @override
   Widget build(BuildContext context) {
-    if (_manual) return ApiKeyPage(onDone: widget.onDone);
-
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final error = _error;
@@ -77,7 +73,7 @@ class _DeviceActivationPageState extends ConsumerState<DeviceActivationPage> {
         OnboardingHeader(
           icon: error == null ? AppIcons.verified : AppIcons.securityWarning,
           title: error == null ? '正在验证设备' : '设备验证未通过',
-          message: error == null ? '正在用这台设备的安全标识完成登录，请稍候' : '这台设备暂时无法完成安全验证。你可以重试，或改用手动输入 API Key。',
+          message: error == null ? '正在用这台设备的安全标识完成登录，请稍候' : '这台设备暂时无法完成安全验证，请重试。',
         ),
         const SizedBox(height: 28),
         if (error == null) ...[
@@ -110,10 +106,6 @@ class _DeviceActivationPageState extends ConsumerState<DeviceActivationPage> {
         const Spacer(flex: 2),
         const SizedBox(height: 24),
         if (!_running) FilledButton(onPressed: _activate, child: const Text('重试')),
-        if (!_running) ...[
-          const SizedBox(height: 4),
-          TextButton(onPressed: () => setState(() => _manual = true), child: const Text('使用 API Key 手动登录')),
-        ],
       ],
     );
   }

@@ -16680,67 +16680,10 @@ class L10nZh extends L10n {
   String get setupAwaitSignIn => '就绪后自动打开 Deep⊙ne 登录';
 
   @override
-  String get shellApiKeyPrefixWarning => 'DeepSeek Key 通常以 sk- 开头，请确认没复制错';
-
-  @override
-  String get shellApiKeyIncompleteWarning => 'Key 似乎不完整，确认复制了整串';
-
-  @override
   String get shellBrowserUrlCopied => '没能打开浏览器，网址已复制';
 
   @override
   String get shellSaveTryAgain => '没能保存，再试一次';
-
-  @override
-  String get shellApiKeyUpdated => 'API Key 已更新';
-
-  @override
-  String get shellReplaceApiKey => '更换 API Key';
-
-  @override
-  String get shellEnterApiKey => '输入 API Key';
-
-  @override
-  String get shellApiKeyBilling => '费用由 DeepSeek 开放平台按量结算';
-
-  @override
-  String get shellSaving => '正在保存';
-
-  @override
-  String get shellSaveContinue => '保存并继续';
-
-  @override
-  String get shellSetUpLater => '稍后设置';
-
-  @override
-  String get shellClearField => '清空';
-
-  @override
-  String get shellShow => '显示';
-
-  @override
-  String get shellApiKeyEncrypted => '加密保存在本机';
-
-  @override
-  String get shellGetApiKey => '获取 API Key';
-
-  @override
-  String get shellConnectDeepSeek => '连接 Deep⊙ne';
-
-  @override
-  String get shellConnectDeepSeekMessage => '登录 Deep⊙ne 账号即可开始，无需 API Key';
-
-  @override
-  String get shellAccountSignInUnsupported => '当前引擎不支持账号登录';
-
-  @override
-  String get shellSignInDeepSeek => '用 Deep⊙ne 账号登录';
-
-  @override
-  String get shellUseApiKey => '使用 API Key';
-
-  @override
-  String get shellOtherProviders => '其他模型渠道';
 
   @override
   String shellOnboardingStep(int step, int steps) {

@@ -21,7 +21,6 @@ import '../common/read_list_status.dart';
 import '../common/status_chip.dart';
 import '../features/feature_kit.dart';
 import '../features/feature_widgets.dart';
-import '../onboarding/api_key_page.dart' show maskApiKey;
 import '../settings/index/spots.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
@@ -190,7 +189,7 @@ class _OfficialAccounts extends ConsumerWidget {
           StatusTone.ok,
         ),
         AccountPhase.signingIn => (l10n.engineProvidersSigningIn, StatusTone.busy),
-        _ when settings.hasApiKey => ('API Key · ${maskApiKey(settings.apiKey)}', StatusTone.ok),
+        _ when settings.hasApiKey => ('已连接', StatusTone.ok),
         _ => (l10n.engineProvidersSignInOrKey, StatusTone.idle),
       };
       row = ListPageRow(

@@ -35,7 +35,6 @@ import 'media_settings_page.dart';
 import '../features/feature_catalog.dart' show communityPage;
 import '../features/feature_format.dart' show permissionName;
 import '../features/permission_page.dart';
-import '../onboarding/api_key_page.dart' show maskApiKey;
 import '../phone/phone_control_screen.dart';
 import '../phone/system_actions_page.dart';
 import '../plugins/plugins_screen.dart';
@@ -413,7 +412,7 @@ class _SettingsOverviewState extends ConsumerState<SettingsOverview> {
           subtitle = l10n.hubSettingsInvalidKey;
           warn = true;
         } else {
-          subtitle = balanceLine ?? maskApiKey(settings.apiKey);
+          subtitle = balanceLine ?? maskCredential(settings.apiKey);
           mono = balanceLine == null;
           warn = low;
         }

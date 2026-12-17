@@ -132,7 +132,6 @@ class DiagnosticsPage extends ConsumerWidget {
           children: [
             InfoRow(label: l10n.pluginsAddress, value: status.baseUrl ?? '—', mono: true),
             InfoRow(label: l10n.pluginsClient, value: connection),
-            InfoRow(label: 'API Key', value: settings.hasApiKey ? l10n.pluginsConfigured : l10n.commonNotSet),
           ],
         ),
         // Its failure evidence is recorded natively: Android's own, HarmonyOS's from HiAppEvent.

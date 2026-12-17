@@ -9,7 +9,6 @@ import '../../state/phone_operator_settings.dart';
 import '../../state/read_list_identity.dart';
 import '../common/app_sheet.dart';
 import '../common/list_page_row.dart';
-import '../onboarding/api_key_page.dart';
 import '../providers/providers_page.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
@@ -76,15 +75,6 @@ class PhoneOperatorModelPicker extends ConsumerWidget {
                         ],
                         data: (items) => [
                           if (items.isEmpty) ...[
-                            ListPageRow(
-                              title: l10n.viewModelNone,
-                              subtitle: l10n.viewModelEnterKey,
-                              onTap: () async {
-                                await Navigator.of(context)
-                                    .push(MaterialPageRoute<void>(builder: (_) => const ApiKeyPage(onboarding: false)));
-                                if (context.mounted) ref.invalidate(_localModels);
-                              },
-                            ),
                             if (ref.watch(activeHostProvider).isLocal)
                               ListPageRow(
                                 title: l10n.viewModelManageProviders,

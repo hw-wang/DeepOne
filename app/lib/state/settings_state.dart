@@ -8,6 +8,15 @@ import '../secrets/secure_storage.dart';
 import 'provider_keys.dart';
 import 'read_list_epoch.dart';
 
+/// Short masked form for display: `sk-…a3f9`.
+String maskCredential(String key) {
+  final k = key.trim();
+  if (k.isEmpty) return '';
+  if (k.length <= 8) return '••••';
+  final head = k.startsWith('sk-') ? 'sk-' : k.substring(0, 2);
+  return '$head…${k.substring(k.length - 4)}';
+}
+
 /// User settings: the DeepSeek API key (and custom-provider keys, see
 /// [ProviderKeyVault]) live in the Android Keystore-backed secure storage;
 /// plain preferences go to SharedPreferences.

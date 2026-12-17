@@ -30397,18 +30397,6 @@ abstract class L10n {
   /// **'就绪后自动打开 Deep⊙ne 登录'**
   String get setupAwaitSignIn;
 
-  /// No description provided for @shellApiKeyPrefixWarning.
-  ///
-  /// In zh, this message translates to:
-  /// **'DeepSeek Key 通常以 sk- 开头，请确认没复制错'**
-  String get shellApiKeyPrefixWarning;
-
-  /// No description provided for @shellApiKeyIncompleteWarning.
-  ///
-  /// In zh, this message translates to:
-  /// **'Key 似乎不完整，确认复制了整串'**
-  String get shellApiKeyIncompleteWarning;
-
   /// No description provided for @shellBrowserUrlCopied.
   ///
   /// In zh, this message translates to:
@@ -30420,108 +30408,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'没能保存，再试一次'**
   String get shellSaveTryAgain;
-
-  /// No description provided for @shellApiKeyUpdated.
-  ///
-  /// In zh, this message translates to:
-  /// **'API Key 已更新'**
-  String get shellApiKeyUpdated;
-
-  /// No description provided for @shellReplaceApiKey.
-  ///
-  /// In zh, this message translates to:
-  /// **'更换 API Key'**
-  String get shellReplaceApiKey;
-
-  /// No description provided for @shellEnterApiKey.
-  ///
-  /// In zh, this message translates to:
-  /// **'输入 API Key'**
-  String get shellEnterApiKey;
-
-  /// No description provided for @shellApiKeyBilling.
-  ///
-  /// In zh, this message translates to:
-  /// **'费用由 DeepSeek 开放平台按量结算'**
-  String get shellApiKeyBilling;
-
-  /// No description provided for @shellSaving.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在保存'**
-  String get shellSaving;
-
-  /// No description provided for @shellSaveContinue.
-  ///
-  /// In zh, this message translates to:
-  /// **'保存并继续'**
-  String get shellSaveContinue;
-
-  /// No description provided for @shellSetUpLater.
-  ///
-  /// In zh, this message translates to:
-  /// **'稍后设置'**
-  String get shellSetUpLater;
-
-  /// No description provided for @shellClearField.
-  ///
-  /// In zh, this message translates to:
-  /// **'清空'**
-  String get shellClearField;
-
-  /// No description provided for @shellShow.
-  ///
-  /// In zh, this message translates to:
-  /// **'显示'**
-  String get shellShow;
-
-  /// No description provided for @shellApiKeyEncrypted.
-  ///
-  /// In zh, this message translates to:
-  /// **'加密保存在本机'**
-  String get shellApiKeyEncrypted;
-
-  /// No description provided for @shellGetApiKey.
-  ///
-  /// In zh, this message translates to:
-  /// **'获取 API Key'**
-  String get shellGetApiKey;
-
-  /// No description provided for @shellConnectDeepSeek.
-  ///
-  /// In zh, this message translates to:
-  /// **'连接 Deep⊙ne'**
-  String get shellConnectDeepSeek;
-
-  /// No description provided for @shellConnectDeepSeekMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'登录 Deep⊙ne 账号即可开始，无需 API Key'**
-  String get shellConnectDeepSeekMessage;
-
-  /// No description provided for @shellAccountSignInUnsupported.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前引擎不支持账号登录'**
-  String get shellAccountSignInUnsupported;
-
-  /// No description provided for @shellSignInDeepSeek.
-  ///
-  /// In zh, this message translates to:
-  /// **'用 Deep⊙ne 账号登录'**
-  String get shellSignInDeepSeek;
-
-  /// No description provided for @shellUseApiKey.
-  ///
-  /// In zh, this message translates to:
-  /// **'使用 API Key'**
-  String get shellUseApiKey;
-
-  /// No description provided for @shellOtherProviders.
-  ///
-  /// In zh, this message translates to:
-  /// **'其他模型渠道'**
-  String get shellOtherProviders;
 
   /// No description provided for @shellOnboardingStep.
   ///

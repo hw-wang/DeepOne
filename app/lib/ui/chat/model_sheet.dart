@@ -24,7 +24,6 @@ import '../common/sheet_title_bar.dart';
 import '../common/smooth_size.dart';
 import '../common/read_list_status.dart';
 import '../common/ui_trace.dart';
-import '../onboarding/api_key_page.dart';
 import '../providers/provider_form_page.dart';
 import '../providers/providers_page.dart';
 import '../theme/app_icons.dart';
@@ -1069,16 +1068,9 @@ class _EmptyCatalog extends StatelessWidget {
         icon: AppIcons.apiKey,
         title: l10n.viewModelKeyRequired,
         message: l10n.viewModelProvidersHint,
-        action: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            FilledButton(
-              onPressed: () => push(const ApiKeyPage(onboarding: false)),
-              child: Text(l10n.viewModelEnterKey),
-            ),
-            const SizedBox(height: 4),
-            TextButton(onPressed: () => push(const ProviderFormPage()), child: Text(l10n.viewModelAddProvider)),
-          ],
+        action: TextButton(
+          onPressed: () => push(const ProviderFormPage()),
+          child: Text(l10n.viewModelAddProvider),
         ),
       );
     }
