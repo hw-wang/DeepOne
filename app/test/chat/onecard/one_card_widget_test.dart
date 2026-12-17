@@ -84,6 +84,7 @@ void main() {
       expect(find.text(label), findsOneWidget);
     }
     // 图表右边 4 行图例：最新 12-17 / ⊙ne拟合 1.05 / 原标的 0.98 / ⊙ne 20
+    expect(find.text('若减仓，盘中价；若加仓，收盘价'), findsOneWidget);
     expect(find.text('最新日期 12-17'), findsOneWidget);
     expect(find.text('⊙ne拟合 1.05'), findsOneWidget);
     expect(find.text('原标的 0.98'), findsOneWidget);

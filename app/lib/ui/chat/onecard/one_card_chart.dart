@@ -96,7 +96,12 @@ class _OneCardChartState extends State<OneCardChart> {
       mainAxisSize: MainAxisSize.min,
       children: [
         _rangeBar(palette),
-        const SizedBox(height: 10),
+        const SizedBox(height: 4),
+        Text(
+          '若减仓，盘中价；若加仓，收盘价',
+          style: TextStyle(fontSize: OneCardText.fs2xs, color: palette.ink3, height: 1.4),
+        ),
+        const SizedBox(height: 8),
         if (history == null)
           SizedBox(
             height: _ChartPainter.height,
