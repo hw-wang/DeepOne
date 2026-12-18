@@ -163,6 +163,25 @@ void main() {
     expect(find.text((point['pto_percentile'] as num).toDouble().toStringAsFixed(0)), findsOneWidget);
   });
 
+  testWidgets('status 0 无特殊提醒 shows dash instead of snapshot value', (tester) async {
+    _tabletView(tester);
+    final source = _source();
+    source.card['snapshot_alert_status'] = 0;
+    await tester.pumpWidget(
+      _host(
+        OneCardView(
+          request: const OneCardRequest(code: '000729', market: 'SZ'),
+          dataSource: source,
+          enablePolling: false,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('无特殊提醒'), findsOneWidget);
+    expect(find.text('-'), findsOneWidget);
+    expect(find.text('20'), findsOneWidget); // 图例中的 ⊙ne 值仍保留
+  });
+
   testWidgets('shows unavailable card on 404 and does not render raw instruction', (tester) async {
     final source = _source()..cardError = const OneCardApiException('snapshot_not_found', 'missing', statusCode: 404);
     await tester.pumpWidget(

@@ -360,9 +360,9 @@ class _SnapshotColumnMerged extends StatelessWidget {
         ],
         // 上下 4:6 分区：固定留白把下部数值推下去
         const SizedBox(height: OneCardMetrics.columnSplitGap),
-        // 下部：快照值（只显示数字，不显示标签）
+        // 下部：快照值（status == 0「无特殊提醒」时显示 `-`，其余状态显示实际值）
         Text(
-          OneCardText.ptoNum(c.latestValue),
+          status == 0 ? '-' : OneCardText.ptoNum(c.latestValue),
           style: TextStyle(
             fontSize: OneCardText.fsDisplay,
             fontWeight: FontWeight.w700,
