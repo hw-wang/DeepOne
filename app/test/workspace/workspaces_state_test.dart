@@ -257,7 +257,7 @@ void main() {
 
   group('text', () {
     test('titles: stored, the first-use default, else the folder', () {
-      expect(workspaceTitle(_w('1', 'dsh-app')), 'dsh-app');
+      expect(workspaceTitle(_w('1', 'deepone')), 'deepone');
       expect(workspaceTitle(_w('1', 'default-workspace')), '默认工作区');
       expect(workspaceTitle(_w('1', '', path: '/srv/site')), 'site');
     });

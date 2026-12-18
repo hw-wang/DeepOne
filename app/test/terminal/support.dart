@@ -20,7 +20,7 @@ Map<String, Object?> infoJson(
   int rows = 24,
   String state = 'running',
   int? exitCode,
-  String cwd = '/root/work/dsh-app',
+  String cwd = '/root/work/deepone',
 }) => {
   'id': id,
   'shell': {
@@ -115,7 +115,7 @@ class FakeTerminalBackend implements TerminalBackend {
   /// Screen of terminals created through the page.
   String createdScreen = '';
 
-  TerminalEnvironment env = const TerminalEnvironment(cwd: '/root/work/dsh-app');
+  TerminalEnvironment env = const TerminalEnvironment(cwd: '/root/work/deepone');
   Object? listError;
   Object? createError;
   bool autoSnapshot = true;
@@ -207,12 +207,12 @@ List<Override> terminalOverrides(FakeTerminalBackend backend) => [
 
 /// A prompt and a short listing, as bash would leave the screen.
 const sampleScreen =
-    '\x1b[1;32mroot@phone\x1b[0m:\x1b[1;34m~/work/dsh-app\x1b[0m\$ git status --short\r\n'
+    '\x1b[1;32mroot@phone\x1b[0m:\x1b[1;34m~/work/deepone\x1b[0m\$ git status --short\r\n'
     ' M app/lib/ui/terminal/terminal_page.dart\r\n'
     '\x1b[32m?? app/test/terminal/\x1b[0m\r\n'
-    '\x1b[1;32mroot@phone\x1b[0m:\x1b[1;34m~/work/dsh-app\x1b[0m\$ ls\r\n'
+    '\x1b[1;32mroot@phone\x1b[0m:\x1b[1;34m~/work/deepone\x1b[0m\$ ls\r\n'
     'README.md  \x1b[1;34mapp\x1b[0m  \x1b[1;34mdocs\x1b[0m  \x1b[1;34mpackages\x1b[0m  pubspec.yaml\r\n'
-    '\x1b[1;32mroot@phone\x1b[0m:\x1b[1;34m~/work/dsh-app\x1b[0m\$ ';
+    '\x1b[1;32mroot@phone\x1b[0m:\x1b[1;34m~/work/deepone\x1b[0m\$ ';
 
 /// The terminal page on the phone surface of the golden harness.
 Future<void> pumpTerminalPage(

@@ -1467,17 +1467,17 @@
       "reason": "no-schema"
     },
     {
-      "entryId": "dsh-app-auth",
+      "entryId": "deepone-auth",
       "package": null,
-      "label": "dsh-app-auth",
+      "label": "deepone-auth",
       "state": "unsupported",
       "configurable": false,
       "reason": "no-schema"
     },
     {
-      "entryId": "dsh-app-phone",
+      "entryId": "deepone-phone",
       "package": "@deepseek-ai/dsh-mcp-client",
-      "label": "dsh-app-phone",
+      "label": "deepone-phone",
       "state": "active",
       "configurable": true
     },

@@ -559,7 +559,7 @@ class DirectPluginRunner implements ImportPluginRunner {
       }
       final result = await client.installBundle(
         request.spec,
-        requestId: 'dsh-app-share-${DateTime.now().microsecondsSinceEpoch}-${_seq++}',
+        requestId: 'deepone-share-${DateTime.now().microsecondsSinceEpoch}-${_seq++}',
         enabled: true,
         saveExact: true,
         registry: request.registry,

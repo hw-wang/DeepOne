@@ -6,6 +6,56 @@ import java.nio.file.Files
 import java.security.MessageDigest
 import org.json.JSONObject
 
+/**
+ * 历史兼容：dsh-app → deepone 改名迁移（只做一次）。
+ * 旧版 rootfs 的 /etc/dsh-app/runtime.json 等路径必须迁移到新路径后，
+ * 引擎升级才能读取旧版本信息并完成升级。
+ */
+private fun migrateLegacyLayout(rootfs: File) {
+    if (!rootfs.isDirectory) return
+    val pairs = listOf(
+        "opt/dsh-app" to "opt/deepone",
+        "etc/dsh-app" to "etc/deepone",
+        "var/lib/dsh-app" to "var/lib/deepone",
+        "etc/profile.d/dsh-app.sh" to "etc/profile.d/deepone.sh",
+        "root/.dsh/dsh-app" to "root/.dsh/deepone",
+    )
+    for ((oldRel, newRel) in pairs) {
+        val old = File(rootfs, oldRel)
+        val new = File(rootfs, newRel)
+        if (!old.exists() || new.exists()) continue
+        new.parentFile?.mkdirs()
+        if (!old.renameTo(new)) {
+            runCatching {
+                old.copyRecursively(new, overwrite = false)
+                old.deleteRecursively()
+            }
+        }
+    }
+    rewriteLegacyRuntimeInfo(File(rootfs, "etc/deepone/runtime.json"))
+}
+
+/** 旧 runtime.json 的 upgrade.paths 仍是 dsh-app 路径；改写成新路径，否则升级校验会拒绝。 */
+private fun rewriteLegacyRuntimeInfo(file: File) {
+    if (!file.isFile) return
+    val json = runCatching { JSONObject(file.readText()) }.getOrNull() ?: return
+    val upgrade = json.optJSONObject("upgrade") ?: return
+    val paths = upgrade.optJSONArray("paths") ?: return
+    val rewritten = org.json.JSONArray()
+    val map = mapOf(
+        "opt/dsh-app" to "opt/deepone",
+        "etc/dsh-app" to "etc/deepone",
+        "etc/profile.d/dsh-app.sh" to "etc/profile.d/deepone.sh",
+        "var/lib/dsh-app" to "var/lib/deepone",
+    )
+    for (i in 0 until paths.length()) {
+        val path = paths.optString(i)
+        rewritten.put(map[path] ?: path)
+    }
+    upgrade.put("paths", rewritten)
+    file.writeText(json.toString())
+}
+
 internal fun checkEngineCompatibility(
     baseDir: File, raw: JSONObject, version: String, abi: String,
     payloadTree: File = File(baseDir, "staging"),
@@ -14,6 +64,7 @@ internal fun checkEngineCompatibility(
     if (Files.isSymbolicLink(rootfs.toPath()) || File(baseDir, "home.carry").exists()) {
         throw RuntimeUpgradeBlocked("legacy_interrupted")
     }
+    migrateLegacyLayout(rootfs)
     val next = parseUpgrade(raw)
     val shipped = readRuntimeInfo(payloadTree)
     if (parseUpgrade(shipped) != next || shipped.optString("runtimeVersion") != version) {
@@ -80,8 +131,8 @@ private fun parseBaseCompatibility(raw: JSONObject): BaseCompatibility = try {
 
 private fun readRuntimeInfo(tree: File): JSONObject = try {
     // An existing image may still hold a tawc backup token before any new launch.
-    val file = File(tree, "etc/dsh-app/runtime.json").takeIf { it.isFile }
-        ?: GuestFiles.resolve(tree, "/etc/dsh-app/runtime.json", PhoneStorage.GUEST_PATH)
+    val file = File(tree, "etc/deepone/runtime.json").takeIf { it.isFile }
+        ?: GuestFiles.resolve(tree, "/etc/deepone/runtime.json", PhoneStorage.GUEST_PATH)
         ?: throw RuntimeUpgradeBlocked("manifest")
     JSONObject(file.readText())
 } catch (_: Exception) {

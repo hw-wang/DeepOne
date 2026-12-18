@@ -13,7 +13,7 @@ function page({ mounted = true, collapsed = true, layout = '' } = {}) {
     return { parent, attrs, hasAttribute(name) { return name in this.attrs; },
       getAttribute(name) { return this.attrs[name] ?? null; } };
   }
-  const html = element(null, { 'data-dsh-app-layout': layout });
+  const html = element(null, { 'data-deepone-layout': layout });
   let root = mounted ? element(html) : null;
   function frame(parent, folded) {
     return element(parent, { 'data-sidebar-drawer': 'true',
@@ -52,8 +52,8 @@ function page({ mounted = true, collapsed = true, layout = '' } = {}) {
     toggle(folded) { attr(current, 'data-sidebar-collapsed', folded); },
     drawer(present) { attr(current, 'data-sidebar-drawer', present); },
     layout(value) {
-      html.attrs['data-dsh-app-layout'] = value;
-      mutate(html, 'attributes', 'data-dsh-app-layout');
+      html.attrs['data-deepone-layout'] = value;
+      mutate(html, 'attributes', 'data-deepone-layout');
     },
     mount(folded = true) {
       root = element(html);

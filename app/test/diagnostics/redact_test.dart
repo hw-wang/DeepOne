@@ -16,7 +16,7 @@ void main() {
         'dsh web: http://127.0.0.1:3080/?token=•••',
       );
       expect(redactDiagnostics('open http://127.0.0.1:3080/#token=abc123'), 'open http://127.0.0.1:3080/#token=•••');
-      expect(redactDiagnostics('[dsh-app] launching dsh web token=abc'), '[dsh-app] launching dsh web token=•••');
+      expect(redactDiagnostics('[deepone] launching dsh web token=abc'), '[deepone] launching dsh web token=•••');
     });
 
     test('an already masked line stays as it is', () {

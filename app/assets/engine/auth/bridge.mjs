@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 //
-// dsh-app auth bridge: the state machine behind the `appAuth` Remote service.
+// deepone auth bridge: the state machine behind the `appAuth` Remote service.
 //
 // DSH 0.2.1 already ships subscription sign-in. The built-in `llm-pi-ai` adapter
 // registers one `ctx.authorization` flow per pi-ai provider that has a login
@@ -250,7 +250,7 @@ export class AuthBridge {
 
   constructor({
     get,
-    log = (line) => console.error(`[dsh-app auth] ${line}`),
+    log = (line) => console.error(`[deepone auth] ${line}`),
     RemoteError = BridgeError,
     now = Date.now,
     ttlMs = ATTEMPT_TTL_MS,

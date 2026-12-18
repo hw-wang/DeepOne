@@ -30,7 +30,7 @@ const localStorage = storage(
   scenario.stored ? { 'dsh.sessions.current': JSON.stringify({ sessionId: scenario.stored }) } : {},
 );
 const sessionStorage = storage(
-  scenario.pending ? { 'dsh-app-open-pending': JSON.stringify(scenario.pending) } : {},
+  scenario.pending ? { 'deepone-open-pending': JSON.stringify(scenario.pending) } : {},
 );
 
 let href = scenario.href;
@@ -71,6 +71,6 @@ if (window.__dshAppOpening) await window.__dshAppOpening;
 // Let the short polls of a failing wait run out.
 await new Promise((r) => setTimeout(r, 200));
 out.stored = localStorage.dump()['dsh.sessions.current'] || null;
-out.pending = sessionStorage.dump()['dsh-app-open-pending'] || null;
+out.pending = sessionStorage.dump()['deepone-open-pending'] || null;
 out.href = href;
 process.stdout.write(JSON.stringify(out));

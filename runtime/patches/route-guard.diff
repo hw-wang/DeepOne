@@ -1,4 +1,4 @@
-# dsh-app route guard for dsh-host-webserver (docs/design/plugin-seams.md §9.2).
+# deepone route guard for dsh-host-webserver (docs/design/plugin-seams.md §9.2).
 # Applied by runtime/lib/rtbuild.py patch-dsh; pinned per DSH version in pins.json.
 --- a/node_modules/@deepseek-ai/dsh-host-webserver/lib/index.js
 +++ b/node_modules/@deepseek-ai/dsh-host-webserver/lib/index.js
@@ -33,7 +33,7 @@
  		}, "webServer.listen");
  	}
  	/**
-+	* dsh-go route guard (dsh-app runtime/patches/route-guard.diff). Every named
++	* dsh-go route guard (deepone runtime/patches/route-guard.diff). Every named
 +	* route and upgrade passes the same Connection check /api uses (Host/Origin
 +	* fence plus browser cookie or API credential) before its handler runs. Open
 +	* routes authenticate by other means: the launch-token exchange and the OAuth

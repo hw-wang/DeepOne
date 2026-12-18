@@ -11,7 +11,7 @@
 //              open dialogs and menus, bottom first; what closes each
 //   popups     [{closes: 'touch'|'never'}]  open popovers
 //   editing    focus is in a text field
-//   layout     'drawer' | 'desktop' | ''      (html[data-dsh-app-layout])
+//   layout     'drawer' | 'desktop' | ''      (html[data-deepone-layout])
 //   drawer     the app's drawer is open (window.__dshApp)
 //   noPhoneLayout  no window.__dshApp at all
 //   officialDrawer  DSH Web's own sidebar is a drawer over the page (official
@@ -57,7 +57,7 @@ class El {
 
 const listeners = [];
 const body = new El('body', { tag: 'BODY' });
-const html = new El('html', { 'data-dsh-app-layout': s.layout ?? 'drawer' });
+const html = new El('html', { 'data-deepone-layout': s.layout ?? 'drawer' });
 const document = { body, documentElement: html, activeElement: body };
 
 // Dialogs and menus, bottom first, each with what closes it.

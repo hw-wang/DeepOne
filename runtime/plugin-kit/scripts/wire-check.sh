@@ -57,7 +57,7 @@ boot() {  # boot <label> <patch files…>: dsh web on $PORT + recording proxy on
   for p in "$@"; do patches+=(--patch "$p"); done
   rm -rf "$TMP/home"; mkdir -p "$TMP/home/.dsh" "$TMP/work"
   (cd "$TMP/work" && exec env -i PATH="$(dirname "$NODE"):/usr/bin:/bin" HOME="$TMP/home" DSH_HOME="$TMP/home/.dsh" LANG=C.UTF-8 \
-    DEEPSEEK_API_KEY=sk-dsh-app-native-test-not-a-real-key UV_USE_IO_URING=0 \
+    DEEPSEEK_API_KEY=sk-deepone-native-test-not-a-real-key UV_USE_IO_URING=0 \
     "$NODE" "$PREFIX/node_modules/@deepseek-ai/dsh/lib/bin.js" web "${patches[@]}" --host 127.0.0.1 --port "$PORT" --no-open) > "$TMP/dsh-web-$label.log" 2>&1 &
   PIDS+=($!)
   TOKEN=""

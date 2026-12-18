@@ -2,7 +2,7 @@
 """检查运行环境的 /dev/shm 是否跨进程共享同一文件系统。
 
 远端 Linux fixture 或 Android guest：使用待测启动器，将 rootfs 中的
-/var/lib/dsh-app/shm 显式绑定到 /dev/shm，再在 guest 内运行：
+/var/lib/deepone/shm 显式绑定到 /dev/shm，再在 guest 内运行：
     python3 /path/to/tawcroot_shm_probe.py
 
 普通 Linux 宿主（不检验绑定，仅自测探针）：
@@ -21,7 +21,7 @@ import uuid
 
 
 SHM_DIR = "/dev/shm"
-BACKING_DIR = "/var/lib/dsh-app/shm"
+BACKING_DIR = "/var/lib/deepone/shm"
 PIPE_TIMEOUT = 10
 PAYLOAD_SIZE = 32
 

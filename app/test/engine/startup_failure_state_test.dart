@@ -79,7 +79,7 @@ void main() {
           localRuntimeProvider.overrideWith(() => runtime),
           runtimeBridgeProvider.overrideWithValue(FakeBridge()),
           localRuntimeLogsProvider.overrideWithBuild(
-            (ref, notifier) => const ['[dsh-app] controlled cleanup diagnostic'],
+            (ref, notifier) => const ['[deepone] controlled cleanup diagnostic'],
           ),
           settingsProvider.overrideWith(() => FakeSettings(const AppSettings(loaded: true))),
         ],
@@ -333,7 +333,7 @@ void main() {
     expect(find.textContaining(_execError), findsNothing);
     expect(find.textContaining('old-plugin'), findsNothing);
     await tester.scrollUntilVisible(find.byType(TerminalCard), 400, scrollable: find.byType(Scrollable).first);
-    expect(find.text('[dsh-app] controlled cleanup diagnostic'), findsOneWidget);
+    expect(find.text('[deepone] controlled cleanup diagnostic'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text(appL10n.phoneEngineDiagnostics),
       400,

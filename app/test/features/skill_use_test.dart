@@ -24,7 +24,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../chat/support/harness.dart';
 
-const _workspaceRoot = '/root/workspace/dsh-app';
+const _workspaceRoot = '/root/workspace/deepone';
 
 const _skills = [
   SkillInfo(name: 'code-review', description: '按团队规范审查改动，列出问题和修改建议。', path: '/root/.dsh/skills/code-review/SKILL.md'),
@@ -36,7 +36,7 @@ const _skills = [
   ),
 ];
 
-const _app = Workspace(workspaceId: 'w-app', path: _workspaceRoot, title: 'dsh-app', sessionIds: ['s1']);
+const _app = Workspace(workspaceId: 'w-app', path: _workspaceRoot, title: 'deepone', sessionIds: ['s1']);
 
 const _notes = Workspace(workspaceId: 'w-notes', path: '/root/workspace/notes', title: 'notes', sessionIds: ['s2']);
 

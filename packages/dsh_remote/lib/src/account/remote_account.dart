@@ -369,7 +369,7 @@ class RemoteAccount {
     required SecretStore secrets,
     Object? serverUrl,
     this.deviceName = 'DSH App',
-    this.platform = 'dsh-app-android',
+    this.platform = 'deepone-android',
     this.clientVersion = '0.1.0',
     HttpClient? httpClient,
     ControlSocketConnector? socketConnector,

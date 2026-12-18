@@ -8,26 +8,26 @@ import java.nio.file.Files
  * The DSH side of phone control, written into the rootfs by the app at every engine start
  * (no rootfs rebuild):
  *
- *  - `/opt/dsh-app/phone/relay.cjs`: stdio ⇄ the bridge socket, no tool definitions.
- *  - `/opt/dsh-app/phone/phone.patch.yml`: an extra `--patch` overlay that inserts DSH's own
+ *  - `/opt/deepone/phone/relay.cjs`: stdio ⇄ the bridge socket, no tool definitions.
+ *  - `/opt/deepone/phone/phone.patch.yml`: an extra `--patch` overlay that inserts DSH's own
  *    `@deepseek-ai/dsh-mcp-client` at the root of the tree as server `phone`. Verified on DSH
  *    0.2.1-rc.2: `dsh web --patch a --patch b` stacks overlays, the inserted row lands at the root,
  *    and root tools are inherited by every agent preset, so the model sees `mcp__phone__*`.
- *  - `/var/lib/dsh-app/phone/bridge.json` (0600): this launch's socket name and token.
+ *  - `/var/lib/deepone/phone/bridge.json` (0600): this launch's socket name and token.
  *
  * Safe mode: the overlay is not passed and bridge.json is removed. Normal mode keeps the bridge
  * for diagnostics even when control is off; all other calls still require the control switch.
  */
 object PhoneGuest {
-    const val GUEST_DIR = "/opt/dsh-app/phone"
+    const val GUEST_DIR = "/opt/deepone/phone"
     const val RELAY = "$GUEST_DIR/relay.cjs"
     const val SKILLS = "$GUEST_DIR/skills.mjs"
     const val PATCH = "$GUEST_DIR/phone.patch.yml"
-    const val STATE_DIR = "/var/lib/dsh-app/phone"
+    const val STATE_DIR = "/var/lib/deepone/phone"
     const val CONFIG = "$STATE_DIR/bridge.json"
 
     /** Where the overlay goes in the launch command: right after the app's own overlay, else after `dsh web`. */
-    private const val WEB_PATCH_ARG = "--patch /etc/dsh-app/dsh-web.patch.yml"
+    private const val WEB_PATCH_ARG = "--patch /etc/deepone/dsh-web.patch.yml"
     private const val DSH_WEB = "/usr/local/bin/dsh web"
 
     /** MCP server name: the model sees `mcp__phone__<tool>`. */
@@ -56,10 +56,10 @@ object PhoneGuest {
     }
 
     // l10n:keep agent config comment
-    val PATCH_YAML = """# dsh-app: phone control (手机操控). The DSH App rewrites this file at every engine start and
+    val PATCH_YAML = """# deepone: phone control (手机操控). The DSH App rewrites this file at every engine start and
 # passes it with --patch in normal mode; control tools stay switch-gated. Edits do not survive.
 - insert:
-    - id: dsh-app-phone
+    - id: deepone-phone
       name: '@deepseek-ai/dsh-mcp-client'
       config:
         serverName: $SERVER_NAME
@@ -114,10 +114,10 @@ object PhoneGuest {
     }
 
     internal fun patchYaml(rootfs: File): String {
-        val info = runCatching { Json.parse(guestFile(rootfs, "/etc/dsh-app/runtime.json").readText()) as? Map<*, *> }.getOrNull()
+        val info = runCatching { Json.parse(guestFile(rootfs, "/etc/deepone/runtime.json").readText()) as? Map<*, *> }.getOrNull()
         val supported = (info?.get("dshPatches") as? List<*>)?.contains(CALLER_PATCH) == true
         return PATCH_YAML + (if (supported) "        dshGoPhoneCaller: true\n" +
-            "    - id: dsh-app-phone-skills\n      name: '$SKILLS'\n" else "")
+            "    - id: deepone-phone-skills\n      name: '$SKILLS'\n" else "")
     }
 
     /** Writes this launch's socket name and token, owner-only. */
@@ -153,7 +153,7 @@ object PhoneGuest {
 
     /** Sibling temp file renamed over [file]; owner-only files never exist with wider permissions. */
     private fun writeAtomic(file: File, text: String, ownerOnly: Boolean) {
-        val tmp = File(file.parentFile, ".${file.name}.dsh-app-${System.nanoTime()}.tmp")
+        val tmp = File(file.parentFile, ".${file.name}.deepone-${System.nanoTime()}.tmp")
         try {
             tmp.createNewFile()
             if (ownerOnly) restrict(tmp, exec = false) else tmp.setReadable(true, false)
@@ -172,13 +172,13 @@ object PhoneGuest {
      */
     // l10n:keep agent config comment
     const val RELAY_JS = """#!/usr/bin/env node
-// dsh-app phone relay: MCP stdio <-> the DSH App's phone bridge. Rewritten by the app at every
+// deepone phone relay: MCP stdio <-> the DSH App's phone bridge. Rewritten by the app at every
 // engine start; edits do not survive. Carries no tool definitions (they live in the APK).
 'use strict'
 const fs = require('fs')
 const net = require('net')
 
-const CONFIG = process.argv[2] || '/var/lib/dsh-app/phone/bridge.json'
+const CONFIG = process.argv[2] || '/var/lib/deepone/phone/bridge.json'
 function say (line) { try { process.stderr.write('[phone-relay] ' + line + '\n') } catch (e) {} }
 
 let cfg

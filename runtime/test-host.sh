@@ -54,7 +54,7 @@ m = json.load(open(sys.argv[1])); argv = m["launch"]["argv"]
 tail = argv[argv.index("/usr/bin/env"):]
 for a in tail:
     if a == "{GUEST_ENV}":
-        print("DEEPSEEK_API_KEY=sk-dsh-app-smoke-test-not-a-real-key"); print("TZ=Asia/Shanghai")
+        print("DEEPSEEK_API_KEY=sk-deepone-smoke-test-not-a-real-key"); print("TZ=Asia/Shanghai")
         continue
     print(a.replace("{PORT}", sys.argv[2]))
 PY
@@ -63,7 +63,7 @@ PY
 run() {  # run [extra bwrap args...] -- argv...
   local -a extra=()
   while [[ "$1" != "--" ]]; do extra+=("$1"); shift; done; shift
-  bwrap --bind "$ROOT" / --dev /dev --proc /proc --bind "$ROOT/var/lib/dsh-app/shm" /dev/shm \
+  bwrap --bind "$ROOT" / --dev /dev --proc /proc --bind "$ROOT/var/lib/deepone/shm" /dev/shm \
     --unshare-user --uid 0 --gid 0 --unshare-ipc --unshare-uts --die-with-parent --chdir /root \
     "${extra[@]}" "$@"
 }
@@ -178,11 +178,11 @@ for rel, expected in terminal.items():
     got = hashlib.sha256(open(os.path.join(root, "opt/dsh", rel), "rb").read()).hexdigest()
     assert got == expected, (rel, got)
 assert os.path.isfile(os.path.join(root, "opt/dsh-go/dsh-go-bridge/lib/client.js"))
-assert "/opt/dsh-go/dsh-go-bridge/lib/index.js" in open(os.path.join(root, "etc/dsh-app/dsh-web.patch.yml")).read()
+assert "/opt/dsh-go/dsh-go-bridge/lib/index.js" in open(os.path.join(root, "etc/deepone/dsh-web.patch.yml")).read()
 PY
 rm -rf "$ROOT/tmp/route-probe"; mkdir -p "$ROOT/tmp/route-probe"
 cp "$HERE/tests/route-probe/"* "$HERE/tests/route-guard.mjs" "$ROOT/tmp/route-probe/"
-printf -- '- insert:\n    - id: dsh-app-route-probe\n      name: /tmp/route-probe/index.js\n' > "$ROOT/tmp/route-probe/probe.patch.yml"
+printf -- '- insert:\n    - id: deepone-route-probe\n      name: /tmp/route-probe/index.js\n' > "$ROOT/tmp/route-probe/probe.patch.yml"
 GPORT=$((PORT + 1))
 GUARD_GUEST=("${GUEST[@]}")   # same launch, another port, plus the test-only probe plugin
 GUARD_GUEST[-1]="${GUARD_GUEST[-1]/--port $PORT/--port $GPORT}"

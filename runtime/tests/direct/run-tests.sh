@@ -48,8 +48,8 @@ python3 "$HERE/nonroot-session.py" --rootfs "$ROOT" --manifest "$MANIFEST" --pro
   --planner "$OUT/host-plan.jar" --output "$OUT/nonroot-session" --disposable-rootfs \
   > "$OUT/nonroot-session.log" 2>&1
 cp "$HERE/"*.mjs "$ROOT/tmp/direct-tests/"
-NODE="$ROOT/opt/dsh-app/direct/bin/node"
-TEST_PATH="$ROOT/opt/dsh-app/direct/bin:$ROOT/usr/local/sbin:$ROOT/usr/local/bin:$ROOT/usr/sbin:$ROOT/usr/bin:$ROOT/sbin:$ROOT/bin"
+NODE="$ROOT/opt/deepone/direct/bin/node"
+TEST_PATH="$ROOT/opt/deepone/direct/bin:$ROOT/usr/local/sbin:$ROOT/usr/local/bin:$ROOT/usr/sbin:$ROOT/usr/bin:$ROOT/sbin:$ROOT/bin"
 for test in paths.test processes.test pnpm-copy tls l2s-guard native-modules; do
   env -i PATH="$TEST_PATH" HOME="$ROOT/root" TMPDIR="$ROOT/tmp" \
     DSH_HOME="$ROOT/tmp/direct-unit-home" UV_USE_IO_URING=0 NODE_OPTIONS=--dns-result-order=ipv4first \

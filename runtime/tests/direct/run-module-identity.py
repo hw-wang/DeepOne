@@ -18,7 +18,7 @@ def main():
     root = args.rootfs.resolve()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
-    wrapper = root / 'opt/dsh-app/direct/bin/node'
+    wrapper = root / 'opt/deepone/direct/bin/node'
     source = Path(__file__).with_name('module-identity.mjs')
     environment = {
         'PATH': '/usr/bin:/bin', 'HOME': str(root / 'root'),

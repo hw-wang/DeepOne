@@ -75,7 +75,7 @@ class RuntimeUpgradePackaging(unittest.TestCase):
                             '--out', str(out), '--report', str(report), '--compress', 'gz'], check=True,
                            capture_output=True, text=True)
             with tarfile.open(out, 'r:gz') as tar:
-                archived = json.load(tar.extractfile('etc/dsh-app/runtime.json'))
+                archived = json.load(tar.extractfile('etc/deepone/runtime.json'))
                 names = set(tar.getnames())
                 self.assertTrue(set(rtbuild.ENGINE_PATHS) <= names)
             jni, manifest = root / 'jni.json', root / 'manifest.json'

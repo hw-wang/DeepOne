@@ -3,7 +3,7 @@
 import { performance } from 'node:perf_hooks';
 import { randomUUID } from 'node:crypto';
 
-export const name = 'dsh-app-direct-host-probe';
+export const name = 'deepone-direct-host-probe';
 export function apply(ctx) {
   ctx.inject(['webServer', 'agents', 'sessionController'], (probe) => {
     async function files(agent) {

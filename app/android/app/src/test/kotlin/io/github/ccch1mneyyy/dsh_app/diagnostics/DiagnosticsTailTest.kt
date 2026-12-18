@@ -57,7 +57,7 @@ class DiagnosticsTailTest {
 
     @Test
     fun multiByteTextSurvives() {
-        val file = dir.newFile("dsh.log").apply { writeText("[dsh-app] 已启动\n引擎就绪\n") }
-        assertEquals(listOf("[dsh-app] 已启动", "引擎就绪"), DiagnosticsPlugin.tail(file, 4096))
+        val file = dir.newFile("dsh.log").apply { writeText("[deepone] 已启动\n引擎就绪\n") }
+        assertEquals(listOf("[deepone] 已启动", "引擎就绪"), DiagnosticsPlugin.tail(file, 4096))
     }
 }

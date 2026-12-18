@@ -77,7 +77,7 @@ class PhoneBridge(
         var name: String? = null
         var lastError: Exception? = null
         for (attempt in 0 until 3) {
-            val candidate = "dsh-app.phone." + hex(8)
+            val candidate = "deepone.phone." + hex(8)
             try {
                 local = LocalServerSocket(candidate)
                 name = candidate
@@ -86,7 +86,7 @@ class PhoneBridge(
                 lastError = e
             }
         }
-        if (name == null) log("[dsh-app] phone bridge: abstract socket failed (${lastError?.message}); TCP only")
+        if (name == null) log("[deepone] phone bridge: abstract socket failed (${lastError?.message}); TCP only")
         var port: Int? = null
         if (withTcp || name == null) {
             tcp = ServerSocket(0, 8, InetAddress.getByName("127.0.0.1")).also { port = it.localPort }
@@ -97,7 +97,7 @@ class PhoneBridge(
         endpoint = ep
         local?.let { s -> thread(name = "dsh-phone-accept", isDaemon = true) { acceptLocal(s, token) } }
         tcp?.let { s -> thread(name = "dsh-phone-accept-tcp", isDaemon = true) { acceptTcp(s, token) } }
-        log("[dsh-app] phone bridge listening" + (name?.let { " on @$it" } ?: "") + (port?.let { " and 127.0.0.1:$it" } ?: ""))
+        log("[deepone] phone bridge listening" + (name?.let { " on @$it" } ?: "") + (port?.let { " and 127.0.0.1:$it" } ?: ""))
         return ep
     }
 
@@ -112,7 +112,7 @@ class PhoneBridge(
         val next = ep.copy(tcpPort = s.localPort)
         endpoint = next
         thread(name = "dsh-phone-accept-tcp", isDaemon = true) { acceptTcp(s, ep.token) }
-        log("[dsh-app] phone bridge: added loopback fallback on 127.0.0.1:${s.localPort}")
+        log("[deepone] phone bridge: added loopback fallback on 127.0.0.1:${s.localPort}")
         return next
     }
 
@@ -142,7 +142,7 @@ class PhoneBridge(
             val sock: LocalSocket = try {
                 s.accept()
             } catch (e: Exception) {
-                if (current(token)) log("[dsh-app] phone bridge: accept failed: ${e.message}")
+                if (current(token)) log("[deepone] phone bridge: accept failed: ${e.message}")
                 return
             }
             if (!current(token)) {
@@ -155,7 +155,7 @@ class PhoneBridge(
                 -1
             }
             if (uid != Process.myUid()) {
-                log("[dsh-app] phone bridge: refused a connection from uid $uid")
+                log("[deepone] phone bridge: refused a connection from uid $uid")
                 runCatching { sock.close() }
                 continue
             }
@@ -168,7 +168,7 @@ class PhoneBridge(
             val sock: Socket = try {
                 s.accept()
             } catch (e: Exception) {
-                if (current(token)) log("[dsh-app] phone bridge: tcp accept failed: ${e.message}")
+                if (current(token)) log("[deepone] phone bridge: tcp accept failed: ${e.message}")
                 return
             }
             if (!current(token)) {
@@ -177,7 +177,7 @@ class PhoneBridge(
             }
             val uid = loopbackPeerUid(sock.port, s.localPort)
             if (uid != null && uid != Process.myUid()) {
-                log("[dsh-app] phone bridge: refused a tcp connection from uid $uid")
+                log("[deepone] phone bridge: refused a tcp connection from uid $uid")
                 runCatching { sock.close() }
                 continue
             }
@@ -201,7 +201,7 @@ class PhoneBridge(
                 timeout(HELLO_TIMEOUT_MS)
                 val hello = readLine(input, MAX_HELLO) ?: return@thread
                 if (!helloOk(hello, token)) {
-                    log("[dsh-app] phone bridge: bad token, connection closed")
+                    log("[deepone] phone bridge: bad token, connection closed")
                     return@thread
                 }
                 synchronized(this@PhoneBridge) {

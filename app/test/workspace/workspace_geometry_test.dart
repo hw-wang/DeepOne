@@ -49,7 +49,7 @@ void main() {
       final icons = find.descendant(of: switcher, matching: find.byType(Icon));
       final glyph = tester.getRect(icons.first);
       final chevron = tester.getRect(icons.last);
-      final label = tester.getRect(find.descendant(of: switcher, matching: find.text('dsh-app')));
+      final label = tester.getRect(find.descendant(of: switcher, matching: find.text('deepone')));
       final eyebrow = tester.getRect(find.text('今天'));
       final tile = tester.getRect(find.byType(SessionTile).first);
 
@@ -72,7 +72,7 @@ void main() {
       usePhoneSurface(tester);
       await tester.pumpWidget(
         goldenApp(
-          home: const DirectoryBrowserPage(start: '/root/code/dsh-app'),
+          home: const DirectoryBrowserPage(start: '/root/code/deepone'),
           brightness: Brightness.light,
           overrides: workspaceOverrides(sampleWorkspaceHost()),
         ),

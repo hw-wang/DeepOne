@@ -44,7 +44,7 @@ void main() {
     });
 
     test('folder label is the last path segment', () {
-      expect(folderLabel('/home/me/code/dsh-app/'), 'dsh-app');
+      expect(folderLabel('/home/me/code/deepone/'), 'deepone');
       expect(folderLabel(r'C:\work\api'), 'api');
       expect(folderLabel('/'), '/');
       expect(folderLabel(null), isNull);
@@ -159,10 +159,10 @@ void main() {
       expect(one.isEmpty, isTrue);
       expect(one.showFolders, isFalse);
       final mixed = [
-        searchSession('p1', '修复登录', DateTime(2026, 10, 2), cwd: '/home/me/dsh-app'),
+        searchSession('p1', '修复登录', DateTime(2026, 10, 2), cwd: '/home/me/deepone'),
         searchSession('p2', '改 README', DateTime(2026, 10, 1), cwd: '/home/me/blog'),
       ];
-      final r = deriveSessionSearchResults(query: 'dsh-app', sessions: mixed);
+      final r = deriveSessionSearchResults(query: 'deepone', sessions: mixed);
       expect(ids(r.active), ['p1']);
       expect(r.showFolders, isTrue);
       expect(ids(deriveSessionSearchResults(query: 'blog readme', sessions: mixed).active), ['p2']);

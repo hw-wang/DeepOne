@@ -30,7 +30,7 @@ void main() {
   Finder toggleFor(String title) =>
       find.descendant(of: find.widgetWithText(BundleTile, title), matching: find.byType(Switch));
 
-  for (final (title, enabled) in [('dsh-approval-gate', true), ('会话搜索', false)]) {
+  for (final (title, enabled) in [('deeponeroval-gate', true), ('会话搜索', false)]) {
     testWidgets('installed switch is named $title and reports its state', (tester) async {
       final semantics = tester.ensureSemantics();
       try {
@@ -57,15 +57,15 @@ void main() {
         'application': 'applied',
       };
       await pumpScreen(tester);
-      final row = find.widgetWithText(BundleTile, 'dsh-approval-gate');
+      final row = find.widgetWithText(BundleTile, 'deeponeroval-gate');
       final rowNode = tester.getSemantics(row);
-      final switchNode = tester.getSemantics(toggleFor('dsh-approval-gate'));
+      final switchNode = tester.getSemantics(toggleFor('deeponeroval-gate'));
       expect(switchNode.id, isNot(rowNode.id));
-      expect(rowNode.getSemanticsData().label, contains('dsh-approval-gate'));
+      expect(rowNode.getSemanticsData().label, contains('deeponeroval-gate'));
       expect(rowNode.getSemanticsData().flagsCollection.isButton, isTrue);
       switchNode.owner!.performAction(switchNode.id, ui.SemanticsAction.tap);
       await tester.pumpAndSettle();
-      expect(carrier.argsOf('pluginManager/setBundleEnabled').single, {'name': 'dsh-approval-gate', 'enabled': false});
+      expect(carrier.argsOf('pluginManager/setBundleEnabled').single, {'name': 'deeponeroval-gate', 'enabled': false});
       expect(find.byType(BundleSheet), findsNothing);
       final detailsNode = tester.getSemantics(row);
       detailsNode.owner!.performAction(detailsNode.id, ui.SemanticsAction.tap);

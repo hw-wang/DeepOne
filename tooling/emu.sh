@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Helpers for testing dsh-app on the local emulator (or any adb device).
+# Helpers for testing deepone on the local emulator (or any adb device).
 #   tooling/emu.sh install <apk>     install (replacing) the APK
 #   tooling/emu.sh launch            start the app
 #   tooling/emu.sh shot <name>       save a screenshot to tooling/shots/<name>.png

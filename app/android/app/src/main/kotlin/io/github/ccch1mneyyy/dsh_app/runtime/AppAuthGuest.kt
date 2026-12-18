@@ -19,7 +19,7 @@ import java.nio.file.LinkOption
  * "entries did not activate"); only the `appAuth` methods are missing then.
  */
 object AppAuthGuest {
-    const val GUEST_DIR = "/opt/dsh-app/auth"
+    const val GUEST_DIR = "/opt/deepone/auth"
     const val PATCH = "$GUEST_DIR/auth.patch.yml"
     const val ENTRY = "$GUEST_DIR/index.mjs"
 
@@ -27,14 +27,14 @@ object AppAuthGuest {
     private const val ASSET_DIR = "flutter_assets/assets/engine/auth"
     private val MODULES = listOf("index.mjs", "bridge.mjs")
 
-    private const val WEB_PATCH_ARG = "--patch /etc/dsh-app/dsh-web.patch.yml"
+    private const val WEB_PATCH_ARG = "--patch /etc/deepone/dsh-web.patch.yml"
     private const val DSH_WEB = "/usr/local/bin/dsh web"
 
-    val PATCH_YAML = """# dsh-app: subscription sign-in (ChatGPT, Claude). The DSH App rewrites this directory at every
+    val PATCH_YAML = """# deepone: subscription sign-in (ChatGPT, Claude). The DSH App rewrites this directory at every
 # engine start and passes this file with --patch on normal launches (never in safe mode). Edits do
 # not survive.
 - insert:
-    - id: dsh-app-auth
+    - id: deepone-auth
       name: $ENTRY
 """
 
@@ -93,7 +93,7 @@ object AppAuthGuest {
     /** Sibling temp file renamed over [target]; only a regular file is compared (never a link or FIFO). */
     private fun writeIfChanged(target: File, bytes: ByteArray) {
         if (Files.isRegularFile(target.toPath(), LinkOption.NOFOLLOW_LINKS) && target.readBytes().contentEquals(bytes)) return
-        val tmp = File(target.parentFile, ".${target.name}.dsh-app-${System.nanoTime()}.tmp")
+        val tmp = File(target.parentFile, ".${target.name}.deepone-${System.nanoTime()}.tmp")
         try {
             tmp.writeBytes(bytes)
             tmp.setReadable(true, false)

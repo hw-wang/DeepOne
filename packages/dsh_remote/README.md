@@ -34,7 +34,7 @@ final account = RemoteAccount(
   secrets: SecureStore(),
   serverUrl: 'https://dsh.r2049.cn',   // default; any self-hosted origin works
   deviceName: 'Pixel 9 · DSH App',      // shown in the account's device list
-  platform: 'dsh-app-android',
+  platform: 'deepone-android',
   clientVersion: appVersion,
 );
 

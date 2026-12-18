@@ -4,7 +4,7 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class DirectFailureTest {
-    private val marker = "[dsh-app-direct] launch failed: direct DNS: resolv.conf has no nameserver"
+    private val marker = "[deepone-direct] launch failed: direct DNS: resolv.conf has no nameserver"
     private fun classify(lines: List<String>, ready: Long? = null, code: Int = 1, direct: Boolean = true) =
         CrashClassifier.classify(code, ready, 50_000, 123, lines, false, direct)
 
@@ -54,7 +54,7 @@ class DirectFailureTest {
         assertEquals(1, outcome.strikes)
         assertFalse(outcome.restartSafe)
         // Output printed before the kill doesn't change that.
-        assertEquals(FailureKind.LAUNCH_FAILED, classify(listOf("[dsh-app] launch method: direct-glibc"), code = 159).kind)
+        assertEquals(FailureKind.LAUNCH_FAILED, classify(listOf("[deepone] launch method: direct-glibc"), code = 159).kind)
         // After ready, on PRoot, or another signal: today's path.
         assertEquals(FailureKind.KILLED, classify(emptyList(), ready = 10_000, code = 159).kind)
         assertEquals(FailureKind.KILLED, classify(emptyList(), code = 159, direct = false).kind)

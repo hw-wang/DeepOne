@@ -173,7 +173,7 @@ class LocalConnectionController extends AsyncNotifier<HostConnection?> {
     try {
       await client.mutateSettings('web-search-deepseek', [
         SettingsOp.set(const ['baseURL'], ServerConfig.apiBaseUrl),
-        SettingsOp.set(const ['model'], 'deepseek-flash'),
+        SettingsOp.set(const ['model'], 'deepseek-flash-search'),
       ]);
     } catch (_) {
       // A read-only engine or a home patch owns this route.

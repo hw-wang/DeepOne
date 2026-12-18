@@ -13,10 +13,10 @@ import { mountCompanionTasks } from "./companion/task-service.js";
 //
 // All routes require what /api requires (Connection's Host/Origin fence plus the browser cookie
 // or an API credential), checked here as well as by the patched webserver. On a host whose
-// webserver lacks the dsh-app route guard (a remote host that installed this package) it wraps
+// webserver lacks the deepone route guard (a remote host that installed this package) it wraps
 // every registered route with the same check, unless `guardRoutes: false`.
 //
-// Zero dependencies: the dsh-app runtime loads this file by absolute path, where no
+// Zero dependencies: the deepone runtime loads this file by absolute path, where no
 // @deepseek-ai package resolves.
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -176,7 +176,7 @@ function rejectionOf(ctx, req) {
 }
 
 /**
- * Fallback guard for webservers without the dsh-app route-guard patch: wraps every route
+ * Fallback guard for webservers without the deepone route-guard patch: wraps every route
  * already in the tables and every later registration. Returns the guard state.
  */
 function installFallbackGuard(webCtx, open) {

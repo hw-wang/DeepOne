@@ -1,4 +1,4 @@
-// Subscription sign-in (`appAuth/*`, dsh-app's engine-side auth bridge):
+// Subscription sign-in (`appAuth/*`, deepone's engine-side auth bridge):
 // request shapes and parsing. The scripted values are what the bridge answered
 // on a real DSH 0.2.1-rc.2 (authorize URLs shortened).
 

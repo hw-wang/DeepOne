@@ -95,13 +95,13 @@ data class Hazard(val path: String, val kind: String, val detail: String) {
  * the agent what broke and how to repair the main profile.
  */
 object SafeMode {
-    const val PROFILE = "dsh-app-safe"
-    const val GUEST_DIR = "/var/lib/dsh-app/safe-mode"
+    const val PROFILE = "deepone-safe"
+    const val GUEST_DIR = "/var/lib/deepone/safe-mode"
     const val ORIGINAL_HOME = "/root/.dsh"
     const val HOME = "$GUEST_DIR/home"
     const val OVERLAY = "$GUEST_DIR/overlay.patch.yml"
     const val AGENTS_HOME = "$GUEST_DIR/agents"
-    const val TOOL = "$GUEST_DIR/bin/dsh-app-plugins"
+    const val TOOL = "$GUEST_DIR/bin/deepone-plugins"
 
     /** Optional launch-template placeholder; templates without it get [LEGACY_NORMAL] rewritten. */
     const val PROFILE_ARGS_PLACEHOLDER = "{DSH_PROFILE_ARGS}"
@@ -117,7 +117,7 @@ object SafeMode {
     )
 
     // l10n:keep agent repair briefing
-    const val OVERLAY_YAML = """# dsh-app safe mode overlay (rewritten by the app on every safe start).
+    const val OVERLAY_YAML = """# deepone safe mode overlay (rewritten by the app on every safe start).
 # The rescue profile never gains plugins: no plugin installs, no plugin_manager tool backend.
 - id: plugin-manager
   disabled: true
@@ -280,7 +280,7 @@ object SafeMode {
         } else {
             writeAtomic(lkgFile, json(mapOf("at" to briefing.lkgAt, "bundles" to briefing.lkgBundles, "versions" to briefing.lkgVersions)) + "\n")
         }
-        val tool = File(bin, "dsh-app-plugins")
+        val tool = File(bin, "deepone-plugins")
         writeAtomic(tool, PLUGINS_SCRIPT)
         tool.setReadable(true, false)
         tool.setExecutable(true, false)
@@ -289,7 +289,7 @@ object SafeMode {
     fun renderBriefing(b: Briefing): String = buildString {
         val f = b.failure
         // l10n:keep agent repair briefing
-        appendLine("<!-- dsh-app:safe-mode — DSH App 每次进入安全模式时重写本文件，改了也会被覆盖 -->")
+        appendLine("<!-- deepone:safe-mode — DSH App 每次进入安全模式时重写本文件，改了也会被覆盖 -->")
         // l10n:keep agent repair briefing
         appendLine("# 你现在运行在「安全模式」")
         appendLine()
@@ -355,7 +355,7 @@ object SafeMode {
         // l10n:keep agent repair briefing
         appendLine("- 当前救援 DSH_HOME 是 `$HOME`；原数据在 `$ORIGINAL_HOME`，修复工具和 trial 始终针对原目录。原对话不会显示在救援会话列表里。")
         // l10n:keep agent repair briefing
-        appendLine("- 救援模式的 App 诊断快照在 `$HOME/dsh-app/diagnostics.md`；先在 App 设置里生成诊断。")
+        appendLine("- 救援模式的 App 诊断快照在 `$HOME/deepone/diagnostics.md`；先在 App 设置里生成诊断。")
         // l10n:keep agent repair briefing
         appendLine("- 无需模型或发送消息：已有救援会话可直接打开标题详情里的终端。首次空库时，先切换到「网页模式」，让官方页面自动创建空救援会话，再通过 DSH 原生悬浮手柄「切回原生界面」保留该会话，打开标题详情里的终端。运行 `$TOOL export \"\$PWD/dsh-recovery.tar\"`，再在该对话的文件页长按归档保存到手机。必须指定尚不存在、位于原数据目录之外的输出文件。")
         // l10n:keep agent repair briefing
@@ -493,7 +493,7 @@ object SafeMode {
 
     /** Writes a sibling temp file and renames it over [file] (replacing, not following, a symlink). */
     fun writeAtomic(file: File, text: String) {
-        val tmp = File(file.parentFile, ".${file.name}.dsh-app-${System.nanoTime()}.tmp")
+        val tmp = File(file.parentFile, ".${file.name}.deepone-${System.nanoTime()}.tmp")
         try {
             tmp.writeText(text)
             if (!tmp.renameTo(file)) throw IOException("could not replace ${file.path}")
@@ -529,12 +529,12 @@ object SafeMode {
     }
 
     /**
-     * `bin/dsh-app-plugins`, the agent's repair tool (list / disable / enable / blame / trial).
+     * `bin/deepone-plugins`, the agent's repair tool (list / disable / enable / blame / trial).
      * Written without `$` so the raw string needs no escaping; verified on a PC DSH 0.2.1 home.
      */
     // l10n:keep agent repair briefing
     const val PLUGINS_SCRIPT = """#!/usr/bin/env node
-// dsh-app safe mode helper. The DSH App rewrites this file on every safe start.
+// deepone safe mode helper. The DSH App rewrites this file on every safe start.
 //   list                 plugins of the main profile (web): enabled, third-party, changed since the last good run
 //   disable <pkg>...     drop packages from dsh.profile.bundles (files stay; enable undoes it)
 //   enable <pkg>...      put installed packages back into dsh.profile.bundles
@@ -548,8 +548,8 @@ const cp = require('child_process')
 const { randomUUID } = require('crypto')
 
 const HOME = process.env.DSH_APP_ORIGINAL_HOME || process.env.DSH_HOME || '/root/.dsh'
-const SAFE = process.env.DSH_APP_SAFE_DIR || '/var/lib/dsh-app/safe-mode'
-const APP_PATCH = process.env.DSH_APP_PATCH || '/etc/dsh-app/dsh-web.patch.yml'
+const SAFE = process.env.DSH_APP_SAFE_DIR || '/var/lib/deepone/safe-mode'
+const APP_PATCH = process.env.DSH_APP_PATCH || '/etc/deepone/dsh-web.patch.yml'
 const SHIPPED = '@deepseek-ai/'
 const CORE = ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app']
 const PROFILE = 'web'
@@ -619,7 +619,7 @@ function requireInstalledBundle (name) {
       // Keep this import lazy: a damaged runtime must not break list/disable.
       const boot = createRequire(anchors[0])('@deepseek-ai/dsh-app-boot')
       for (const patch of boot.bundlePatchFiles(bundle)) {
-        boot.loadOverlayPatches('dsh-app-plugins', path.join(path.dirname(file), patch))
+        boot.loadOverlayPatches('deepone-plugins', path.join(path.dirname(file), patch))
       }
       return
     }
@@ -718,7 +718,7 @@ function list () {
 }
 
 function disable (names) {
-  if (!names.length) die('用法：dsh-app-plugins disable <包名>...')
+  if (!names.length) die('用法：deepone-plugins disable <包名>...')
   for (const name of names) if (CORE.indexOf(name) >= 0) die(name + ' 是 DSH 的核心组件，不能停用')
   const notEnabled = []
   const changed = updateBundles(function (bundles) {
@@ -730,7 +730,7 @@ function disable (names) {
 }
 
 function enable (names) {
-  if (!names.length) die('用法：dsh-app-plugins enable <包名>...')
+  if (!names.length) die('用法：deepone-plugins enable <包名>...')
   let changed
   try {
     changed = updateBundles(function (bundles, deps) {
@@ -750,7 +750,7 @@ function enable (names) {
 
 // A raw rescue copy, independent of session parsing and model credentials.
 function exportOriginal (args) {
-  if (args.length !== 1 || !args[0]) die('用法：dsh-app-plugins export <output.tar>')
+  if (args.length !== 1 || !args[0]) die('用法：deepone-plugins export <output.tar>')
   let output
   let fd
   try {
@@ -952,7 +952,7 @@ else if (command === 'blame') blame(rest)
 else if (command === 'trial') trial(rest)
 else if (command === 'export') exportOriginal(rest)
 else {
-  out('用法：dsh-app-plugins list | disable <包名>... | enable <包名>... | blame [配置行 id...] | trial [profile] | export <output.tar>')
+  out('用法：deepone-plugins list | disable <包名>... | enable <包名>... | blame [配置行 id...] | trial [profile] | export <output.tar>')
   process.exit(command ? 1 : 0)
 }
 """

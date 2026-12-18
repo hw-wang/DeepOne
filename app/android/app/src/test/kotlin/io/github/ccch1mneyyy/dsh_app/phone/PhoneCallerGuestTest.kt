@@ -9,7 +9,7 @@ class PhoneCallerGuestTest {
     @Test fun onlyInstalledCallerPatchEnablesManagedStdioOptIn() {
         val root = Files.createTempDirectory("phone-caller-guest").toFile()
         try {
-            val info = File(root, "etc/dsh-app/runtime.json")
+            val info = File(root, "etc/deepone/runtime.json")
             assertEquals(PhoneGuest.PATCH_YAML, PhoneGuest.patchYaml(root))
             info.parentFile.mkdirs()
             for (text in listOf("not json", "{}", "{\"dshPatches\":[\"unrelated.diff\"]}")) {
@@ -20,7 +20,7 @@ class PhoneCallerGuestTest {
             PhoneGuest.writeFiles(root, "export const name = 'phone-skills-test';")
             val overlay = PhoneGuest.guestFile(root, PhoneGuest.PATCH).readText()
             assertEquals(PhoneGuest.PATCH_YAML + "        dshGoPhoneCaller: true\n" +
-                "    - id: dsh-app-phone-skills\n      name: '" + PhoneGuest.SKILLS + "'\n", overlay)
+                "    - id: deepone-phone-skills\n      name: '" + PhoneGuest.SKILLS + "'\n", overlay)
             assertFalse(overlay.contains("dsh-agent-preset"))
             assertFalse(overlay.contains("dsh-go-diagnostics"))
             assertEquals(PhoneGuest.RELAY_JS, PhoneGuest.guestFile(root, PhoneGuest.RELAY).readText())

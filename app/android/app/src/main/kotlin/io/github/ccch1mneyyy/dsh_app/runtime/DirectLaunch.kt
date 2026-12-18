@@ -13,7 +13,7 @@ object DirectLaunch {
     const val PRELOAD = "opt/dsh-go/direct/preload.mjs"
     /** PRoot's Node gets Direct's per-family DNS resolver through this import (runtime/direct/proot-dns.mjs). */
     const val PROOT_DNS = "/opt/dsh-go/direct/proot-dns.mjs"
-    private const val OWNED = "opt/dsh-app/direct"
+    private const val OWNED = "opt/deepone/direct"
 
     /** Fallback reason: Direct already failed to launch here with this runtime. */
     const val FAILED = "directFailed"
@@ -125,7 +125,7 @@ object DirectLaunch {
     private const val ALIAS_MARKER = ".dsh-go-direct-path-alias"
 
     private fun hasGeneratedConfig(rootfs: File): Boolean =
-        listOf("opt", "opt/dsh-app", OWNED).all {
+        listOf("opt", "opt/deepone", OWNED).all {
             Files.isDirectory(File(rootfs, it).toPath(), LinkOption.NOFOLLOW_LINKS)
         } && Files.isRegularFile(File(rootfs, "$OWNED/config.json").toPath(), LinkOption.NOFOLLOW_LINKS)
 
@@ -246,7 +246,7 @@ object DirectLaunch {
         val preload = File(root, PRELOAD).path
         val owned = File(root, OWNED)
         // These are App-owned generated files, never a user profile or configuration.
-        for (relative in listOf("opt", "opt/dsh-app", OWNED, "$OWNED/bin")) {
+        for (relative in listOf("opt", "opt/deepone", OWNED, "$OWNED/bin")) {
             val dir = File(root, relative)
             require(!Files.isSymbolicLink(dir.toPath())) { "direct engine: generated directory is a symlink" }
             check(dir.isDirectory || dir.mkdir()) { "direct engine: cannot create $relative" }

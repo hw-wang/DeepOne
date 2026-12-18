@@ -64,7 +64,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
             edit.apply()
             true
         }.getOrElse {
-            note("[dsh-app] service recovery hint update failed; system recreation disabled")
+            note("[deepone] service recovery hint update failed; system recreation disabled")
             false
         }
     }
@@ -275,17 +275,17 @@ class RuntimeController private constructor(private val app: Context) : DshProce
         setPhase(Phase.INSTALLING)
         worker.execute {
             try {
-                log("[dsh-app] unpacking runtime ${manifest.runtimeVersion} (${manifest.abi}) from ${manifest.sourceLabel}", "system")
+                log("[deepone] unpacking runtime ${manifest.runtimeVersion} (${manifest.abi}) from ${manifest.sourceLabel}", "system")
                 val started = System.currentTimeMillis()
                 if (installer.rootfs.exists() &&
                     !DshProcess(app, manifest, installer.rootfs, this).killStrays()) {
                     throw RuntimeUpgradeBlocked("running")
                 }
-                if (dropKept) log("[dsh-app] installing without what could not be kept", "system")
+                if (dropKept) log("[deepone] installing without what could not be kept", "system")
                 installer.install(dropKept) { done, total ->
                     emit(mapOf("type" to "progress", "step" to "extract", "done" to done, "total" to total))
                 }
-                log("[dsh-app] runtime ready in ${(System.currentTimeMillis() - started) / 1000}s", "system")
+                log("[deepone] runtime ready in ${(System.currentTimeMillis() - started) / 1000}s", "system")
                 error = null
                 // A new runtime may well fix what failed before.
                 strikes = 0
@@ -295,7 +295,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                 main.post { onDone(null) }
             } catch (e: Throwable) {
                 error = "install failed: ${e.message}"
-                log("[dsh-app] ${error}", "system")
+                log("[deepone] ${error}", "system")
                 setPhase(Phase.ERROR)
                 main.post { onDone(e) }
             }
@@ -320,7 +320,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
         }
         pendingEnv = env.toMap()
         serviceRecovery.request(RuntimeServiceRecovery.Snapshot(phoneStorage, visualReplies), pendingEnv.isNotEmpty())
-        if (pendingEnv.isNotEmpty()) note("[dsh-app] temporary launch environment; system service recreation disabled")
+        if (pendingEnv.isNotEmpty()) note("[deepone] temporary launch environment; system service recreation disabled")
         val next = SafePolicy.onStartRequest(safeState, mode)
         if (next != safeState) {
             setSafeState(next, if (next == SafeState.ON) SafePolicy.REASON_MANUAL else safeReason)
@@ -337,7 +337,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
     @Synchronized internal fun prepareServiceStart(recreated: Boolean): Boolean {
         if (resetting || phase == Phase.INSTALLING || phase == Phase.STOPPING) return false
         val options = serviceRecovery.optionsForStart(recreated) ?: run {
-            if (recreated) note("[dsh-app] service recreation skipped: no recoverable launch options")
+            if (recreated) note("[deepone] service recreation skipped: no recoverable launch options")
             return false
         }
         pendingPhoneStorage = options.phoneStorage
@@ -364,7 +364,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
 
     /**
      * Writes the app's diagnostics snapshot where the engine's agent can read it
-     * (`$DSH_HOME/dsh-app/diagnostics.md`). A few KB on the platform thread, after the
+     * (`$DSH_HOME/deepone/diagnostics.md`). A few KB on the platform thread, after the
      * engine came up or when the person asks from 设置 → 诊断. Null when the runtime is
      * not installed or the write failed.
      */
@@ -597,7 +597,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                     installer.cleanupCommittedUpgrade()
                 } catch (e: Exception) {
                     // The new engine is ready; a later start can retry only the retired payload.
-                    log("[dsh-app] completed engine cleanup failed: ${e.message}", "system")
+                    log("[deepone] completed engine cleanup failed: ${e.message}", "system")
                 }
                 noteDns(GuestSetup.writeResolvConf(app, installer.rootfs), DnsConfigSource.START)
                 val storage = pendingPhoneStorage && PhoneStorage.isGranted(app) && PhoneStorage.binds().isNotEmpty()
@@ -605,12 +605,12 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                 // The user's files live on shared storage; the private copy is the fallback
                 // when this fails (no permission, disk error), never a half-bound mix.
                 val userData = PhoneStorage.isGranted(app) && PhoneStorage.prepareUserData(app, installer.rootfs)
-                if (userData) log("[dsh-app] user data: ${PhoneStorage.userDataRoot().absolutePath}", "system")
+                if (userData) log("[deepone] user data: ${PhoneStorage.userDataRoot().absolutePath}", "system")
                 if (PhoneStorage.isGranted(app)) {
                     try {
                         PhoneStorage.migrateLegacyOutputs(app)
                     } catch (e: Exception) {
-                        log("[dsh-app] legacy outputs migration failed: ${e.message}", "system")
+                        log("[deepone] legacy outputs migration failed: ${e.message}", "system")
                     }
                 }
                 val binds = (if (storage) PhoneStorage.binds() else emptyList()) +
@@ -619,13 +619,13 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                 val phone = PhoneControl.get(app).prepareLaunch(installer.rootfs, safe) { log(it, "system") }
                 val searchOverlay = !safe && SessionSearchGuest.writeFiles(installer.rootfs)
                 if (!safe && !searchOverlay) {
-                    log("[dsh-app] message search overlay not written; searching matches titles only", "system")
+                    log("[deepone] message search overlay not written; searching matches titles only", "system")
                 }
                 val authOverlay = !safe && AppAuthGuest.writeFiles(app, installer.rootfs)
                 if (!safe && !authOverlay) {
-                    log("[dsh-app] subscription sign-in overlay not written; ChatGPT / Claude sign-in is unavailable", "system")
+                    log("[deepone] subscription sign-in overlay not written; ChatGPT / Claude sign-in is unavailable", "system")
                 }
-                if (pendingPhoneStorage && !storage) log("[dsh-app] phone storage requested but permission not granted", "system")
+                if (pendingPhoneStorage && !storage) log("[deepone] phone storage requested but permission not granted", "system")
                 val env = LinkedHashMap<String, String>()
                 env["TZ"] = java.util.TimeZone.getDefault().id
                 env.putAll(pendingEnv)
@@ -635,7 +635,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                     SafeMode.prepare(installer.rootfs, briefing())
                     env.putAll(SafeMode.GUEST_ENV)
                     bootProfile = null
-                    log("[dsh-app] safe mode: booting profile ${SafeMode.PROFILE} rebuilt from the web template, plugins off", "system")
+                    log("[deepone] safe mode: booting profile ${SafeMode.PROFILE} rebuilt from the web template, plugins off", "system")
                 } else {
                     bootProfile = try {
                         LastKnownGood.read(installer.rootfs)
@@ -650,7 +650,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                 } else null
                 siwcStore = launchStore
                 if (launchStore != null) env[SiwcStoreBridge.ENV] = launchStore.endpoint
-                else if (authOverlay) log("[dsh-app] OpenAI SIWC secure storage not mounted", "system")
+                else if (authOverlay) log("[deepone] OpenAI SIWC secure storage not mounted", "system")
                 // startProcess advances runGen under this same monitor. Publish only while
                 // this queued launch still owns that generation; once published, its non-null
                 // process prevents another start from advancing the generation underneath it.
@@ -714,7 +714,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                         val runtime = manifest.runtimeVersion
                         if (prefs.getString(K_TAWC_FAILED, null) != runtime) {
                             prefs.edit().putString(K_TAWC_FAILED, runtime).apply()
-                            log("[dsh-app] tawcroot launch failed (${e.message ?: e.javaClass.simpleName}); starting again with compatible launch", "system")
+                            log("[deepone] tawcroot launch failed (${e.message ?: e.javaClass.simpleName}); starting again with compatible launch", "system")
                             error = null
                             setPhase(Phase.STARTING)
                             restartNow("with compatible launch")
@@ -728,7 +728,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                         return@execute
                     }
                     publishStartupFailure(startupError ?: e.message ?: e.javaClass.simpleName, ownerReleased = true)
-                    log("[dsh-app] $error", "system")
+                    log("[deepone] $error", "system")
                     if (!resetting) DshService.stopSelfIfRunning(app, gen, serviceRecovery.runStopOwner)
                 }
             }
@@ -821,7 +821,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                 } finally {
                     runtimeLogs.resumeDisk()
                 }
-                if (keep.isNotEmpty()) log("[dsh-app] reset keeps ${keep.joinToString { it.wire }}", "system")
+                if (keep.isNotEmpty()) log("[deepone] reset keeps ${keep.joinToString { it.wire }}", "system")
                 // The runtime is gone. Its safe-mode and failure record goes with it, in
                 // memory first: the edit below drops the same keys from the preference
                 // cache even when its commit, or the rollback's, fails.
@@ -848,7 +848,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                 }
                 main.post { onDone(null) }
             } catch (e: Throwable) {
-                log("[dsh-app] reset failed: ${e.message}", "system")
+                log("[deepone] reset failed: ${e.message}", "system")
                 // Still stopping while the old process hasn't exited (its exit report moves the
                 // phase on); otherwise the runtime is either still whole or gone.
                 val installed = runCatching { installer.isCurrent() }.getOrDefault(false)
@@ -925,13 +925,13 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                 val plan = LastKnownGood.restore(installer.rootfs, lkg.snapshot, SafeMode.stamp(),
                     AppStrings.get(app, R.string.safe_config_missing), AppStrings.get(app, R.string.safe_config_busy))
                 log(
-                    "[dsh-app] restored the last good plugin set from ${SafeMode.formatTime(lkg.at)}: " +
+                    "[deepone] restored the last good plugin set from ${SafeMode.formatTime(lkg.at)}: " +
                         "disabled ${plan.disable}, enabled ${plan.enable}, settings layer ${if (plan.patchChanged) "restored" else "unchanged"}",
                     "system",
                 )
                 main.post { onDone(plan.toMap(), null) }
             } catch (e: Throwable) {
-                log("[dsh-app] restoring the last good plugin set failed: ${e.message}", "system")
+                log("[deepone] restoring the last good plugin set failed: ${e.message}", "system")
                 main.post { onDone(null, e) }
             }
         }
@@ -961,7 +961,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                 if (moved.isNotEmpty()) {
                     val record = JSONArray(movedAside() + moved.map { (from, to) -> "$from → $to" })
                     prefs.edit().putString(K_MOVED, record.toString()).apply()
-                    moved.forEach { (from, to) -> log("[dsh-app] moved $from aside to $to", "system") }
+                    moved.forEach { (from, to) -> log("[deepone] moved $from aside to $to", "system") }
                 }
                 outcome.failure?.let { throw it }
                 main.post { onDone(moved.map { (from, to) -> mapOf("from" to from, "to" to to) }, null) }
@@ -1030,10 +1030,10 @@ class RuntimeController private constructor(private val app: Context) : DshProce
         worker.execute {
             try {
                 if (LastKnownGood.pinBooted(booted) { LastKnownGood.save(lkgFile, it, System.currentTimeMillis()) }) {
-                    log("[dsh-app] DSH has been up for 2 minutes; recorded its plugin set as the last good one", "system")
+                    log("[deepone] DSH has been up for 2 minutes; recorded its plugin set as the last good one", "system")
                 }
             } catch (e: Exception) {
-                log("[dsh-app] could not record the last good plugin set: ${e.message}", "system")
+                log("[deepone] could not record the last good plugin set: ${e.message}", "system")
             }
         }
         if (recovered) notice(AppStrings.get(app, R.string.safe_normal_recovered))
@@ -1163,7 +1163,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
             bootProfile = LastKnownGood.bootedAtReady(bootProfile) { LastKnownGood.read(installer.rootfs) }
         }
         if (!runSafe) healthyAt = System.currentTimeMillis() + SafePolicy.HEALTHY_MS
-        log("[dsh-app] DSH is listening at $baseUrl${if (runSafe) " (safe mode)" else ""}", "system")
+        log("[deepone] DSH is listening at $baseUrl${if (runSafe) " (safe mode)" else ""}", "system")
         timeline.ready()?.let { log(it, "system") }
         setPhase(Phase.RUNNING)
         PhoneControl.get(app).onEngineReady()
@@ -1185,12 +1185,12 @@ class RuntimeController private constructor(private val app: Context) : DshProce
             baseUrl = null
             token = null
             healthyAt = null
-            log("[dsh-app] DSH exited with code $code", "system")
+            log("[deepone] DSH exited with code $code", "system")
             if (source.tawc && readyAt == null && !expected && stopGen < runGen) {
                 // tawcroot never got DSH up: PRoot from now on with this runtime, no failure card,
                 // no strike. A new runtime, or turning tawcroot on again, gives it another try.
                 prefs.edit().putString(K_TAWC_FAILED, manifest.runtimeVersion).apply()
-                log("[dsh-app] tawcroot launch failed (exit $code${source.startupError?.let { ": $it" } ?: ""}); starting again with compatible launch", "system")
+                log("[deepone] tawcroot launch failed (exit $code${source.startupError?.let { ": $it" } ?: ""}); starting again with compatible launch", "system")
                 // A startup deadline already published its card and STOPPING: this retry replaces both.
                 error = null
                 setPhase(Phase.STARTING)
@@ -1220,7 +1220,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                 // Direct can't launch on this device: PRoot from now on with this runtime, no failure card,
                 // no strike. A new runtime, or the user turning Direct on again, gives it another try.
                 prefs.edit().putString(K_DIRECT_FAILED, manifest.runtimeVersion).apply()
-                log("[dsh-app] direct launch failed (${f.summary}); starting again with compatible launch", "system")
+                log("[deepone] direct launch failed (${f.summary}); starting again with compatible launch", "system")
                 restartNow("with compatible launch")
                 return
             }
@@ -1239,7 +1239,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                 autoRestarts.addLast(now)
                 val gen = runGen
                 setPhase(Phase.STARTING)
-                log("[dsh-app] killed from outside; restarting in ${delay / 1000}s", "system")
+                log("[deepone] killed from outside; restarting in ${delay / 1000}s", "system")
                 main.postDelayed({
                     if (gen == runGen && stopGen < gen && phase == Phase.STARTING && process == null && DshService.isRunning) {
                         startProcess()
@@ -1251,10 +1251,10 @@ class RuntimeController private constructor(private val app: Context) : DshProce
             strikes = outcome.strikes
             prefs.edit().putInt(K_STRIKES, strikes).apply()
             if (outcome.state != safeState) setSafeState(outcome.state, outcome.reason ?: safeReason)
-            log("[dsh-app] classified as ${f.kind.wire}${if (f.safeMode) " (safe mode)" else ""}; consecutive failures: $strikes", "system")
+            log("[deepone] classified as ${f.kind.wire}${if (f.safeMode) " (safe mode)" else ""}; consecutive failures: $strikes", "system")
             error = startupError?.let { "start failed: $it" } ?: "DSH exited unexpectedly (code $code)"
             if (outcome.restartSafe) {
-                log("[dsh-app] restarting in safe mode", "system")
+                log("[deepone] restarting in safe mode", "system")
                 outcome.notice?.let { notice(it) }
                 restartNow("in safe mode")
             } else {
@@ -1279,7 +1279,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                 try {
                     start(pendingEnv, pendingPhoneStorage)
                 } catch (e: Exception) {
-                    log("[dsh-app] could not restart $how: ${e.message}", "system")
+                    log("[deepone] could not restart $how: ${e.message}", "system")
                     setPhase(Phase.ERROR)
                 }
             }
@@ -1289,7 +1289,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
     private fun log(line: String, stream: String, storageLine: String = line) = runtimeLogs.accept(line, stream, storageLine)
 
     private fun setPhase(next: Phase) {
-        if (next == Phase.ERROR && serviceRecovery.canRecreate) note("[dsh-app] runtime failed; system service recreation disabled")
+        if (next == Phase.ERROR && serviceRecovery.canRecreate) note("[deepone] runtime failed; system service recreation disabled")
         if (next in setOf(Phase.INSTALLED, Phase.NOT_INSTALLED, Phase.INSTALLING, Phase.ERROR)) serviceRecovery.clear()
         if (next != Phase.RUNNING) managedSkillGate.retire()
         phase = next

@@ -1,5 +1,5 @@
 # Layer applied when a profile lists this bundle (`dsh plugin add dsh-go-bridge` on a remote
-# host). The dsh-app runtime loads it by path from /etc/dsh-app/dsh-web.patch.yml instead.
+# host). The deepone runtime loads it by path from /etc/deepone/dsh-web.patch.yml instead.
 - insert:
     - id: dsh-go-bridge
       name: dsh-go-bridge
@@ -10,8 +10,8 @@
     # that step, so the catalog stays small without losing the skills. The app root loads it
     # by absolute path; profile hosts without the file keep loading (existence guard).
     - id: deepone-core-skill-on-demand
-      name: /opt/dsh-app/skill-on-demand.mjs
-      disabled: !!js "typeof process.getBuiltinModule !== 'function' || !process.getBuiltinModule('fs').existsSync('/opt/dsh-app/skill-on-demand.mjs')"
+      name: /opt/deepone/skill-on-demand.mjs
+      disabled: !!js "typeof process.getBuiltinModule !== 'function' || !process.getBuiltinModule('fs').existsSync('/opt/deepone/skill-on-demand.mjs')"
     # tool-defer (runtime/plugins/deepone-core/tool-defer.mjs): low-frequency
     # tool schemas stay out of the prompt until `load_tools` asks for one.
     # DSH already carries `deferLoading` end to end (dsh-tools -> dsh-llm ->
@@ -24,8 +24,8 @@
     # Sizes below are model-facing definition chars measured from the
     # 0.2.2-rc.1 packages (name + description + parameters).
     - id: deepone-core-tool-defer
-      name: /opt/dsh-app/deepone-core/tool-defer.mjs
-      disabled: !!js "typeof process.getBuiltinModule !== 'function' || !process.getBuiltinModule('fs').existsSync('/opt/dsh-app/deepone-core/tool-defer.mjs')"
+      name: /opt/deepone/deepone-core/tool-defer.mjs
+      disabled: !!js "typeof process.getBuiltinModule !== 'function' || !process.getBuiltinModule('fs').existsSync('/opt/deepone/deepone-core/tool-defer.mjs')"
       config:
         defer:
           - '*'

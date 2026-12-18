@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the bundled Linux runtime for dsh-app (Ubuntu Base + Node.js + DeepSeek Harness,
+# Builds the bundled Linux runtime for deepone (Ubuntu Base + Node.js + DeepSeek Harness,
 # run through Termux proot) for each Android ABI, entirely on an x86_64 Linux host without
 # executing any foreign-architecture code.
 #

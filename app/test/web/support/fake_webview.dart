@@ -50,8 +50,8 @@ class FakeWebViewController extends PlatformWebViewController {
   int reloads = 0;
   FakeNavigationDelegate? delegate;
 
-  /// The last insets script the page got (it styles `#dsh-app-insets`).
-  String? get insetsScript => scripts.lastWhere((s) => s.contains('dsh-app-insets'), orElse: () => '');
+  /// The last insets script the page got (it styles `#deepone-insets`).
+  String? get insetsScript => scripts.lastWhere((s) => s.contains('deepone-insets'), orElse: () => '');
 
   @override
   Future<void> loadRequest(LoadRequestParams params) async {

@@ -16,7 +16,7 @@ void main() {
       final client = DshClient.withCarrier(carrier);
       addTearDown(client.close);
       carrier.handlers['pluginManager/listBundles'] = (_) => [
-        bundleJson('dsh-approval-gate', version: update ? '0.3.0' : '0.4.0'),
+        bundleJson('deeponeroval-gate', version: update ? '0.3.0' : '0.4.0'),
       ];
       usePhoneView(tester);
       await tester.pumpWidget(
@@ -58,7 +58,7 @@ void main() {
       if (!update) {
         carrier.handlers['pluginManager/removeBundle'] = (_) {
           carrier.handlers['pluginManager/listBundles'] = (_) => <Object?>[];
-          return {'stage': 'remove', 'target': 'dsh-approval-gate', 'changed': true, 'application': 'applied'};
+          return {'stage': 'remove', 'target': 'deeponeroval-gate', 'changed': true, 'application': 'applied'};
         };
         await tester.tap(find.widgetWithText(OutlinedButton, '管理'));
         await tester.pumpAndSettle();

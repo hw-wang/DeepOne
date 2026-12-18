@@ -195,7 +195,7 @@ class LayerPackaging(unittest.TestCase):
                 self.assertEqual(engine[path][0], tarfile.DIRTYPE)
                 self.assertTrue(any(p.startswith(path + '/') for p in rt.ENGINE_PATHS), path)
         combined = {**base, **engine}
-        runtime_path = 'etc/dsh-app/runtime.json'
+        runtime_path = 'etc/deepone/runtime.json'
         updated = json.loads(combined[runtime_path][3])
         self.assertEqual(updated.pop('baseCompatibility'), report['baseCompatibility'])
         self.assertEqual(updated, json.loads(old[runtime_path][3]))
@@ -263,7 +263,7 @@ class LayerPackaging(unittest.TestCase):
         out, report = self.build('without-python', with_python=False)
         self.assertIsNone(report['baseCompatibility']['python3Sha256'])
         manifest = self.manifest(out)
-        embedded = json.loads(members(out / 'engine-arm64-v8a.tar.gz')['etc/dsh-app/runtime.json'][3])
+        embedded = json.loads(members(out / 'engine-arm64-v8a.tar.gz')['etc/deepone/runtime.json'][3])
         self.assertEqual(embedded['baseCompatibility'], manifest['baseCompatibility'])
         self.assertIn('python3Sha256', embedded['baseCompatibility'])
 

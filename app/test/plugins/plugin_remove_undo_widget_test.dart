@@ -28,14 +28,14 @@ void main() {
       addTearDown(client.close);
       var installed = true;
       carrier.handlers['pluginManager/listBundles'] = (_) => [
-        if (installed) bundleJson('dsh-approval-gate', version: '0.4.0'),
+        if (installed) bundleJson('deeponeroval-gate', version: '0.4.0'),
       ];
       carrier.handlers['pluginManager/removeBundle'] = (_) {
         if (outcome == 'failure') {
-          return {'stage': 'remove', 'target': 'dsh-approval-gate', 'application': 'failed'};
+          return {'stage': 'remove', 'target': 'deeponeroval-gate', 'application': 'failed'};
         }
         installed = false;
-        return {'stage': 'remove', 'target': 'dsh-approval-gate', 'changed': true, 'application': 'applied'};
+        return {'stage': 'remove', 'target': 'deeponeroval-gate', 'changed': true, 'application': 'applied'};
       };
       usePhoneView(tester);
       await tester.pumpWidget(

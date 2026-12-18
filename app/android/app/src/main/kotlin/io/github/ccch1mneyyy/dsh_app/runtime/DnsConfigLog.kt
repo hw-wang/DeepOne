@@ -39,7 +39,7 @@ class DnsConfigLog {
         val repeated = detail == last
         last = detail
         if (source == DnsConfigSource.NETWORK && repeated && report.outcome != DnsConfigOutcome.WRITTEN) return null
-        return "[dsh-app] resolv.conf: atMs=$wallClockMs elapsedMs=$elapsedMs source=${source.wire} $detail"
+        return "[deepone] resolv.conf: atMs=$wallClockMs elapsedMs=$elapsedMs source=${source.wire} $detail"
     }
 
     // Production values come from InetAddress.hostAddress, never hostnames or exception text.

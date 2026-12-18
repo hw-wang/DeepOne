@@ -15,7 +15,7 @@ import 'share_models.dart';
 
 /// The app-managed global AGENTS.md starts with this (GuestSetup.kt); such a
 /// file is the app's, not the person's.
-const managedAgentsMarker = '<!-- dsh-app:managed';
+const managedAgentsMarker = '<!-- deepone:managed';
 
 /// One user skill found on disk.
 class LocalSkill {
@@ -256,7 +256,7 @@ class GuestFs {
   void writeSkill(SharedSkill skill) {
     final folder = dir('$skillsRoot/${skill.name}');
     final flat = file('$skillsRoot/${skill.name}.md');
-    final staging = dir('$skillsRoot.dsh-app-tmp/${skill.name}');
+    final staging = dir('$skillsRoot.deepone-tmp/${skill.name}');
     if (staging.existsSync()) staging.deleteSync(recursive: true);
     staging.createSync(recursive: true);
     for (final MapEntry(key: rel, value: text) in skill.files.entries) {
@@ -279,7 +279,7 @@ class GuestFs {
   Future<void> writeImportedAgentsMd(String text) async {
     final f = file(importedAgentsMd);
     f.parent.createSync(recursive: true);
-    final tmp = File('${f.path}.dsh-app-tmp');
+    final tmp = File('${f.path}.deepone-tmp');
     tmp.writeAsStringSync(text, flush: true);
     tmp.renameSync(f.path);
   }

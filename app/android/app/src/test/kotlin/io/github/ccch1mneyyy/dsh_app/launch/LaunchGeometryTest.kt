@@ -85,11 +85,11 @@ class LaunchGeometryTest {
         // Long after the start: not a launch.
         assertNull(LaunchGeometry.sinceStart(1000L, 61_000L))
         val line = LaunchGeometry.line(linkedMapOf("firstFrame" to 512L, "handedOver" to 590L, "ready" to 840L))
-        assertEquals("[dsh-app] launch: first frame 512 ms, handed over 590 ms, ready 840 ms", line)
+        assertEquals("[deepone] launch: first frame 512 ms, handed over 590 ms, ready 840 ms", line)
         assertNull(LaunchGeometry.line(emptyMap()))
         // Written when the launch screen is gone: a late hand-over still shows.
         val late = LaunchGeometry.line(linkedMapOf("firstFrame" to 500L, "ready" to 540L, "handedOver" to 610L, "gone" to 900L))
-        assertEquals("[dsh-app] launch: first frame 500 ms, ready 540 ms, handed over 610 ms, gone 900 ms", late)
+        assertEquals("[deepone] launch: first frame 500 ms, ready 540 ms, handed over 610 ms, gone 900 ms", late)
     }
 
     @Test fun launchWindowIsThePageAloneNoIcon() {

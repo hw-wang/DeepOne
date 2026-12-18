@@ -186,7 +186,7 @@ class PluginInstallsController extends Notifier<Map<String, PluginInstallJob>> {
     }
     final job = PluginInstallJob(
       request: request,
-      requestId: 'dsh-app-${DateTime.now().microsecondsSinceEpoch}-${_random.nextInt(1 << 32)}',
+      requestId: 'deepone-${DateTime.now().microsecondsSinceEpoch}-${_random.nextInt(1 << 32)}',
     );
     if (host == null || !host.canInstall || (request.localArchive && !host.isLocal)) {
       final failed = job.copyWith(

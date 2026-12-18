@@ -189,25 +189,25 @@ void main() {
     });
 
     test('filters: web-only hidden by default, Chinese substring search, categories', () {
-      expect(names(const MarketFilter()), ['novel-writer', 'dsh-approval-gate', 'dsh-memory-lite']);
+      expect(names(const MarketFilter()), ['novel-writer', 'deeponeroval-gate', 'dsh-memory-lite']);
       expect(hiddenWebOnlyCount(catalog, const MarketFilter()), 1);
       expect(names(const MarketFilter(showWebOnly: true)), hasLength(4));
       expect(names(const MarketFilter(query: '小说')), ['novel-writer']);
-      expect(names(const MarketFilter(query: '审批')), ['dsh-approval-gate'], reason: 'keywords are searched');
+      expect(names(const MarketFilter(query: '审批')), ['deeponeroval-gate'], reason: 'keywords are searched');
       expect(names(const MarketFilter(query: 'GATE 小说')), isEmpty, reason: 'every term must match');
-      expect(names(const MarketFilter(query: 'approval gatekeeper')), ['dsh-approval-gate']);
+      expect(names(const MarketFilter(query: 'approval gatekeeper')), ['deeponeroval-gate']);
       expect(names(const MarketFilter(query: '记忆')), ['dsh-memory-lite']);
-      expect(names(const MarketFilter(category: 'tools')), ['dsh-approval-gate']);
+      expect(names(const MarketFilter(category: 'tools')), ['deeponeroval-gate']);
       expect(names(const MarketFilter(category: 'skin')), ['dsh-pink-skin'], reason: 'picking the category shows it');
       expect(catalog.categories.map((c) => c.id), ['agent', 'tools', 'skin']);
     });
 
     test('install status against the installed list', () {
       final bundles = sampleBundles.map(PluginBundle.fromJson).toList();
-      final gate = catalog.byName['dsh-approval-gate']!.plugin;
+      final gate = catalog.byName['deeponeroval-gate']!.plugin;
       expect(marketInstallStatus(gate, bundles), MarketInstallStatus.updateAvailable);
       expect(marketInstallStatus(catalog.byName['novel-writer']!.plugin, bundles), MarketInstallStatus.notInstalled);
-      final same = [PluginBundle.fromJson(bundleJson('dsh-approval-gate', version: '0.4.0'))];
+      final same = [PluginBundle.fromJson(bundleJson('deeponeroval-gate', version: '0.4.0'))];
       expect(marketInstallStatus(gate, same), MarketInstallStatus.installed);
       expect(marketInstallStatus(gate, null), MarketInstallStatus.notInstalled);
     });
@@ -216,7 +216,7 @@ void main() {
       final groups = {for (final b in sampleBundles.map(PluginBundle.fromJson)) b.name: bundleGroup(b)};
       expect(groups, {
         '@deepseek-ai/dsh-base': BundleGroup.hidden,
-        'dsh-approval-gate': BundleGroup.installed,
+        'deeponeroval-gate': BundleGroup.installed,
         'broken-thing': BundleGroup.installed,
         '@deepseek-ai/dsh-experimental-session-search': BundleGroup.official,
       });
@@ -359,17 +359,17 @@ void main() {
     test('update removes the installed copy first', () async {
       carrier.handlers['pluginManager/removeBundle'] = (_) => {
         'stage': 'remove',
-        'target': 'dsh-approval-gate',
+        'target': 'deeponeroval-gate',
         'changed': true,
         'application': 'applied',
       };
-      carrier.handlers['pluginManager/installBundle'] = (_) => installResult(target: 'dsh-approval-gate');
+      carrier.handlers['pluginManager/installBundle'] = (_) => installResult(target: 'deeponeroval-gate');
       final job = await container
           .read(pluginInstallsProvider.notifier)
           .install(
             const PluginInstallRequest(
-              name: 'dsh-approval-gate',
-              spec: 'dsh-approval-gate@0.4.0',
+              name: 'deeponeroval-gate',
+              spec: 'deeponeroval-gate@0.4.0',
               replaceInstalled: true,
             ),
           );
@@ -422,22 +422,22 @@ void main() {
     test('an update retried with approved builds still asks for a restart', () async {
       carrier.handlers['pluginManager/removeBundle'] = (_) => {
         'stage': 'remove',
-        'target': 'dsh-approval-gate',
+        'target': 'deeponeroval-gate',
         'changed': true,
         'application': 'applied',
       };
       carrier.handlers['pluginManager/installBundle'] = (args) {
         final options = args['options']! as Map;
         return options.containsKey('approvedBuilds')
-            ? installResult(target: 'dsh-approval-gate')
+            ? installResult(target: 'deeponeroval-gate')
             : installResult(application: 'failed', kind: 'build-blocked', pendingBuilds: ['esbuild']);
       };
       final failed = await container
           .read(pluginInstallsProvider.notifier)
           .install(
             const PluginInstallRequest(
-              name: 'dsh-approval-gate',
-              spec: 'dsh-approval-gate@0.4.0',
+              name: 'deeponeroval-gate',
+              spec: 'deeponeroval-gate@0.4.0',
               replaceInstalled: true,
             ),
           );

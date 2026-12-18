@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 //
-// dsh-app auth bridge: DSH plugin that exposes subscription sign-in (ChatGPT,
+// deepone auth bridge: DSH plugin that exposes subscription sign-in (ChatGPT,
 // Claude) to the app as the `appAuth` Remote service:
 //
 //   appAuth/list                  → {providers: [{id, signedIn, account?}]}
@@ -11,7 +11,7 @@
 //   appAuth/cancel {attemptId}    → {}
 //   appAuth/signOut {provider}    → {}
 //
-// The app writes this directory into the guest (/opt/dsh-app/auth/) at every
+// The app writes this directory into the guest (/opt/deepone/auth/) at every
 // engine start and mounts it with an extra `--patch` overlay that inserts this
 // file by absolute path; the logic lives in bridge.mjs.
 //
@@ -33,7 +33,7 @@ import { pathToFileURL } from 'node:url'
 
 import { AuthBridge } from './bridge.mjs'
 
-/** Where the dsh-app rootfs installs DSH (the `dsh` shim runs this file). */
+/** Where the deepone rootfs installs DSH (the `dsh` shim runs this file). */
 const GUEST_DSH_BIN = '/opt/dsh/node_modules/@deepseek-ai/dsh/lib/bin.js'
 
 /** Imports a package from the running DSH install. */
@@ -52,7 +52,7 @@ async function hostImport(specifier) {
   } catch (error) {
     failures.push(`bare: ${error?.code ?? error?.message ?? error}`)
   }
-  throw new Error(`dsh-app auth: cannot load ${specifier} from the DSH install (${failures.join('; ')})`)
+  throw new Error(`deepone auth: cannot load ${specifier} from the DSH install (${failures.join('; ')})`)
 }
 
 const { TypertRemoteService, Remote, RemoteError } = await hostImport('@deepseek-ai/dsh-typert-protocol')
@@ -104,7 +104,7 @@ export default class AppAuth extends TypertRemoteService {
         registration = registerSiwcProvider({ llm: owner.llm, oauth, getAttachments: () => owner.get('attachments') })
         this.#siwc = { oauth, invalidate: registration.invalidate }
       } catch {
-        if (active) console.error('[dsh-app auth] OpenAI channel initialization failed')
+        if (active) console.error('[deepone auth] OpenAI channel initialization failed')
       }
     })
   }

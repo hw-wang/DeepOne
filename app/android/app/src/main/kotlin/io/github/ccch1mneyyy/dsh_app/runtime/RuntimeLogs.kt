@@ -131,7 +131,7 @@ class RuntimeLogs(
             disk.dropped = 0
             delivery.dropped = 0
             if (diskDropped != 0L || deliveryDropped != 0L) {
-                add("[dsh-app] log queue dropped: disk=$diskDropped delivery=$deliveryDropped", "system", warning = true)
+                add("[deepone] log queue dropped: disk=$diskDropped delivery=$deliveryDropped", "system", warning = true)
             }
             queueMain = !mainPending && delivery.entries.isNotEmpty()
             if (queueMain) mainPending = true

@@ -42,9 +42,9 @@ internal class NetworkAccess {
         if (nowBlocked) since = now
         val where = if (inForeground) "app in foreground" else "app in background"
         return if (nowBlocked) {
-            "[dsh-app] the system blocked this app's network ($where); engine requests fail until it is lifted"
+            "[deepone] the system blocked this app's network ($where); engine requests fail until it is lifted"
         } else {
-            "[dsh-app] the system lifted the network block ($where)"
+            "[deepone] the system lifted the network block ($where)"
         }
     }
 
@@ -70,7 +70,7 @@ internal class NetworkAccess {
                 DATA_SAVER_ON -> "on"
                 else -> "unknown"
             }
-            return "[dsh-app] background policy: battery optimization ${if (batteryExempt) "off" else "on"}, " +
+            return "[deepone] background policy: battery optimization ${if (batteryExempt) "off" else "on"}, " +
                 "data saver $dataSaver, notifications ${if (notifications) "on" else "off"}"
         }
     }

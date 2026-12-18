@@ -50,7 +50,7 @@
       "checkedAt": "2026-10-29T08:00:00Z",
       "blockedVersions": []
     },
-    "dsh-approval-gate": {
+    "deeponeroval-gate": {
       "version": "0.4.0",
       "tier": "community",
       "title": { "zh": "危险命令审批", "en": "Approval Gate" },

@@ -41,7 +41,7 @@ class StartupTimeline(private val processStart: Long?) {
             }
             parts += "prepare ${spawned - requested} ms"
             parts += "dsh ${ready - spawned} ms"
-            return "[dsh-app] startup: ${parts.joinToString(", ")}"
+            return "[deepone] startup: ${parts.joinToString(", ")}"
         }
 
         private const val LAUNCH_WINDOW_MS = 30_000L

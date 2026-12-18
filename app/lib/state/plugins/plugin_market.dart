@@ -32,7 +32,7 @@ typedef MarketFileFetcher = Future<MarketFile> Function(Uri url, {String? etag})
 Future<MarketFile> fetchMarketFile(Uri url, {String? etag}) async {
   final http = HttpClient()
     ..connectionTimeout = const Duration(seconds: 15)
-    ..userAgent = 'dsh-app';
+    ..userAgent = 'deepone';
   try {
     final request = await http.getUrl(url);
     request.headers.set(HttpHeaders.acceptHeader, 'application/json');

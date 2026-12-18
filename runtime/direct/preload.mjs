@@ -10,7 +10,7 @@ import { installModules } from './modules.mjs';
 const rootfs = fileURLToPath(import.meta.url).replace(/\/opt\/dsh-go\/direct\/preload\.mjs$/u, '');
 try {
   if (rootfs === fileURLToPath(import.meta.url)) throw new Error('preload is outside its runtime path');
-  const config = JSON.parse(fs.readFileSync(`${rootfs}/opt/dsh-app/direct/config.json`, 'utf8'));
+  const config = JSON.parse(fs.readFileSync(`${rootfs}/opt/deepone/direct/config.json`, 'utf8'));
   if (config.schema !== 2 || config.rootfs !== rootfs) throw new Error('direct launch configuration does not match this rootfs');
   const paths = createPaths(rootfs, config.mounts);
   // Existing PRoot fake hard links require PRoot's filesystem semantics. The
@@ -43,6 +43,6 @@ try {
   // to the independent cache follow-up. Do not claim cache hits from this import.
   if (main) await import(pathToFileURL(`${rootfs}/opt/dsh-go/boot-cache.mjs`).href);
 } catch (error) {
-  console.error(`[dsh-app-direct] launch failed: ${error instanceof Error ? error.message : String(error)}`);
+  console.error(`[deepone-direct] launch failed: ${error instanceof Error ? error.message : String(error)}`);
   throw error;
 }

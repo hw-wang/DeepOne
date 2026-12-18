@@ -311,14 +311,14 @@ void main() {
       expect(find.text('其他'), findsOneWidget);
 
       // Remove: asks first; cancelling keeps it.
-      await openSheet('dsh-app');
+      await openSheet('deepone');
       await tester.tap(find.text('移除工作区'));
       await _settle(tester);
-      expect(find.text('移除「dsh-app」？'), findsOneWidget);
+      expect(find.text('移除「deepone」？'), findsOneWidget);
       await tester.tap(find.text('取消'));
       await _settle(tester);
       expect(host.argsOf('workspace/delete'), isEmpty);
-      await openSheet('dsh-app');
+      await openSheet('deepone');
       await tester.tap(find.text('移除工作区'));
       await _settle(tester);
       await tester.tap(find.widgetWithText(FilledButton, '移除'));
@@ -326,7 +326,7 @@ void main() {
       expect(host.argsOf('workspace/delete').single, {
         'request': {'workspaceId': 'ws-3'},
       });
-      expect(find.text('已移除「dsh-app」'), findsOneWidget);
+      expect(find.text('已移除「deepone」'), findsOneWidget);
       expect(find.text('2 个工作区'), findsOneWidget);
     });
 
@@ -459,7 +459,7 @@ void main() {
         'switcher',
       ),
       'browser': (() => const DirectoryBrowserPage(start: '/root/code', confirmLabel: '添加'), null),
-      'management page + sheet': (() => const WorkspacesPage(), 'dsh-app'),
+      'management page + sheet': (() => const WorkspacesPage(), 'deepone'),
     };
     for (final MapEntry(key: name, value: (build, tap)) in screens.entries) {
       testWidgets(name, (tester) async {

@@ -66,7 +66,7 @@ void main() {
       // for the undo window (nothing has reached the Host yet).
       testWidgets('uninstall undo', (tester) async {
         await pump(tester, PluginsTab.installed, brightness);
-        await tester.tap(find.text('dsh-approval-gate'));
+        await tester.tap(find.text('deeponeroval-gate'));
         await tester.pumpAndSettle();
         await tester.tap(find.widgetWithText(OutlinedButton, '卸载'));
         await tester.pumpAndSettle();

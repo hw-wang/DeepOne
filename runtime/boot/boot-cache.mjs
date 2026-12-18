@@ -1,4 +1,4 @@
-// dsh-app boot cache for `dsh web`, preloaded by the /usr/local/bin/dsh shim (`--import`).
+// deepone boot cache for `dsh web`, preloaded by the /usr/local/bin/dsh shim (`--import`).
 //
 // Under proot every path lookup traps into the tracer. While DSH boots, its plugin loader
 // canonicalizes and probes the same read-only package tree thousands of times (realpath walks
@@ -8,7 +8,7 @@
 // paths, other call shapes, and everything after boot go straight to node:fs.
 //
 // ROOTS only holds trees nothing writes to while DSH runs (the runtime replaces them only while
-// DSH is stopped; the app's own files under /opt/dsh-app are written before the launch, and are
+// DSH is stopped; the app's own files under /opt/deepone are written before the launch, and are
 // not cached anyway). Symbolic links are followed only into ROOTS; ambiguous path
 // spellings and links outside those trees fall back to node:fs.
 import fs from 'node:fs';

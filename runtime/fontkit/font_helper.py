@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """DeepOne 出图字体统一入口。
 
-鸿蒙 Sans SC 三个字重的路径来自 /opt/dsh-app/fontkit/fonts.json。
+鸿蒙 Sans SC 三个字重的路径来自 /opt/deepone/fontkit/fonts.json。
 字体缺失时回退到系统默认字体（不指定任何具体字体名）。
 出图脚本一律通过本模块取字体，不要在脚本里自行写字体路径。
 """
@@ -12,7 +12,7 @@ from pathlib import Path
 
 from PIL import ImageFont
 
-CONFIG_PATH = Path("/opt/dsh-app/fontkit/fonts.json")
+CONFIG_PATH = Path("/opt/deepone/fontkit/fonts.json")
 WEIGHTS = ("regular", "medium", "bold")
 
 

@@ -63,12 +63,12 @@ void main() {
       final accepted = inspection as PluginInspectionAccepted;
       expect(accepted.name, name);
       expect(accepted.bundle, isTrue);
-      expect(await client.cancelInstall('dsh-app-live-none'), PluginCancelStatus.notRunning);
-      expect(await client.waitForInstall('dsh-app-live-none'), isNull);
+      expect(await client.cancelInstall('deepone-live-none'), PluginCancelStatus.notRunning);
+      expect(await client.waitForInstall('deepone-live-none'), isNull);
     });
 
     test('install with progress events, switch off/on, remove', () async {
-      final requestId = 'dsh-app-live-${DateTime.now().microsecondsSinceEpoch}';
+      final requestId = 'deepone-live-${DateTime.now().microsecondsSinceEpoch}';
       final events = <PluginManagerEvent>[];
       final sub = client.pluginManagerEvents.listen(events.add);
       addTearDown(sub.cancel);
@@ -106,11 +106,11 @@ void main() {
     }, timeout: const Timeout(Duration(minutes: 5)));
 
     test('a missing package fails as not-found and leaves the profile alone', () async {
-      final result = await client.installBundle('dsh-app-definitely-missing-zz9@1.0.0');
+      final result = await client.installBundle('deepone-definitely-missing-zz9@1.0.0');
       expect(result.application, PluginApplication.failed);
       expect(result.failureKind, 'not-found');
       expect(result.registries, isNotEmpty);
-      expect((await client.listBundles()).any((b) => b.name == 'dsh-app-definitely-missing-zz9'), isFalse);
+      expect((await client.listBundles()).any((b) => b.name == 'deepone-definitely-missing-zz9'), isFalse);
     }, timeout: const Timeout(Duration(minutes: 3)));
   });
 }

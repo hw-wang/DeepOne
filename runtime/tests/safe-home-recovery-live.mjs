@@ -36,7 +36,7 @@ const originalHome = join(userHome, '.dsh');
 const safeDir = join(runRoot, 'safe-mode');
 const workspace = join(runRoot, 'workspace');
 const evidence = process.env.DSH_EVIDENCE_DIR ? resolve(process.env.DSH_EVIDENCE_DIR) : join(runRoot, 'evidence');
-const mapGuest = value => value.replace(/^\/var\/lib\/dsh-app\/safe-mode(?=\/|$)/, safeDir)
+const mapGuest = value => value.replace(/^\/var\/lib\/deepone\/safe-mode(?=\/|$)/, safeDir)
   .replace(/^\/root\/\.dsh(?=\/|$)/, originalHome);
 const safeEnv = Object.fromEntries(entries.map(m => [m[1], mapGuest(m[2].startsWith('"') ? JSON.parse(m[2]) : constant(m[2]))]));
 const redact = text => text.replace(/token=[A-Za-z0-9._~%-]+/g, 'token=<redacted>');
@@ -59,12 +59,12 @@ async function tree(root) {
 try {
   for (const dir of [originalHome, workspace, safeDir, evidence, join(safeDir, 'agents'), join(safeDir, 'bin')]) await fs.mkdir(dir, { recursive: true });
   await fs.writeFile(join(safeDir, 'overlay.patch.yml'), raw('OVERLAY_YAML'));
-  const helper = join(safeDir, 'bin/dsh-app-plugins');
+  const helper = join(safeDir, 'bin/deepone-plugins');
   // User terminals scrub DSH_* variables. Map only the product's two fixed guest defaults,
   // so this host probe exercises that fallback without touching the host's /root or using chroot.
   const originalHelper = raw('PLUGINS_SCRIPT');
   let mappedHelper = originalHelper;
-  const replacements = [["'/root/.dsh'", originalHome], ["'/var/lib/dsh-app/safe-mode'", safeDir]];
+  const replacements = [["'/root/.dsh'", originalHome], ["'/var/lib/deepone/safe-mode'", safeDir]];
   for (const [literal, target] of replacements) {
     assert.equal(mappedHelper.split(literal).length - 1, 1, `Exactly one fixed default: ${literal}`);
     mappedHelper = mappedHelper.replace(literal, JSON.stringify(target));
@@ -90,7 +90,7 @@ try {
   const before = await tree(originalHome);
 
   // Generate the existing production overlay using its real generator, then map only its guest path.
-  const py = "import importlib.util,sys\nspec=importlib.util.spec_from_file_location('recovery_rtbuild',sys.argv[1])\nm=importlib.util.module_from_spec(spec);sys.modules[spec.name]=m;spec.loader.exec_module(m)\nsys.stdout.buffer.write(m.overlay_entries({},with_pnpm=True,with_bridge=True)['etc/dsh-app/dsh-web.patch.yml'].data)\n";
+  const py = "import importlib.util,sys\nspec=importlib.util.spec_from_file_location('recovery_rtbuild',sys.argv[1])\nm=importlib.util.module_from_spec(spec);sys.modules[spec.name]=m;spec.loader.exec_module(m)\nsys.stdout.buffer.write(m.overlay_entries({},with_pnpm=True,with_bridge=True)['etc/deepone/dsh-web.patch.yml'].data)\n";
   const generated = spawnSync(process.env.PYTHON ?? 'python3', ['-c', py, join(repo, 'runtime/lib/rtbuild.py')], { encoding: 'utf8' });
   assert.equal(generated.status, 0, generated.stderr);
   const appPatch = join(runRoot, 'app.patch.yml');

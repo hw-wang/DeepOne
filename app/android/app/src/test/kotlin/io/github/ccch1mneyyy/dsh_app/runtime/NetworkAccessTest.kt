@@ -97,11 +97,11 @@ class NetworkAccessTest {
 
     @Test fun policyLineNamesEachSetting() {
         assertEquals(
-            "[dsh-app] background policy: battery optimization on, data saver off, notifications on",
+            "[deepone] background policy: battery optimization on, data saver off, notifications on",
             NetworkAccess.policyLine(batteryExempt = false, dataSaverStatus = 1, notifications = true),
         )
         assertEquals(
-            "[dsh-app] background policy: battery optimization off, data saver on, notifications off",
+            "[deepone] background policy: battery optimization off, data saver on, notifications off",
             NetworkAccess.policyLine(batteryExempt = true, dataSaverStatus = 3, notifications = false),
         )
         assertTrue(NetworkAccess.policyLine(true, 2, true).contains("data saver on, app exempt"))

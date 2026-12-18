@@ -34,7 +34,7 @@ class IoWorkshopHttp extends WorkshopHttp implements WorkshopUploadHttp {
     ..connectionTimeout = const Duration(seconds: 10)
     ..idleTimeout = const Duration(seconds: 5)
     ..autoUncompress = false
-    ..userAgent = 'dsh-app-workshop';
+    ..userAgent = 'deepone-workshop';
 
   final Uri origin;
   final HttpClient _client;

@@ -102,7 +102,7 @@ def main():
     shutil.copy2(source / 'fixture.mjs', fixture / 'fixture.mjs')
     shutil.copy2(source / 'processes.test.mjs', fixture / 'processes.test.mjs')
     shutil.copy2(source / 'timing.mjs', fixture / 'timing.mjs')
-    (fixture / 'probe.patch.yml').write_text('- insert:\n    - id: dsh-app-direct-host-probe\n      name: /tmp/direct-tests/fixture.mjs\n')
+    (fixture / 'probe.patch.yml').write_text('- insert:\n    - id: deepone-direct-host-probe\n      name: /tmp/direct-tests/fixture.mjs\n')
     # Linux proot intentionally uses only the supported common flags. The
     # production DirectLaunch still consumes the fully composed argv afterward.
     l2s = root / 'root/.l2s'; l2s.mkdir(exist_ok=True)
@@ -147,7 +147,7 @@ def main():
                     fixture_file.write('direct-host-existing-file-fixture\n')
             tail[shell_at:shell_at] = [f'DSH_HOME={home}', 'DSH_GO_RUNTIME_ROOT=' + str(root),
                 'DSH_GO_HOST_PROBE_FILE=' + probe_file,
-                'DEEPSEEK_API_KEY=sk-dsh-app-smoke-test-not-a-real-key']
+                'DEEPSEEK_API_KEY=sk-deepone-smoke-test-not-a-real-key']
             argv = prefix + tail
             environment = host_env.copy()
             cwd = str(root / 'root')

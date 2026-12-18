@@ -33,7 +33,7 @@ import 'text_prompt.dart';
 import 'workspace_format.dart';
 
 /// Picks a folder on the active host; null when dismissed. [confirmLabel]
-/// is the verb on the browser's button (「添加」 → 「添加「dsh-app」」).
+/// is the verb on the browser's button (「添加」 → 「添加「deepone」」).
 Future<String?> showDirectoryPicker(
   BuildContext context, {
   String? title,

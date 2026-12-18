@@ -15,9 +15,9 @@ class RuntimeUpgradeTawcMetadataTest {
     private val base = Files.createTempDirectory("upgrade-tawc-metadata-").toFile()
     private val root = File(base, "rootfs")
     private val abi = "arm64-v8a"
-    private val metadata = File(root, "etc/dsh-app/runtime.json")
+    private val metadata = File(root, "etc/deepone/runtime.json")
     private val backup = File(root, "root/runtime-info-backup.json")
-    private val directories = setOf("opt/dsh", "opt/node", "opt/dsh-go", "etc/dsh-app", "usr/local/lib/node_modules/pnpm")
+    private val directories = setOf("opt/dsh", "opt/node", "opt/dsh-go", "etc/deepone", "usr/local/lib/node_modules/pnpm")
     private val next = info("new")
 
     @After fun cleanUp() { base.deleteRecursively() }
@@ -38,7 +38,7 @@ class RuntimeUpgradeTawcMetadataTest {
     private fun installed() {
         for ((tree, version) in listOf("rootfs" to "old", "staging" to "new")) {
             for (path in ENGINE_PATHS) write("$tree/$path" + if (path in directories) "/version" else "", version)
-            write("$tree/etc/dsh-app/runtime.json", info(version).toString())
+            write("$tree/etc/deepone/runtime.json", info(version).toString())
         }
         write("rootfs/etc/os-release", "ID=ubuntu\nVERSION_ID=\"24.04\"\n")
         write("rootfs/root/user.txt", "keep user data\n")
@@ -63,7 +63,7 @@ class RuntimeUpgradeTawcMetadataTest {
         assertEquals("old", File(base, "rootfs.version").readText())
         assertEquals("old", File(root, "opt/dsh/version").readText())
         assertEquals("keep user data\n", File(root, "root/user.txt").readText())
-        assertTrue(File(base, "staging/etc/dsh-app/runtime.json").isFile)
+        assertTrue(File(base, "staging/etc/deepone/runtime.json").isFile)
         assertFalse(File(base, "engine.upgrade").exists())
         assertEquals("tawcroot:link:123", Files.readSymbolicLink(metadata.toPath()).toString())
     }

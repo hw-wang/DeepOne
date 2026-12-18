@@ -1,4 +1,4 @@
-// "Open this page" bridge for DSH Web. Injected by dsh-app's WebView page
+// "Open this page" bridge for DSH Web. Injected by deepone's WebView page
 // after every load (phone layout on or off); idempotent. The app calls
 // window.__dshAppOpen(target) once to land on a page the official web client
 // has no URL for:
@@ -34,7 +34,7 @@
 (function () {
   if (window.__dshAppOpen) return;
 
-  var PENDING = 'dsh-app-open-pending';
+  var PENDING = 'deepone-open-pending';
   var STORE = 'dsh.sessions.current';
   // A hop's one-off query (see hop); gone from the address once it landed.
   var HOP_PARAM = 'dsh-go-hop';

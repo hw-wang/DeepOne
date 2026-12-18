@@ -39,12 +39,12 @@ void main() {
     final loaded = out['afterLoad']! as Map<String, Object?>;
     expect(loaded['clicks'], 0, reason: 'expanding it on load makes the whole page inert');
     expect(loaded['attrs'], contains('data-sidebar-collapsed'));
-    expect(out['sheets'], [startsWith('@layer dsh-app-touch-defaults {')], reason: 'repeated injection is idempotent');
+    expect(out['sheets'], [startsWith('@layer deepone-touch-defaults {')], reason: 'repeated injection is idempotent');
 
     final steps = (out['steps']! as List).cast<Map<String, Object?>>();
     expect(steps[0]['open'], true);
     expect(steps[0]['attrs'], isNot(contains('data-sidebar-collapsed')));
-    expect(steps[0]['attrs'], isNot(contains('data-dsh-app-drawer')));
+    expect(steps[0]['attrs'], isNot(contains('data-deepone-drawer')));
     expect(steps[1]['open'], false);
     expect(steps[1]['attrs'], contains('data-sidebar-collapsed'));
   }, skip: skip);
@@ -59,19 +59,19 @@ void main() {
 
     final steps = (out['steps']! as List).cast<Map<String, Object?>>();
     expect(steps[0]['open'], true);
-    expect(steps[0]['attrs'], contains('data-dsh-app-drawer'));
+    expect(steps[0]['attrs'], contains('data-deepone-drawer'));
     expect(steps[1]['open'], false);
-    expect(steps[1]['attrs'], isNot(contains('data-dsh-app-drawer')));
+    expect(steps[1]['attrs'], isNot(contains('data-deepone-drawer')));
   }, skip: skip);
 
   test('the app\'s drawer and settings rules stand down for the official drawer', () {
     final css = File('assets/web/dsh_web_phone.css').readAsStringSync();
     expect(
       css,
-      isNot(contains(':root[data-dsh-app-layout="drawer"] [data-slot="root"] > [class*="_frame"] > [class*="_sidebarCol"]')),
+      isNot(contains(':root[data-deepone-layout="drawer"] [data-slot="root"] > [class*="_frame"] > [class*="_sidebarCol"]')),
       reason: 'sliding the column fights the official transform',
     );
     final settings = css.substring(css.indexOf('settings as a full-screen sheet'), css.indexOf('Desktop layout:'));
-    expect(RegExp(r':root\[data-dsh-app-layout="drawer"\](?!:not\(:has\(\[data-sidebar-drawer\]\)\))').hasMatch(settings), false);
+    expect(RegExp(r':root\[data-deepone-layout="drawer"\](?!:not\(:has\(\[data-sidebar-drawer\]\)\))').hasMatch(settings), false);
   });
 }

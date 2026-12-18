@@ -15,7 +15,7 @@ Future<void> purgeCloudSkillCache() async {
     if (folder.existsSync()) folder.deleteSync(recursive: true);
     final flat = fs.file('${GuestFs.skillsRoot}/deepone-core.md');
     if (flat.existsSync()) flat.deleteSync();
-    final meta = fs.file('${GuestFs.dshHome}/dsh-app/deepone-core.json');
+    final meta = fs.file('${GuestFs.dshHome}/deepone/deepone-core.json');
     if (meta.existsSync()) meta.deleteSync();
   } catch (_) {
     // The next launch retries; a leftover copy must not stop startup.

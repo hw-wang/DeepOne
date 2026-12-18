@@ -55,7 +55,7 @@
       ]
     },
     {
-      "name": "dsh-approval-gate",
+      "name": "deeponeroval-gate",
       "title": "Approval Gate",
       "description": "Ask before dangerous commands",
       "author": "gatekeeper",

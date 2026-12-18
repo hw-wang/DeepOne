@@ -75,7 +75,7 @@ class RuntimeInstaller(
         val assetLengths = archives.map { source.length(it.asset) }
         val totals = archives.mapIndexed { i, archive -> assetLengths[i].takeIf { it > 0 } ?: archive.bytes }
         val total = totals.sum()
-        onLog("[dsh-app] install assets from ${source.label}: ${archives.joinToString { it.asset }} ($total compressed bytes)")
+        onLog("[deepone] install assets from ${source.label}: ${archives.joinToString { it.asset }} ($total compressed bytes)")
         var completed = 0L
         var lastReported = 0L
         for ((index, archive) in archives.withIndex()) {
@@ -119,7 +119,7 @@ class RuntimeInstaller(
 
         val groupNames = appendAndroidGroupNames(staging,
             runCatching { File("/proc/self/task/${android.os.Process.myTid()}/status").readText() }.getOrNull())
-        onLog("[dsh-app] install group names: " +
+        onLog("[deepone] install group names: " +
             (groupNames.skipped?.let { "skipped ($it)" } ?: "added ${groupNames.added}"))
 
         timed("activate") {
@@ -133,7 +133,7 @@ class RuntimeInstaller(
         try {
             return block()
         } finally {
-            onLog("[dsh-app] install $phase: ${(System.nanoTime() - started) / 1_000_000} ms")
+            onLog("[deepone] install $phase: ${(System.nanoTime() - started) / 1_000_000} ms")
         }
     }
 
@@ -205,7 +205,7 @@ internal fun activateRuntimeUpdate(
         val spec = checkEngineCompatibility(base, raw, version, abi)
         // Finish an interrupted first install before the engine journal can mark it ready.
         if (keep != null && !File(base, "rootfs.version").present()) restoreKept(keep, rootfs, dropKept)
-        onLog("[dsh-app] upgrading engine; preserving installed Linux system and user tools")
+        onLog("[deepone] upgrading engine; preserving installed Linux system and user tools")
         EngineUpgrade(base, sync).activate(version, spec)
         File(base, "staging").deleteRecursivelySafely()
     } else {

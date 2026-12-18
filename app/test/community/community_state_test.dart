@@ -23,7 +23,7 @@ void main() {
       final feed = CommunityFeed.parse(sampleFeed());
       expect(feed.revision, 7);
       expect(feed.tagline, '开源项目，欢迎点星');
-      expect(feed.plugins.map((p) => p.name), ['novel-writer', 'dsh-approval-gate', 'not-in-the-index']);
+      expect(feed.plugins.map((p) => p.name), ['novel-writer', 'deeponeroval-gate', 'not-in-the-index']);
       expect(feed.prompts, hasLength(4));
       expect(feed.prompts[1].prompt, '帮我解释这段报错：\n\n', reason: 'trailing blank lines kept for the paste');
       expect(feed.groups.map((g) => g.title), ['QQ 交流群', '微信公众号', 'Telegram'], reason: 'empty and http links dropped');

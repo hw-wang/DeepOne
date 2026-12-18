@@ -1,4 +1,4 @@
-// The official sidebar's drawer, seen from the app. Injected by dsh-app's
+// The official sidebar's drawer, seen from the app. Injected by deepone's
 // WebView page after every load (idempotent): it only reports, and only when
 // the official layout turns the sidebar into a drawer (phone widths) — the
 // app's own phone layout has its own drawer (dsh_web_phone.js).
@@ -20,11 +20,11 @@
   // away with `data-sidebar-collapsed`. Wider windows show the sidebar as a
   // column (no drawer): nothing to cover, so that reads as closed.
   //
-  // The app's own phone layout sets `html[data-dsh-app-layout="drawer"]`; its
+  // The app's own phone layout sets `html[data-deepone-layout="drawer"]`; its
   // drawer is the app's (dsh_web_phone.js, dsh_web_phone.css) and the marker
   // sits below it, so only the official layout's drawer counts here.
   function open() {
-    if (document.documentElement.getAttribute('data-dsh-app-layout') === 'drawer') return false;
+    if (document.documentElement.getAttribute('data-deepone-layout') === 'drawer') return false;
     var f = frame();
     return !!f && f.hasAttribute('data-sidebar-drawer') && !f.hasAttribute('data-sidebar-collapsed');
   }
@@ -67,7 +67,7 @@
   new MutationObserver(bind).observe(document.documentElement, { childList: true, subtree: true });
   new MutationObserver(report).observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ['data-dsh-app-layout'],
+    attributeFilter: ['data-deepone-layout'],
   });
   window.__dshAppSidebar = true;
   bind();

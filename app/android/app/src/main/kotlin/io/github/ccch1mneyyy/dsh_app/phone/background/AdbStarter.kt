@@ -39,7 +39,7 @@ class AdbStarter(private val context: Context, private val onChanged: () -> Unit
         }
         override fun getPrivateKey(): PrivateKey = keys.privateKey()
         override fun getCertificate(): Certificate = keys.certificate()
-        override fun getDeviceName(): String = "dsh-app"
+        override fun getDeviceName(): String = "deepone"
     }
 
     @Volatile private var pairingMdns: AdbMdns? = null

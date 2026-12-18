@@ -26,8 +26,8 @@ class RuntimeUpgradeIntegrationTest {
 
     private fun stage() {
         for (path in ENGINE_PATHS) write("staging/$path" + if (path in setOf("opt/dsh", "opt/node", "opt/dsh-go",
-            "etc/dsh-app", "usr/local/lib/node_modules/pnpm")) "/version" else "", "new engine")
-        write("staging/etc/dsh-app/runtime.json", next.toString())
+            "etc/deepone", "usr/local/lib/node_modules/pnpm")) "/version" else "", "new engine")
+        write("staging/etc/deepone/runtime.json", next.toString())
         write("staging/etc/os-release", "ID=ubuntu\nVERSION_ID=24.04\n")
         write("staging/opt/python/bin/python3", "python")
         write("staging/usr/bin/gh", "factory gh (must not replace the user copy)")
@@ -35,7 +35,7 @@ class RuntimeUpgradeIntegrationTest {
     }
 
     private fun installed(layered: Boolean) {
-        write("rootfs/etc/dsh-app/runtime.json", info("old", layered).toString())
+        write("rootfs/etc/deepone/runtime.json", info("old", layered).toString())
         write("rootfs/etc/os-release", "ID=ubuntu\nVERSION_ID=24.04\n")
         write("rootfs/opt/python/bin/python3", "python")
         write("rootfs/opt/python/lib/site-packages/user.py", "user pip package")
@@ -99,11 +99,11 @@ class RuntimeUpgradeIntegrationTest {
 
     @Test fun productionRouteDoesNotReinstallAnIncompatibleOrUnidentifiedExistingSystem() {
         installed(true); stage()
-        write("rootfs/etc/dsh-app/runtime.json", info("old", id = "b".repeat(64)).toString())
+        write("rootfs/etc/deepone/runtime.json", info("old", id = "b".repeat(64)).toString())
         assertThrows(RuntimeUpgradeBlocked::class.java) { activate() }
         assertEquals("user gh", File(base, "rootfs/usr/bin/gh").readText())
         assertEquals("old", File(base, "rootfs.version").readText())
-        File(base, "rootfs/etc/dsh-app/runtime.json").delete()
+        File(base, "rootfs/etc/deepone/runtime.json").delete()
         assertThrows(RuntimeUpgradeBlocked::class.java) { activate() }
         assertEquals("user package database", File(base, "rootfs/var/lib/dpkg/status").readText())
     }
@@ -195,15 +195,15 @@ class RuntimeUpgradeIntegrationTest {
     @Test fun anUnmarkedTreeFromAnotherApkIsNotCommittedAsTheCurrentPayload() {
         stage()
         val previous = info("previous")
-        write("staging/etc/dsh-app/runtime.json", previous.toString())
+        write("staging/etc/deepone/runtime.json", previous.toString())
         assertThrows(IOException::class.java) {
             activateRuntimeUpdate(base, "previous", "arm64-v8a", previous, sync = { throw IOException("kill") })
         }
         EngineUpgrade(base, sync = {}).recover()
-        val before = File(base, "rootfs/etc/dsh-app/runtime.json").readText()
+        val before = File(base, "rootfs/etc/deepone/runtime.json").readText()
         assertFalse(resumeRootfsInstall(base, "new", "arm64-v8a", next,
             sync = { fail("different payload must still be installed") }))
-        assertEquals(before, File(base, "rootfs/etc/dsh-app/runtime.json").readText())
+        assertEquals(before, File(base, "rootfs/etc/deepone/runtime.json").readText())
         assertFalse(Files.exists(File(base, "rootfs.version").toPath(), NOFOLLOW_LINKS))
     }
 
@@ -215,7 +215,7 @@ class RuntimeUpgradeIntegrationTest {
         EngineUpgrade(base, sync = {}).recover()
         assertFalse(resumeRootfsInstall(base, "new", "arm64-v8a", next,
             sync = { fail("legacy swap must remain blocked") }))
-        assertEquals("new", JSONObject(File(base, "rootfs/etc/dsh-app/runtime.json").readText()).getString("runtimeVersion"))
+        assertEquals("new", JSONObject(File(base, "rootfs/etc/deepone/runtime.json").readText()).getString("runtimeVersion"))
         assertEquals("user gh", File(base, "rootfs.old/usr/bin/gh").readText())
         assertEquals("user work", File(base, "rootfs/root/workspace/project").readText())
         assertFalse(Files.exists(File(base, "rootfs.version").toPath(), NOFOLLOW_LINKS))

@@ -39,11 +39,11 @@ jobs:
         run: |
           timeout 45s /usr/bin/python3 runtime/tests/tawcroot_shm_probe.py --host-self-test
           root="$RUNNER_TEMP/tawcroot-shm/rootfs"
-          mkdir -p "$root/var/lib/dsh-app/shm" "$root/dev/shm"
+          mkdir -p "$root/var/lib/deepone/shm" "$root/dev/shm"
           ln -s usr/lib "$root/lib"
           ln -s usr/lib64 "$root/lib64"
           cp runtime/tests/tawcroot_shm_probe.py "$root/probe.py"
           timeout 45s env -i PATH=/usr/bin:/bin LC_ALL=C \
             runtime/out-tawcroot/jniLibs/x86_64/libtawcroot.so -s -r "$root" \
             -b /usr:/usr -b /etc:/etc -b /proc:/proc \
-            -b "$root/var/lib/dsh-app/shm:/dev/shm" -- /usr/bin/python3 /probe.py
+            -b "$root/var/lib/deepone/shm:/dev/shm" -- /usr/bin/python3 /probe.py

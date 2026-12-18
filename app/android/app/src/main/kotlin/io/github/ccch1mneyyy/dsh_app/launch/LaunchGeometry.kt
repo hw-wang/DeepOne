@@ -96,11 +96,11 @@ internal object LaunchGeometry {
         return if (ms < LAUNCH_WINDOW_MS) ms else null
     }
 
-    /** The launch line: `[dsh-app] launch: first frame 512 ms, handed over 590 ms, ready 840 ms`. */
+    /** The launch line: `[deepone] launch: first frame 512 ms, handed over 590 ms, ready 840 ms`. */
     fun line(marks: Map<String, Long>): String? {
         if (marks.isEmpty()) return null
         val parts = marks.entries.joinToString(", ") { (name, ms) -> "${label(name)} $ms ms" }
-        return "[dsh-app] launch: $parts"
+        return "[deepone] launch: $parts"
     }
 
     private fun label(name: String) = when (name) {

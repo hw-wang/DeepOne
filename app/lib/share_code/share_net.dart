@@ -154,7 +154,7 @@ class HttpShareNet implements ShareNet {
   Future<String> _getText(Uri url, {required Duration timeout}) async {
     final http = _client()
       ..connectionTimeout = timeout
-      ..userAgent = 'dsh-app';
+      ..userAgent = 'deepone';
     try {
       final request = await http.getUrl(url);
       request.headers.set(HttpHeaders.acceptHeader, 'application/json');

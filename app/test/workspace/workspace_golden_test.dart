@@ -44,7 +44,7 @@ Future<void> _open(WidgetTester tester) async {
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  // The drawer on dsh-app: the switcher, a pinned conversation, then days.
+  // The drawer on deepone: the switcher, a pinned conversation, then days.
   goldenBoth(
     'drawer_workspace',
     () => HomeShell(chatBuilder: (_) => const SizedBox.expand(), initiallyOpen: true),
@@ -100,7 +100,7 @@ void main() {
     overrides: () => workspaceOverrides(sampleWorkspaceHost()),
     before: (tester) async {
       await _settle(tester);
-      await tester.tap(find.text('dsh-app'));
+      await tester.tap(find.text('deepone'));
       await _settle(tester);
     },
   );

@@ -37,7 +37,7 @@ optional_copy=None
 if a.mode=='optional-profile':
  optional_name='@deepseek-ai/dsh-experimental-api-speech-to-text';optional_copy=private/'optional-profile-copy';shutil.copytree(prefix/'node_modules'/optional_name,optional_copy,ignore=shutil.ignore_patterns('node_modules'));(optional_copy/'node_modules').symlink_to(prefix/'node_modules',target_is_directory=True)
  (profile/'node_modules/@deepseek-ai').mkdir();(profile/'node_modules'/optional_name).symlink_to(optional_copy,target_is_directory=True);manifest_value['dependencies'][optional_name]='file:'+str(optional_copy);manifest.write_text(json.dumps(manifest_value))
-phone={'id':'dsh-app-phone','name':'@deepseek-ai/dsh-mcp-client','config':{'transport':'stdio','serverName':'wave10_phone','command':shutil.which('node'),'args':[str(mcp)],'cwd':str(workspace),'env':{'R7_MCP_RECORD':str(mcp_record)},'failOnStartupError':True,'reconnect':{'enabled':False}}}
+phone={'id':'deepone-phone','name':'@deepseek-ai/dsh-mcp-client','config':{'transport':'stdio','serverName':'wave10_phone','command':shutil.which('node'),'args':[str(mcp)],'cwd':str(workspace),'env':{'R7_MCP_RECORD':str(mcp_record)},'failOnStartupError':True,'reconnect':{'enabled':False}}}
 rows=[{'id':x,'disabled':True}for x in ['session-title-llm','llm-pi-ai','llm-deepseek-account','session-telemetry-otel','web-search-deepseek','web-deepseek-api','web-fetch-http','tool-web']]+[{'insert':[phone,{'id':'bare-overlay','name':'wave10-r7-fixture','config':{'count':1}},{'id':'disabled-owner','name':'wave10-r7-fixture','config':{'count':1}},{'id':'r7-observer','name':str(observer/'index.mjs')},{'id':'dsh-go-bridge','name':str(a.bridge.resolve()/'lib/index.js')}]}]
 patch=profile/'cordis.patch.yml';patch.write_text(json.dumps(rows));home_patch=home/'cordis.patch.yml';home_patch.write_text(json.dumps([{'id':'home-covered','config':{'count':2}},{'id':'home-same','config':{'count':1}},{'id':'flag-only','disabled':False},{'insert':[{'id':'home-insert','name':'wave10-r7-fixture','config':{'count':1}}]}]))
 overlay=private/'overlay.yml';overlay.write_text(json.dumps([{'id':'cli-covered','config':{'count':3}},{'id':'speech-to-text-sensevoice','config':{'dataRoot':str(private/'sensevoice'),'modelDirectory':str(private/'offline-models'),'vadModelPath':str(private/'offline-vad.onnx')}},{'insert':[{'id':'cli-insert','name':'wave10-r7-fixture','config':{'count':1}}]}]))
@@ -94,7 +94,7 @@ def run_host(stage,actions):
   handle.close();cleanup.append({'stage':stage,'pid':host.pid if host else None,'returncode':host.returncode if host else None,'childReaped':host is not None and host.poll()is not None,'procObservation':identity(host.pid)if host else None});save('cleanup.json',cleanup)
 def first(op,stage):
  before=snapshot('before-reads');proof=observer_get(op,stage);live={x['localId']:x for x in proof['entries']};bundles={x['name']:x for x in proof['bundles']}
- assert live['dsh-app-phone']['state']==2 and live['bare-overlay']['state']==2 and live['disabled-owner']['state']==2
+ assert live['deepone-phone']['state']==2 and live['bare-overlay']['state']==2 and live['disabled-owner']['state']==2
  assert bundles['wave10-r7-bundle']['enabled']and bundles['wave10-r7-bundle']['installed']and bundles['wave10-r7-bundle']['source']
  status,catalog,_=request(op,stage,route);assert status==200;entries={x['entryId']:x for x in catalog['entries']}
  assert entries['normal']['owner']=='installed'and entries['normal']['bundle']=='wave10-r7-bundle';assert entries['normal']['label']=={'en':'R7 installed bundle','zh':'R7 自装套件'},entries['normal']
@@ -107,13 +107,13 @@ def first(op,stage):
  media_view=get(op,stage,'dsh-media');assert len(media_view['secrets'])==4 and all(not x['configured']for x in media_view['secrets'])
  assert snapshot('after-reads')==before
  assert entries['ambiguous']['configurable']and entries['ambiguous']['bundle']=='wave10-r7-bundle' # Other declaration is disabled, so cannot own this composition.
- denied=['webserver','connection','credentials','sandbox-policy','fs-sandbox','approval','system-prompt','dsh-app-phone','bare-overlay','home-insert','cli-insert','disabled-owner','core-alias','optional-session-query-sqlite']
+ denied=['webserver','connection','credentials','sandbox-policy','fs-sandbox','approval','system-prompt','deepone-phone','bare-overlay','home-insert','cli-insert','disabled-owner','core-alias','optional-session-query-sqlite']
  for id in denied:
   assert not entries[id]['configurable']and not entries[id]['writable'],(id,entries[id]);assert request(op,stage,route+'/'+id)[0]==403,id
-  paths=['command']if id=='dsh-app-phone'else['count']
-  for ops in [[{'op':'set','path':paths,'value':'SYNTHETIC_NOT_EXECUTED'}],[{'op':'unset','path':['args']if id=='dsh-app-phone'else paths}],[{'op':'set','path':paths,'value':'SYNTHETIC_NOT_EXECUTED'},{'op':'unset','path':['args']if id=='dsh-app-phone'else paths}]]:
+  paths=['command']if id=='deepone-phone'else['count']
+  for ops in [[{'op':'set','path':paths,'value':'SYNTHETIC_NOT_EXECUTED'}],[{'op':'unset','path':['args']if id=='deepone-phone'else paths}],[{'op':'set','path':paths,'value':'SYNTHETIC_NOT_EXECUTED'},{'op':'unset','path':['args']if id=='deepone-phone'else paths}]]:
    assert request(op,stage,route+'/'+id,{'revision':'OLD_R6_REVISION','ops':ops})[0]==403,id
- assert entries['dsh-app-phone']['owner']=='overlay'and entries['dsh-app-phone']['bundle']is None
+ assert entries['deepone-phone']['owner']=='overlay'and entries['deepone-phone']['bundle']is None
  assert request(op,stage,route+'/include:normal')[0]==404
  assert snapshot('after-denied-writes')==before
  for id in ['home-covered','home-same','cli-covered','speech-to-text-sensevoice']:
@@ -157,14 +157,14 @@ def first(op,stage):
  snapshot('after-ordinary-writes');save('qualified-catalog.json',{'entries':catalog['entries'],'authoritativeBundles':proof['bundles']})
 def restart(op,stage):
  assert get(op,stage)['value']['count']==5 and get(op,stage)['value']['live']=='persisted-live';assert get(op,stage,'dsh-media')['value']['limits']['maxImages']==1
- assert get(op,stage,'speech-to-text')['value']['language']=='zh';assert not get(op,stage,'speech-to-text-sensevoice')['writable'];assert request(op,stage,route+'/dsh-app-phone')[0]==403
+ assert get(op,stage,'speech-to-text')['value']['language']=='zh';assert not get(op,stage,'speech-to-text-sensevoice')['writable'];assert request(op,stage,route+'/deepone-phone')[0]==403
  proof=observer_get(op,stage);assert all(x['preparation']['phase']=='unprepared'for x in proof['speech']['providers']);snapshot('after-restart')
 def optional_profile(op,stage):
  proof=observer_get(op,stage);source=proof['optionalSource'];assert source['file']==str(optional_copy/'lib/index.js')and source['actualCallback']and source['actualServicePrototype'],source
  assert source['sha256']==sha((prefix/'node_modules/@deepseek-ai/dsh-experimental-api-speech-to-text/lib/index.js').read_bytes())
  view=get(op,stage,'api-speech-to-text');assert view['owner']=='optional'and view['writable'];assert post(op,stage,'api-speech-to-text',view,[{'op':'set','path':['maxDurationSeconds'],'value':121}])[0]==200
  assert get(op,stage,'api-speech-to-text')['value']['maxDurationSeconds']==121
- for id in ['sandbox-policy','webserver','dsh-app-phone','optional-session-query-sqlite']:assert request(op,stage,route+'/'+id)[0]==403
+ for id in ['sandbox-policy','webserver','deepone-phone','optional-session-query-sqlite']:assert request(op,stage,route+'/'+id)[0]==403
  status,sync,_=request(op,stage,'/r7-observer',{'action':'sync-edit'});assert status==200 and sync['synchronousCallbackApplied'];assert get(op,stage)['value']['count']==4
  status,disposed,_=request(op,stage,'/r7-observer',{'action':'dispose-during-change'});assert status==200 and disposed['rejected']and disposed['profileUnchanged'],disposed
  save('optional-profile-proof.json',{'resolvedSource':source,'ordinaryEditorSynchronousCallback':sync,'asyncCallbackDisposedOwnEntry':disposed,'scope':'same installed optional module relocated into private profile, no package manager or update download; public bridge GET/POST plus two explicitly separate editor compatibility fixture calls'})

@@ -15,7 +15,7 @@ import org.junit.rules.TemporaryFolder
 class GuestDnsWriteTest {
     @get:Rule val temporary = TemporaryFolder()
     private val servers = listOf("1.1.1.1", "2001:4860:4860::8888", "223.5.5.5")
-    private val expected = "# written by dsh-app from the device's active network\n" +
+    private val expected = "# written by deepone from the device's active network\n" +
         "nameserver 1.1.1.1\nnameserver 2001:4860:4860::8888\nnameserver 223.5.5.5\n" +
         "options timeout:2 attempts:2\n"
 

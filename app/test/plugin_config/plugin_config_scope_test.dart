@@ -112,14 +112,14 @@ void main() {
     final core = {..._rowsOf('@deepseek-ai/dsh-base'), ..._rowsOf('@deepseek-ai/dsh-web-app')};
     expect(hidden.where(core.contains), hasLength(79));
     expect(hidden.where((id) => !core.contains(id)).toList(), [
-      'dsh-app-phone',
+      'deepone-phone',
     ], reason: 'inserted by the App\'s --patch');
     for (final id in hidden) {
       expect(state.isPlugin(id), isFalse, reason: id);
       expect(hasPluginConfig(state, id), isFalse, reason: id);
     }
     // Nor the App's other rows, loaded by path.
-    for (final id in ['dsh-go-bridge', 'dsh-app-auth']) {
+    for (final id in ['dsh-go-bridge', 'deepone-auth']) {
       expect(state.isPlugin(id), isFalse, reason: id);
     }
   });

@@ -12,11 +12,11 @@ server.mjs    sha256 f6e7369d2e408cd7f2f1f8eac9b5241936cccb4d3b09375d7afd74170c4
               (matches the upstream SHA256SUMS entry for server.mjs)
 package.json  upstream package metadata, unchanged
 LICENSE       upstream license text, unchanged
-context-mode  dsh-app launcher, written by this repository (not upstream)
+context-mode  deepone launcher, written by this repository (not upstream)
 
 Why vendored
 ------------
-dsh-app ships the locally built Context Mode MCP server so the phone runtime
+deepone ships the locally built Context Mode MCP server so the phone runtime
 does not need network access, a global npm install, or a Claude Code plugin
 cache. Only the files above are needed at runtime; hooks, CLI, skills and
 installers are not shipped.

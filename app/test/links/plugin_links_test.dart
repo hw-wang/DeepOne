@@ -27,7 +27,7 @@ void main() {
   group('the link', () {
     test('the package name is one encoded path segment', () {
       expect(marketPluginLink('@dsh-go/media'), 'https://go.dshtui.com/p/%40dsh-go%2Fmedia');
-      expect(marketPluginLink('dsh-approval-gate'), 'https://go.dshtui.com/p/dsh-approval-gate');
+      expect(marketPluginLink('deeponeroval-gate'), 'https://go.dshtui.com/p/deeponeroval-gate');
     });
 
     test('image sharing keeps the official page and pinned install command', () {
@@ -43,7 +43,7 @@ void main() {
         ('https://go.dshtui.com/p/%40dsh-go%2Fmedia', '@dsh-go/media'),
         ('dshgo://go.dshtui.com/p/%40dsh-go%2Fmedia', '@dsh-go/media'),
         ('dshgo://go.dshtui.com/p/@dsh-go/media', '@dsh-go/media'),
-        ('https://GO.DSHTUI.COM/p/dsh-approval-gate/', 'dsh-approval-gate'),
+        ('https://GO.DSHTUI.COM/p/deeponeroval-gate/', 'deeponeroval-gate'),
         (marketPluginLink('@someone/dsh-weather'), '@someone/dsh-weather'),
       ]) {
         expect(marketPluginLinkName(Uri.parse(link)), name, reason: link);

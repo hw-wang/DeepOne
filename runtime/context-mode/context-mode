@@ -1,13 +1,13 @@
 #!/bin/sh
-# dsh-app: Context Mode MCP server launcher.
+# deepone: Context Mode MCP server launcher.
 #
 # The MCP client spawns this file as the server command. Resolving `server.mjs`
 # relative to the launcher keeps the same command working under PRoot (guest
-# path /opt/dsh-app/context-mode) and under the Direct engine, where the spawn
+# path /opt/deepone/context-mode) and under the Direct engine, where the spawn
 # adapter maps only the executable to the physical rootfs path, not argv.
 #
 # The project directory is passed explicitly. The MCP client spawns this file
-# with the session's working directory (dsh-app sets it per session), so $PWD
+# with the session's working directory (deepone sets it per session), so $PWD
 # is that directory; the --workspace-folder flag is the host profile's own
 # "read the project root from here" input, instead of borrowing a host id.
 set -e

@@ -190,7 +190,7 @@ void main() {
         request.response.redirect(Uri.parse('http://127.0.0.1:${bucket.port}${request.uri}'), status: HttpStatus.found);
       });
       final file = await fetchMarketFile(Uri.parse('http://127.0.0.1:${worker.port}/market/dsh-go.json'));
-      expect(jsonDecode(file.text!), {'path': '/market/dsh-go.json', 'agent': 'dsh-app'});
+      expect(jsonDecode(file.text!), {'path': '/market/dsh-go.json', 'agent': 'deepone'});
     });
   });
 }

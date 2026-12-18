@@ -31,7 +31,7 @@ class GuestAgentsModeTest {
             val direct = file.readText()
             assertTrue(direct.contains("the engine starts directly; bash/git/python/apt tools still run through proot"))
             assertTrue(direct.contains("`${root.canonicalPath}/root/workspace`"))
-            assertTrue(direct.contains("`${root.canonicalPath}/root/.dsh/dsh-app/diagnostics.md`"))
+            assertTrue(direct.contains("`${root.canonicalPath}/root/.dsh/deepone/diagnostics.md`"))
 
             GuestSetup.writeAgentsMd(root, phoneStorage = true, phoneControl = true, nativeLocale = "zh-CN")
             assertArrayEquals(original, file.readBytes())
@@ -179,11 +179,11 @@ class GuestAgentsModeTest {
             GuestSetup.writeAgentsMd(root, phoneStorage = false)
             val proot = file.readText()
             assertTrue(proot.contains("## 本机诊断"))
-            assertTrue(proot.contains("`\$DSH_HOME/dsh-app/diagnostics.md`"))
+            assertTrue(proot.contains("`\$DSH_HOME/deepone/diagnostics.md`"))
             GuestSetup.writeAgentsMd(root, phoneStorage = false, directEngine = true)
             val direct = file.readText()
-            assertTrue(direct.contains("`${root.canonicalPath}/root/.dsh/dsh-app/diagnostics.md`"))
-            assertFalse(direct.contains("\$DSH_HOME/dsh-app/diagnostics.md"))
+            assertTrue(direct.contains("`${root.canonicalPath}/root/.dsh/deepone/diagnostics.md`"))
+            assertFalse(direct.contains("\$DSH_HOME/deepone/diagnostics.md"))
         } finally { root.deleteRecursively() }
     }
 
@@ -191,7 +191,7 @@ class GuestAgentsModeTest {
         val root = kotlin.io.path.createTempDirectory("agents-write").toFile()
         try {
             val file = GuestSetup.writeDiagnostics(root, "# first\n")
-            assertEquals(File(root, "root/.dsh/dsh-app/diagnostics.md").absoluteFile, file.absoluteFile)
+            assertEquals(File(root, "root/.dsh/deepone/diagnostics.md").absoluteFile, file.absoluteFile)
             assertEquals("# first\n", file.readText())
             GuestSetup.writeDiagnostics(root, "# second\n")
             assertEquals("# second\n", file.readText())
@@ -206,7 +206,7 @@ class GuestAgentsModeTest {
             val originalBytes = original.readBytes()
             val safeFile = GuestSetup.writeDiagnostics(root, "# rescue\n", safe = true)
             assertEquals(
-                File(root, "var/lib/dsh-app/safe-mode/home/dsh-app/diagnostics.md").absoluteFile,
+                File(root, "var/lib/deepone/safe-mode/home/deepone/diagnostics.md").absoluteFile,
                 safeFile.absoluteFile,
             )
             assertEquals("# rescue\n", safeFile.readText())

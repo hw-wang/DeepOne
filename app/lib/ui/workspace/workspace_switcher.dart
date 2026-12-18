@@ -1,5 +1,5 @@
 // The drawer's workspace switcher: one quiet row above the conversations
-// (「全部对话 ⌄」 / 「dsh-app ⌄」) that opens a sheet of the host's workspaces —
+// (「全部对话 ⌄」 / 「deepone ⌄」) that opens a sheet of the host's workspaces —
 // pinned first, then groups, then the rest — with 「添加工作区」 and
 // 「管理工作区」. Picking one filters the drawer and new conversations start
 // there (official sidebar: `dsh-client-ui-workspace`).

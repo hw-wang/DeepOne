@@ -1,5 +1,5 @@
-/// Subscription sign-in through dsh-app's engine-side auth bridge
-/// (`@dsh-app/auth`, service `appAuth`).
+/// Subscription sign-in through deepone's engine-side auth bridge
+/// (`@deepone/auth`, service `appAuth`).
 ///
 /// DSH 0.2.1 already carries both sign-in flows: the built-in `llm-pi-ai`
 /// adapter registers one authorization flow per pi-ai provider that has a

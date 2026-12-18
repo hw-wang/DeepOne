@@ -7,7 +7,7 @@ import { createConnection } from 'node:net'
 
 const MAX_GRANT_BYTES = 64 * 1024
 const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}'
-const ENDPOINT = new RegExp('^(dsh-app\\.siwc\\.' + UUID + '):([0-9a-f]{64})$')
+const ENDPOINT = new RegExp('^(deepone\\.siwc\\.' + UUID + '):([0-9a-f]{64})$')
 const HOST_ID = new RegExp('^' + UUID + '$')
 const [IDENTIFY, LOAD, SAVE, CLEAR] = [1, 2, 3, 4]
 const SAVE_UNCONFIRMED = Symbol('save confirmation lost')

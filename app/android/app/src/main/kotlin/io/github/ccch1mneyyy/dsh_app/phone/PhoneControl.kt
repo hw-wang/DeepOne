@@ -551,7 +551,7 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
         this.rootfs = rootfs
         if (safe) {
             PhoneGuest.clearConfig(rootfs)
-            if (isEnabled()) log("[dsh-app] phone control stays off in safe mode")
+            if (isEnabled()) log("[deepone] phone control stays off in safe mode")
             emitStatus()
             return false
         }
@@ -567,7 +567,7 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
             emitStatus()
             true
         } catch (e: Exception) {
-            log("[dsh-app] phone control: setup failed (${e.message}); starting without phone tools")
+            log("[deepone] phone control: setup failed (${e.message}); starting without phone tools")
             retireSkills()
             stopBridge()
             false
@@ -578,7 +578,7 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
     fun launched(mounted: Boolean) {
         if (mounted) return
         retireSkills()
-        logger("[dsh-app] phone control: this runtime's launch command has no `dsh web` to add the phone overlay to; phone tools are off")
+        logger("[deepone] phone control: this runtime's launch command has no `dsh web` to add the phone overlay to; phone tools are off")
         stopBridge()
     }
 
@@ -601,16 +601,16 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
                 val ep = bridge.endpoint ?: return
                 if (ep.token != token) return
                 if (ep.tcpPort != null) {
-                    logger("[dsh-app] phone control: DSH did not connect to the phone bridge (unix socket nor loopback)")
+                    logger("[deepone] phone control: DSH did not connect to the phone bridge (unix socket nor loopback)")
                     return
                 }
-                logger("[dsh-app] phone control: DSH did not reach the unix socket; adding the loopback fallback")
+                logger("[deepone] phone control: DSH did not reach the unix socket; adding the loopback fallback")
                 val next = bridge.addTcp() ?: return
                 rootfs?.let { PhoneGuest.writeConfig(it, next) }
             }
             prefs.edit().putBoolean(K_TCP_FALLBACK, true).apply()
         } catch (e: Exception) {
-            logger("[dsh-app] phone control: loopback fallback failed: ${e.message}")
+            logger("[deepone] phone control: loopback fallback failed: ${e.message}")
         }
         emitStatus()
     }

@@ -41,9 +41,9 @@ RuntimeStatus _status({bool crashed = true}) => RuntimeStatus(
           kind: FailureKind.startupFailed,
           at: DateTime.utc(2026, 10, 24, 7, 29),
           exitCode: 1,
-          summary: 'Error: plugin dsh-approval-gate failed to load (apiKey=$_sk)',
-          suspects: const ['dsh-approval-gate'],
-          recent: const ['dsh-approval-gate'],
+          summary: 'Error: plugin deeponeroval-gate failed to load (apiKey=$_sk)',
+          suspects: const ['deeponeroval-gate'],
+          recent: const ['deeponeroval-gate'],
           diagnostics: '/root/.dsh/startup-diagnostics.json',
           upSeconds: 3,
         )
@@ -86,7 +86,7 @@ DiagnosticsSnapshot _snapshot({bool crashed = true}) => DiagnosticsSnapshot(
     'defaults': {'autoStartLocalDefault': false},
   },
   engineLog: [
-    '[dsh-app] launching dsh web',
+    '[deepone] launching dsh web',
     'dsh web: http://127.0.0.1:3080/?token=$_launch',
     '\x1B[2m[gateway]\x1B[0m listening on 127.0.0.1:3080',
     '[llm] DEEPSEEK_API_KEY=$_sk',
@@ -157,8 +157,8 @@ void main() {
       final latest = crash['latest']! as Map;
       expect(latest['kind'], 'startupFailed');
       expect(latest['exitCode'], 1);
-      expect(latest['suspects'], ['dsh-approval-gate']);
-      expect(latest['summary'], 'Error: plugin dsh-approval-gate failed to load (apiKey=sk-•••)');
+      expect(latest['suspects'], ['deeponeroval-gate']);
+      expect(latest['summary'], 'Error: plugin deeponeroval-gate failed to load (apiKey=sk-•••)');
       expect(crash.containsKey('mainProfile'), isFalse);
     });
 
@@ -197,7 +197,7 @@ void main() {
     test('logs: masked, colour stripped, ordinary lines intact', () {
       expect(
         files['engine.log'],
-        '[dsh-app] launching dsh web\n'
+        '[deepone] launching dsh web\n'
         'dsh web: http://127.0.0.1:3080/?token=•••\n'
         '[gateway] listening on 127.0.0.1:3080\n'
         '[llm] DEEPSEEK_API_KEY=sk-•••\n'

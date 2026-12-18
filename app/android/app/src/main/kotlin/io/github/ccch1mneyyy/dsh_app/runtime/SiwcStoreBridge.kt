@@ -129,7 +129,7 @@ internal class SiwcStoreBridge private constructor(
         const val ENV = "DSH_APP_SIWC_SOCKET_SECRET"
 
         fun start(context: Context): SiwcStoreBridge {
-            val address = "dsh-app.siwc." + UUID.randomUUID()
+            val address = "deepone.siwc." + UUID.randomUUID()
             val secret = ByteArray(32).also(SecureRandom()::nextBytes)
             return SiwcStoreBridge(context.noBackupFilesDir, address, secret).also { bridge ->
                 try {
@@ -148,7 +148,7 @@ private const val MAX_GRANT_BYTES = 64 * 1024
 /** Accessed exclusively through SiwcStoreBridge.withVault. */
 private object SiwcVault {
     private const val KEYSTORE = "AndroidKeyStore"
-    private const val ALIAS = "dsh-app.openai-siwc.v1"
+    private const val ALIAS = "deepone.openai-siwc.v1"
     private const val CIPHER = "AES/GCM/NoPadding"
     private const val IV_BYTES = 12
     private const val TAG_BITS = 128

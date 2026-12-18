@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-	id: "dsh-app-route-probe",
+	id: "deepone-route-probe",
 	factory: (require) => {
 		var module = { exports: {} };
 		// Test-only browser half: third-party occupants in a settings section, the input dock and a

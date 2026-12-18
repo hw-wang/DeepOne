@@ -222,7 +222,7 @@ final sampleBundles = <Object?>[
     availability: 'installation',
     readOnlyReason: 'management-required',
   ),
-  bundleJson('dsh-approval-gate', version: '0.3.0', description: '危险命令二次确认'),
+  bundleJson('deeponeroval-gate', version: '0.3.0', description: '危险命令二次确认'),
   bundleJson('broken-thing', version: null, error: {'code': 'not-bundle'}, removable: true),
   bundleJson(
     '@deepseek-ai/dsh-experimental-session-search',
@@ -287,7 +287,7 @@ final sampleIndex = <String, Object?>{
       'versions': [_version('1.0.2')],
     },
     {
-      'name': 'dsh-approval-gate',
+      'name': 'deeponeroval-gate',
       'title': 'Approval Gate',
       'description': 'Ask before dangerous commands',
       'author': 'gatekeeper',

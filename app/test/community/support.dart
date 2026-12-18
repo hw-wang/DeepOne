@@ -15,7 +15,7 @@ String sampleFeed({int revision = 7, String tagline = '开源项目，欢迎点�
   'tagline': tagline,
   'plugins': [
     {'name': 'novel-writer', 'note': '五个子代理一起写长篇'},
-    {'name': 'dsh-approval-gate', 'note': '危险命令先问一句'},
+    {'name': 'deeponeroval-gate', 'note': '危险命令先问一句'},
     {'name': 'not-in-the-index'},
   ],
   'prompts': [

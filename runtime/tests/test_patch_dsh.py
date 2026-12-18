@@ -281,7 +281,7 @@ class PatchDsh(unittest.TestCase):
         client = root / "opt/dsh-go/dsh-go-bridge/lib/client.js"
         client.parent.mkdir(parents=True)
         client.write_text("// layout fixture\n")
-        overlay = root / "etc/dsh-app/dsh-web.patch.yml"
+        overlay = root / "etc/deepone/dsh-web.patch.yml"
         overlay.parent.mkdir(parents=True)
         overlay.write_text("- insert:\n    - name: /opt/dsh-go/dsh-go-bridge/lib/index.js\n")
         manifest = root / "manifest.json"

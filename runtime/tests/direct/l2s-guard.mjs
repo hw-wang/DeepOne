@@ -30,7 +30,7 @@ try {
   const child = cp.spawnSync(process.execPath, ['-e', 'console.log("must not execute")'], { encoding: 'utf8' });
   assert.equal(child.status, 1, child.stderr);
   assert.equal(child.stdout, '');
-  assert.match(child.stderr, /\[dsh-app-direct\] launch failed:.*compatible launch/u);
+  assert.match(child.stderr, /\[deepone-direct\] launch failed:.*compatible launch/u);
   assert.equal(fs.readFileSync(backing, 'utf8'), content);
   assert.equal(guest('/bin/cat', [alias]), content, 'the completed guest operation remains usable in compatible mode');
   console.log(JSON.stringify({ node: process.version, nativeBacking: backing, typedFs: 'FS_IO_ERROR',

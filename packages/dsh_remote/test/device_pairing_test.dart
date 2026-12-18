@@ -40,7 +40,7 @@ const phone = PairingDevice(
   deviceId: '019a0000-0000-7000-8000-0000000000bb',
   name: 'DSH Go',
   role: 'client',
-  platform: 'dsh-app-android',
+  platform: 'deepone-android',
   identityKey: phoneKey,
 );
 
@@ -174,7 +174,7 @@ void main() {
       expect(
         pairingClaimBody(scanSecret: ticket, device: phone, deepseekUserId: 'u-1'),
         '{"scanSecret":"$ticket","device":{"deviceId":"${phone.deviceId}","name":"DSH Go","role":"client",'
-        '"platform":"dsh-app-android","identityKey":"$phoneKey"},"deepseekUserId":"u-1"}',
+        '"platform":"deepone-android","identityKey":"$phoneKey"},"deepseekUserId":"u-1"}',
       );
       expect(pairingClaimBody(scanSecret: ticket, device: phone), isNot(contains('deepseekUserId')));
       expect(() => pairingClaimBody(scanSecret: ticket, device: phone, deepseekUserId: ''), throwsArgumentError);

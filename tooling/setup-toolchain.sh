@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs the Android build toolchain for dsh-app into $DEV_ROOT (user-level, no sudo):
+# Installs the Android build toolchain for deepone into $DEV_ROOT (user-level, no sudo):
 # Temurin JDK 17, Flutter stable, Android SDK (cmdline-tools, platform, build-tools, NDK,
 # emulator + x86_64 system image). Re-runnable: finished steps are skipped.
 set -euo pipefail
@@ -101,7 +101,7 @@ yes | flutter doctor --android-licenses >/dev/null || true
 flutter doctor -v || true
 
 cat > "$(dirname "$0")/env.sh" <<EOF
-# Source this to get the dsh-app toolchain on PATH.
+# Source this to get the deepone toolchain on PATH.
 export JAVA_HOME="$JDK_DIR"
 export ANDROID_HOME="$SDK_DIR"
 export ANDROID_SDK_ROOT="$SDK_DIR"

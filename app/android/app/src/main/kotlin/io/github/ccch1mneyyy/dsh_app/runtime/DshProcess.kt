@@ -91,7 +91,7 @@ class DshProcess(
         // left in DSH home before the engine can discover it as a local skill.
         runCatching {
             File(rootfs, "root/.dsh/skills/deepone-core").deleteRecursively()
-            File(rootfs, "root/.dsh/dsh-app/deepone-core.json").delete()
+            File(rootfs, "root/.dsh/deepone/deepone-core.json").delete()
         }
         // tawcroot wins over Direct when both are on; like Direct it needs PRoot's fake hard links gone.
         val tawcWanted = tawcEngine && !safe
@@ -113,7 +113,7 @@ class DshProcess(
         }
         launchDiagnostics.selected(if (tawc) "tawcroot" else if (direct) "direct" else "proot", directFallbackReason)
         check(!cleanup.ownedRemaining) { "runtime cleanup incomplete; stop the engine and retry" }
-        if (!cleanup.complete) listener.onLog("[dsh-app] starting with incomplete process observation; no captured runtime identities remain", "system")
+        if (!cleanup.complete) listener.onLog("[deepone] starting with incomplete process observation; no captured runtime identities remain", "system")
         val pidFile = File(rootfs, "tmp/dsh-web.pid")
         pidFile.delete() // also removes a stale/dangling symlink; never reuse a previous run's PID
         check(!java.nio.file.Files.exists(pidFile.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS)) { "cannot remove stale runtime pid file" }
@@ -121,8 +121,8 @@ class DshProcess(
         val tmp = File(context.cacheDir, "proot-tmp").apply { mkdirs() }
         if (cleanup.canPruneTemp) {
             val reclaimed = ProotTempFiles.prune(tmp) { pid -> processReader.uid(pid) == null }
-            if (reclaimed.removed > 0) listener.onLog("[dsh-app] reclaimed ${reclaimed.removed} stale proot temporary directories", "system")
-            if (reclaimed.incomplete) listener.onLog("[dsh-app] proot temporary cleanup incomplete; retained entries for a later start", "system")
+            if (reclaimed.removed > 0) listener.onLog("[deepone] reclaimed ${reclaimed.removed} stale proot temporary directories", "system")
+            if (reclaimed.incomplete) listener.onLog("[deepone] proot temporary cleanup incomplete; retained entries for a later start", "system")
         }
         val vars = mapOf(
             "{NATIVE_LIB_DIR}" to context.applicationInfo.nativeLibraryDir,
@@ -145,7 +145,7 @@ class DshProcess(
         val serverConfig = runCatching {
             org.json.JSONObject(context.assets.open("flutter_assets/assets/config/server.json").bufferedReader().use { it.readText() })
         }.onFailure {
-            listener.onLog("[dsh-app] server.json unavailable: ${it.message}", "system")
+            listener.onLog("[deepone] server.json unavailable: ${it.message}", "system")
         }.getOrNull()
         val relayBaseUrl = serverConfig?.optString("apiBaseUrl")?.trim().orEmpty()
         val trustTestCA = serverConfig?.optBoolean("trustTestCA", false) ?: false
@@ -160,7 +160,7 @@ class DshProcess(
                 context.resources.openRawResource(R.raw.deepone_test_ca).use { input ->
                     relayCa.outputStream().use { output -> input.copyTo(output) }
                 }
-            }.onFailure { listener.onLog("[dsh-app] test CA unavailable: ${it.message}", "system") }
+            }.onFailure { listener.onLog("[deepone] test CA unavailable: ${it.message}", "system") }
         }
         // PRoot's Node resolves through glibc, which fails A with a refused AAAA (#152): add Direct's resolver.
         val effectiveGuestEnv = guestEnv + ("DSH_GO_RUNTIME_ROOT" to rootfs.canonicalPath) +
@@ -218,7 +218,7 @@ class DshProcess(
         val tawcPlan = if (!tawc) null else try {
             TawcrootLaunch.prepare(rootfs.canonicalPath, context.applicationInfo.nativeLibraryDir, argv, env.toMap())
         } catch (e: TawcrootLaunch.Unsupported) {
-            listener.onLog("[dsh-app] tawcroot fallback: ${e.message}; compatible launch this time", "system")
+            listener.onLog("[deepone] tawcroot fallback: ${e.message}; compatible launch this time", "system")
             tawc = false
             directFallbackReason = TawcrootLaunch.UNSUPPORTED
             launchDiagnostics.selected("proot", directFallbackReason)
@@ -243,11 +243,11 @@ class DshProcess(
         }
 
         readyReported = false
-        if (directFallbackReason == DirectLaunch.INCOMPATIBLE) listener.onLog("[dsh-app] direct fallback: proot hard-link backing files need compatible launch; user preference and data retained", "system")
-        if (directFallbackReason == DirectLaunch.FAILED) listener.onLog("[dsh-app] direct fallback: direct launch failed before with this runtime; turn Direct on again to retry", "system")
-        if (directFallbackReason == TawcrootLaunch.FAILED) listener.onLog("[dsh-app] tawcroot fallback: tawcroot failed to start before with this runtime; turn tawcroot on again to retry", "system")
-        listener.onLog("[dsh-app] launch method: ${if (tawc) "tawcroot" else if (direct) "direct-glibc" else "proot"}${if ((directEngine || tawcEngine) && safe) " (safe recovery)" else ""}", "system")
-        listener.onLog("[dsh-app] launching ${builder.command().joinToString(" ") { redact(it) }}", "system")
+        if (directFallbackReason == DirectLaunch.INCOMPATIBLE) listener.onLog("[deepone] direct fallback: proot hard-link backing files need compatible launch; user preference and data retained", "system")
+        if (directFallbackReason == DirectLaunch.FAILED) listener.onLog("[deepone] direct fallback: direct launch failed before with this runtime; turn Direct on again to retry", "system")
+        if (directFallbackReason == TawcrootLaunch.FAILED) listener.onLog("[deepone] tawcroot fallback: tawcroot failed to start before with this runtime; turn tawcroot on again to retry", "system")
+        listener.onLog("[deepone] launch method: ${if (tawc) "tawcroot" else if (direct) "direct-glibc" else "proot"}${if ((directEngine || tawcEngine) && safe) " (safe recovery)" else ""}", "system")
+        listener.onLog("[deepone] launching ${builder.command().joinToString(" ") { redact(it) }}", "system")
         // stop() came in while this was being prepared: don't launch at all.
         if (stopping) {
             listener.onExit(this, 0, true)
@@ -308,16 +308,16 @@ class DshProcess(
         val result = try {
             L2sMigration(rootfs, ::syncFilesystems, guestBinds = guestBinds).run(onSlow = { listener.onTidying(true) })
         } catch (e: Exception) {
-            listener.onLog("[dsh-app] direct fallback: tidying PRoot links stopped (${e.javaClass.simpleName}: ${e.message}); compatible launch this time, the next start continues", "system")
+            listener.onLog("[deepone] direct fallback: tidying PRoot links stopped (${e.javaClass.simpleName}: ${e.message}); compatible launch this time, the next start continues", "system")
             return DirectLaunch.Selection(false, DirectLaunch.MIGRATION_FAILED)
         } finally {
             listener.onTidying(false)
         }
         if (result is L2sMigration.Result.NotEnoughSpace) {
-            listener.onLog("[dsh-app] direct fallback: tidying PRoot links needs ${result.need shr 20} MB plus ${L2sMigration.MARGIN shr 20} MB spare, ${result.free shr 20} MB free; compatible launch this time", "system")
+            listener.onLog("[deepone] direct fallback: tidying PRoot links needs ${result.need shr 20} MB plus ${L2sMigration.MARGIN shr 20} MB spare, ${result.free shr 20} MB free; compatible launch this time", "system")
             return DirectLaunch.Selection(false, DirectLaunch.NOT_ENOUGH_SPACE)
         }
-        listener.onLog("[dsh-app] direct: moved ${(result as L2sMigration.Result.Done).links} PRoot links to real files in ${(System.nanoTime() - started) / 1_000_000} ms", "system")
+        listener.onLog("[deepone] direct: moved ${(result as L2sMigration.Result.Done).links} PRoot links to real files in ${(System.nanoTime() - started) / 1_000_000} ms", "system")
         val reason = DirectLaunch.compatibilityReason(rootfs)
         return DirectLaunch.Selection(reason == null, reason)
     }
@@ -338,7 +338,7 @@ class DshProcess(
             throw IllegalStateException("files from the tawcroot launch need ${result.need shr 20} MB plus " +
                 "${L2sMigration.MARGIN shr 20} MB spare to switch back, ${result.free shr 20} MB free; free up space or turn tawcroot on again")
         }
-        listener.onLog("[dsh-app] tawcroot: turned ${(result as TawcrootLinks.Result.Done).names} linked names into files in ${(System.nanoTime() - started) / 1_000_000} ms", "system")
+        listener.onLog("[deepone] tawcroot: turned ${(result as TawcrootLinks.Result.Done).names} linked names into files in ${(System.nanoTime() - started) / 1_000_000} ms", "system")
     }
 
     /** Waits for cleanup and exit reporting; zero waits until completion. */
@@ -359,7 +359,7 @@ class DshProcess(
             return
         }
         startupError = message
-        listener.onLog("[dsh-app] start failed: $message", "system")
+        listener.onLog("[deepone] start failed: $message", "system")
         listener.onStartupFailure(this)
         stop(expected = false)
     }
@@ -524,7 +524,7 @@ class DshProcess(
             owned.filterNot { it.proot }.forEach { signalOwned(it, OsConstants.SIGKILL) }
             first = false
             if ((!ownedRemaining && allowObservationGap) || System.nanoTime() >= deadline) {
-                listener.onLog("[dsh-app] cleanup incomplete: ${owned.size} owned process(es) remain; " +
+                listener.onLog("[deepone] cleanup incomplete: ${owned.size} owned process(es) remain; " +
                     "${snapshot.uncertain.size} process observation(s) unavailable" +
                     if (snapshot.enumerationFailed) "; /proc enumeration unavailable" else "", "system")
                 return CleanupResult(false, ownedRemaining)

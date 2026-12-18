@@ -308,14 +308,14 @@ HostConnection workspaceHost(FakeWorkspaceHost carrier, {bool local = true, Stri
 
 /// A phone engine with three workspaces and eight conversations, anchored to
 /// the midnight of [sampleNow] (the drawer's pinned clock in goldens) so the
-/// day groups do not move with the real date: dsh-app holds s1, s2, s4, s6;
+/// day groups do not move with the real date: deepone holds s1, s2, s4, s6;
 /// 博客 (in the phone's storage) holds s3; notes is empty.
 FakeWorkspaceHost sampleWorkspaceHost({DateTime? now}) {
   final host = FakeWorkspaceHost(
     folders: [
       '/root/workspace',
-      '/root/code/dsh-app',
-      '/root/code/dsh-app/lib',
+      '/root/code/deepone',
+      '/root/code/deepone/lib',
       '/root/code/site',
       '/root/code/.cache',
       '/root/code/tools',
@@ -347,7 +347,7 @@ FakeWorkspaceHost sampleWorkspaceHost({DateTime? now}) {
   }
   host.seedWorkspace('/root/notes');
   host.seedWorkspace('/sdcard/Documents/blog', title: '博客', sessionIds: ['s3']);
-  host.seedWorkspace('/root/code/dsh-app', sessionIds: ['s1', 's2', 's4', 's6']);
+  host.seedWorkspace('/root/code/deepone', sessionIds: ['s1', 's2', 's4', 's6']);
   return host;
 }
 

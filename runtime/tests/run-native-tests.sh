@@ -64,7 +64,7 @@ boot() {  # boot <label> <patch files...>; sets TOKEN
   LOG="$TMP/dsh-web-$label.log"
   : > "$LOG"  # exists before the first poll; the background redirect may not have created it yet
   env -i PATH="$(dirname "$NODE"):/usr/bin:/bin" HOME="$TMP/home" DSH_HOME="$TMP/home/.dsh" LANG=C.UTF-8 \
-    DEEPSEEK_API_KEY=sk-dsh-app-native-test-not-a-real-key UV_USE_IO_URING=0 \
+    DEEPSEEK_API_KEY=sk-deepone-native-test-not-a-real-key UV_USE_IO_URING=0 \
     "$NODE" "$PREFIX/node_modules/@deepseek-ai/dsh/lib/bin.js" web "${patches[@]}" \
     --host 127.0.0.1 --port "$PORT" --no-open > "$LOG" 2>&1 &
   DSH_PID=$!

@@ -122,7 +122,7 @@ void main() {
         expect((e.configurable, e.writable), (false, false), reason: e.entryId);
       }
       final byId = {for (final e in listed) e.entryId: e};
-      final phone = byId['dsh-app-phone']!;
+      final phone = byId['deepone-phone']!;
       expect((phone.owner, phone.bundle, phone.kind, phone.reason), ('overlay', null, 'overlay', 'entry-unavailable'));
       final sensevoice = byId['speech-to-text-sensevoice']!;
       expect(
@@ -222,7 +222,7 @@ void main() {
         ],
       );
       expect(older.isPlugin('webserver'), isFalse);
-      for (final id in ['dsh-app-phone', 'bare-overlay', 'home-insert', 'cli-insert']) {
+      for (final id in ['deepone-phone', 'bare-overlay', 'home-insert', 'cli-insert']) {
         expect(older.isPlugin(id), isTrue, reason: id);
         expect(state.isPlugin(id), isFalse, reason: id);
       }
@@ -324,7 +324,7 @@ void main() {
       }
       expect(pluginConfigReadOnlyNote(state, 'home-covered', l10n: _en), 'Set by configuration file');
       // Not a plugin's: nothing to say about it here.
-      expect(pluginConfigReadOnlyNote(state, 'dsh-app-phone'), isNull);
+      expect(pluginConfigReadOnlyNote(state, 'deepone-phone'), isNull);
     });
 
     test('an engine that cannot take the write: 「只读」', () {

@@ -46,9 +46,9 @@ for(const [name,mutate]of [
  ['duplicate declaration',f=>f.bundle.rows.push({...f.bundle.rows[0]})],
 ])test(`declared instance mapping denies ${name}`,async()=>{const f=fixture();mutate(f);await deny(f);});
 test('same module in a separate active overlay cannot borrow bundle membership',async()=>{
- const f=fixture();f.entries.push({id:'include:dsh-app-phone',options:{id:'dsh-app-phone',name:'own-plugin',config:{count:1}},parent:f.entry.parent,fiber:{...f.entry.fiber}});
- await deny(f,'dsh-app-phone');assert.equal((await f.call()).status,200);
- const row=(await f.call(null)).body.entries.find(x=>x.entryId==='dsh-app-phone');assert.equal(row.owner,'overlay');assert.equal(row.bundle,null);
+ const f=fixture();f.entries.push({id:'include:deepone-phone',options:{id:'deepone-phone',name:'own-plugin',config:{count:1}},parent:f.entry.parent,fiber:{...f.entry.fiber}});
+ await deny(f,'deepone-phone');assert.equal((await f.call()).status,200);
+ const row=(await f.call(null)).body.entries.find(x=>x.entryId==='deepone-phone');assert.equal(row.owner,'overlay');assert.equal(row.bundle,null);
 });
 test('disabled catalog declaration does not steal one enabled bundle ownership',async()=>{
  const f=fixture();f.bundles.push({...f.bundle,name:'disabled-other',enabled:false});assert.equal((await f.call()).status,200);

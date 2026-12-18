@@ -151,8 +151,8 @@ void main() {
       // The fullscreen right panel's tab strip starts past them too.
       expect(i.script, contains('padding-left:84.0px!important'));
       // The official layout stays: no app layout attribute.
-      expect(i.script, contains("removeAttribute('data-dsh-app-layout')"));
-      expect(i.script, isNot(contains("setAttribute('data-dsh-app-layout'")));
+      expect(i.script, contains("removeAttribute('data-deepone-layout')"));
+      expect(i.script, isNot(contains("setAttribute('data-deepone-layout'")));
     });
   });
 
@@ -163,8 +163,8 @@ void main() {
       expect(i.rootTop, 28);
       expect(i.rootBottom, 24);
       expect(i.script, contains('left:52.0px!important;right:52.0px!important'));
-      expect(i.script, contains("setAttribute('data-dsh-app-layout', 'drawer')"));
-      expect(i.script, contains('--dsh-app-inset-left:52.0px'));
+      expect(i.script, contains("setAttribute('data-deepone-layout', 'drawer')"));
+      expect(i.script, contains('--deepone-inset-left:52.0px'));
     });
 
     test('a gesture handle without an inset still gets room', () {
@@ -185,16 +185,16 @@ void main() {
     });
 
     test('the keyboard leaves the rest of the page alone', () {
-      // The --dsh-app-* variables are inherited by every element: changing
+      // The --deepone-* variables are inherited by every element: changing
       // them restyles the whole page. The keyboard has a style of its own.
       List<String> rest(WebPageInsets i) =>
           i.script.split('\n').where((l) => l.contains('var vars') || l.contains('#root{position:fixed')).toList();
       for (final w in [_phonePortrait, _tablet600, _tablet840]) {
         expect(rest(_resolve(w, keyboard: 200)), rest(_resolve(w)), reason: '${w.size}');
-        expect(_resolve(w).script, contains("sheet('dsh-app-keyboard', root ? \"\" : '')"));
+        expect(_resolve(w).script, contains("sheet('deepone-keyboard', root ? \"\" : '')"));
       }
       // Tablets in the official layout: the frame stops padding the gesture bar.
-      expect(_resolve(_tablet1280, keyboard: 380).script, contains('--dsh-app-frame-bottom:0.0px'));
+      expect(_resolve(_tablet1280, keyboard: 380).script, contains('--deepone-frame-bottom:0.0px'));
     });
 
     test('typing on its side: the header row steps aside for the composer', () {
@@ -203,11 +203,11 @@ void main() {
       expect(typing.compact, isTrue);
       expect((typing.rootTop, typing.lead, typing.layerTop), (28, 0, 28));
       expect((typing.keyboard, typing.layerBottom), (262, 262));
-      expect(typing.script, contains("toggleAttribute('data-dsh-app-compact', true)"));
+      expect(typing.script, contains("toggleAttribute('data-deepone-compact', true)"));
       // Upright, or on a tablet, there is room for all of it.
       expect(_resolve(_phonePortrait, keyboard: 330).compact, isFalse);
       expect(_resolve(_tablet840, keyboard: 400).compact, isFalse);
-      expect(_resolve(_phoneLandscape).script, contains("toggleAttribute('data-dsh-app-compact', false)"));
+      expect(_resolve(_phoneLandscape).script, contains("toggleAttribute('data-deepone-compact', false)"));
     });
 
     test('desktop: the page runs under the bars, the frame pads its columns', () {
@@ -215,9 +215,9 @@ void main() {
       expect((i.rootTop, i.rootBottom), (0, 0));
       expect((i.status, i.band, i.bottom, i.frameBottom), (24, WebChromeMetrics.band, 32, 32));
       expect(i.layerTop, 24);
-      expect(i.script, contains("setAttribute('data-dsh-app-layout', 'desktop')"));
-      expect(i.script, contains('--dsh-app-status:24.0px'));
-      expect(i.script, contains('--dsh-app-frame-bottom:32.0px'));
+      expect(i.script, contains("setAttribute('data-deepone-layout', 'desktop')"));
+      expect(i.script, contains('--deepone-status:24.0px'));
+      expect(i.script, contains('--deepone-frame-bottom:32.0px'));
       // Typing: the root ends at the keyboard, the frame pads nothing more.
       final typing = _resolve(_tablet1280, keyboard: 380);
       expect((typing.keyboard, typing.layerBottom, typing.frameBottom), (380, 380, 0));
@@ -226,7 +226,7 @@ void main() {
     test('other sites: no layout attribute, body padding only', () {
       final i = _resolve(_phoneLandscape, dshWeb: false, adapt: false);
       expect((i.left, i.right), (0, 0));
-      expect(i.script, contains("removeAttribute('data-dsh-app-layout')"));
+      expect(i.script, contains("removeAttribute('data-deepone-layout')"));
       expect(i.script, contains('padding-bottom:24.0px'));
     });
   });
@@ -356,7 +356,7 @@ void main() {
         tester.widget<IgnorePointer>(find.descendant(of: buttons, matching: find.byType(IgnorePointer)).first).ignoring,
         isTrue,
       );
-      expect(_platform.controller.insetsScript, contains("'data-dsh-app-compact', true"));
+      expect(_platform.controller.insetsScript, contains("'data-deepone-compact', true"));
       tester.view.resetViewInsets();
       await tester.pump();
       await tester.pump(WebKeyboard.rest);
@@ -365,7 +365,7 @@ void main() {
         tester.widget<AnimatedOpacity>(find.descendant(of: buttons, matching: find.byType(AnimatedOpacity))).opacity,
         1,
       );
-      expect(_platform.controller.insetsScript, contains("'data-dsh-app-compact', false"));
+      expect(_platform.controller.insetsScript, contains("'data-deepone-compact', false"));
     });
 
     testWidgets('rotation re-insets the page without reloading it', (tester) async {
@@ -443,7 +443,7 @@ void main() {
       }
     }
 
-    int insetScripts() => _platform.controller.scripts.where((s) => s.contains('dsh-app-insets')).length;
+    int insetScripts() => _platform.controller.scripts.where((s) => s.contains('deepone-insets')).length;
 
     testWidgets('DSH Web keeps its size; its root rises once per slide', (tester) async {
       await _pump(tester, _phonePortrait);

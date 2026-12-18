@@ -53,7 +53,7 @@ void main() {
         '@dsh-go/translate',
         '@someone/dsh-weather',
         '@acme/dsh-native-helper',
-        'dsh-approval-gate',
+        'deeponeroval-gate',
       ]);
       final media = sidecar.plugins['@dsh-go/media']!;
       expect(media.version, '0.2.0');
@@ -74,7 +74,7 @@ void main() {
         'https://example.com/weather-1.png',
         'https://example.com/weather-2.png',
       ]);
-      expect(sidecar.plugins['dsh-approval-gate']!.blockedVersions, {'0.3.0'});
+      expect(sidecar.plugins['deeponeroval-gate']!.blockedVersions, {'0.3.0'});
     });
 
     test('a malformed entry is skipped; the rest still count', () {
@@ -147,7 +147,7 @@ void main() {
       expect(names(MarketSection.official), ['@dsh-go/media', '@dsh-go/translate']);
       expect(names(MarketSection.adapted), ['@someone/dsh-weather', '@acme/dsh-native-helper']);
       // Not adapted: only under 全部.
-      expect(official.byName['dsh-approval-gate']!.section, isNull);
+      expect(official.byName['deeponeroval-gate']!.section, isNull);
       // The search box reaches the sidecar's titles too.
       expect(names(MarketSection.adapted, '天气'), ['@someone/dsh-weather']);
       expect(names(MarketSection.official, '天气'), isEmpty);
@@ -170,7 +170,7 @@ void main() {
       final merged = MarketCatalog.merged(all, officialFixtureMarket());
       expect(merged.entries.map((e) => e.name), [
         'novel-writer',
-        'dsh-approval-gate',
+        'deeponeroval-gate',
         'dsh-pink-skin',
         'dsh-memory-lite',
         '@dsh-go/media',
@@ -178,7 +178,7 @@ void main() {
         '@someone/dsh-weather',
         '@acme/dsh-native-helper',
       ]);
-      final gate = merged.byName['dsh-approval-gate']!;
+      final gate = merged.byName['deeponeroval-gate']!;
       expect(gate.listing, isNotNull);
       expect(gate.plugin.versions.map((v) => v.version), ['0.4.0'], reason: 'the pinned version only');
       expect(merged.byName['novel-writer']!.listing, isNull);
@@ -246,9 +246,9 @@ void main() {
     });
 
     test('a withdrawn version is the installed one, listed in blockedVersions', () {
-      final gate = officialFixtureMarket().byName['dsh-approval-gate']!;
+      final gate = officialFixtureMarket().byName['deeponeroval-gate']!;
       PluginBundle bundle(String version, {bool installed = true}) =>
-          PluginBundle.fromJson(bundleJson('dsh-approval-gate', version: version, installed: installed));
+          PluginBundle.fromJson(bundleJson('deeponeroval-gate', version: version, installed: installed));
       expect(marketBlockedInstall(gate, bundle('0.3.0')), isTrue);
       expect(marketBlockedInstall(gate, bundle('0.4.0')), isFalse);
       expect(marketBlockedInstall(gate, null), isFalse);
@@ -496,14 +496,14 @@ void main() {
       testWidgets('已安装: 有更新, and 已下架 with the warning', (tester) async {
         await pumpScreen(tester, tab: PluginsTab.installed);
         expect(find.descendant(of: tile('天气'), matching: find.text('有更新')), findsOneWidget);
-        expect(find.descendant(of: tile('dsh-approval-gate'), matching: find.text('已下架')), findsOneWidget);
-        expect(find.descendant(of: tile('dsh-approval-gate'), matching: find.text('此版本已下架，建议卸载')), findsOneWidget);
-        expect(find.descendant(of: tile('dsh-approval-gate'), matching: find.text('有更新')), findsNothing);
+        expect(find.descendant(of: tile('deeponeroval-gate'), matching: find.text('已下架')), findsOneWidget);
+        expect(find.descendant(of: tile('deeponeroval-gate'), matching: find.text('此版本已下架，建议卸载')), findsOneWidget);
+        expect(find.descendant(of: tile('deeponeroval-gate'), matching: find.text('有更新')), findsNothing);
       });
 
       testWidgets('the installed detail: the warning, 卸载, and 有更新 to the market', (tester) async {
         await pumpScreen(tester, tab: PluginsTab.installed);
-        await tester.tap(tile('dsh-approval-gate'));
+        await tester.tap(tile('deeponeroval-gate'));
         await tester.pumpAndSettle();
         expect(find.text('这个版本已下架'), findsOneWidget);
         expect(find.text('已安装的 0.3.0 已从插件市场下架，建议卸载'), findsOneWidget);
@@ -523,7 +523,7 @@ void main() {
         expect(find.text('这个版本已下架'), findsOneWidget);
         await tester.tap(find.widgetWithText(FilledButton, '卸载'));
         await tester.pumpAndSettle();
-        expect(find.text('卸载「dsh-approval-gate」？'), findsOneWidget);
+        expect(find.text('卸载「deeponeroval-gate」？'), findsOneWidget);
       });
     });
   });

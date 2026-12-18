@@ -46,7 +46,7 @@ class TerminalPalette {
   /// Status copy and quiet glyphs.
   final Color muted;
 
-  /// `[dsh-app]` log lines, cursor and selection: a soft tone of the accent.
+  /// `[deepone]` log lines, cursor and selection: a soft tone of the accent.
   final Color accent;
 
   final List<Color> _ansi;

@@ -85,7 +85,7 @@ void main() {
   test('local import will not overwrite an installed bundle of the same name', () async {
     final job = await container
         .read(pluginInstallsProvider.notifier)
-        .install(const PluginInstallRequest(name: 'dsh-approval-gate', spec: '/local/package.tgz', localArchive: true));
+        .install(const PluginInstallRequest(name: 'deeponeroval-gate', spec: '/local/package.tgz', localArchive: true));
     expect(job.failure?.kind, PluginFailureKind.alreadyInstalled);
     expect(carrier.argsOf('pluginManager/installBundle'), isEmpty);
     expect(carrier.argsOf('pluginManager/removeBundle'), isEmpty);

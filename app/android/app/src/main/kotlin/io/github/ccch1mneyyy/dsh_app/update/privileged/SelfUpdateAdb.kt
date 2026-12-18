@@ -23,7 +23,7 @@ internal class SelfUpdateAdb private constructor(private val context: Context) :
         init { setApi(Build.VERSION.SDK_INT); setTimeout(8, TimeUnit.SECONDS) }
         override fun getPrivateKey(): PrivateKey = keys.privateKey()
         override fun getCertificate(): Certificate = keys.certificate()
-        override fun getDeviceName(): String = "dsh-app"
+        override fun getDeviceName(): String = "deepone"
     }
     private val closed = AtomicBoolean(false)
     private val worker = Executors.newSingleThreadExecutor { task -> Thread(task, "dsh-update-adb").apply { isDaemon = true } }

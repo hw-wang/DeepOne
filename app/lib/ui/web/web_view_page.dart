@@ -384,11 +384,11 @@ class WebPageInsets {
   /// Moves the page's content clear of the controls and the system bars while
   /// its background keeps running underneath. Single-page apps with a #root
   /// (DSH Web) get #root pinned inside the safe area; other pages get body
-  /// padding instead. `html[data-dsh-app-layout]` tells `dsh_web_phone.css`
+  /// padding instead. `html[data-deepone-layout]` tells `dsh_web_phone.css`
   /// which layout the app chose.
   ///
   /// Writes only what changed. The keyboard has a style of its own, in plain
-  /// pixels: the `--dsh-app-*` variables live on the root and every element
+  /// pixels: the `--deepone-*` variables live on the root and every element
   /// inherits them, so changing one restyles the whole page, where the
   /// keyboard's few rules restyle the few elements they name.
   String get script {
@@ -422,15 +422,15 @@ class WebPageInsets {
               '{padding-left:${px(WebChromeMetrics.seatClearance)}!important}'
         : '';
     final vars = [
-      '--dsh-app-inset-top:${px(layerTop)}',
-      '--dsh-app-inset-bottom:${px(bottom)}',
-      '--dsh-app-inset-left:${px(left)}',
-      '--dsh-app-inset-right:${px(right)}',
-      '--dsh-app-lead:${px(lead)}',
-      '--dsh-app-lead-h:${px(leadHeight)}',
-      '--dsh-app-status:${px(status)}',
-      '--dsh-app-band:${px(band)}',
-      '--dsh-app-frame-bottom:${px(frameBottom)}',
+      '--deepone-inset-top:${px(layerTop)}',
+      '--deepone-inset-bottom:${px(bottom)}',
+      '--deepone-inset-left:${px(left)}',
+      '--deepone-inset-right:${px(right)}',
+      '--deepone-lead:${px(lead)}',
+      '--deepone-lead-h:${px(leadHeight)}',
+      '--deepone-status:${px(status)}',
+      '--deepone-band:${px(band)}',
+      '--deepone-frame-bottom:${px(frameBottom)}',
     ].join(';');
     final k = px(keyboard);
     // Ahead of dsh_web_phone.css's own rules for the same boxes whatever the
@@ -439,10 +439,10 @@ class WebPageInsets {
     final typing = keyboard > 0
         ? ':root #root{bottom:$k!important}'
               ':root body>[class*="_overlay"]{bottom:$k!important}'
-              ':root:root[data-dsh-app-layout="drawer"] [class*="_sidebarCol"] [data-slot="sidebar"]>[class*="_root"]'
+              ':root:root[data-deepone-layout="drawer"] [class*="_sidebarCol"] [data-slot="sidebar"]>[class*="_root"]'
               '{padding-bottom:$k!important}'
               '@media (max-width:760px),(max-height:600px){'
-              ':root:root[data-dsh-app-layout="drawer"] [class*="_panel"]:has(>nav):has([data-slot="settings.section"])'
+              ':root:root[data-deepone-layout="drawer"] [class*="_panel"]:has(>nav):has([data-slot="settings.section"])'
               '{padding-bottom:$k!important}}'
         : '';
     return [
@@ -452,10 +452,10 @@ class WebPageInsets {
       // gets these.
       '  if (!html) return;',
       if (layout.isEmpty)
-        "  if (html.hasAttribute('data-dsh-app-layout')) html.removeAttribute('data-dsh-app-layout');"
+        "  if (html.hasAttribute('data-deepone-layout')) html.removeAttribute('data-deepone-layout');"
       else
-        "  if (html.getAttribute('data-dsh-app-layout') !== '$layout') html.setAttribute('data-dsh-app-layout', '$layout');",
-      "  if (html.hasAttribute('data-dsh-app-compact') !== $compact) html.toggleAttribute('data-dsh-app-compact', $compact);",
+        "  if (html.getAttribute('data-deepone-layout') !== '$layout') html.setAttribute('data-deepone-layout', '$layout');",
+      "  if (html.hasAttribute('data-deepone-compact') !== $compact) html.toggleAttribute('data-deepone-compact', $compact);",
       '  function sheet(id, css) {',
       '    var s = document.getElementById(id);',
       '    if (!s) {',
@@ -466,7 +466,7 @@ class WebPageInsets {
       '  }',
       "  var root = document.getElementById('root');",
       "  var vars = ':root{$vars}';",
-      "  sheet('dsh-app-insets', root",
+      "  sheet('deepone-insets', root",
       // Pinned inside the safe area, and the document itself never scrolls:
       // DSH gives #root `min-height: 100vh`, so any offset made the page
       // taller than the screen and an overscroll dragged the whole page
@@ -475,9 +475,9 @@ class WebPageInsets {
           "left:${px(left)}!important;right:${px(right)}!important;height:auto!important;min-height:0!important;margin:0!important}"
           "html,body{overflow:hidden!important;overscroll-behavior:none!important}'",
       "    : vars + 'body{padding-top:${px(rootTop)}!important;padding-bottom:${px(rootBottom)}!important;box-sizing:border-box}');",
-      "  sheet('dsh-app-keyboard', root ? ${jsonEncode(typing)} : '');",
+      "  sheet('deepone-keyboard', root ? ${jsonEncode(typing)} : '');",
       // The seat is the app's own: only with the official layout chosen.
-      "  sheet('dsh-app-seat', root ? ${jsonEncode(seat)} : '');",
+      "  sheet('deepone-seat', root ? ${jsonEncode(seat)} : '');",
       // The WebView no longer shrinks, so nothing scrolls a field the
       // keyboard covers into view: the focused one goes up to its edge.
       '  window.__dshAppKeyboard = ${keyboard.toStringAsFixed(1)};',
@@ -957,8 +957,8 @@ class _WebViewPageState extends State<WebViewPage> {
     final js = await rootBundle.loadString('assets/web/dsh_web_phone.js', cache: false);
     return [
       '(function () {',
-      "  var s = document.getElementById('dsh-app-phone');",
-      "  if (!s) { s = document.createElement('style'); s.id = 'dsh-app-phone'; document.head.appendChild(s); }",
+      "  var s = document.getElementById('deepone-phone');",
+      "  if (!s) { s = document.createElement('style'); s.id = 'deepone-phone'; document.head.appendChild(s); }",
       '  s.textContent = ${jsonEncode(css)};',
       '})();',
       js,

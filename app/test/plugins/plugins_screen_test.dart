@@ -205,7 +205,7 @@ void main() {
         host: fakeHost(client, kind: remote ? HostKind.ssh : HostKind.local, label: remote ? '电脑' : '本机'),
       );
       await tester.tap(
-        find.descendant(of: find.widgetWithText(BundleTile, 'dsh-approval-gate'), matching: find.byType(Switch)),
+        find.descendant(of: find.widgetWithText(BundleTile, 'deeponeroval-gate'), matching: find.byType(Switch)),
       );
       await tester.pumpAndSettle();
       expect(find.text(remote ? '已停用，重启电脑上的 DSH 后生效' : '已停用，重启引擎后生效'), findsOneWidget);
@@ -232,7 +232,7 @@ void main() {
       await pumpScreen(tester);
       expect(find.text('插件'), findsWidgets);
       expect(find.text('安装到：本机'), findsOneWidget);
-      expect(find.text('dsh-approval-gate'), findsOneWidget);
+      expect(find.text('deeponeroval-gate'), findsOneWidget);
       expect(find.text('0.3.0 · 危险命令二次确认'), findsOneWidget);
       expect(find.text('会话搜索'), findsOneWidget);
       expect(find.text('官方'), findsOneWidget);
@@ -249,40 +249,40 @@ void main() {
       };
       await pumpScreen(tester);
       final toggle = find.descendant(
-        of: find.widgetWithText(BundleTile, 'dsh-approval-gate'),
+        of: find.widgetWithText(BundleTile, 'deeponeroval-gate'),
         matching: find.byType(Switch),
       );
       expect(tester.widget<Switch>(toggle).value, isTrue);
       await tester.tap(toggle);
       await tester.pumpAndSettle();
-      expect(carrier.argsOf('pluginManager/setBundleEnabled').single, {'name': 'dsh-approval-gate', 'enabled': false});
+      expect(carrier.argsOf('pluginManager/setBundleEnabled').single, {'name': 'deeponeroval-gate', 'enabled': false});
     });
 
     testWidgets('remove asks first, hides the row behind 撤销, then calls removeBundle', (tester) async {
       carrier.handlers['pluginManager/removeBundle'] = (args) {
         carrier.handlers['pluginManager/listBundles'] = (_) => [
           for (final b in sampleBundles)
-            if ((b! as Map)['name'] != 'dsh-approval-gate') b,
+            if ((b! as Map)['name'] != 'deeponeroval-gate') b,
         ];
         return {'stage': 'remove', 'target': args['name'], 'changed': true, 'application': 'applied'};
       };
       await pumpScreen(tester);
-      await tester.tap(find.text('dsh-approval-gate'));
+      await tester.tap(find.text('deeponeroval-gate'));
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(OutlinedButton, '卸载'));
       await tester.pumpAndSettle();
-      expect(find.text('卸载「dsh-approval-gate」？'), findsOneWidget);
+      expect(find.text('卸载「deeponeroval-gate」？'), findsOneWidget);
       expect(carrier.argsOf('pluginManager/removeBundle'), isEmpty);
       await tester.tap(find.widgetWithText(FilledButton, '卸载'));
       await tester.pumpAndSettle();
-      expect(find.text('已卸载「dsh-approval-gate」'), findsOneWidget);
+      expect(find.text('已卸载「deeponeroval-gate」'), findsOneWidget);
       expect(find.widgetWithText(SnackBarAction, '撤销'), findsOneWidget);
-      expect(find.widgetWithText(BundleTile, 'dsh-approval-gate'), findsNothing);
+      expect(find.widgetWithText(BundleTile, 'deeponeroval-gate'), findsNothing);
       expect(carrier.argsOf('pluginManager/removeBundle'), isEmpty);
       await tester.pump(InstalledPluginsController.removalUndoWindow);
       await tester.pumpAndSettle();
-      expect(carrier.argsOf('pluginManager/removeBundle').single, {'name': 'dsh-approval-gate'});
-      expect(find.widgetWithText(BundleTile, 'dsh-approval-gate'), findsNothing);
+      expect(carrier.argsOf('pluginManager/removeBundle').single, {'name': 'deeponeroval-gate'});
+      expect(find.widgetWithText(BundleTile, 'deeponeroval-gate'), findsNothing);
       expect(find.byType(SnackBar), findsNothing);
     });
 
@@ -300,7 +300,7 @@ void main() {
       carrier.handlers['pluginManager/listBundles'] = (_) => sampleBundles;
       await tester.tap(find.widgetWithText(OutlinedButton, '重试'));
       await tester.pumpAndSettle();
-      expect(find.text('dsh-approval-gate'), findsOneWidget);
+      expect(find.text('deeponeroval-gate'), findsOneWidget);
     });
   });
 
@@ -416,14 +416,14 @@ void main() {
       carrier.handlers['pluginManager/removeBundle'] = (_) {
         carrier.handlers['pluginManager/listBundles'] = (_) => [
           for (final b in sampleBundles)
-            if ((b! as Map)['name'] != 'dsh-approval-gate') b,
+            if ((b! as Map)['name'] != 'deeponeroval-gate') b,
         ];
-        return {'stage': 'remove', 'target': 'dsh-approval-gate', 'changed': true, 'application': 'applied'};
+        return {'stage': 'remove', 'target': 'deeponeroval-gate', 'changed': true, 'application': 'applied'};
       };
       carrier.handlers['pluginManager/installBundle'] = (args) {
         final options = args['options']! as Map;
         return options.containsKey('approvedBuilds')
-            ? installResult(target: 'dsh-approval-gate')
+            ? installResult(target: 'deeponeroval-gate')
             : installResult(application: 'failed', kind: 'build-blocked', pendingBuilds: ['esbuild']);
       };
       await pumpScreen(tester, tab: PluginsTab.market);
@@ -466,11 +466,11 @@ void main() {
       ) async {
         carrier.handlers['pluginManager/removeBundle'] = (_) => {
           'stage': 'remove',
-          'target': 'dsh-approval-gate',
+          'target': 'deeponeroval-gate',
           'changed': true,
           'application': 'applied',
         };
-        carrier.handlers['pluginManager/installBundle'] = (_) => installResult(target: 'dsh-approval-gate');
+        carrier.handlers['pluginManager/installBundle'] = (_) => installResult(target: 'deeponeroval-gate');
         await pumpScreen(
           tester,
           tab: PluginsTab.market,

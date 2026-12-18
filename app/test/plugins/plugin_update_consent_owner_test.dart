@@ -39,14 +39,14 @@ void main() {
       addTearDown(ac.close);
       addTearDown(bc.close);
       for (final carrier in [a, b]) {
-        carrier.handlers['pluginManager/listBundles'] = (_) => [bundleJson('dsh-approval-gate', version: '0.3.0')];
+        carrier.handlers['pluginManager/listBundles'] = (_) => [bundleJson('deeponeroval-gate', version: '0.3.0')];
         carrier.handlers['pluginManager/removeBundle'] = (_) => {
           'stage': 'remove',
-          'target': 'dsh-approval-gate',
+          'target': 'deeponeroval-gate',
           'changed': true,
           'application': 'applied',
         };
-        carrier.handlers['pluginManager/installBundle'] = (_) => installResult(target: 'dsh-approval-gate');
+        carrier.handlers['pluginManager/installBundle'] = (_) => installResult(target: 'deeponeroval-gate');
       }
       final ah = fakeHost(ac, label: 'A');
       final bh = fakeHost(bc, kind: HostKind.ssh, label: 'B');
@@ -105,7 +105,7 @@ void main() {
       }
       if (['version-changed', 'removed'].contains(mode)) {
         a.handlers['pluginManager/listBundles'] = (_) =>
-            mode == 'removed' ? <Object?>[] : [bundleJson('dsh-approval-gate', version: '0.5.0')];
+            mode == 'removed' ? <Object?>[] : [bundleJson('deeponeroval-gate', version: '0.5.0')];
         await c.read(installedPluginsProvider.notifier).refresh();
         await tester.pumpAndSettle();
       }
@@ -137,7 +137,7 @@ void main() {
         normal ? ['pluginManager/removeBundle', 'pluginManager/installBundle'] : isEmpty,
         reason: 'retired or cancelled confirmation cannot dispatch',
       );
-      if (normal) expect(a.argsOf('pluginManager/installBundle').single['spec'], 'dsh-approval-gate@0.4.0');
+      if (normal) expect(a.argsOf('pluginManager/installBundle').single['spec'], 'deeponeroval-gate@0.4.0');
     });
   }
 }

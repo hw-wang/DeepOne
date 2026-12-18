@@ -22,11 +22,11 @@ import java.nio.file.LinkOption
 object GuestSetup {
     private val FALLBACK_DNS = listOf("223.5.5.5", "119.29.29.29", "8.8.8.8")
 
-    private const val AGENTS_MARKER = "<!-- dsh-app:managed"
+    private const val AGENTS_MARKER = "<!-- deepone:managed"
 
     // l10n:keep agent prompt
     private val AGENTS_MD = ("""
-        |<!-- dsh-app:managed — 删除这一行后，DSH App 不再覆盖本文件 -->
+        |<!-- deepone:managed — 删除这一行后，DSH App 不再覆盖本文件 -->
         |# 运行环境（DSH 手机版）
         |
         |- 你运行在 Android 手机上的 Ubuntu 24.04 环境里（proot，免 Root）。这里没有可用的沙箱后端（bubblewrap / Landlock 都不可用），`workspace-write` 沙箱模式一定会被拒绝。
@@ -45,7 +45,7 @@ object GuestSetup {
         |""").trimMargin()
 
     private val AGENTS_MD_EN = """
-        |<!-- dsh-app:managed — Remove this line to prevent DSH App from overwriting this file -->
+        |<!-- deepone:managed — Remove this line to prevent DSH App from overwriting this file -->
         |# Runtime environment (DSH mobile app)
         |
         |- You are running in an Ubuntu 24.04 environment (proot, no root required) on an Android phone. There is no usable sandbox backend here (neither bubblewrap nor Landlock is available), and the `workspace-write` sandbox mode will always be rejected.
@@ -137,11 +137,11 @@ object GuestSetup {
     private const val DIRECT_PATH_NOTE_EN = "\n- File tools, session directories, @ references, AGENTS, and skills use the same full absolute path; that path is also visible under the same name in the shell. Legacy `/root` paths remain available to file tools. Shell output is not rewritten; do not remove path prefixes.\n"
 
     /** Where the engine's agent finds that snapshot, inside the guest. */
-    private const val DIAGNOSTICS_FILE = "root/.dsh/dsh-app/diagnostics.md"
+    private const val DIAGNOSTICS_FILE = "root/.dsh/deepone/diagnostics.md"
 
     /** Atomically replaces one fixed report and returns its actual host file. */
     fun writeDiagnostics(rootfs: File, markdown: String, safe: Boolean = false, manual: Boolean = false): File {
-        val path = if (safe) "${SafeMode.HOME.removePrefix("/")}/dsh-app/diagnostics.md" else DIAGNOSTICS_FILE
+        val path = if (safe) "${SafeMode.HOME.removePrefix("/")}/deepone/diagnostics.md" else DIAGNOSTICS_FILE
         val main = File(rootfs, path)
         val dir = main.parentFile ?: throw IOException("no diagnostics directory")
         if (!dir.isDirectory && !dir.mkdirs()) throw IOException("cannot create ${dir.path}")
@@ -207,8 +207,8 @@ object GuestSetup {
                 if (english) PhoneGuest.AGENTS_SECTION_EN else PhoneGuest.AGENTS_SECTION
             } else "") + (if (english) DIAGNOSTICS_SECTION_EN else DIAGNOSTICS_SECTION).replace(
                 "{PATH}",
-                if (directEngine) "${rootfs.canonicalPath}/root/.dsh/dsh-app/diagnostics.md"
-                else "\$DSH_HOME/dsh-app/diagnostics.md",
+                if (directEngine) "${rootfs.canonicalPath}/root/.dsh/deepone/diagnostics.md"
+                else "\$DSH_HOME/deepone/diagnostics.md",
             )
             file.parentFile?.mkdirs()
             // Resolve tawc tokens for reading only; atomic replacement keeps backups unchanged.
@@ -257,7 +257,7 @@ object GuestSetup {
     ): DnsConfigReport {
         val requested = servers.take(3).toList()
         val text = buildString {
-            appendLine("# written by dsh-app from the device's active network")
+            appendLine("# written by deepone from the device's active network")
             servers.forEach { appendLine("nameserver $it") }
             appendLine("options ${DnsConfigReport.OPTIONS}")
         }

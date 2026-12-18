@@ -1,10 +1,10 @@
 // DSH Web on a touch screen: behaviour that CSS alone can't give the drawer
-// layout in dsh_web_phone.css. Injected by dsh-app's WebView page after every
+// layout in dsh_web_phone.css. Injected by deepone's WebView page after every
 // load; idempotent. Exposes window.__dshApp for the app's own buttons.
 //
 // The drawer is the app's, not the official sidebar's toggle: the official
 // sidebar stays expanded underneath and the drawer only slides
-// (html[data-dsh-app-layout="drawer"] + the app's data-dsh-app-drawer on the
+// (html[data-deepone-layout="drawer"] + the app's data-deepone-drawer on the
 // frame). Toggling the official one swaps the icon rail for the full sidebar
 // — every conversation row mounted, styled and laid out in the frame the
 // drawer starts to move, then the grid's column animating under it — which
@@ -15,19 +15,19 @@
   // Install the display default only here, before the page's styles. Declaring
   // it first in the appended phone CSS would give it a later layer position.
   var defaults = document.createElement('style');
-  defaults.id = 'dsh-app-phone-layers';
-  defaults.textContent = '@layer dsh-app-touch-defaults { @media (pointer: coarse) { ' +
-    ':where(:root[data-dsh-app-layout] [data-slot="main"] :is(a, span)[role="button"]:not([hidden], [hidden] *, [data-dsh-adapt="off"], [data-dsh-adapt="off"] *)) ' +
+  defaults.id = 'deepone-phone-layers';
+  defaults.textContent = '@layer deepone-touch-defaults { @media (pointer: coarse) { ' +
+    ':where(:root[data-deepone-layout] [data-slot="main"] :is(a, span)[role="button"]:not([hidden], [hidden] *, [data-dsh-adapt="off"], [data-dsh-adapt="off"] *)) ' +
     '{ display: inline-block; } } }';
   document.head.insertBefore(defaults, document.head.firstChild);
-  var OPEN = 'data-dsh-app-drawer';
+  var OPEN = 'data-deepone-drawer';
 
   // The app picks the layout from the frame width (web_view_page.dart) and
   // keeps it current through rotations and resizes. Below 768px DSH 0.2.2 on
   // has a drawer of its own and ties `inert` on the page and the sidebar to its
   // state, so nothing can slide over it: the app's buttons drive that one.
   function drawer() {
-    if (document.documentElement.getAttribute('data-dsh-app-layout') !== 'drawer') return false;
+    if (document.documentElement.getAttribute('data-deepone-layout') !== 'drawer') return false;
     var f = frame();
     return !f || !f.hasAttribute('data-sidebar-drawer');
   }
@@ -205,10 +205,10 @@
     }
   }
   syncBackground();
-  var layout = document.documentElement.getAttribute('data-dsh-app-layout');
+  var layout = document.documentElement.getAttribute('data-deepone-layout');
   new MutationObserver(function () {
     syncBackground();
-    var now = document.documentElement.getAttribute('data-dsh-app-layout');
+    var now = document.documentElement.getAttribute('data-deepone-layout');
     if (now === layout) return;
     layout = now;
     // Leaving the drawer layout: nothing of the app's stays on the frame.
@@ -220,7 +220,7 @@
     settleTimer = setTimeout(function () { settle(10); }, 300);
   }).observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ['class', 'data-theme', 'data-color-scheme', 'data-dsh-app-layout'],
+    attributeFilter: ['class', 'data-theme', 'data-color-scheme', 'data-deepone-layout'],
   });
   var watch = { attributes: true, attributeFilter: ['class', 'data-theme', 'data-color-scheme'] };
   function watchBody() {

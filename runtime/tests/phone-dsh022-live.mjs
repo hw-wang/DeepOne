@@ -47,7 +47,7 @@ try {
         }
         if (request.id === undefined) return;
         let result;
-        if (request.method === 'initialize') result = { protocolVersion: request.params.protocolVersion, capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'dsh-app-phone-synthetic', version: '1' } };
+        if (request.method === 'initialize') result = { protocolVersion: request.params.protocolVersion, capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'deepone-phone-synthetic', version: '1' } };
         else if (request.method === 'tools/list') result = { tools: [{ name: 'tap', description: 'Synthetic approval-gated phone tap', inputSchema: { type: 'object', properties: { element: { type: 'integer' } }, required: ['element'] } }] };
         else if (request.method === 'ping') result = {};
         else if (request.method === 'tools/call') {

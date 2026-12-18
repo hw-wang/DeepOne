@@ -42,11 +42,11 @@ const check = (ok, what) => (ok ? pass(what) : fail(what))
 // ── a throwaway home and the guest directory ──────────────────────────────
 const home = join(WORK, 'home')
 const dshHome = join(WORK, 'dsh')
-const guest = join(WORK, 'guest') // stands in for /opt/dsh-app/auth
+const guest = join(WORK, 'guest') // stands in for /opt/deepone/auth
 for (const dir of [home, dshHome, guest, join(WORK, 'tmp')]) mkdirSync(dir, { recursive: true, mode: 0o700 })
 for (const name of ['index.mjs', 'bridge.mjs']) copyFileSync(join(BRIDGE, name), join(guest, name))
 const overlay = join(guest, 'auth.patch.yml')
-writeFileSync(overlay, `- insert:\n    - id: dsh-app-auth\n      name: ${join(guest, 'index.mjs')}\n`)
+writeFileSync(overlay, `- insert:\n    - id: deepone-auth\n      name: ${join(guest, 'index.mjs')}\n`)
 
 // ── start dsh web ─────────────────────────────────────────────────────────
 const log = []
@@ -161,7 +161,7 @@ try {
 } finally {
   await stop()
   console.log(`== dsh stopped; work dir ${WORK}`)
-  const bridgeLines = log.join('').split('\n').filter((l) => l.startsWith('[dsh-app auth]'))
+  const bridgeLines = log.join('').split('\n').filter((l) => l.startsWith('[deepone auth]'))
   console.log(bridgeLines.map((l) => `  | ${l}`).join('\n'))
 }
 process.exit(failures === 0 ? 0 : 1)

@@ -43,7 +43,7 @@ void main() {
       addTearDown(otherClient.close);
       final host = fakeHost(client);
       for (final c in [carrier, other]) {
-        c.handlers['pluginManager/listBundles'] = (_) => [bundleJson('dsh-approval-gate', version: '0.4.0')];
+        c.handlers['pluginManager/listBundles'] = (_) => [bundleJson('deeponeroval-gate', version: '0.4.0')];
       }
       final reply = Completer<Object?>();
       carrier.handlers['pluginManager/removeBundle'] = (_) => reply.future;
@@ -121,7 +121,7 @@ void main() {
         reply.completeError(const DshRemoteException('unknown', 'test failure'));
       } else {
         reply.complete({
-          'target': 'dsh-approval-gate',
+          'target': 'deeponeroval-gate',
           'changed': outcome != 'failed',
           'application': outcome == 'failed'
               ? 'failed'

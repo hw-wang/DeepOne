@@ -78,7 +78,7 @@ Future<void> main(List<String> args) async {
     secrets: statePath == null ? MemorySecretStore() : _FileSecretStore(File(statePath)),
     serverUrl: server,
     deviceName: 'DSH App probe',
-    platform: 'dsh-app-probe',
+    platform: 'deepone-probe',
     controlTracer: trace ? (dir, frame) => _log('control $dir ${jsonEncode(frame)}') : null,
   );
   var exitCode = 0;

@@ -43,7 +43,7 @@ class LogView extends StatelessWidget {
               itemBuilder: (context, index) {
                 final line = stripAnsi(lines[lines.length - 1 - index]);
                 final Color color;
-                if (line.startsWith('[dsh-app]')) {
+                if (line.startsWith('[deepone]')) {
                   color = accent;
                 } else if (_looksLikeError(line)) {
                   color = colors.danger;

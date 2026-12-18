@@ -253,12 +253,12 @@ void main() {
         null,
         extra: [
           selectedWorkspaceProvider.overrideWithValue(
-            const Workspace(workspaceId: 'w1', path: '/root/workspace/dsh-app', title: 'dsh-app', sessionIds: []),
+            const Workspace(workspaceId: 'w1', path: '/root/workspace/deepone', title: 'deepone', sessionIds: []),
           ),
         ],
       );
-      expect(find.text('在「dsh-app」中'), findsOneWidget);
-      final chip = find.ancestor(of: find.text('在「dsh-app」中'), matching: find.byType(InkWell));
+      expect(find.text('在「deepone」中'), findsOneWidget);
+      final chip = find.ancestor(of: find.text('在「deepone」中'), matching: find.byType(InkWell));
       // Centred under the greeting.
       final width = tester.view.physicalSize.width / tester.view.devicePixelRatio;
       expect(tester.getCenter(chip.first).dx, moreOrLessEquals(width / 2, epsilon: 0.5));
@@ -355,7 +355,7 @@ void main() {
             overrides: [
               ..._chatOverrides(null),
               selectedWorkspaceProvider.overrideWithValue(
-                const Workspace(workspaceId: 'w1', path: '/root/workspace/dsh-app', title: 'dsh-app', sessionIds: []),
+                const Workspace(workspaceId: 'w1', path: '/root/workspace/deepone', title: 'deepone', sessionIds: []),
               ),
             ],
           ),

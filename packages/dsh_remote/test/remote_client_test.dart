@@ -89,7 +89,7 @@ void main() {
       expect(user.account, FakeRemoteServer.account);
       final device = server.devices[user.deviceId]!.descriptor;
       expect(device['role'], 'client');
-      expect(device['platform'], 'dsh-app-android');
+      expect(device['platform'], 'deepone-android');
       expect(device['identityKey'], hasLength(43));
       expect(device.containsKey('harnessVersion'), isFalse);
       expect(secrets.values.keys, everyElement(startsWith('dsh_remote.v1.')));

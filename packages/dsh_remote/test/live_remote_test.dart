@@ -37,7 +37,7 @@ void main() {
       secrets: MemorySecretStore(),
       serverUrl: server,
       deviceName: 'dsh_remote live test',
-      platform: 'dsh-app-test',
+      platform: 'deepone-test',
     );
     final user = await account.loginWithPassword(email!, password!);
     expect(user.account, isNotEmpty);

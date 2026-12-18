@@ -76,7 +76,7 @@ void main() {
     expect(lists, 1);
     await open(tester);
     expect(lists, 2);
-    expect(find.widgetWithText(BundleTile, 'dsh-approval-gate'), findsOneWidget);
+    expect(find.widgetWithText(BundleTile, 'deeponeroval-gate'), findsOneWidget);
   });
 
   testWidgets('pulling down reads it again', (tester) async {
@@ -93,7 +93,7 @@ void main() {
     await pumpHome(tester, bridge: bridge);
     await open(tester);
     final before = lists;
-    bridge.raw = contributions([plugin('dsh-approval-gate', title: '危险确认')], rev: 'r2');
+    bridge.raw = contributions([plugin('deeponeroval-gate', title: '危险确认')], rev: 'r2');
     final container = ProviderScope.containerOf(tester.element(find.byType(PluginsScreen)));
     container.invalidate(nativeRawContributionsProvider);
     await tester.pumpAndSettle();
@@ -101,24 +101,24 @@ void main() {
   });
 
   testWidgets('a plugin goes by its own title; the package is the quiet line in its sheet', (tester) async {
-    final bridge = FakeBridge(contributions([plugin('dsh-approval-gate', title: '危险确认')]));
+    final bridge = FakeBridge(contributions([plugin('deeponeroval-gate', title: '危险确认')]));
     await pumpHome(tester, bridge: bridge);
     await open(tester);
     expect(find.widgetWithText(BundleTile, '危险确认'), findsOneWidget);
-    expect(find.descendant(of: find.byType(BundleTile), matching: find.text('dsh-approval-gate')), findsNothing);
+    expect(find.descendant(of: find.byType(BundleTile), matching: find.text('deeponeroval-gate')), findsNothing);
 
     await tester.tap(find.widgetWithText(BundleTile, '危险确认'));
     await tester.pumpAndSettle();
     final hero = find.byType(PluginHero);
     expect(find.descendant(of: hero, matching: find.text('危险确认')), findsOneWidget);
-    expect(find.descendant(of: hero, matching: find.text('dsh-approval-gate')), findsOneWidget);
+    expect(find.descendant(of: hero, matching: find.text('deeponeroval-gate')), findsOneWidget);
   });
 
   testWidgets('without a title of its own: the package name once, not twice', (tester) async {
     await pumpHome(tester);
     await open(tester);
-    await tester.tap(find.widgetWithText(BundleTile, 'dsh-approval-gate'));
+    await tester.tap(find.widgetWithText(BundleTile, 'deeponeroval-gate'));
     await tester.pumpAndSettle();
-    expect(find.descendant(of: find.byType(PluginHero), matching: find.text('dsh-approval-gate')), findsOneWidget);
+    expect(find.descendant(of: find.byType(PluginHero), matching: find.text('deeponeroval-gate')), findsOneWidget);
   });
 }

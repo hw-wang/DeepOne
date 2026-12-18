@@ -1,4 +1,4 @@
-// System back inside DSH Web, one step at a time. Injected by dsh-app's
+// System back inside DSH Web, one step at a time. Injected by deepone's
 // WebView page after every load (phone layout on or off); idempotent.
 //
 // The official client keeps where the person is in component state: no URL
@@ -140,7 +140,7 @@
     //    layout: with the phone layout the frame is a drawer too, and its
     //    sidebar stays expanded inside the app's.
     var app = window.__dshApp;
-    var appLayout = document.documentElement.getAttribute('data-dsh-app-layout');
+    var appLayout = document.documentElement.getAttribute('data-deepone-layout');
     if (app && appLayout === 'drawer' && app.sidebarOpen()) {
       app.closeSidebar();
       return 'drawer';

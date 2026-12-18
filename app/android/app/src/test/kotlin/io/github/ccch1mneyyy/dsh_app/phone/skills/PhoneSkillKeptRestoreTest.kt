@@ -191,7 +191,7 @@ class PhoneSkillKeptRestoreTest {
         assertRecoveredSkillCanBeSaved(old, accepted, privateBefore)
     }
 
-    private val engineDirectories = setOf("opt/dsh", "opt/node", "opt/dsh-go", "etc/dsh-app",
+    private val engineDirectories = setOf("opt/dsh", "opt/node", "opt/dsh-go", "etc/deepone",
         "usr/local/lib/node_modules/pnpm")
     private fun engineEntry(tree: File, path: String) =
         File(tree, path + if (path in engineDirectories) "/version" else "")

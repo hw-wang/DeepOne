@@ -17,13 +17,13 @@ import java.io.IOException
  * --patch on normal launches only, never in safe mode, and only when the file is in place.
  */
 object SessionSearchGuest {
-    const val PATCH = "/opt/dsh-app/search.patch.yml"
+    const val PATCH = "/opt/deepone/search.patch.yml"
 
-    private const val WEB_PATCH_ARG = "--patch /etc/dsh-app/dsh-web.patch.yml"
+    private const val WEB_PATCH_ARG = "--patch /etc/deepone/dsh-web.patch.yml"
     private const val DSH_WEB = "/usr/local/bin/dsh web"
 
     // l10n:keep guest config comment
-    val PATCH_YAML = """# dsh-app: message search (搜索对话). The DSH App rewrites this file at every engine start and
+    val PATCH_YAML = """# deepone: message search (搜索对话). The DSH App rewrites this file at every engine start and
 # passes it with --patch on normal launches (never in safe mode). Edits do not survive.
 - id: session-query-sqlite
   config:
@@ -49,7 +49,7 @@ object SessionSearchGuest {
             val dir = target.parentFile ?: throw IOException("no parent for ${target.path}")
             if (!dir.isDirectory && !dir.mkdirs()) throw IOException("could not create ${dir.path}")
             if (!target.exists() || target.readText() != PATCH_YAML) {
-                val tmp = File(dir, ".${target.name}.dsh-app-${System.nanoTime()}.tmp")
+                val tmp = File(dir, ".${target.name}.deepone-${System.nanoTime()}.tmp")
                 try {
                     tmp.writeText(PATCH_YAML)
                     tmp.setReadable(true, false)

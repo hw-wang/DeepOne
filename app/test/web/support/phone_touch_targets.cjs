@@ -40,7 +40,7 @@ function readGeometry() {
     touchPoints: navigator.maxTouchPoints,
     viewportWidth: innerWidth,
     scrollWidth: document.documentElement.scrollWidth,
-    defaultSheets: document.querySelectorAll('#dsh-app-phone-layers').length,
+    defaultSheets: document.querySelectorAll('#deepone-phone-layers').length,
     controls: Array.from(document.querySelectorAll('[data-measure]'), el => ({
       id: el.id, ...rect(el), display: getComputedStyle(el).display,
       floor: el.hasAttribute('data-floor'), hidden: el.hasAttribute('data-hidden'),
@@ -60,8 +60,8 @@ async function measure(browser, scenario, version) {
     const page = await context.newPage();
     await page.setContent(fixture);
     await page.evaluate(({ layout, off }) => {
-      if (layout === null) document.documentElement.removeAttribute('data-dsh-app-layout');
-      else document.documentElement.setAttribute('data-dsh-app-layout', layout || 'drawer');
+      if (layout === null) document.documentElement.removeAttribute('data-deepone-layout');
+      else document.documentElement.setAttribute('data-deepone-layout', layout || 'drawer');
       if (off) document.querySelector(off).setAttribute('data-dsh-adapt', 'off');
     }, scenario);
     if (!scenario.noInjection) {

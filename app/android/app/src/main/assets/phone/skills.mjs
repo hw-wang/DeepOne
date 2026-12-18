@@ -20,8 +20,8 @@ const hostPath = path => globalThis[Symbol.for('dsh.go.direct')]?.toHost(path) ?
 export function nativeBridge() {
   let peer, serial = 0, disposed = false;
   function connect() {
-    const child = spawn(process.execPath, [hostPath('/opt/dsh-app/phone/relay.cjs'),
-      hostPath('/var/lib/dsh-app/phone/bridge.json')], { stdio: ['pipe', 'pipe', 'inherit'] });
+    const child = spawn(process.execPath, [hostPath('/opt/deepone/phone/relay.cjs'),
+      hostPath('/var/lib/deepone/phone/bridge.json')], { stdio: ['pipe', 'pipe', 'inherit'] });
     const connection = { child, pending: new Map(), buffer: '', closed: false };
     peer = connection;
     connection.fail = () => {

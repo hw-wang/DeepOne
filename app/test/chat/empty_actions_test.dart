@@ -21,9 +21,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support/harness.dart';
 
-const _workspace = Workspace(workspaceId: 'w1', path: '/root/workspace/dsh-app', title: 'dsh-app', sessionIds: []);
+const _workspace = Workspace(workspaceId: 'w1', path: '/root/workspace/deepone', title: 'deepone', sessionIds: []);
 
-const _workspaceLabel = '在「dsh-app」中';
+const _workspaceLabel = '在「deepone」中';
 
 /// The new-chat screen: connected in a workspace, or with a failed engine
 /// connection.

@@ -1,6 +1,6 @@
 # 本地验收记录 · 2026-10-30
 
-基线：dsh-app `4f03e98e`。没有创建公开仓库、发 npm 包、开远端 PR、上传 Pages 或部署 Worker。以下结果来自本地执行，不能当作 GitHub/Cloudflare 线上验收。
+基线：deepone `4f03e98e`。没有创建公开仓库、发 npm 包、开远端 PR、上传 Pages 或部署 Worker。以下结果来自本地执行，不能当作 GitHub/Cloudflare 线上验收。
 
 | 范围 | 结果 |
 | --- | --- |

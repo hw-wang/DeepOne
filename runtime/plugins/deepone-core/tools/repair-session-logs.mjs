@@ -10,8 +10,8 @@
 // content. A dry run is the default; pass --apply to write. Originals are kept
 // as `<name>.bak-YYYYMMDD-HHMMSS`.
 //
-//   node /opt/dsh-app/deepone-core/tools/repair-session-logs.mjs
-//   node /opt/dsh-app/deepone-core/tools/repair-session-logs.mjs --apply
+//   node /opt/deepone/deepone-core/tools/repair-session-logs.mjs
+//   node /opt/deepone/deepone-core/tools/repair-session-logs.mjs --apply
 //   node ... --root /root/.dsh/sessions --apply
 //
 // Run while the engine is stopped, or at least while the target sessions have

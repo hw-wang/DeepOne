@@ -8,10 +8,10 @@ import org.junit.Test
 
 class DirectLaunchTest {
     private val prefix = "echo \$\$ > /tmp/dsh-web.pid; exec /usr/local/bin/dsh "
-    private val command = prefix + "web --patch /etc/dsh-app/dsh-web.patch.yml --patch /opt/dsh-app/auth/auth.patch.yml --host 127.0.0.1 --port 3080 --no-open"
+    private val command = prefix + "web --patch /etc/deepone/dsh-web.patch.yml --patch /opt/deepone/auth/auth.patch.yml --host 127.0.0.1 --port 3080 --no-open"
 
     @Test fun webFlagsKeepOverlayOrderAndLiteralArguments() {
-        assertEquals(listOf("web", "--patch", "/etc/dsh-app/dsh-web.patch.yml", "--patch", "/opt/dsh-app/auth/auth.patch.yml", "--host", "127.0.0.1", "--port", "3080", "--no-open"), DirectLaunch.webArguments(command))
+        assertEquals(listOf("web", "--patch", "/etc/deepone/dsh-web.patch.yml", "--patch", "/opt/deepone/auth/auth.patch.yml", "--host", "127.0.0.1", "--port", "3080", "--no-open"), DirectLaunch.webArguments(command))
     }
 
     @Test fun unknownShellSyntaxAndNetworkExposureFailClosed() {
@@ -147,8 +147,8 @@ class DirectLaunchTest {
     @Test fun priorGeneratedConfigRetainsAliasForDefaultAndIsIdempotent() {
         val root = kotlin.io.path.createTempDirectory("direct-prior-alias").toFile()
         try {
-            File(root, "opt/dsh-app/direct").mkdirs()
-            File(root, "opt/dsh-app/direct/config.json").writeText("{\"schema\":2}")
+            File(root, "opt/deepone/direct").mkdirs()
+            File(root, "opt/deepone/direct/config.json").writeText("{\"schema\":2}")
             val argv = listOf("proot", "-b", "/dev", "/usr/bin/env", "-i", "/bin/sh", "-c", "exit 0")
             val once = DirectLaunch.prootArguments(root, argv, direct = false)
             assertTrue(once.contains(DirectLaunch.samePathBind(root)))
@@ -163,7 +163,7 @@ class DirectLaunchTest {
             File(other, "direct").mkdirs()
             File(other, "direct/config.json").writeText("{\"schema\":2}")
             File(root, "opt").mkdirs()
-            java.nio.file.Files.createSymbolicLink(File(root, "opt/dsh-app").toPath(), other.toPath())
+            java.nio.file.Files.createSymbolicLink(File(root, "opt/deepone").toPath(), other.toPath())
             val argv = listOf("proot", "/usr/bin/env", "-i", "/bin/sh", "-c", "exit 0")
             assertEquals(argv, DirectLaunch.prootArguments(root, argv, direct = false))
         } finally { root.deleteRecursively() }
