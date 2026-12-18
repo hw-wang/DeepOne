@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """DeepOne 出图字体统一入口。
 
-鸿蒙 Sans SC 三个字重的路径来自 /opt/deepone/fontkit/fonts.json。
-字体缺失时回退到系统默认字体（不指定任何具体字体名）。
+鸿蒙 Sans SC 三个字重的路径来自 /opt/deepone/fontkit/fonts.json（指向 runtime 内置字体
+/usr/share/fonts/truetype/harmonyos/）。字体缺失时回退到系统默认字体（不指定任何具体字体名）。
 出图脚本一律通过本模块取字体，不要在脚本里自行写字体路径。
 """
 import json
@@ -13,6 +13,7 @@ from pathlib import Path
 from PIL import ImageFont
 
 CONFIG_PATH = Path("/opt/deepone/fontkit/fonts.json")
+RUNTIME_FONT_DIR = Path("/usr/share/fonts/truetype/harmonyos")
 WEIGHTS = ("regular", "medium", "bold")
 
 
@@ -22,14 +23,20 @@ def _configured_paths():
     try:
         data = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     except Exception:
-        return {}
+        data = {}
     if not isinstance(data, dict):
-        return {}
+        data = {}
     paths = {}
     for w in WEIGHTS:
-        p = data.get(w)
-        if isinstance(p, str) and p and Path(p).is_file():
-            paths[w] = p
+        p = data.get(w) if isinstance(data, dict) else None
+        candidates = []
+        if isinstance(p, str) and p:
+            candidates.append(p)
+        candidates.append(str(RUNTIME_FONT_DIR / ("HarmonyOS_Sans_SC_%s.ttf" % w.capitalize())))
+        for cand in candidates:
+            if Path(cand).is_file():
+                paths[w] = cand
+                break
     return paths
 
 

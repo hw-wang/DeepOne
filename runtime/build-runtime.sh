@@ -52,7 +52,9 @@ UBUNTU_VERSION="${UBUNTU_VERSION:-24.04.5}"
 PROOT_VERSION="5.1.107.104"
 TALLOC_VERSION="2.5.0"
 SHMEM_VERSION="0.7"
-UBUNTU_EXTRA="${UBUNTU_EXTRA:-tzdata ca-certificates git}"   # extra noble debs (+ dependency closure)
+UBUNTU_EXTRA="${UBUNTU_EXTRA:-tzdata ca-certificates git poppler-utils libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz0b libcairo2 libgdk-pixbuf-2.0-0 libfontconfig1 libffi8}"   # extra noble debs (+ dependency closure), bundled into runtime
+PYTHON_PACKAGES="${PYTHON_PACKAGES:-requests pillow matplotlib numpy pandas openpyxl python-docx weasyprint reportlab pdfminer.six}"   # fallback list when no lock exists
+PIP_INDEX="${PIP_INDEX:-https://pypi.tuna.tsinghua.edu.cn/simple}"
 PYTHON_VERSION="${PYTHON_VERSION:-3.12.15}"
 PBS_RELEASE="${PBS_RELEASE:-20261021}"    # astral-sh/python-build-standalone release tag
 COMPRESS="${COMPRESS:-xz}"          # xz | gz
@@ -254,6 +256,52 @@ python_dist() {  # $1 = aarch64|x86_64; echoes path
   printf '%s' "$dir/$name"
 }
 
+# Pre-built wheels for the guest Python, downloaded on the build host and unpacked into
+# /opt/python/lib/python3.12/site-packages by rtbuild assemble (no guest execution).
+python_wheels() {  # $1 = aarch64|x86_64; echoes wheel directory
+  local arch="$1"
+  local pyver="${PYTHON_VERSION%%.*}"
+  local pyabi="cp${pyver//./}"
+  local dir="$CACHE/py-wheels/${arch}-py${pyver}"
+  local lock="$LOCKS/python-wheels-${pyabi}-${arch}.txt"
+  local stamp="" want=""
+  local -a plats
+  case "$arch" in
+    aarch64) plats=(manylinux2014_aarch64 manylinux_2_28_aarch64 manylinux_2_17_aarch64 any) ;;
+    x86_64) plats=(manylinux2014_x86_64 manylinux_2_28_x86_64 manylinux_2_17_x86_64 any) ;;
+    *) die "unsupported python arch $arch" ;;
+  esac
+  mkdir -p "$dir"
+  local -a plat_args=()
+  for plat in "${plats[@]}"; do plat_args+=(--platform "$plat"); done
+  if [[ -f "$lock" ]]; then
+    stamp="$dir/.lock"
+    want="$(sha256sum "$lock" | cut -d' ' -f1)"
+    if [[ ! -f "$stamp" || "$(cat "$stamp")" != "$want" ]]; then
+      python3 -m pip --version >/dev/null 2>&1 || die "host python3 -m pip is required to download runtime Python wheels"
+      log "download Python wheels from lock ($arch): $(basename "$lock")"
+      find "$dir" -maxdepth 1 -name '*.whl' -delete
+      python3 -m pip download --only-binary=:all: --require-hashes --no-deps --dest "$dir" -i "$PIP_INDEX" \
+        "${plat_args[@]}" --python-version "$pyver" --implementation cp --abi "$pyabi" \
+        -r "$lock" >&2
+      printf '%s' "$want" > "$stamp"
+    fi
+  else
+    stamp="$dir/.packages"
+    want="$PYTHON_PACKAGES"
+    if [[ ! -f "$stamp" || "$(cat "$stamp")" != "$want" ]]; then
+      python3 -m pip --version >/dev/null 2>&1 || die "host python3 -m pip is required to download runtime Python wheels"
+      log "download Python wheels ($arch): $PYTHON_PACKAGES"
+      find "$dir" -maxdepth 1 -name '*.whl' -delete
+      python3 -m pip download --only-binary=:all: --dest "$dir" -i "$PIP_INDEX" \
+        "${plat_args[@]}" --python-version "$pyver" --implementation cp --abi "$pyabi" \
+        $PYTHON_PACKAGES >&2
+      printf '%s' "$PYTHON_PACKAGES" > "$stamp"
+    fi
+  fi
+  printf '%s' "$dir"
+}
+
 # Node used to run npm on the build host (the official x64 build; never the foreign one).
 host_npm() {
   if [[ "$(uname -m)" == "x86_64" ]]; then
@@ -398,6 +446,7 @@ build_abi() {
   local -a extra_debs=(); mapfile -t extra_debs < "$work/extra-debs.txt"
   [[ ${#extra_debs[@]} -gt 0 ]] || die "Ubuntu package resolution produced nothing"
   local python; python="$(python_dist "$termux_arch")"
+  local wheels; wheels="$(python_wheels "$termux_arch")"
   proot_deb="$(termux_deb proot "$PROOT_VERSION" "$termux_arch")"
   talloc_deb="$(termux_deb libtalloc "$TALLOC_VERSION" "$termux_arch")"
   shmem_deb="$(termux_deb libandroid-shmem "$SHMEM_VERSION" "$termux_arch")"
@@ -484,6 +533,7 @@ PYEOF
   inputs_sha="$( {
       echo "$RUNTIME_REVISION $abi $DSH_VERSION $NODE_VERSION $PNPM_VERSION $UBUNTU_VERSION $COMPRESS $XZ_PRESET $XZ_THREADS $PRUNE_DEV_METADATA $SOURCE_DATE_EPOCH $RUNTIME_LAYERS"
       sha256 "$base"; sha256 "$node"; sha256 "$python"; sha256sum "${extra_debs[@]}" | cut -d' ' -f1
+      ( cd "$wheels" && sha256sum *.whl | sort -k2 ) | sha256sum
       sha256 "$proot_deb"; sha256 "$talloc_deb"; sha256 "$shmem_deb"
       sha256 "$lockfile"; sha256 "$pnpm_lockfile"; sha256 "$HERE/lib/bridge_dependencies.py"
       ( cd "$HERE/plugins/meow-memory" && find . -type f -print0 | sort -z | xargs -0 sha256sum ) | sha256sum
@@ -512,7 +562,7 @@ PYEOF
   "${PY[@]}" assemble --abi "$abi" --base "$base" --node "$node" --dsh-prefix "$prefix" --pnpm-prefix "$pnpm_prefix" \
     "${archive_args[@]}" --report "$out/build-report.json" --runtime-info "$runtime_info" \
     --compress "$COMPRESS" --xz-preset "$XZ_PRESET" --threads "$XZ_THREADS" --epoch "$SOURCE_DATE_EPOCH" "${prune[@]}" \
-    "${extra_debs[@]/#/--deb=}" --python "$python" --bridge "$bridge" --memory "$memory" --context-mode "$HERE/context-mode" \
+    "${extra_debs[@]/#/--deb=}" --python "$python" --python-wheels "$wheels" --bridge "$bridge" --memory "$memory" --context-mode "$HERE/context-mode" \
     --deepone-core "$HERE/plugins/deepone-core"
 
   local versions

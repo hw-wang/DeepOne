@@ -55,9 +55,9 @@ ENGINE_PATHS = [
 ] + ["usr/local/bin/" + name for name in ("dsh", "node", "npm", "npx", "corepack", *PNPM_BINS)]
 
 
-def upgrade_descriptor(abi, ubuntu_version, base_sha, deb_shas, python_sha):
+def upgrade_descriptor(abi, ubuntu_version, base_sha, deb_shas, python_sha, python_pkg_shas=()):
     # Deliberately excludes DSH, Node, bridges, patches and build timestamps.
-    system = [abi, base_sha, sorted(deb_shas), python_sha]
+    system = [abi, base_sha, sorted(deb_shas), python_sha, sorted(python_pkg_shas)]
     identity = hashlib.sha256(json.dumps(system, sort_keys=True).encode()).hexdigest()
     return {"schema": 1, "baseId": identity, "ubuntuVersion": ubuntu_version,
             "paths": ENGINE_PATHS}
@@ -1173,6 +1173,28 @@ def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridg
             with open(os.path.join(FONTKIT_SRC, name), "rb") as src:
                 E[FONTKIT.lstrip("/") + "/" + name] = Entry("file", 0o644, data=src.read(),
                                                             origin="overlay")
+        # Bundle HarmonyOS Sans SC in the runtime so Linux chart scripts never
+        # depend on shared storage or any other font package.
+        font_dir = os.path.join(FONTKIT_SRC, "fonts")
+        for name in ("HarmonyOS_Sans_SC_Regular.ttf",
+                     "HarmonyOS_Sans_SC_Medium.ttf",
+                     "HarmonyOS_Sans_SC_Bold.ttf"):
+            with open(os.path.join(font_dir, name), "rb") as src:
+                E["usr/share/fonts/truetype/harmonyos/" + name] = Entry(
+                    "file", 0o644, data=src.read(), origin="overlay")
+        f("etc/fonts/conf.d/99-deepone-harmonyos.conf",
+          '<?xml version="1.0"?>\n'
+          '<!DOCTYPE fontconfig SYSTEM "fonts.dtd">\n'
+          '<fontconfig>\n'
+          '  <dir>/usr/share/fonts/truetype/harmonyos</dir>\n'
+          '  <alias><family>sans-serif</family><prefer><family>HarmonyOS Sans SC</family></prefer></alias>\n'
+          '  <alias><family>serif</family><prefer><family>HarmonyOS Sans SC</family></prefer></alias>\n'
+          '  <alias><family>monospace</family><prefer><family>HarmonyOS Sans SC</family></prefer></alias>\n'
+          '  <match target="pattern">\n'
+          '    <test name="lang" compare="contains"><string>zh</string></test>\n'
+          '    <edit name="family" mode="prepend" binding="strong"><string>HarmonyOS Sans SC</string></edit>\n'
+          '  </match>\n'
+          '</fontconfig>\n')
     d("root/.dsh", 0o700)
     d("root/.l2s", 0o700)          # PROOT_L2S_DIR: hard-link backing files (kept with /root on upgrade)
     d("root/workspace", 0o755)
@@ -1273,7 +1295,7 @@ def write_archive(entries, out, args, *, layered=False):
         "uncompressedBytes": file_bytes,
         "counts": counts,
         "origins": {o: sum(1 for e in entries.values() if e.origin == o)
-                    for o in ("ubuntu", "deb", "python", "node", "dsh", "pnpm", "bridge", "memory", "context",
+                    for o in ("ubuntu", "deb", "python", "python-packages", "node", "dsh", "pnpm", "bridge", "memory", "context",
                               "deepone-core", "overlay", "implicit")},
     }
 
@@ -1478,10 +1500,16 @@ def cmd_assemble(args):
     def digest(path):
         with open(path, "rb") as source:
             return stream_digest(source)[0]
+    wheel_paths = []
+    for wheel_dir in getattr(args, "python_wheels", None) or []:
+        wheel_paths.extend(sorted(
+            os.path.join(wheel_dir, n) for n in os.listdir(wheel_dir) if n.endswith(".whl")
+        ))
     sources = {"ubuntu": digest(args.base), "debs": [digest(p) for p in args.deb or []],
-               "python": digest(args.python) if args.python else None}
+               "python": digest(args.python) if args.python else None,
+               "python_packages": [digest(p) for p in wheel_paths]}
     upgrade = upgrade_descriptor(abi, runtime_info["ubuntuVersion"], sources["ubuntu"],
-                                 sources["debs"], sources["python"])
+                                 sources["debs"], sources["python"], sources["python_packages"])
     runtime_info["upgrade"] = upgrade
     report["upgrade"] = upgrade
 
@@ -1599,6 +1627,38 @@ def cmd_assemble(args):
                     src = entries.get("opt/python/" + norm_member(m.linkname)[len("python/"):])
                     entries[dest] = Entry("file", m.mode, data=src.data, origin="python")
         entries["opt/python"] = Entry("dir", 0o755, origin="python")
+
+    # 1d. pre-built Python wheels bundled into the runtime's site-packages
+    if wheel_paths:
+        import zipfile
+        site_packages = "opt/python/lib/python3.12/site-packages"
+        for wheel in wheel_paths:
+            with zipfile.ZipFile(wheel) as zf:
+                for zi in zf.infolist():
+                    raw = norm_member(zi.filename)
+                    if not raw:
+                        continue
+                    top, _, rest = raw.partition("/")
+                    if top.endswith(".data"):
+                        if not rest:
+                            continue
+                        category, _, sub = rest.partition("/")
+                        if not sub:
+                            continue
+                        if category in ("purelib", "platlib"):
+                            dest = site_packages + "/" + sub
+                        elif category == "scripts":
+                            dest = "opt/python/bin/" + sub
+                        else:
+                            continue  # headers/data are not needed at runtime
+                    else:
+                        dest = site_packages + "/" + raw
+                    if zi.is_dir() or raw.endswith("/"):
+                        entries[dest] = Entry("dir", 0o755, origin="python-packages")
+                    else:
+                        mode = 0o755 if ((zi.external_attr >> 16) & 0o111) else 0o644
+                        entries[dest] = Entry("file", mode, data=zf.read(zi),
+                                              origin="python-packages")
 
     # 2. Node.js
     keep_node_top = {"bin", "lib", "LICENSE"}
@@ -2047,6 +2107,8 @@ def main():
     p.add_argument("--prune-dev-metadata", action="store_true")
     p.add_argument("--deb", action="append", help="extra .deb to unpack and register (no maintainer scripts)")
     p.add_argument("--python", help="python-build-standalone install_only tarball -> /opt/python")
+    p.add_argument("--python-wheels", action="append", default=[],
+                   help="directory of pre-built .whl files to unpack into /opt/python site-packages")
     p.add_argument("--bridge", help="dsh-go-bridge package dir -> " + DSH_GO_BRIDGE + " (+ overlay row)")
     p.add_argument("--memory", help="meow-memory prebuilt package dir -> " + MEOW_MEMORY + " (+ overlay row)")
     p.add_argument("--context-mode", help="Context Mode payload dir -> " + CONTEXT_MODE + " (+ MCP row and read guard)")

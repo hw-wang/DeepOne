@@ -1,5 +1,5 @@
 {
-  "regular": "/sdcard/DeepOne/fonts/HarmonyOS_Sans_SC_Regular.ttf",
-  "medium": "/sdcard/DeepOne/fonts/HarmonyOS_Sans_SC_Medium.ttf",
-  "bold": "/sdcard/DeepOne/fonts/HarmonyOS_Sans_SC_Bold.ttf"
+  "regular": "/usr/share/fonts/truetype/harmonyos/HarmonyOS_Sans_SC_Regular.ttf",
+  "medium": "/usr/share/fonts/truetype/harmonyos/HarmonyOS_Sans_SC_Medium.ttf",
+  "bold": "/usr/share/fonts/truetype/harmonyos/HarmonyOS_Sans_SC_Bold.ttf"
 }

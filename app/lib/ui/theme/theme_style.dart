@@ -17,12 +17,7 @@ import 'surfaces.dart';
 import 'typography.dart';
 
 const List<String> _serifFallback = <String>[
-  'Noto Serif CJK SC',
-  'Noto Serif SC',
-  'Source Han Serif SC',
-  'Songti SC',
-  'STSong',
-  'SimSun',
+  'HarmonyOS Sans SC',
   'serif',
 ];
 
@@ -210,7 +205,7 @@ class DshThemeStyle extends ThemeExtension<DshThemeStyle> {
     }
     final customFamily = loadedFonts[role];
     if (customFamily != null) {
-      return base.copyWith(fontFamily: customFamily, fontFamilyFallback: const ['Noto Sans CJK SC', ..._serifFallback]);
+      return base.copyWith(fontFamily: customFamily, fontFamilyFallback: const ['HarmonyOS Sans SC']);
     }
     return base;
   }

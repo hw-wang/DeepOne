@@ -42,9 +42,10 @@ Future<void> _startApp() async {
   // window's own picture (启动画面, lib/launch/launch_state.dart).
   await Future.wait([AppLanguageController.load(), LaunchController.begin(), LocalPaths.load()]);
   // Deep⊙ne is compiled in as the app's base theme; nothing to seed.
-  // The DeepPad image puts its fonts on shared storage; without them the
-  // system family stays in use.
-  await loadExternalFonts();
+  // HarmonyOS Sans SC is read from the runtime rootfs
+  // (filesDir/runtime/rootfs/usr/share/fonts/truetype/harmonyos); without the
+  // runtime installed yet, the system family stays in use.
+  unawaited(loadExternalFonts());
   // MIT / OFL notices must ship with the APK, not just the sources.
   // 声音与触感: the stored choices and the sounds, off the first frame's path.
   unawaited(Feel.load());

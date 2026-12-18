@@ -12,18 +12,13 @@ import '../../config/server_config.dart';
 /// ## 为什么不打包中文字体、也不用衬线标题
 ///
 /// - 思源黑体 / 宋体单字重 10–20 MB,APK 已经背着 Linux 运行时,不能再加;
-/// - 国产 ROM(MIUI/HyperOS、ColorOS、OriginOS、HarmonyOS)把系统字体换成了
-///   MiSans、OPPO Sans、vivo Sans、HarmonyOS Sans,质量都很好,而且自带配套的
-///   拉丁字形 —— 跟着系统走就是最协调的;
-/// - 这些 ROM 普遍**没有** Noto Serif CJK,衬线标题在它们上面会变成
-///   "拉丁是衬线、中文是黑体"的拼盘。所以标题用无衬线 + 字号 / 颜色分层。
+/// - 我们的字体是鸿蒙 Sans SC（HarmonyOS Sans SC），中英文统一用它；
+/// - 标题用无衬线 + 字号 / 颜色分层，不用衬线标题。
 ///
 /// ## 字重只用两档
 ///
-/// AOSP / Pixel 只带 Noto Sans CJK **Regular** 一个字重,w500 会被就近映射回
-/// Regular,w600+ 走合成加粗。所以层级只靠 400 / 600 两档 + 字号 + 颜色,
-/// 不要指望 500 和 400 在中文上看得出区别。大号展示字用 300(在有多字重的
-/// 系统上更轻盈,没有时退回 400,不影响阅读)。
+/// 层级只靠 400 / 600 两档 + 字号 + 颜色，不要指望 500 和 400 在中文上看得出区别。
+/// 大号展示字用 300（在有多字重的系统上更轻盈，没有时退回 400，不影响阅读）。
 ///
 /// ## 等宽
 ///
@@ -43,10 +38,9 @@ abstract final class AppType {
 
   /// 系统家族不存在时按顺序回退。
   static const _sansFamilyFallback = <String>[
+    'HarmonyOS Sans SC',
     'sans-serif',
-    'Roboto',
-    'Noto Sans CJK SC',
-    'Noto Color Emoji',
+    'emoji',
   ];
 
   static List<String> get sansFamilyFallback => _sansFamilyFallback;
@@ -59,7 +53,7 @@ abstract final class AppType {
   static const monoFeatures = [FontFeature.disable('calt'), FontFeature.disable('liga')];
 
   /// 等宽回退:系统等宽 → 中文(代码注释里的中文落到系统黑体)。
-  static const monoFallback = <String>['monospace', 'Noto Sans Mono CJK SC', 'Noto Sans CJK SC'];
+  static const monoFallback = <String>['monospace', 'HarmonyOS Sans SC'];
 
   /// [t] with every style's glyph locale set to [locale] (null: unchanged).
   /// The English UI passes zh_CN so Chinese content keeps Chinese shapes.

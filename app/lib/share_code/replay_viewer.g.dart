@@ -51,7 +51,7 @@ const replayViewerPage = r'''<!doctype html>
   --dv-t6: #d0f1f0; --dv-o6: #004747;
   --dv-t7: #e7e9ef; --dv-o7: #363d4c;
   color: var(--dv-ink);
-  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "HarmonyOS Sans SC", "HarmonyOS_Sans", "HarmonyOS Sans", sans-serif;
   -webkit-text-size-adjust: 100%;
 }
 @media (prefers-color-scheme: dark) {

@@ -13,7 +13,7 @@ const folderEmoji = ['📁', '💼', '🧪', '📚', '🛠️', '💡', '🎯', 
 /// Colour-emoji family named as a fallback, so an emoji mark renders the same
 /// in tests (where the font is loaded under this name) and on phones (where
 /// the system's emoji font stands in when it is missing).
-const emojiFontFallback = ['Noto Color Emoji'];
+const emojiFontFallback = ['emoji'];
 
 /// A folder's mark in a [size] slot (20 in the drawer rows).
 class FolderMarkGlyph extends StatelessWidget {

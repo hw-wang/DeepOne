@@ -44,18 +44,11 @@ function summarizeKline(bars, full) {
     open: r(b.open / 1000), high: r(b.high / 1000), low: r(b.low / 1000), close: r(b.close / 1000),
     volume_hand: b.volume, amount_yuan: r(b.amount / 1000),
   }));
-  const closes = rows.map((x) => x.close);
-  const ma = (n) => closes.length >= n ? r(closes.slice(-n).reduce((a, b) => a + b, 0) / n) : null;
-  let hi = rows[0], lo = rows[0];
-  for (const x of rows) { if (x.high > hi.high) hi = x; if (x.low < lo.low) lo = x; }
   const out = {
     count: rows.length, from: rows[0].date, to: rows[rows.length - 1].date,
     last: rows[rows.length - 1],
     recent: rows.slice(-5).map((x) => [x.date, x.open, x.high, x.low, x.close, x.volume_hand]),
     recent_format: '[date, open, high, low, close, volume_hand]',
-    ma5: ma(5), ma10: ma(10), ma20: ma(20), ma60: ma(60),
-    period_high: { date: hi.date, price: hi.high },
-    period_low: { date: lo.date, price: lo.low },
   };
   if (full) out.bars = rows;
   return out;
@@ -93,8 +86,6 @@ async function fetchOne(client, sym, klineCount, full) {
     out.finance = {
       total_shares_wan: r(shares), float_shares_wan: r(fshares),
       market_cap_yi: r(mcap), float_market_cap_yi: fshares > 0 ? r(price * fshares * 1e4 / 1e8) : r(mcap),
-      pe_tdx: mcap && fin['净利润'] > 0 ? r(mcap * 1e8 / (fin['净利润'] * 1000)) : null,
-      pe_note: '按通达信财务净利润计算',
       total_assets_yi: r(fin['总资产'] / 1e5), net_assets_yi: r(fin['净资产'] / 1e5),
       revenue_yi: r(fin['主营收入'] / 1e5), main_profit_yi: r(fin['主营利润'] / 1e5),
       operating_profit_yi: r(fin['营业利润'] / 1e5), total_profit_yi: r(fin['利润总额'] / 1e5),
