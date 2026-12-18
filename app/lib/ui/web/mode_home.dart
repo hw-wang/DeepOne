@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../runtime/android_background_turns.dart';
+import '../../state/chat_idle_reset.dart';
+import '../../state/runtime_monitor.dart';
 import '../../state/sessions_state.dart';
 import '../../state/ui_mode_state.dart';
 import '../modes/mode_switch.dart';
@@ -37,6 +39,9 @@ class _ModeHomeState extends ConsumerState<ModeHome> {
   @override
   Widget build(BuildContext context) {
     ref.watch(androidBackgroundTurnsProvider);
+    // Shared runtime monitor + idle reset live as long as the home does.
+    ref.listen(runtimeMonitorProvider, (_, _) {});
+    ref.listen(chatIdleResetProvider, (_, _) {});
     final mode = ref.watch(uiModeProvider);
     if (!mode.loaded) {
       // Read back with the rest of the settings: no frame of the other home.

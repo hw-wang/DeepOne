@@ -24,6 +24,7 @@ import '../../state/agents_state.dart' show subagentParentProvider;
 import '../../state/attachments.dart';
 import '../../state/balance_state.dart';
 import '../../state/chat_error_text.dart';
+import '../../state/chat_idle_reset.dart' show ChatIdleResetNotice, chatIdleResetNoticeProvider;
 import '../../state/chat_state.dart';
 import '../../state/commands_state.dart';
 import '../../state/compose_inbox.dart';
@@ -42,6 +43,7 @@ import '../../state/mention_state.dart';
 import '../../state/models_state.dart';
 import '../../state/new_chat_modes.dart';
 import '../../state/notify_state.dart' show isViewedChat, viewedChatProvider;
+import '../../state/runtime_monitor.dart';
 import '../../state/session_search.dart' show folderLabel;
 import '../../state/safe_mode_state.dart';
 import '../../state/session_modes.dart';
@@ -433,6 +435,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     _input.addListener(_updateSlashDraft);
     _showDraft(ref.read(draftStoreProvider).drafts[_draftKey]);
     _input.addListener(_saveDraft);
+    _input.addListener(_markInputInteraction);
+    ref.listenManual(chatIdleResetNoticeProvider, (_, next) {
+      if (next != null) _showIdleResetNotice();
+    });
     ref.listenManual(currentSessionProvider, (_, next) {
       _switchDraft(next);
     });
@@ -461,7 +467,27 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
         _takeComposerInsert();
       }
       if (mounted && ref.read(readyComposeProvider) != null) _takeCompose();
+      // A cold-start restore may have expired before this screen built.
+      _showIdleResetNotice();
     });
+  }
+
+  void _markInputInteraction() {
+    ref.read(runtimeMonitorProvider.notifier).markUserInteraction();
+  }
+
+  /// 「闲置 45 分钟，已开启新对话」 with 返回原对话, shown for 10 seconds.
+  void _showIdleResetNotice() {
+    if (!mounted) return;
+    final ChatIdleResetNotice? notice = ref.read(chatIdleResetNoticeProvider.notifier).take();
+    if (notice == null) return;
+    final from = notice.fromSessionId;
+    _composerToast(
+      appL10n.chatIdleNewChatNotice(notice.minutes),
+      actionLabel: appL10n.chatReturnToOriginal,
+      onAction: () => ref.read(currentSessionProvider.notifier).select(from),
+      duration: const Duration(seconds: 10),
+    );
   }
 
   void _takeRepairDraft() {
@@ -511,7 +537,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
   /// A toast about the composer (a fork's 「返回原对话」, an inserted skill): above
   /// it, once the frame has laid out whatever just went into it (编辑后重发's text)
   /// and the capsule has finished growing to it.
-  void _composerToast(String message, {String? actionLabel, VoidCallback? onAction}) {
+  void _composerToast(String message, {String? actionLabel, VoidCallback? onAction, Duration? duration}) {
     void show() {
       if (!mounted) return;
       showComposerToast(
@@ -520,6 +546,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
         composerHeight: _veilHeight.value + _ChatLayout.overlap,
         actionLabel: actionLabel,
         onAction: onAction,
+        duration: duration,
       );
     }
 
@@ -557,6 +584,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     _input.removeListener(_updateSlashDraft);
     _slashDraft.dispose();
     _input.removeListener(_saveDraft);
+    _input.removeListener(_markInputInteraction);
     _mentions.dispose();
     _input.dispose();
     _focus.dispose();
@@ -692,6 +720,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
   }
 
   Future<void> _send({SendMode mode = SendMode.now}) async {
+    ref.read(runtimeMonitorProvider.notifier).markUserInteraction();
     // The `@` picker is open on a typed name: sending picks its marked row.
     if (_mentions.pickHighlighted()) return;
     final typed = _input.text.trim();
@@ -1478,6 +1507,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
   /// The stop key; what waits in the inbox goes right away (see
   /// [ChatController.cancel]).
   Future<void> _stop() async {
+    ref.read(runtimeMonitorProvider.notifier).markUserInteraction();
     final sessionId = ref.read(currentSessionProvider);
     if (sessionId == null) return;
     final client = ref.read(activeConnectionProvider).value?.client;

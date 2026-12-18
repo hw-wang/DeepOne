@@ -7309,6 +7309,54 @@ abstract class L10n {
   /// **'{name}，{description}'**
   String chatArtifactSemantics(String name, String description);
 
+  /// No description provided for @chatIdleNewChatNotice.
+  ///
+  /// In zh, this message translates to:
+  /// **'闲置 {minutes} 分钟，已开启新对话'**
+  String chatIdleNewChatNotice(int minutes);
+
+  /// No description provided for @chatIdleNewChatTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'闲置自动开启新对话'**
+  String get chatIdleNewChatTitle;
+
+  /// No description provided for @chatIdleNewChatHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'超过所选时间没有操作时，自动切到新对话；原对话仍保留在侧边栏'**
+  String get chatIdleNewChatHint;
+
+  /// No description provided for @chatIdleNewChatKeywords.
+  ///
+  /// In zh, this message translates to:
+  /// **'闲置,自动,新对话,超时,切换,idle,new chat'**
+  String get chatIdleNewChatKeywords;
+
+  /// No description provided for @chatIdleNewChatOff.
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭'**
+  String get chatIdleNewChatOff;
+
+  /// No description provided for @chatIdleNewChat30.
+  ///
+  /// In zh, this message translates to:
+  /// **'30 分钟'**
+  String get chatIdleNewChat30;
+
+  /// No description provided for @chatIdleNewChat45.
+  ///
+  /// In zh, this message translates to:
+  /// **'45 分钟'**
+  String get chatIdleNewChat45;
+
+  /// No description provided for @chatIdleNewChat60.
+  ///
+  /// In zh, this message translates to:
+  /// **'60 分钟'**
+  String get chatIdleNewChat60;
+
   /// No description provided for @commonCancel.
   ///
   /// In zh, this message translates to:
@@ -17562,6 +17610,42 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'打开 App 时自动启动'**
   String get phoneEngineAutoStart;
+
+  /// No description provided for @phoneEnginePowerMode.
+  ///
+  /// In zh, this message translates to:
+  /// **'后台运行模式'**
+  String get phoneEnginePowerMode;
+
+  /// No description provided for @phoneEnginePowerEco.
+  ///
+  /// In zh, this message translates to:
+  /// **'节能'**
+  String get phoneEnginePowerEco;
+
+  /// No description provided for @phoneEnginePowerResident.
+  ///
+  /// In zh, this message translates to:
+  /// **'常驻'**
+  String get phoneEnginePowerResident;
+
+  /// No description provided for @phoneEnginePowerEcoHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'节能模式下，没有对话运行时释放唤醒锁，定时任务可能延后'**
+  String get phoneEnginePowerEcoHint;
+
+  /// No description provided for @phoneEnginePowerResidentHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'始终保持唤醒，定时任务准点运行，耗电较高'**
+  String get phoneEnginePowerResidentHint;
+
+  /// No description provided for @phoneEnginePowerKeywords.
+  ///
+  /// In zh, this message translates to:
+  /// **'省电,节能,常驻,唤醒锁,后台,功耗,power'**
+  String get phoneEnginePowerKeywords;
 
   /// No description provided for @phoneEngineKeepAlive.
   ///

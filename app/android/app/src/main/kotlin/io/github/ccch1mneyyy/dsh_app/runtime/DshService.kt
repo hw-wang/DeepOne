@@ -6,8 +6,10 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.net.ConnectivityManager
 import android.net.LinkProperties
@@ -33,13 +35,44 @@ class DshService : Service() {
     private var installSink: RuntimeController.EventSink? = null
     private var installPercent = -1
     private var installUpgrade = false
+    private var installing = false
+    private var screenReceiver: BroadcastReceiver? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onCreate() {
+        super.onCreate()
+        instance = this
+        loadPowerMode(this)
+        screenOn = (getSystemService(Context.POWER_SERVICE) as PowerManager).isInteractive
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                screenOn = when (intent?.action) {
+                    Intent.ACTION_SCREEN_ON -> true
+                    Intent.ACTION_SCREEN_OFF -> false
+                    else -> (getSystemService(Context.POWER_SERVICE) as PowerManager).isInteractive
+                }
+            }
+        }
+        screenReceiver = receiver
+        val filter = IntentFilter().apply {
+            addAction(Intent.ACTION_SCREEN_ON)
+            addAction(Intent.ACTION_SCREEN_OFF)
+        }
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+            } else {
+                registerReceiver(receiver, filter)
+            }
+        }
+    }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val controller = RuntimeController.get(this)
         when (intent?.action) {
             ACTION_INSTALL -> {
+                installing = true
                 protection.detach(this)
                 controller.clearServiceRecovery()
                 // First unpack or an upgrade: keep the process (and the CPU) up until it is done.
@@ -49,7 +82,7 @@ class DshService : Service() {
                 // The last unpack's "ready" / "stopped" is old news now.
                 (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(INSTALL_ALERT_ID)
                 foreground(buildInstallNotification(this, installUpgrade, installPercent))
-                acquireWakeLock()
+                refreshWakeLock()
                 if (installSink == null) {
                     val sink = RuntimeController.EventSink { event ->
                         if (event["type"] == "progress") {
@@ -68,12 +101,14 @@ class DshService : Service() {
                 }
             }
             ACTION_INSTALL_DONE -> {
+                installing = false
                 installSink?.let { controller.removeSink(it) }
                 installSink = null
                 if (controller.phase != RuntimeController.Phase.STARTING && controller.phase != RuntimeController.Phase.RUNNING) {
                     running = false
                     stopForegroundCompat()
                 }
+                refreshWakeLock()
                 postInstallAlert(this, intent.getBooleanExtra(EXTRA_INSTALL_OK, true))
             }
             ACTION_PHONE_STOP -> {
@@ -106,6 +141,7 @@ class DshService : Service() {
                         protection.detach(this)
                         running = false
                         stopForegroundCompat()
+                        refreshWakeLock()
                     }
                 }
             }
@@ -115,7 +151,7 @@ class DshService : Service() {
                 foreground(notification)
                 running = true
                 protection.attach(this)
-                acquireWakeLock()
+                refreshWakeLock()
                 registerNetworkCallback(controller)
                 logBackgroundPolicy(controller)
                 controller.startProcess()
@@ -138,8 +174,11 @@ class DshService : Service() {
             runCatching { cm.unregisterNetworkCallback(callback) }
         }
         networkCallback = null
-        wakeLock?.let { if (it.isHeld) it.release() }
-        wakeLock = null
+        screenReceiver?.let { runCatching { unregisterReceiver(it) } }
+        screenReceiver = null
+        installing = false
+        releaseWakeLock()
+        if (instance === this) instance = null
         super.onDestroy()
     }
 
@@ -204,6 +243,30 @@ class DshService : Service() {
             setReferenceCounted(false)
             acquire()
         }
+    }
+
+    private fun releaseWakeLock() {
+        wakeLock?.let { if (it.isHeld) it.release() }
+        wakeLock = null
+    }
+
+    /** Holds the wake lock only while the engine is installing, starting, 常驻, or has work. */
+    internal fun refreshWakeLock() {
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+            notificationMain.post { if (instance === this) refreshWakeLock() }
+            return
+        }
+        val controller = RuntimeController.get(this)
+        val phase = controller.phase
+        val installingNow = installing || phase == RuntimeController.Phase.INSTALLING
+        val engineHold = running && EnginePowerPolicy.holdWakeLock(
+            installing = installingNow,
+            starting = phase == RuntimeController.Phase.STARTING,
+            resident = powerMode == EnginePowerPolicy.MODE_RESIDENT,
+            turnRunning = protection.isTurnRunning,
+            phoneTaskRunning = PhoneControl.peek()?.liveTask() != null,
+        )
+        if (installingNow || engineHold) acquireWakeLock() else releaseWakeLock()
     }
 
     private fun stopForegroundCompat() {
@@ -309,6 +372,42 @@ class DshService : Service() {
         private val notificationMain = Handler(Looper.getMainLooper())
         @Volatile private var running = false
 
+        private const val POWER_PREFS = "dsh_power"
+        private const val KEY_POWER_MODE = "mode"
+        private const val FLUTTER_PREFS = "FlutterSharedPreferences"
+        private const val FLUTTER_KEY_POWER_MODE = "flutter.engine_power_mode"
+
+        @Volatile private var instance: DshService? = null
+        @Volatile private var powerMode = EnginePowerPolicy.MODE_ECO
+
+        /** Whether the screen is interactive; tracked from ACTION_SCREEN_ON/OFF. */
+        @Volatile var screenOn = true
+            private set
+
+        /** Current 后台运行模式: `eco` (default) or `resident`. */
+        val powerModeName: String get() = powerMode
+
+        private fun loadPowerMode(context: Context) {
+            val native = runCatching {
+                context.getSharedPreferences(POWER_PREFS, Context.MODE_PRIVATE).getString(KEY_POWER_MODE, null)
+            }.getOrNull()
+            val flutter = if (native == null) runCatching {
+                context.getSharedPreferences(FLUTTER_PREFS, Context.MODE_PRIVATE).getString(FLUTTER_KEY_POWER_MODE, null)
+            }.getOrNull() else null
+            powerMode = EnginePowerPolicy.normalizeMode(native ?: flutter)
+        }
+
+        /** Sets 后台运行模式 and applies it to the running service at once. */
+        fun setPowerMode(context: Context, mode: String?) {
+            val next = EnginePowerPolicy.normalizeMode(mode)
+            runCatching {
+                context.getSharedPreferences(POWER_PREFS, Context.MODE_PRIVATE).edit().putString(KEY_POWER_MODE, next).apply()
+            }
+            powerMode = next
+            if (Looper.myLooper() == Looper.getMainLooper()) instance?.refreshWakeLock()
+            else notificationMain.post { instance?.refreshWakeLock() }
+        }
+
         /**
          * A line about the voice model download (texts come from Dart, in the app's language): shown
          * instead of the engine line, with a bar when [voiceProgress] is 0..100 (-1: indeterminate).
@@ -336,6 +435,7 @@ class DshService : Service() {
             }
             val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             nm.notify(NOTIFICATION_ID, buildNotification(context, RuntimeController.get(context)))
+            instance?.refreshWakeLock()
         }
 
         fun stopSelfIfRunning(context: Context, generation: Int, owner: String) {

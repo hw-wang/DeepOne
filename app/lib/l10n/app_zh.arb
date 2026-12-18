@@ -2793,6 +2793,21 @@
       }
     }
   },
+  "chatIdleNewChatNotice": "闲置 {minutes} 分钟，已开启新对话",
+  "@chatIdleNewChatNotice": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "chatIdleNewChatTitle": "闲置自动开启新对话",
+  "chatIdleNewChatHint": "超过所选时间没有操作时，自动切到新对话；原对话仍保留在侧边栏",
+  "chatIdleNewChatKeywords": "闲置,自动,新对话,超时,切换,idle,new chat",
+  "chatIdleNewChatOff": "关闭",
+  "chatIdleNewChat30": "30 分钟",
+  "chatIdleNewChat45": "45 分钟",
+  "chatIdleNewChat60": "60 分钟",
   "commonCancel": "取消",
   "commonRetry": "重试",
   "commonClose": "关闭",
@@ -5874,6 +5889,12 @@
   "phoneEngineLocal": "本机引擎",
   "phoneEngineLogs": "日志",
   "phoneEngineAutoStart": "打开 App 时自动启动",
+  "phoneEnginePowerMode": "后台运行模式",
+  "phoneEnginePowerEco": "节能",
+  "phoneEnginePowerResident": "常驻",
+  "phoneEnginePowerEcoHint": "节能模式下，没有对话运行时释放唤醒锁，定时任务可能延后",
+  "phoneEnginePowerResidentHint": "始终保持唤醒，定时任务准点运行，耗电较高",
+  "phoneEnginePowerKeywords": "省电,节能,常驻,唤醒锁,后台,功耗,power",
   "phoneEngineKeepAlive": "后台运行",
   "phoneEngineKeepAliveHint": "防止引擎被系统结束",
   "phoneEngineDiagnostics": "诊断",

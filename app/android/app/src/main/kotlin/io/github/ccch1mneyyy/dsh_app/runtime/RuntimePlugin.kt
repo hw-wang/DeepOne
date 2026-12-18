@@ -221,6 +221,10 @@ class RuntimePlugin :
                 protection.setTurnRunning(call.argument<Boolean>("running") == true)
                 result.success(null)
             }
+            "setPowerMode" -> {
+                DshService.setPowerMode(appContext, call.argument<String>("mode"))
+                result.success(null)
+            }
             "backgroundSettings" -> result.success(
                 mapOf(
                     "vendor" to VendorSettings.vendorOf(Build.MANUFACTURER, Build.BRAND),

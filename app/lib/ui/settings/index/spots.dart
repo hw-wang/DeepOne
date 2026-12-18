@@ -785,6 +785,12 @@ abstract final class Spots {
     title: (l) => l.hubChatSuggestions,
     keywords: (l) => l.searchKwChatSuggestions,
   );
+  static final chatIdleNewChat = SettingSpot(
+    'chat-idle-new-chat',
+    page: SettingsPageId.interface,
+    title: (l) => l.chatIdleNewChatTitle,
+    keywords: (l) => l.chatIdleNewChatKeywords,
+  );
   static final feelHaptics = SettingSpot(
     'feel-haptics',
     page: SettingsPageId.interface,
@@ -931,6 +937,12 @@ abstract final class Spots {
     title: (l) => l.phoneEngineAutoStart,
     keywords: (l) => l.searchKwAutoStart,
   );
+  static final enginePowerMode = SettingSpot(
+    'engine-power-mode',
+    page: SettingsPageId.engine,
+    title: (l) => l.phoneEnginePowerMode,
+    keywords: (l) => l.phoneEnginePowerKeywords,
+  );
   static final autoSafe = SettingSpot(
     'auto-safe',
     page: SettingsPageId.engine,
@@ -1033,6 +1045,7 @@ final _rows = <SettingSpot>[
   Spots.workshop,
   Spots.hardwareEnterSends,
   Spots.chatSuggestions,
+  Spots.chatIdleNewChat,
   Spots.feelHaptics,
   Spots.feelStreamHaptics,
   Spots.feelSounds,
@@ -1054,6 +1067,7 @@ final _rows = <SettingSpot>[
   Spots.usageStats,
   Spots.chatLogUpload,
   Spots.autoStart,
+  Spots.enginePowerMode,
   Spots.autoSafe,
   Spots.safeMode,
   Spots.workspaceRecovery,

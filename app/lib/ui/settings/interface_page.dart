@@ -68,6 +68,18 @@ class InterfacePage extends ConsumerWidget {
               value: settings.hardwareEnterSends,
               onChanged: (v) => unawaited(ref.read(settingsProvider.notifier).setHardwareEnterSends(v)),
             ),
+            SettingsSegmentTile<int>(
+              spot: Spots.chatIdleNewChat,
+              subtitle: l10n.chatIdleNewChatHint,
+              segments: [
+                PillSegment(0, l10n.chatIdleNewChatOff),
+                PillSegment(30, l10n.chatIdleNewChat30),
+                PillSegment(45, l10n.chatIdleNewChat45),
+                PillSegment(60, l10n.chatIdleNewChat60),
+              ],
+              selected: settings.chatIdleNewChatMinutes,
+              onChanged: (minutes) => unawaited(ref.read(settingsProvider.notifier).setChatIdleNewChatMinutes(minutes)),
+            ),
           ],
         ),
         ValueListenableBuilder(

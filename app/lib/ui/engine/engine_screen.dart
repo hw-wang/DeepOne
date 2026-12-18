@@ -143,6 +143,21 @@ class EngineScreen extends ConsumerWidget {
                   value: settings.autoStartLocal,
                   onChanged: (v) => unawaited(ref.read(settingsProvider.notifier).setAutoStartLocal(v)),
                 ),
+                SettingsSegmentTile<EnginePowerMode>(
+                  spot: Spots.enginePowerMode,
+                  segments: [
+                    PillSegment(EnginePowerMode.eco, l10n.phoneEnginePowerEco),
+                    PillSegment(EnginePowerMode.resident, l10n.phoneEnginePowerResident),
+                  ],
+                  selected: settings.enginePowerMode,
+                  subtitle: settings.enginePowerMode == EnginePowerMode.eco
+                      ? l10n.phoneEnginePowerEcoHint
+                      : l10n.phoneEnginePowerResidentHint,
+                  onChanged: (mode) {
+                    unawaited(ref.read(settingsProvider.notifier).setEnginePowerMode(mode));
+                    unawaited(ref.read(runtimeBridgeProvider).setPowerMode(mode.name));
+                  },
+                ),
                 if (guest) const SafeModeAutoSwitch(icon: null),
                 // iOS has no rescue profile of its own (SafeModeSettingsTiles is Android's and HarmonyOS's).
                 if (guest || ref.watch(operatingSystemProvider) == 'ohos')

@@ -11,8 +11,10 @@ import '../runtime/runtime_state.dart';
 import 'connection_state.dart';
 import 'hosts_state.dart';
 import '../runtime/local_paths.dart';
+import 'chat_idle_policy.dart';
 import 'read_list_cache.dart';
 import 'read_list_identity.dart';
+import 'runtime_monitor.dart';
 import 'settings_state.dart';
 import 'workspaces_state.dart';
 
@@ -949,16 +951,45 @@ class CurrentSessionController extends Notifier<String?> {
       await owner.read(activeHostProvider.notifier).ready;
       if (!owner.mounted || _touched || state != null) return;
       final host = owner.read(activeHostProvider);
+      final minutes = normalizeChatIdleMinutes(prefs.getInt(ChatIdleKeys.minutes));
+      bool expired() => chatIdleRestoreExpired(
+        nowMs: DateTime.now().millisecondsSinceEpoch,
+        lastUserInteractionMs: prefs.getInt(ChatIdleKeys.lastUserInteractionAt),
+        lastTurnEndedMs: prefs.getInt(ChatIdleKeys.lastTurnEndedAt),
+        thresholdMinutes: minutes,
+      );
+      Future<void> expiredToNewChat(String id) async {
+        // Idle past the threshold: do not restore the old conversation; persist
+        // the new-chat choice so the next launch starts there as well.
+        await _persist(host, null);
+        if (!owner.mounted || _touched || state != null) return;
+        owner.read(chatIdleResetNoticeProvider.notifier).set(
+          ChatIdleResetNotice(fromSessionId: id, minutes: minutes),
+        );
+      }
+
       if (raw != null) {
         final saved = jsonDecode(raw);
         if (saved is! Map || saved['host'] != _hostKey(host)) return;
         final id = saved['sessionId'];
-        if (id is String) state = id;
+        if (id is String) {
+          if (expired()) {
+            await expiredToNewChat(id);
+            return;
+          }
+          state = id;
+        }
       } else {
         // Old IDs have no host binding. Keep their existing compatibility
         // only when startup actually chose the saved host; a skipped remote
         // must not turn its unbound ID into a local conversation.
-        if (HostRef.decode(prefs.getString(ActiveHostController.prefsKey)) == host) state = legacy;
+        if (HostRef.decode(prefs.getString(ActiveHostController.prefsKey)) == host && legacy != null) {
+          if (expired()) {
+            await expiredToNewChat(legacy);
+            return;
+          }
+          state = legacy;
+        }
       }
     } catch (_) {
       // No preferences backend (tests) or unreadable store: start with a new chat.
@@ -968,6 +999,7 @@ class CurrentSessionController extends Notifier<String?> {
   void select(String? sessionId) {
     _selectionRevision++;
     _touched = true;
+    ref.read(runtimeMonitorProvider.notifier).markUserInteraction();
     final host = ref.read(activeHostProvider);
     ref.read(pendingSessionFolderProvider.notifier).select(null);
     state = sessionId;

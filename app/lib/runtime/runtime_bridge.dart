@@ -807,6 +807,9 @@ class RuntimeBridge {
   /// iOS and Android: report a local turn to the native background protection owner.
   Future<void> setTurnRunning(bool running) => _methods.invokeMethod<void>('turnRunning', {'running': running});
 
+  /// Android: 后台运行模式, `eco` (default) or `resident`.
+  Future<void> setPowerMode(String mode) => _methods.invokeMethod<void>('setPowerMode', {'mode': mode});
+
   /// Deletes the runtime with everything in /root except [keep].
   Future<void> reset({ResetKeep keep = const ResetKeep()}) => _methods.invokeMethod<void>('reset', {'keep': keep.wire});
 

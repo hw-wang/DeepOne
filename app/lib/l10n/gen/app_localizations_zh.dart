@@ -4035,6 +4035,32 @@ class L10nZh extends L10n {
   }
 
   @override
+  String chatIdleNewChatNotice(int minutes) {
+    return '闲置 $minutes 分钟，已开启新对话';
+  }
+
+  @override
+  String get chatIdleNewChatTitle => '闲置自动开启新对话';
+
+  @override
+  String get chatIdleNewChatHint => '超过所选时间没有操作时，自动切到新对话；原对话仍保留在侧边栏';
+
+  @override
+  String get chatIdleNewChatKeywords => '闲置,自动,新对话,超时,切换,idle,new chat';
+
+  @override
+  String get chatIdleNewChatOff => '关闭';
+
+  @override
+  String get chatIdleNewChat30 => '30 分钟';
+
+  @override
+  String get chatIdleNewChat45 => '45 分钟';
+
+  @override
+  String get chatIdleNewChat60 => '60 分钟';
+
+  @override
   String get commonCancel => '取消';
 
   @override
@@ -9527,6 +9553,24 @@ class L10nZh extends L10n {
 
   @override
   String get phoneEngineAutoStart => '打开 App 时自动启动';
+
+  @override
+  String get phoneEnginePowerMode => '后台运行模式';
+
+  @override
+  String get phoneEnginePowerEco => '节能';
+
+  @override
+  String get phoneEnginePowerResident => '常驻';
+
+  @override
+  String get phoneEnginePowerEcoHint => '节能模式下，没有对话运行时释放唤醒锁，定时任务可能延后';
+
+  @override
+  String get phoneEnginePowerResidentHint => '始终保持唤醒，定时任务准点运行，耗电较高';
+
+  @override
+  String get phoneEnginePowerKeywords => '省电,节能,常驻,唤醒锁,后台,功耗,power';
 
   @override
   String get phoneEngineKeepAlive => '后台运行';

@@ -15,6 +15,7 @@ import 'state/app_info.dart';
 import 'state/appearance_state.dart';
 import 'state/locale_state.dart';
 import 'state/notify_state.dart' show notifyChannelProvider;
+import 'state/runtime_monitor.dart';
 import 'state/tile_style_state.dart';
 import 'ui/chat/dsh_ui/dsh_ui_model.dart' show DshUiAppAccent;
 import 'ui/chat/run_info.dart' show runActivityProvider;
@@ -254,16 +255,20 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
           child: AppMotionScope(
             fluid: fluid,
             child: ThemeRevealHost(
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  LaunchUnder(
-                    child: Platform.operatingSystem == 'ohos'
-                        ? EasedKeyboardInset(child: MirroredSideInsets(child: child!))
-                        : MirroredSideInsets(child: child!),
-                  ),
-                  const LaunchLayer(),
-                ],
+              child: Listener(
+                behavior: HitTestBehavior.translucent,
+                onPointerDown: (_) => ref.read(runtimeMonitorProvider.notifier).markUserInteraction(),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    LaunchUnder(
+                      child: Platform.operatingSystem == 'ohos'
+                          ? EasedKeyboardInset(child: MirroredSideInsets(child: child!))
+                          : MirroredSideInsets(child: child!),
+                    ),
+                    const LaunchLayer(),
+                  ],
+                ),
               ),
             ),
           ),

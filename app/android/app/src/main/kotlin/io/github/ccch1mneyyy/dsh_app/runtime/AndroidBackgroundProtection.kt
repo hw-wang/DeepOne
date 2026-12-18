@@ -21,6 +21,7 @@ internal class AndroidBackgroundProtection private constructor(private val app: 
     private val audioEnabled get() = true
     private val locationEnabled get() = true
     val locationEnabledInSystem get() = location.enabledInSystem
+    val isTurnRunning: Boolean get() = turnRunning
     fun hasCoarseLocation(): Boolean = location.hasCoarseLocation()
     fun hasBackgroundLocation(): Boolean = location.hasBackgroundLocation()
 
@@ -70,8 +71,9 @@ internal class AndroidBackgroundProtection private constructor(private val app: 
         if (service !== owner) return
         audio.stop()
         location.stop()
-        service = null
         turnRunning = false
+        service?.refreshWakeLock()
+        service = null
     }
 
     fun refresh() {
@@ -81,6 +83,7 @@ internal class AndroidBackgroundProtection private constructor(private val app: 
         if (active && locationEnabled && locationEnabledInSystem && hasBackgroundLocation()) {
             if (!location.isRegistered) locationFailed = !location.start()
         } else location.stop()
+        service?.refreshWakeLock()
     }
 
     companion object {

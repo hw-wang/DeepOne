@@ -5,7 +5,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../l10n/l10n.dart';
 import '../performance/performance_state.dart';
 import '../secrets/secure_storage.dart';
+import 'chat_idle_policy.dart';
 import 'read_list_epoch.dart';
+
+/// 后台运行模式: 节能 (default) releases the wake lock when no work runs;
+/// 常驻 keeps it as before.
+enum EnginePowerMode { eco, resident }
 
 /// Short masked form for display: `sk-…a3f9`.
 String maskCredential(String key) {
@@ -33,6 +38,8 @@ class AppSettings {
     this.chatTextScale = 1.0,
     this.foldCompletedTurns = true,
     this.visualReplies = true,
+    this.enginePowerMode = EnginePowerMode.eco,
+    this.chatIdleNewChatMinutes = chatIdleNewChatDefaultMinutes,
     this.loaded = false,
   });
 
@@ -81,6 +88,12 @@ class AppSettings {
   /// Off only drops the instructions; views that arrive are still drawn.
   final bool visualReplies;
 
+  /// 后台运行模式: 节能 (default) or 常驻.
+  final EnginePowerMode enginePowerMode;
+
+  /// Minutes of inactivity before switching to a new chat; 0 turns it off.
+  final int chatIdleNewChatMinutes;
+
   final bool loaded;
 
   bool get hasApiKey => apiKey.trim().isNotEmpty;
@@ -99,6 +112,8 @@ class AppSettings {
     double? chatTextScale,
     bool? foldCompletedTurns,
     bool? visualReplies,
+    EnginePowerMode? enginePowerMode,
+    int? chatIdleNewChatMinutes,
     bool? loaded,
   }) => AppSettings(
     apiKey: apiKey ?? this.apiKey,
@@ -114,6 +129,8 @@ class AppSettings {
     chatTextScale: chatTextScale ?? this.chatTextScale,
     foldCompletedTurns: foldCompletedTurns ?? this.foldCompletedTurns,
     visualReplies: visualReplies ?? this.visualReplies,
+    enginePowerMode: enginePowerMode ?? this.enginePowerMode,
+    chatIdleNewChatMinutes: chatIdleNewChatMinutes ?? this.chatIdleNewChatMinutes,
     loaded: loaded ?? this.loaded,
   );
 }
@@ -139,6 +156,7 @@ class SettingsController extends Notifier<AppSettings> {
   static const _chatTextScaleKey = 'chat_text_scale';
   static const _foldTurnsKey = 'fold_completed_turns';
   static const _visualRepliesKey = 'visual_replies';
+  static const _enginePowerModeKey = 'engine_power_mode';
   static const _secure = AppSecureStorage();
   late Future<void> _loaded;
 
@@ -183,6 +201,11 @@ class SettingsController extends Notifier<AppSettings> {
       chatTextScale: _knownScale(prefs.getDouble(_chatTextScaleKey)),
       foldCompletedTurns: prefs.getBool(_foldTurnsKey) ?? true,
       visualReplies: prefs.getBool(_visualRepliesKey) ?? true,
+      enginePowerMode: EnginePowerMode.values.firstWhere(
+        (m) => m.name == prefs.getString(_enginePowerModeKey),
+        orElse: () => EnginePowerMode.eco,
+      ),
+      chatIdleNewChatMinutes: normalizeChatIdleMinutes(prefs.getInt(ChatIdleKeys.minutes)),
       loaded: true,
     );
   }
@@ -302,6 +325,23 @@ class SettingsController extends Notifier<AppSettings> {
     state = state.copyWith(autoStartLocal: value, autoStartLocalExplicit: true);
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_autoStartKey, value);
+  }
+
+  Future<void> setEnginePowerMode(EnginePowerMode mode) async {
+    await _loaded;
+    if (!ref.mounted) return;
+    state = state.copyWith(enginePowerMode: mode);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_enginePowerModeKey, mode.name);
+  }
+
+  Future<void> setChatIdleNewChatMinutes(int minutes) async {
+    await _loaded;
+    if (!ref.mounted) return;
+    final next = normalizeChatIdleMinutes(minutes);
+    state = state.copyWith(chatIdleNewChatMinutes: next);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(ChatIdleKeys.minutes, next);
   }
 }
 

@@ -778,5 +778,20 @@
         "type": "String"
       }
     }
-  }
+  },
+  "chatIdleNewChatNotice": "闲置 {minutes} 分钟，已开启新对话",
+  "@chatIdleNewChatNotice": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "chatIdleNewChatTitle": "闲置自动开启新对话",
+  "chatIdleNewChatHint": "超过所选时间没有操作时，自动切到新对话；原对话仍保留在侧边栏",
+  "chatIdleNewChatKeywords": "闲置,自动,新对话,超时,切换,idle,new chat",
+  "chatIdleNewChatOff": "关闭",
+  "chatIdleNewChat30": "30 分钟",
+  "chatIdleNewChat45": "45 分钟",
+  "chatIdleNewChat60": "60 分钟"
 }

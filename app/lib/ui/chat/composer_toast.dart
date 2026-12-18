@@ -29,7 +29,8 @@ typedef ComposerToast = void Function(String message, {String? actionLabel, Void
 /// with it up, a little more for the moment before.
 ///
 /// With an action ([actionLabel] / [onAction], 「返回原对话」) it stays
-/// [composerToastActionDuration], then goes like any other.
+/// [composerToastActionDuration] (or [duration] when given), then goes like
+/// any other.
 void showComposerToast(
   BuildContext context,
   String message, {
@@ -38,6 +39,7 @@ void showComposerToast(
   double gap = composerToastGap,
   String? actionLabel,
   VoidCallback? onAction,
+  Duration? duration,
 }) {
   final bottom = MediaQuery.paddingOf(context).bottom;
   final content = composerHeight - math.max(bottom, safeMinimum);
@@ -49,7 +51,7 @@ void showComposerToast(
           ? briefNoticeBar(message, margin: margin)
           : SnackBar(
               content: Text(message),
-              duration: composerToastActionDuration,
+              duration: duration ?? composerToastActionDuration,
               persist: false,
               action: SnackBarAction(label: actionLabel, onPressed: onAction ?? () {}),
               margin: margin,
