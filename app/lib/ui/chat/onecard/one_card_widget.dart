@@ -403,7 +403,8 @@ class _SnapshotColumnMerged extends StatelessWidget {
   static String _points(double? value, {required bool negative}) {
     if (value == null) return '—';
     final num = OneCardText.ptoNum(value);
-    return negative ? '-$num' : num;
+    // 零回落不写 "-0"。
+    return negative && value > 0 ? '-$num' : num;
   }
 }
 
