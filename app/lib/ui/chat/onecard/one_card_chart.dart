@@ -1,13 +1,10 @@
-// One Card 第三列：V2 静观版「个股模拟」图（平板版，按参考图简化）。
+// One Card 第三列：⊙ne 历史「个股模拟」图（平板版）。
 //
-// 直接复刻 `_f3_proposal/2026-10-28-v4静观版原型-附件/app.js` 的 `simChart` 与
-// `style.css`：
-// - 墨色粗线 = ⊙ne拟合净值，灰色细线 = 原标的净值，金色柱 = 个股PTO（右轴 0–100）
+// 颜色 / 字号 / 间距 / 几何全部取自 `one_card_palette.dart` 的 token：
+// - 金色粗线 = ⊙ne拟合净值，黑色细线 = 原标的净值，中灰柱 = ⊙ne值（右轴 0–100）
 // - 灰色虚线 = 1.00 基准线（左侧标 1.00），不画 Y 轴刻度
-// - 线尾直接标名字与数值（⊙ne拟合 x.xx / 原标的 x.xx）
-// - 横轴起止日期；图表下方一行横向图例：
-//   最新日期 12-17  ⊙ne拟合 1.05  原标的 0.98  ⊙ne值 20
-// - 金柱不画「取满到 100」的墨色补段（R0「去插值」）
+// - 横轴起止日期；图例在左侧说明栏（表格式，随 hover 更新）
+// - 柱子不画「取满到 100」的补段
 // - 时间选项卡下方说明：若减仓，盘中价；若加仓，收盘价
 
 import 'dart:math' as math;
@@ -41,6 +38,8 @@ class OneCardChart extends StatefulWidget {
     required this.onRangeChanged,
     this.loading = false,
     this.error,
+    this.hideControls = false,  // 隐藏时间选择器和图例
+    this.onHoverIndexChanged,
   });
 
   /// 当前区间的历史数据；首次加载或切区间取数中为 null。
@@ -51,6 +50,13 @@ class OneCardChart extends StatefulWidget {
 
   /// 历史取数失败时的提示（卡片其余列仍正常显示）。
   final String? error;
+
+  /// 隐藏控制部分（时间选择器、图例、说明），只显示图表
+  final bool hideControls;
+
+  /// 悬停/按住的数据点下标变化时回调（null = 离开）。
+  /// 新布局的外部图例表格靠它跟随 hover 更新。
+  final ValueChanged<int?>? onHoverIndexChanged;
 
   @override
   State<OneCardChart> createState() => _OneCardChartState();
@@ -63,19 +69,25 @@ class _OneCardChartState extends State<OneCardChart> {
   int? _indexAt(double dx) {
     final data = widget.history?.data;
     if (data == null || data.isEmpty) return null;
-    final pw = math.max(1.0, _width - _ChartPainter.left - _ChartPainter.right);
-    final t = ((dx - _ChartPainter.left) / pw).clamp(0.0, 1.0);
+    final pw = math.max(1.0, _width - OneCardMetrics.chartPadLeft - OneCardMetrics.chartPadRight);
+    final t = ((dx - OneCardMetrics.chartPadLeft) / pw).clamp(0.0, 1.0);
     if (data.length == 1) return 0;
     return (t * (data.length - 1)).round();
   }
 
   void _setHover(double dx) {
     final index = _indexAt(dx);
-    if (index != _hoverIndex) setState(() => _hoverIndex = index);
+    if (index != _hoverIndex) {
+      setState(() => _hoverIndex = index);
+      widget.onHoverIndexChanged?.call(index);
+    }
   }
 
   void _clearHover() {
-    if (_hoverIndex != null) setState(() => _hoverIndex = null);
+    if (_hoverIndex != null) {
+      setState(() => _hoverIndex = null);
+      widget.onHoverIndexChanged?.call(null);
+    }
   }
 
   @override
@@ -93,18 +105,87 @@ class _OneCardChartState extends State<OneCardChart> {
     final history = widget.history;
     final points = history?.data ?? const <OneHistoryPoint>[];
     final hover = _hoverIndex != null && points.isNotEmpty ? _hoverIndex!.clamp(0, points.length - 1) : null;
+
+    // 如果 hideControls=true，只渲染图表
+    if (widget.hideControls) {
+      if (history == null) {
+        return SizedBox(
+          height: OneCardMetrics.chartHeight,
+          child: Center(
+            child: Text(
+              widget.error ?? (widget.loading ? '取数中…' : '暂无历史数据'),
+              style: TextStyle(fontSize: OneCardText.fsXs, color: palette.ink3),
+            ),
+          ),
+        );
+      }
+      if (points.isEmpty) {
+        return SizedBox(
+          height: OneCardMetrics.chartHeight,
+          child: Center(
+            child: Text(
+              '暂无历史数据',
+              style: TextStyle(fontSize: OneCardText.fsXs, color: palette.ink3),
+            ),
+          ),
+        );
+      }
+      // 只渲染图表
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          final width = constraints.maxWidth.isFinite && constraints.maxWidth > 0
+              ? constraints.maxWidth
+              : OneCardMetrics.chartFallbackWidth;
+          _width = width;
+          return MouseRegion(
+            cursor: SystemMouseCursors.precise,
+            onHover: (event) => _setHover(event.localPosition.dx),
+            onExit: (_) => _clearHover(),
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTapDown: (d) => _setHover(d.localPosition.dx),
+              onTapUp: (_) => _clearHover(),
+              onTapCancel: _clearHover,
+              onHorizontalDragStart: (d) => _setHover(d.localPosition.dx),
+              onHorizontalDragUpdate: (d) => _setHover(d.localPosition.dx),
+              onHorizontalDragEnd: (_) => _clearHover(),
+              onHorizontalDragCancel: _clearHover,
+              child: CustomPaint(
+                size: Size(width, OneCardMetrics.chartHeight),
+                painter: _ChartPainter(
+                  points: points,
+                  palette: palette,
+                  hoverIndex: hover,
+                  fontFamily: themeText?.fontFamily,
+                  fontFamilyFallback: themeText?.fontFamilyFallback,
+                ),
+              ),
+            ),
+          );
+        },
+      );
+    }
+
+    // 完整版本（包含控制）
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
         _rangeBar(palette),
-        const SizedBox(height: 6),
-        if (history != null && points.isNotEmpty)
+        const SizedBox(height: OneCardMetrics.chartLegendGap),
+        if (history != null && points.isNotEmpty) ...[
           _LegendRow(palette: palette, point: points[hover ?? points.length - 1], latest: hover == null),
-        const SizedBox(height: 8),
+          const SizedBox(height: OneCardMetrics.chartLegendNoteGap),
+          // 说明文字在图例下方，小字灰色
+          Text(
+            '⊙ne拟合：若减仓，盘中价；若加仓，收盘价',
+            style: TextStyle(fontSize: OneCardText.fs3xs, color: palette.ink4, height: 1.3),
+          ),
+        ],
+        const SizedBox(height: OneCardMetrics.chartBottomGap),
         if (history == null)
           SizedBox(
-            height: _ChartPainter.height,
+            height: OneCardMetrics.chartHeight,
             child: Center(
               child: Text(
                 widget.error ?? (widget.loading ? '取数中…' : '暂无历史数据'),
@@ -114,7 +195,7 @@ class _OneCardChartState extends State<OneCardChart> {
           )
         else if (points.isEmpty)
           SizedBox(
-            height: _ChartPainter.height,
+            height: OneCardMetrics.chartHeight,
             child: Center(
               child: Text(
                 '暂无历史数据',
@@ -125,7 +206,9 @@ class _OneCardChartState extends State<OneCardChart> {
         else ...[
           LayoutBuilder(
             builder: (context, constraints) {
-              final width = constraints.maxWidth.isFinite && constraints.maxWidth > 0 ? constraints.maxWidth : 500.0;
+              final width = constraints.maxWidth.isFinite && constraints.maxWidth > 0
+                  ? constraints.maxWidth
+                  : OneCardMetrics.chartFallbackWidth;
               _width = width;
               return MouseRegion(
                 cursor: SystemMouseCursors.precise,
@@ -141,7 +224,7 @@ class _OneCardChartState extends State<OneCardChart> {
                   onHorizontalDragEnd: (_) => _clearHover(),
                   onHorizontalDragCancel: _clearHover,
                   child: CustomPaint(
-                    size: Size(width, _ChartPainter.height),
+                    size: Size(width, OneCardMetrics.chartHeight),
                     painter: _ChartPainter(
                       points: points,
                       palette: palette,
@@ -156,7 +239,7 @@ class _OneCardChartState extends State<OneCardChart> {
           ),
           if (_bothUnnormalized(points))
             Padding(
-              padding: const EdgeInsets.only(top: 4),
+              padding: const EdgeInsets.only(top: OneCardMetrics.chartUnnormalizedTopGap),
               child: Text(
                 '基准值为 0，无法归一化',
                 style: TextStyle(fontSize: OneCardText.fs2xs, color: palette.ink4),
@@ -173,8 +256,8 @@ class _OneCardChartState extends State<OneCardChart> {
 
   Widget _rangeBar(OneCardPalette palette) {
     return Wrap(
-      spacing: 14,
-      runSpacing: 4,
+      spacing: OneCardMetrics.chartRangeBarSpacing,
+      runSpacing: OneCardMetrics.rangeBarRunSpacing,
       children: [
         for (final range in oneCardRanges)
           Semantics(
@@ -185,19 +268,22 @@ class _OneCardChartState extends State<OneCardChart> {
               behavior: HitTestBehavior.opaque,
               onTap: () => widget.onRangeChanged(range.id),
               child: Container(
-                padding: const EdgeInsets.only(bottom: 2),
+                padding: const EdgeInsets.only(bottom: OneCardMetrics.rangeIndicatorPadding),
                 decoration: BoxDecoration(
                   border: Border(
-                    bottom: BorderSide(color: range.id == widget.rangeId ? palette.ink : Colors.transparent, width: 2),
+                    bottom: BorderSide(
+                      color: range.id == widget.rangeId ? palette.ink : Colors.transparent,
+                      width: OneCardMetrics.rangeIndicatorWidth,
+                    ),
                   ),
                 ),
                 child: Text(
                   range.label,
                   style: TextStyle(
-                    fontSize: OneCardText.fsXs,
+                    fontSize: OneCardText.fsLabel,
                     height: 1.3,
                     color: range.id == widget.rangeId ? palette.ink : palette.ink3,
-                    fontWeight: range.id == widget.rangeId ? FontWeight.w700 : FontWeight.w400,
+                    fontWeight: range.id == widget.rangeId ? FontWeight.w600 : FontWeight.w400,
                   ),
                 ),
               ),
@@ -219,27 +305,27 @@ class _LegendRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final base = TextStyle(fontSize: OneCardText.fs2xs, height: 1.4, fontFeatures: OneCardText.tabular);
+    final base = TextStyle(fontSize: OneCardText.fsLabel, height: 1.4, fontFeatures: OneCardText.tabular);
     return Wrap(
-      spacing: 12,
-      runSpacing: 2,
+      spacing: OneCardMetrics.chartLegendSpacing,
+      runSpacing: OneCardMetrics.chartLegendRunSpacing,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Text(
           latest ? '最新 ${OneCardText.mmdd(point.date)}' : OneCardText.mmdd(point.date),
-          style: base.copyWith(color: palette.ink2, fontWeight: FontWeight.w700),
+          style: base.copyWith(color: palette.ink2, fontWeight: FontWeight.w600),
         ),
         Text(
           '⊙ne拟合 ${OneCardText.n2(point.ptoNav)}',
-          style: base.copyWith(color: palette.ink, fontWeight: FontWeight.w700),
+          style: base.copyWith(color: palette.ink, fontWeight: FontWeight.w600),
         ),
         Text(
           '原标的 ${OneCardText.n2(point.baselineNav)}',
-          style: base.copyWith(color: palette.counterReadout, fontWeight: FontWeight.w400),
+          style: base.copyWith(color: palette.counterReadout, fontWeight: FontWeight.w500),
         ),
         Text(
           '⊙ne ${OneCardText.ptoNum(point.ptoPercentile)}%',
-          style: base.copyWith(color: palette.gold, fontWeight: FontWeight.w700),
+          style: base.copyWith(color: palette.gold, fontWeight: FontWeight.w600),
         ),
       ],
     );
@@ -282,11 +368,6 @@ class _ChartPainter extends CustomPainter {
   final String? fontFamily;
   final List<String>? fontFamilyFallback;
 
-  static const double left = 28;
-  static const double right = 84;
-  static const double top = 10;
-  static const double bottom = 36;
-  static const double height = 176;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -294,8 +375,12 @@ class _ChartPainter extends CustomPainter {
     if (n == 0) return;
     final w = size.width;
     final h = size.height;
-    final pw = math.max(40.0, w - left - right);
-    final ph = math.max(40.0, h - top - bottom);
+    const left = OneCardMetrics.chartPadLeft;
+    const right = OneCardMetrics.chartPadRight;
+    const top = OneCardMetrics.chartPadTop;
+    const bottom = OneCardMetrics.chartPadBottom;
+    final pw = math.max(OneCardMetrics.chartMinPlot, w - left - right);
+    final ph = math.max(OneCardMetrics.chartMinPlot, h - top - bottom);
     final denom = math.max(1, n - 1);
     double xAt(int i) => left + i / denom * pw;
 
@@ -329,10 +414,13 @@ class _ChartPainter extends CustomPainter {
     double yAt(double value) => top + ph - (value - lo) / (hi - lo) * ph;
     double yRight(double value) => top + ph - value / 100.0 * ph;
 
-    // 金柱（个股PTO 0–100，右轴）；不画取满补段。
+    // 柱子（个股PTO 0–100，右轴）；不画取满补段。中灰色
     final dense = n > 60;
-    final bw = math.max(0.8, math.min(5.0, pw / n * (dense ? 0.75 : 0.55)));
-    final barPaint = Paint()..color = palette.gold;
+    final bw = math.max(
+      OneCardMetrics.chartStrokeBarMin,
+      math.min(OneCardMetrics.chartStrokeBarMax, pw / n * (dense ? 0.75 : 0.55)),
+    );
+    final barPaint = Paint()..color = palette.bar;
     final bottomY = top + ph;
     for (var i = 0; i < n; i++) {
       final raw = v[i];
@@ -348,17 +436,25 @@ class _ChartPainter extends CustomPainter {
     final baseY = yAt(1.0);
     final dashPaint = Paint()
       ..color = palette.ink4
-      ..strokeWidth = 1
+      ..strokeWidth = OneCardMetrics.chartStrokeBase
       ..style = PaintingStyle.stroke;
-    _drawDashed(canvas, left, xe, baseY, dashPaint, 3, 3);
+    _drawDashed(
+      canvas,
+      left,
+      xe,
+      baseY,
+      dashPaint,
+      OneCardMetrics.chartDash,
+      OneCardMetrics.chartDashGap,
+    );
 
-    // 两条净值线：灰色细线（原标的）/ 墨色粗线（⊙ne拟合）。
+    // 两条净值线：黑色细线（原标的）/ 金色粗线（⊙ne拟合）。
     if (hold.valid) {
       canvas.drawPath(
         _linePath(hl, xAt, yAt),
         Paint()
-          ..color = palette.counterLine
-          ..strokeWidth = 1.1
+          ..color = palette.ink
+          ..strokeWidth = OneCardMetrics.chartStrokeHold
           ..style = PaintingStyle.stroke
           ..strokeJoin = StrokeJoin.round
           ..strokeCap = StrokeCap.round,
@@ -368,8 +464,8 @@ class _ChartPainter extends CustomPainter {
       canvas.drawPath(
         _linePath(p, xAt, yAt),
         Paint()
-          ..color = palette.ink
-          ..strokeWidth = 2
+          ..color = palette.gold
+          ..strokeWidth = OneCardMetrics.chartStrokePto
           ..style = PaintingStyle.stroke
           ..strokeJoin = StrokeJoin.round
           ..strokeCap = StrokeCap.round,
@@ -390,56 +486,18 @@ class _ChartPainter extends CustomPainter {
       final yp = p[last] == null ? null : yAt(p[last]!);
       final yh = hl[last] == null ? null : yAt(hl[last]!);
       if (yh != null && hold.valid) {
-        canvas.drawCircle(Offset(endX, yh), 2, Paint()..color = palette.counterDot);
+        canvas.drawCircle(
+          Offset(endX, yh),
+          OneCardMetrics.chartEndDotHold,
+          Paint()..color = palette.ink,
+        );
       }
       if (yp != null && pto.valid) {
-        canvas.drawCircle(Offset(endX, yp), 2.5, Paint()..color = palette.ink);
-      }
-      if (yp != null && yh != null) {
-        final up = yp <= yh;
-        const gap = 13.0;
-        var lp = yp;
-        var lh = yh;
-        if ((lp - lh).abs() < gap) {
-          final mid = (lp + lh) / 2;
-          lp = mid + (up ? -gap / 2 : gap / 2);
-          lh = mid + (up ? gap / 2 : -gap / 2);
-        }
-        if (pto.valid && p[last] != null) {
-          _drawText(
-            canvas,
-            '⊙ne拟合 ${OneCardText.n2(p[last])}',
-            endX + 6,
-            lp,
-            _chartTextStyle(
-              size: OneCardText.chartLabel,
-              color: palette.ink,
-              weight: FontWeight.w700,
-              fontFamily: fontFamily,
-              fontFamilyFallback: fontFamilyFallback,
-            ),
-            halo: palette.bg,
-            align: _TextAlign.left,
-            centerY: true,
-          );
-        }
-        if (hold.valid && hl[last] != null) {
-          _drawText(
-            canvas,
-            '原标的 ${OneCardText.n2(hl[last])}',
-            endX + 6,
-            lh,
-            _chartTextStyle(
-              size: OneCardText.chartLabel,
-              color: palette.counterLabel,
-              fontFamily: fontFamily,
-              fontFamilyFallback: fontFamilyFallback,
-            ),
-            halo: palette.bg,
-            align: _TextAlign.left,
-            centerY: true,
-          );
-        }
+        canvas.drawCircle(
+          Offset(endX, yp),
+          OneCardMetrics.chartEndDotPto,
+          Paint()..color = palette.gold,
+        );
       }
     }
 
@@ -468,22 +526,6 @@ class _ChartPainter extends CustomPainter {
       fromBottom: true,
     );
 
-    // 图表右下角说明文字（末端标签附近，位于 1.00 / 原标的 标签下方）。
-    _drawText(
-      canvas,
-      '⊙ne拟合：若减仓，盘中价；若加仓，收盘价',
-      w - 6,
-      bottomY + 5,
-      _chartTextStyle(
-        size: OneCardText.chartLabel,
-        color: palette.ink3,
-        fontFamily: fontFamily,
-        fontFamilyFallback: fontFamilyFallback,
-      ),
-      align: _TextAlign.right,
-      centerY: false,
-    );
-
     // 按住/悬停：细竖线 + 两条线上的点。
     final hover = hoverIndex;
     if (hover != null && hover >= 0 && hover < n) {
@@ -493,15 +535,23 @@ class _ChartPainter extends CustomPainter {
         Offset(hx, bottomY),
         Paint()
           ..color = palette.ink2
-          ..strokeWidth = 1,
+          ..strokeWidth = OneCardMetrics.chartStrokeHover,
       );
       final hp = p[hover];
       final hh = hl[hover];
       if (hh != null && hold.valid) {
-        canvas.drawCircle(Offset(hx, yAt(hh)), 2.5, Paint()..color = palette.counterDot);
+        canvas.drawCircle(
+          Offset(hx, yAt(hh)),
+          OneCardMetrics.chartHoverDotHold,
+          Paint()..color = palette.ink,
+        );
       }
       if (hp != null && pto.valid) {
-        canvas.drawCircle(Offset(hx, yAt(hp)), 3, Paint()..color = palette.ink);
+        canvas.drawCircle(
+          Offset(hx, yAt(hp)),
+          OneCardMetrics.chartHoverDotPto,
+          Paint()..color = palette.gold,
+        );
       }
     }
   }
@@ -580,7 +630,7 @@ void _drawText(
     final haloStyle = style.copyWith(
       foreground: Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
+        ..strokeWidth = OneCardMetrics.chartHaloStroke
         ..strokeJoin = StrokeJoin.round
         ..color = halo,
     );

@@ -1,8 +1,6 @@
-// One Card 原生卡片（三列）：基本信息 / ⊙ne 快照 / ⊙ne 历史。
-//
-// 设计以 `capabilities/deepone-a-one/one-card-design.md` v1.3.1 与 V2 静观版
-// （style.css / app.js `m2Result` / `simChart`）为准：平面底色、细线、留白分隔，
-// 第三列直接复用 `OneCardChart`。
+// One Card 原生卡片：左列（⊙ne 快照 / 基本信息）: 右列（⊙ne 历史）= 2 : 8，
+// 列内部上下 4 : 6。布局样式以本目录代码为准，所有颜色 / 字号 / 间距 / 比例
+// 都取自 `one_card_palette.dart` 的 token；第三列直接复用 `OneCardChart`。
 
 import 'dart:async';
 
@@ -30,7 +28,7 @@ class OneCardBlock extends StatelessWidget {
       if (!closed) {
         final palette = OneCardPalette.of(context);
         return Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
+          padding: const EdgeInsets.symmetric(vertical: OneCardMetrics.blockVerticalPadding),
           child: Text(
             '正在生成 ⊙ne 卡片…',
             style: TextStyle(fontSize: OneCardText.fsXs, color: palette.ink3),
@@ -41,7 +39,7 @@ class OneCardBlock extends StatelessWidget {
       return const SizedBox.shrink();
     }
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.symmetric(vertical: OneCardMetrics.blockVerticalPadding),
       child: OneCardView(
         key: ValueKey('one-card-${request.key}'),
         request: request,
@@ -245,33 +243,39 @@ class _OneCardViewState extends State<OneCardView> with WidgetsBindingObserver {
       return _LoadingCard(palette: palette, code: widget.request.symbol, loading: _cardLoading);
     }
 
-    final info = _InfoColumn(card: card, palette: palette);
-    final snapshot = _SnapshotColumn(card: card, palette: palette);
-    final history = _HistoryColumn(
-      palette: palette,
-      history: _historyCache[_rangeId],
-      rangeId: _rangeId,
-      loading: _historyLoading,
-      error: _historyError,
-      onRangeChanged: _selectRange,
-    );
-
     return Container(
       decoration: BoxDecoration(
         color: palette.bg,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(OneCardMetrics.cardRadius),
         border: Border.all(color: palette.rule),
       ),
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-      // 只做平板三列布局：信息 / 快照 各占少量宽度，历史图表列尽量宽（跑马空间）。
+      padding: const EdgeInsets.all(OneCardMetrics.cardPadding),
+      // 两大列：左列（快照信息），右列（历史，内部分左右）
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(flex: 2, child: info),
-          const SizedBox(width: 20),
-          Expanded(flex: 2, child: snapshot),
-          const SizedBox(width: 20),
-          Expanded(flex: 6, child: history),
+          // 左列：合并基本信息和快照
+          Expanded(
+            flex: OneCardMetrics.snapshotFlex,
+            child: _SnapshotColumnMerged(card: _card, palette: palette),
+          ),
+          Container(
+            width: OneCardMetrics.dividerWidth,
+            margin: const EdgeInsets.symmetric(horizontal: OneCardMetrics.columnGap),
+            color: palette.rule,
+          ),
+          // 右列：⊙ne历史，内部分左右
+          Expanded(
+            flex: OneCardMetrics.historyFlex,
+            child: _HistorySplit(
+              palette: palette,
+              history: _historyCache[_rangeId],
+              rangeId: _rangeId,
+              loading: _historyLoading,
+              error: _historyError,
+              onRangeChanged: _selectRange,
+            ),
+          ),
         ],
       ),
     );
@@ -289,8 +293,12 @@ class _SectionTitle extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(width: 3, height: 15, color: palette.ink),
-        const SizedBox(width: 9),
+        Container(
+          width: OneCardMetrics.sectionBarWidth,
+          height: OneCardMetrics.sectionBarHeight,
+          color: palette.ink,
+        ),
+        const SizedBox(width: OneCardMetrics.sectionBarGap),
         Text(
           text,
           style: TextStyle(fontSize: OneCardText.fsH3, fontWeight: FontWeight.w700, height: 1.25, color: palette.ink),
@@ -300,122 +308,108 @@ class _SectionTitle extends StatelessWidget {
   }
 }
 
-class _InfoColumn extends StatelessWidget {
-  const _InfoColumn({required this.card, required this.palette});
+// 合并的快照列：基本信息 + 快照
+class _SnapshotColumnMerged extends StatelessWidget {
+  const _SnapshotColumnMerged({required this.card, required this.palette});
 
-  final OneCardData card;
+  final OneCardData? card;
   final OneCardPalette palette;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        _SectionTitle('基本信息', palette: palette),
-        const SizedBox(height: 12),
-        Text(
-          card.displayCode,
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-            height: 1.25,
-            color: palette.ink,
-            fontFeatures: OneCardText.tabular,
-          ),
-        ),
-        if (card.securityName.isNotEmpty) ...[
-          const SizedBox(height: 4),
-          Text(
-            card.securityName,
-            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500, height: 1.4, color: palette.ink2),
-          ),
-        ],
-      ],
-    );
-  }
-}
-
-class _SnapshotColumn extends StatelessWidget {
-  const _SnapshotColumn({required this.card, required this.palette});
-
-  final OneCardData card;
-  final OneCardPalette palette;
-
-  @override
-  Widget build(BuildContext context) {
-    final status = card.snapshotAlertStatus;
+    if (card == null) {
+      return const SizedBox.shrink();
+    }
+    final c = card!;
+    final status = c.snapshotAlertStatus;
     final label = oneCardAlertLabel(status);
     final statusColor = switch (status) {
       -1 => palette.riskGreen,
       1 => palette.counterLabel,
       _ => palette.ink,
     };
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
+        // 上部：标题 + 代码 + 名称
         _SectionTitle('⊙ne 快照', palette: palette),
-        const SizedBox(height: 12),
+        const SizedBox(height: OneCardMetrics.gapLg),
+        Text(
+          c.displayCode,
+          style: TextStyle(
+            fontSize: OneCardText.fsCode,
+            fontWeight: FontWeight.w700,
+            height: 1.25,
+            color: palette.ink,
+            fontFeatures: OneCardText.tabular,
+          ),
+        ),
+        if (c.securityName.isNotEmpty) ...[
+          const SizedBox(height: OneCardMetrics.gap2xs),
+          Text(
+            c.securityName,
+            style: TextStyle(
+              fontSize: OneCardText.fsLead,
+              fontWeight: FontWeight.w500,
+              height: 1.4,
+              color: palette.ink2,
+            ),
+          ),
+        ],
+        // 上下 4:6 分区：固定留白把下部数值推下去
+        const SizedBox(height: OneCardMetrics.columnSplitGap),
+        // 下部：快照值（只显示数字，不显示标签）
+        Text(
+          OneCardText.ptoNum(c.latestValue),
+          style: TextStyle(
+            fontSize: OneCardText.fsDisplay,
+            fontWeight: FontWeight.w700,
+            color: palette.ink,
+            height: 1.1,
+            fontFeatures: OneCardText.tabular,
+          ),
+        ),
+        const SizedBox(height: OneCardMetrics.gap),
         if (label != null) ...[
           Text(
             label,
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, height: 1.25, color: statusColor),
+            style: TextStyle(
+              fontSize: OneCardText.fsHeadline,
+              fontWeight: FontWeight.w600,
+              height: 1.2,
+              color: statusColor,
+            ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: OneCardMetrics.gapLg),
         ],
-        _Metric(label: '快照时间', value: card.updateTime.isEmpty ? '—' : card.updateTime, palette: palette),
-        const SizedBox(height: 10),
-        _Metric(label: '最新 ⊙ne', value: OneCardText.ptoNum(card.latestValue), palette: palette),
-        const SizedBox(height: 10),
-        _Metric(
-          label: '最大回撤/上涨',
-          value: '回撤 ${_points(card.dailyMaxDrawdown)} / 上涨 ${_points(card.dailyMaxGain)}',
-          palette: palette,
+        // 快照更新时间
+        Text(
+          c.updateTime.isEmpty ? '—' : c.updateTime,
+          style: TextStyle(fontSize: OneCardText.fsLabel, color: palette.ink4, height: 1.3),
+        ),
+        const SizedBox(height: OneCardMetrics.gapLg),
+        // 回落/上升（只显示数值，回落用负数）
+        Text(
+          '回落 ${_points(c.dailyMaxDrawdown, negative: true)} / 上升 ${_points(c.dailyMaxGain, negative: false)}',
+          style: TextStyle(fontSize: OneCardText.fsH3, color: palette.ink2, height: 1.3),
         ),
       ],
     );
   }
 
   /// 回撤/涨幅为 ⊙ne 分值绝对差值（不是百分比）。
-  static String _points(double? value) => OneCardText.ptoNum(value);
-}
-
-class _Metric extends StatelessWidget {
-  const _Metric({required this.label, required this.value, required this.palette});
-
-  final String label;
-  final String value;
-  final OneCardPalette palette;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          label,
-          style: TextStyle(fontSize: OneCardText.fs2xs, color: palette.ink3, height: 1.3),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w400,
-            color: palette.ink,
-            height: 1.3,
-            fontFeatures: OneCardText.tabular,
-          ),
-        ),
-      ],
-    );
+  static String _points(double? value, {required bool negative}) {
+    if (value == null) return '—';
+    final num = OneCardText.ptoNum(value);
+    return negative ? '-$num' : num;
   }
 }
 
-class _HistoryColumn extends StatelessWidget {
-  const _HistoryColumn({
+// ⊙ne历史分左右：左边控制，右边图表
+class _HistorySplit extends StatefulWidget {
+  const _HistorySplit({
     required this.palette,
     required this.history,
     required this.rangeId,
@@ -432,21 +426,196 @@ class _HistoryColumn extends StatelessWidget {
   final ValueChanged<String> onRangeChanged;
 
   @override
+  State<_HistorySplit> createState() => _HistorySplitState();
+}
+
+class _HistorySplitState extends State<_HistorySplit> {
+  int? _hoverIndex;
+
+  OneCardPalette get palette => widget.palette;
+  String get rangeId => widget.rangeId;
+  ValueChanged<String> get onRangeChanged => widget.onRangeChanged;
+
+  @override
+  void didUpdateWidget(covariant _HistorySplit oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.rangeId != widget.rangeId ||
+        oldWidget.history?.snapshotId != widget.history?.snapshotId) {
+      _hoverIndex = null;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final palette = widget.palette;
+    final history = widget.history;
+    final loading = widget.loading;
+    final error = widget.error;
+    final points = history?.data ?? const <OneHistoryPoint>[];
+    final hasData = history != null && points.isNotEmpty;
+    final hover = _hoverIndex != null && _hoverIndex! >= 0 && _hoverIndex! < points.length ? _hoverIndex : null;
+    final legendPoint = hasData ? points[hover ?? points.length - 1] : null;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        _SectionTitle('⊙ne 历史', palette: palette),
-        const SizedBox(height: 12),
-        OneCardChart(
-          history: history,
-          rangeId: rangeId,
-          loading: loading,
-          error: error,
-          onRangeChanged: onRangeChanged,
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // 左边：标题 + 说明在上，图例在下
+            Expanded(
+              flex: OneCardMetrics.historySideFlex,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _SectionTitle('⊙ne 历史', palette: palette),
+                  const SizedBox(height: OneCardMetrics.gap),
+                  Text(
+                    '若减仓，盘中价\n若加仓，收盘价',
+                    style: TextStyle(fontSize: OneCardText.fsXs, color: palette.gold, height: 1.4),
+                  ),
+                  // 上下 4:6 分区：固定留白把图例推下去
+                  const SizedBox(height: OneCardMetrics.columnSplitGap),
+                  if (legendPoint != null) _buildLegendTable(legendPoint),
+                ],
+              ),
+            ),
+            const SizedBox(width: OneCardMetrics.gapXl),
+            // 右边：时间选择器 + 图表
+            Expanded(
+              flex: OneCardMetrics.historyChartFlex,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // 时间选择器
+                  _rangeBar(),
+                  const SizedBox(height: OneCardMetrics.gap),
+                  // 纯图表
+                  _ChartOnly(
+                    palette: palette,
+                    history: history,
+                    loading: loading,
+                    error: error,
+                    onHoverIndexChanged: (index) {
+                      if (index != _hoverIndex) setState(() => _hoverIndex = index);
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ],
+    );
+  }
+
+  Widget _buildLegendTable(OneHistoryPoint point) {
+    final labelStyle = TextStyle(fontSize: OneCardText.fsLabel, height: 1.8, color: palette.ink3);
+    final valueStyle = TextStyle(
+      fontSize: OneCardText.fsH3,
+      height: 1.8,
+      fontWeight: FontWeight.w600,
+      fontFeatures: OneCardText.tabular,
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _legendRow('日期', OneCardText.mmdd(point.date), palette.ink, labelStyle, valueStyle),
+        _legendRow('⊙ne拟合', (point.ptoNav ?? 0).toStringAsFixed(3), palette.gold, labelStyle, valueStyle),
+        _legendRow('原标的', (point.baselineNav ?? 0).toStringAsFixed(3), palette.ink, labelStyle, valueStyle),
+        _legendRow(
+          '⊙ne值',
+          (point.ptoPercentile ?? 0).toStringAsFixed(0),
+          palette.legendMuted,
+          labelStyle,
+          valueStyle,
+        ),
+      ],
+    );
+  }
+
+  Widget _legendRow(String label, String value, Color valueColor, TextStyle labelStyle, TextStyle valueStyle) {
+    return Row(
+      children: [
+        SizedBox(
+          width: OneCardMetrics.legendLabelWidth,
+          child: Text(label, style: labelStyle.copyWith(color: valueColor)),
+        ),
+        Text(value, style: valueStyle.copyWith(color: valueColor)),
+      ],
+    );
+  }
+
+  Widget _rangeBar() {
+    return Wrap(
+      spacing: OneCardMetrics.rangeBarSpacing,
+      runSpacing: OneCardMetrics.rangeBarRunSpacing,
+      children: [
+        for (final range in oneCardRanges)
+          GestureDetector(
+            onTap: () => onRangeChanged(range.id),
+            child: Container(
+              padding: const EdgeInsets.only(bottom: OneCardMetrics.rangeIndicatorPadding),
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(
+                    color: range.id == rangeId ? palette.ink : Colors.transparent,
+                    width: OneCardMetrics.rangeIndicatorWidth,
+                  ),
+                ),
+              ),
+              child: Text(
+                range.label,
+                style: TextStyle(
+                  fontSize: OneCardText.fsXs,
+                  height: 1.3,
+                  color: range.id == rangeId ? palette.ink : palette.ink3,
+                  fontWeight: range.id == rangeId ? FontWeight.w600 : FontWeight.w400,
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+// 纯图表（不含时间选择器和图例）
+class _ChartOnly extends StatefulWidget {
+  const _ChartOnly({
+    required this.palette,
+    required this.history,
+    required this.loading,
+    required this.error,
+    required this.onHoverIndexChanged,
+  });
+
+  final OneCardPalette palette;
+  final OneHistoryData? history;
+  final bool loading;
+  final String? error;
+  final ValueChanged<int?> onHoverIndexChanged;
+
+  @override
+  State<_ChartOnly> createState() => _ChartOnlyState();
+}
+
+class _ChartOnlyState extends State<_ChartOnly> {
+  @override
+  Widget build(BuildContext context) {
+    return OneCardChart(
+      history: widget.history,
+      rangeId: '100d',  // 不重要，因为时间选择器被隐藏了
+      loading: widget.loading,
+      error: widget.error,
+      onRangeChanged: (_) {},
+      hideControls: true,  // 只显示图表
+      onHoverIndexChanged: widget.onHoverIndexChanged,
     );
   }
 }
@@ -461,13 +630,13 @@ class _LoadingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: const BoxConstraints(minHeight: 96),
+      constraints: const BoxConstraints(minHeight: OneCardMetrics.loadingMinHeight),
       decoration: BoxDecoration(
         color: palette.bg,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(OneCardMetrics.cardRadius),
         border: Border.all(color: palette.rule),
       ),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(OneCardMetrics.cardPadding),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
@@ -475,13 +644,13 @@ class _LoadingCard extends StatelessWidget {
           Text(
             code,
             style: TextStyle(
-              fontSize: 18,
+              fontSize: OneCardText.fsHeadline,
               fontWeight: FontWeight.w700,
               color: palette.ink,
               fontFeatures: OneCardText.tabular,
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: OneCardMetrics.gapLg),
           Text(
             loading ? '正在加载 ⊙ne 卡片…' : '暂无 ⊙ne 数据',
             style: TextStyle(fontSize: OneCardText.fsXs, color: palette.ink3),
@@ -512,10 +681,15 @@ class _MessageCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: palette.bg,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(OneCardMetrics.cardRadius),
         border: Border.all(color: palette.rule),
       ),
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+      padding: const EdgeInsets.fromLTRB(
+        OneCardMetrics.cardPadding,
+        OneCardMetrics.cardTopPadding,
+        OneCardMetrics.cardPadding,
+        OneCardMetrics.cardPadding,
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -525,22 +699,22 @@ class _MessageCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 _SectionTitle('⊙ne 卡片', palette: palette),
-                const SizedBox(height: 10),
+                const SizedBox(height: OneCardMetrics.gapLg),
                 Text(
                   code,
                   style: TextStyle(
-                    fontSize: 16,
+                    fontSize: OneCardText.fsLead,
                     fontWeight: FontWeight.w700,
                     color: palette.ink,
                     fontFeatures: OneCardText.tabular,
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: OneCardMetrics.gapMd),
                 Text(
                   title,
                   style: TextStyle(fontSize: OneCardText.fsBody, color: palette.ink2, height: 1.5),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: OneCardMetrics.gap2xs),
                 Text(
                   detail,
                   style: TextStyle(fontSize: OneCardText.fsXs, color: palette.ink3, height: 1.5),
@@ -556,7 +730,10 @@ class _MessageCard extends StatelessWidget {
                 behavior: HitTestBehavior.opaque,
                 onTap: onRetry,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: OneCardMetrics.retryHoverWidth,
+                    vertical: OneCardMetrics.retryHoverHeight,
+                  ),
                   child: Text(
                     '重试',
                     style: TextStyle(
